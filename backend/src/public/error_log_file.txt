@@ -1,0 +1,2 @@
+Please enter a break start with 0. (Row no 4)
+Please enter a break start that is equal to the end of the previous break. (Row no 4)

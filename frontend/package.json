@@ -1,0 +1,90 @@
+{
+  "name": "bert-community",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "serve": "vue-cli-service serve",
+    "build": "vue-cli-service build",
+    "lint": "vue-cli-service lint"
+  },
+  "dependencies": {
+    "@babel/preset-env": "^7.16.11",
+    "@fullcalendar/core": "^5.11.3",
+    "@fullcalendar/daygrid": "^5.11.3",
+    "@fullcalendar/interaction": "^5.11.3",
+    "@fullcalendar/timegrid": "^5.11.3",
+    "@fullcalendar/vue": "^5.11.2",
+    "@googlemaps/js-api-loader": "^1.14.3",
+    "@tinymce/tinymce-vue": "^3.2.8",
+    "accounting": "^0.4.1",
+    "axios": "^0.26.1",
+    "chart.js": "^3.7.1",
+    "chartjs-plugin-datalabels": "^2.1.0",
+    "core-js": "^3.8.3",
+    "es6-promise": "^4.2.8",
+    "github-markdown-css": "^5.1.0",
+    "google-maps-api-loader": "^1.1.1",
+    "hashids": "^2.2.10",
+    "highlight.js": "^11.6.0",
+    "jwt-decode": "^3.1.2",
+    "moment": "^2.29.2",
+    "simplemde-theme-base": "^0.2.1",
+    "sweet-modal-vue": "^2.0.0",
+    "travel-marker": "^0.13.0",
+    "v-idle": "^0.2.1",
+    "v-money": "^0.8.1",
+    "vue": "^2.6.14",
+    "vue-captcha-code": "^1.0.2",
+    "vue-chartjs": "^4.0.5",
+    "vue-disable-autocomplete": "^0.0.4",
+    "vue-events": "^3.1.0",
+    "vue-flatpickr-component": "^8.1.7",
+    "vue-good-table": "^2.21.11",
+    "vue-i18n": "^8.27.1",
+    "vue-jquery": "^1.0.6",
+    "vue-js-modal": "^2.0.1",
+    "vue-meta": "^2.4.0",
+    "vue-multiselect": "^2.1.6",
+    "vue-router": "^3.5.3",
+    "vue-select": "^3.18.3",
+    "vue-simplemde": "^2.0.0",
+    "vue-swatches": "^2.1.1",
+    "vue-sweetalert2": "^5.0.2",
+    "vue-toast-notification": "^0.6.2",
+    "vue2-daterange-picker": "^0.6.8",
+    "vue2-google-maps": "^0.10.7",
+    "vue2-tinymce-editor": "^0.0.1",
+    "vuejs-datepicker": "^1.6.2",
+    "vuetify-dialog": "^0.4.0-beta.2",
+    "vuex": "^3.6.2"
+  },
+  "devDependencies": {
+    "@babel/core": "^7.17.9",
+    "@babel/eslint-parser": "^7.12.16",
+    "@vue/cli-plugin-babel": "~5.0.0",
+    "@vue/cli-plugin-eslint": "~5.0.0",
+    "@vue/cli-service": "~5.0.0",
+    "eslint": "^7.32.0",
+    "eslint-plugin-vue": "^8.0.3",
+    "vue-template-compiler": "^2.6.14"
+  },
+  "eslintConfig": {
+    "root": true,
+    "env": {
+      "node": true
+    },
+    "extends": [
+      "plugin:vue/essential",
+      "eslint:recommended"
+    ],
+    "parserOptions": {
+      "parser": "@babel/eslint-parser"
+    },
+    "rules": {}
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

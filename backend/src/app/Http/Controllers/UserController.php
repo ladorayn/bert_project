@@ -1,0 +1,705 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Response;
+use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Validator;
+use Mail;
+use Ramsey\Uuid\Uuid;
+use PhpOffice\PhpSpreadsheet\Spreadsheet;
+use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
+use PhpOffice\PhpSpreadsheet\Writer\Xls;
+use PhpOffice\PhpSpreadsheet\IOFactory;
+
+use App\Http\Controllers\AdditionalController as Additional;
+
+use  App\Models\User;
+use  App\Models\SystemCode;
+
+use  App\Models\Roles;
+
+class UserController extends Controller
+{
+    protected $additional;
+
+    public function __construct()
+    {
+        $this->additional           = new Additional;
+    }
+
+    public function index(Request $request)
+    {
+        $auth               = $request->auth;
+
+        $checkPermission    = $this->additional->checkPermission($request,'UserController','method_read');
+
+        if($checkPermission){
+
+            $download				= $request->download;
+            $name				    = $request->name;
+            $email	                = $request->email;
+            $username               = $request->username;
+            $status                 = $request->status;
+            $role_code              = $request->role_code;
+            $page        		    = $request->page;
+            $create_by              = $request->create_by;
+            $update_by        		= $request->update_by;
+            $sort_field 			= "user_id";
+            $sort_type 				= "DESC";
+
+            $perPage        		= $request->limit;
+            if(!$perPage){
+                $perPage            = 10;
+            }
+
+            if($request->sort_type && $request->sort_type != 'none'){
+                $sort_field 			= $request->sort_field;
+                $sort_type 				= $request->sort_type;
+            }
+
+            $query =  User::with(["role"])->orderBy($sort_field,$sort_type);
+
+
+            if ($role_code) {
+                $like = "%{$role_code}%";
+                $query->whereHas('role',function($q) use ($like){
+                    return $q->where('name','LIKE',$like);
+                });
+            }
+
+            if ($status) {
+				$query = $query->where('status',  $status);
+			}
+
+            if ($name) {
+                $like = "%{$name}%";
+                $query = $query->where('name','LIKE', $like);
+            }
+
+            if ($email) {
+                $like = "%{$email}%";
+                $query = $query->where('email','LIKE', $like);
+            }
+
+            if ($username) {
+                $like = "%{$username}%";
+                $query = $query->where('username','LIKE', $like);
+            }
+
+            if ($create_by) {
+                $like = "%{$create_by}%";
+                $query = $query->where('create_by','LIKE', $like);
+            }
+
+            if ($update_by) {
+                $like = "%{$update_by}%";
+                $query = $query->where('update_by','LIKE', $like);
+            }
+
+            if($perPage < 0){
+                $perPage =  $query->count();
+            }
+
+            if($download == "download"){
+                $response    = $query->get();
+                return $this->downloadData($response);
+            }else{
+                $response    = $query->paginate($perPage);
+
+                return response()
+                ->json(['status'=>200 ,'datas' => $response, 'errors' => null])
+                ->withHeaders([
+                    'Content-Type'          => 'application/json',
+                ])
+                ->setStatusCode(200);
+
+            }
+
+        }else{
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+            ->json(['status'=>403 ,'datas' => null, 'errors' => ["messages" => $message]])
+            ->withHeaders([
+                'Content-Type'          => 'application/json',
+            ])
+            ->setStatusCode(403);
+        }
+
+    }
+
+
+    private function downloadData($datas){
+        set_time_limit(0);
+        error_reporting(0);
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', 0);
+
+        $name           = uniqid().".xlsx";
+        $file_path  	= storage_path('download') . '/' . $name;
+
+        $spreadsheet    = new Spreadsheet();
+        $sheet          = $spreadsheet->getActiveSheet();
+        $sheet->setCellValue('A1', 'User ID');
+        $sheet->setCellValue('D1', 'Role Code');
+        $sheet->setCellValue('E1', 'Role Description');
+        $sheet->setCellValue('F1', 'Name');
+        $sheet->setCellValue('G1', 'User Type');
+        $sheet->setCellValue('H1', 'Username');
+        $sheet->setCellValue('I1', 'Email');
+        $sheet->setCellValue('J1', 'Status');
+        $sheet->setCellValue('K1', 'Create By');
+        $sheet->setCellValue('L1', 'Update By');
+        $sheet->setCellValue('M1', 'Created At');
+        $sheet->setCellValue('N1', 'Updated At');
+        $sheet->getStyle('A1:N1')->getFont()->setBold(true);
+
+        $x  = 2;
+        if(count($datas) > 0){
+
+            foreach($datas as $data){
+                $sheet->setCellValue('A'.$x, @$data->user_id);
+                $sheet->setCellValue('D'.$x, @$data->role->name);
+                $sheet->setCellValue('E'.$x, @$data->role->description);
+                $sheet->setCellValue('F'.$x, @$data->name);
+                $sheet->setCellValue('G'.$x, @$data->user_type);
+                $sheet->setCellValue('H'.$x, @$data->username);
+                $sheet->setCellValue('I'.$x, @$data->email);
+                $sheet->setCellValue('J'.$x, @$data->status);
+                $sheet->setCellValue('K'.$x, @$data->create_by);
+                $sheet->setCellValue('L'.$x, @$data->update_by);
+                $sheet->setCellValue('M'.$x, $data->created_at);
+                $sheet->setCellValue('N'.$x, $data->updated_at);
+                $x++;
+            }
+        }
+
+		$writer = new Xlsx($spreadsheet);
+		$writer->save($file_path);
+		 $headers	= ['Content-Type' => 'application/vnd.ms-excel', 'Content-Disposition' => 'attachment'];
+		if (file_exists($file_path)) {
+		  $file = file_get_contents($file_path);
+		  $res = response($file, 200)->withHeaders(['Content-Type' => 'application/vnd.ms-excel', 'Content-Disposition' => 'attachment;filename="'.$name.'"']);
+		   register_shutdown_function('unlink', $file_path);
+		   return $res;
+		}else{
+			return response()
+					->json(['status'=>500 ,'datas' => null, 'errors' => ['user_id' => 'download file error']])
+					->withHeaders([
+						'Content-Type'          => 'application/json',
+					  ])
+					->setStatusCode(500);
+		}
+
+
+    }
+
+
+
+    public function store(Request $request)
+    {
+        $auth               = $request->auth;
+
+
+        $checkPermission    = $this->additional->checkPermission($request,'UserController','method_create');
+
+        if($checkPermission){
+
+
+            $validator = Validator::make($request->all(), [
+                'role_id'               => 'required|numeric',
+                'username'              => 'required|without_spaces|max:255|unique:users,username',
+                'email'                 => 'required|without_spaces|max:255|email|unique:users,email',
+                'name'                  => 'required|max:255',
+                'password'              => [
+                    'required',
+                    'string',
+                    'min:10',
+                    'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z])/s',
+                   // Rule::unique('users')->ignore($user->id),
+                ],
+                'status'                => 'required|in:active,deactived',
+            ], [
+                'password.regex' => 'Password harus terdiri dari minimal 1 huruf besar, 1 huruf kecil, 1 angka, dan 1 karakter khusus.',
+            ]);
+
+            if ($validator->fails()) {
+                return response()
+                ->json(['status'=>422 ,'datas' => null, 'errors' => $validator->errors()])
+                ->withHeaders([
+                    'Content-Type'          => 'application/json',
+                ])
+                ->setStatusCode(422);
+            }
+
+            $model                          = new User();
+            $model->role_id                 = $request->role_id;
+            $model->email                   = $request->email;
+            $model->name                    = $request->name;
+            $model->user_type               = $request->user_type;
+            $model->username                = $request->username;
+            $model->password                = sha1($request->password);
+            $model->status			        = $request->status;
+            $model->remember_token          = Uuid::uuid1();
+            $model->create_by               = $auth->username;
+            $model->update_by               = $auth->username;
+            $model->save();
+
+            return response()
+            ->json(['status'=>200 ,'datas' => ["user_id" => $model->user_id], 'errors' => null])
+            ->withHeaders([
+                'Content-Type'          => 'application/json',
+            ])
+            ->setStatusCode(200);
+
+
+        }else{
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+            ->json(['status'=>403 ,'datas' => null, 'errors' => ["messages" => $message]])
+            ->withHeaders([
+                'Content-Type'          => 'application/json',
+            ])
+            ->setStatusCode(403);
+
+        }
+
+    }
+
+
+    public function update(Request $request,$user_id)
+    {
+        $auth               = $request->auth;
+
+        $checkPermission    = $this->additional->checkPermission($request,'UserController','method_update');
+
+        if($checkPermission){
+
+
+            $validator = Validator::make($request->all(), [
+                'role_id'               => 'required|numeric',
+                'username'              => 'required|without_spaces|max:255|unique:users,username,'.$user_id.',user_id',
+                'email'                 => 'required|without_spaces|max:255|email|unique:users,email,'.$user_id.',user_id',
+                'name'                  => 'required|max:255',
+                'password'              => [
+                    'required',
+                    'string',
+                    'min:10',
+                    'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z])/s',
+                   // Rule::unique('users')->ignore($user->id),
+                ],
+                'status'                => 'required|in:active,deactived',
+            ], [
+                'password.regex' => 'Password harus terdiri dari minimal 1 huruf besar, 1 huruf kecil, 1 angka, dan 1 karakter khusus.',
+            ]);
+
+
+            if ($validator->fails()) {
+                return response()
+                ->json(['status'=>422 ,'datas' => null, 'errors' => $validator->errors()])
+                ->withHeaders([
+                    'Content-Type'          => 'application/json',
+                ])
+                ->setStatusCode(422);
+            }
+
+            $userCheck = User::where("user_id" , $user_id)->first();
+
+            if($userCheck){
+
+                if($request->password){
+
+                    User::where("user_id" , $user_id)->update([
+                        "role_id"       => $request->role_id ,
+                        "name"          => $request->name ,
+                        "username"      => $request->username ,
+                        "user_type"     => $request->user_type ,
+                        "email"         => $request->email ,
+                        "password"      => sha1($request->password) ,
+                        "status"        => $request->status,
+                        "update_by"     => $auth->username,
+                        "updated_at"    => date('Y-m-d H:i:s')
+                    ]);
+
+                }else{
+
+                    User::where("user_id" , $user_id)->update([
+                        "role_id"       => $request->role_id ,
+                        "user_type"     => $request->user_type ,
+                        "name"          => $request->name ,
+                        "username"      => $request->username ,
+                        "email"         => $request->email ,
+                        "status"        => $request->status,
+                        "update_by"     => $auth->username,
+                        "updated_at"    => date('Y-m-d H:i:s')
+                    ]);
+                }
+
+                $message = trans("translate.successfullyUpdate");
+                return response()
+                        ->json(['status'=>200 ,'datas' => ['messages' => $message], 'errors' => null])
+                        ->withHeaders([
+                            'Content-Type'          => 'application/json',
+                        ])
+                    ->setStatusCode(200);
+
+            }else{
+
+                $message = trans("translate.dataNotFound");
+                return response()
+                ->json(['status'=>422 ,'datas' => null, 'errors' => ["user_id" => [$message]]])
+                ->withHeaders([
+                    'Content-Type'          => 'application/json',
+                ])
+                ->setStatusCode(422);
+
+            }
+
+        }else{
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+            ->json(['status'=>403 ,'datas' => null, 'errors' => ["messages" => $message]])
+            ->withHeaders([
+                'Content-Type'          => 'application/json',
+            ])
+            ->setStatusCode(403);
+
+        }
+
+    }
+
+
+
+    public function destroy(Request $request,$user_id)
+    {
+        $auth               = $request->auth;
+
+        $checkPermission    = $this->additional->checkPermission($request,'UserController','method_delete');
+
+        if($checkPermission){
+
+
+            $userCheck = User::where("user_id" , $user_id)->first();
+
+            if($userCheck){
+                User::where("user_id" , $user_id)->delete();
+                $message = trans("translate.successfullyDelete");
+                return response()
+                        ->json(['status'=>200 ,'datas' => ['messages' => $message], 'errors' => null])
+                        ->withHeaders([
+                            'Content-Type'          => 'application/json',
+                        ])
+                    ->setStatusCode(200);
+
+            }else{
+
+                $message = trans("translate.dataNotFound");
+                return response()
+                ->json(['status'=>422 ,'datas' => null, 'errors' => ["user_id" => [$message]]])
+                ->withHeaders([
+                    'Content-Type'          => 'application/json',
+                ])
+                ->setStatusCode(422);
+
+            }
+
+        }else{
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+            ->json(['status'=>403 ,'datas' => null, 'errors' => ["messages" => $message]])
+            ->withHeaders([
+                'Content-Type'          => 'application/json',
+            ])
+            ->setStatusCode(403);
+
+        }
+
+    }
+
+
+    public function detail(Request $request,$user_id)
+    {
+        $auth               = $request->auth;
+
+
+        $checkPermission    = $this->additional->checkPermission($request,'UserController','method_read');
+
+        if($checkPermission){
+            $userCheck          = User::with(["role"])->where("user_id" , $user_id)->first();
+            if($userCheck){
+                return response()
+                        ->json(['status'=>200 ,'datas' => $userCheck, 'errors' => null])
+                        ->withHeaders([
+                            'Content-Type'          => 'application/json',
+                        ])
+                    ->setStatusCode(200);
+
+            }else{
+
+                $message = trans("translate.dataNotFound");
+                return response()
+                ->json(['status'=>422 ,'datas' => null, 'errors' => ["user_id" => [$message]]])
+                ->withHeaders([
+                    'Content-Type'          => 'application/json',
+                ])
+                ->setStatusCode(422);
+
+            }
+
+        }else{
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+            ->json(['status'=>403 ,'datas' => null, 'errors' => ["messages" => $message]])
+            ->withHeaders([
+                'Content-Type'          => 'application/json',
+            ])
+            ->setStatusCode(403);
+
+        }
+
+    }
+
+
+    public function changePassword(Request $request)
+    {
+        $auth               = $request->auth;
+
+        $validator = Validator::make($request->all(), [
+            'password'              => [
+                'required',
+                'string',
+                'min:10',
+                'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z])/s',
+               // Rule::unique('users')->ignore($user->id),
+            ]], [
+            'password.regex' => 'Password harus terdiri dari minimal 1 huruf besar, 1 huruf kecil, 1 angka, dan 1 karakter khusus.',
+        ]);
+
+        if ($validator->fails()) {
+            return response()
+            ->json(['status'=>422 ,'datas' => null, 'errors' => $validator->errors()])
+            ->withHeaders([
+                'Content-Type'          => 'application/json',
+            ])
+            ->setStatusCode(422);
+        }
+
+        User::where("user_id",$auth->user_id)->update([
+            "password"      => sha1($request->password),
+            "updated_at"    => date("Y-m-d H:i:s")
+        ]);
+
+        $message = trans("translate.successfullyUpdate");
+		return response()
+            ->json(['status'=>200 ,'datas' => ['messages' => $message], 'errors' => null])
+            ->withHeaders([
+                'Content-Type'          => 'application/json',
+            ])
+		    ->setStatusCode(200);
+
+    }
+
+    public function downloadTemplate(Request $request)
+    {
+        $auth               = $request->auth;
+
+
+        $checkPermission    = $this->additional->checkPermission($request,'UserController','method_custom1');
+
+        if($checkPermission){
+
+
+            $file_name  = "user_template.xlsx";
+            $file_path  = storage_path('template') . '/' . $file_name;
+
+            $file = file_get_contents($file_path);
+            $res = response($file, 200)->withHeaders(['Content-Type' => 'application/vnd.ms-excel', 'Content-Disposition' => 'attachment;filename="'.$file_name.'"']);
+            return $res;
+
+        }else{
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+            ->json(['status'=>403 ,'datas' => null, 'errors' => ["messages" => $message]])
+            ->withHeaders([
+                'Content-Type'          => 'application/json',
+            ])
+            ->setStatusCode(403);
+
+        }
+
+    }
+
+    public function upload(Request $request)
+    {
+        $auth               = $request->auth;
+
+        $checkPermission    = $this->additional->checkPermission($request,'UserController','method_upload');
+
+        if($checkPermission){
+
+
+            $validator = Validator::make($request->all(), [
+                'file'       => 'required|mimes:xlsx',
+            ]);
+
+
+            if ($validator->fails()) {
+                return response()
+                ->json(['status'=>422 ,'datas' => null, 'errors' => $validator->errors()])
+                ->withHeaders([
+                    'Content-Type'          => 'application/json',
+                ])
+                ->setStatusCode(422);
+            }
+
+            $document       = $request->file('file');
+            $inputFileType  = IOFactory::identify($document);
+            $reader         = \PhpOffice\PhpSpreadsheet\IOFactory::createReader($inputFileType);
+            $spreadsheet    = $reader->load($document);
+            $datas          = $spreadsheet->getActiveSheet()->toArray();
+
+            $massData       = [];
+
+            for($x=1;$x<count($datas);$x++){
+
+                $massData[] = [
+                    "role_id"           => Roles::where('name','=',$datas[$x][1])->first()->role_id,
+                    "name"              => $datas[$x][2],
+                    "email"             => $datas[$x][3],
+                    "username"          => $datas[$x][4],
+                    "password"          => sha1($datas[$x][5]),
+                    "remember_token"    => Uuid::uuid1(),
+                    "status"            => 'active',
+                    "create_by"         => $auth->username,
+                    "update_by"         => $auth->username,
+                    "created_at"        => date('Y-m-d H:i:s'),
+                    "updated_at"        => date('Y-m-d H:i:s'),
+                ];
+
+            }
+
+            $validator = Validator::make($massData, [
+                '*.role_id'               => 'required|numeric',
+                '*.username'              => 'required|without_spaces|max:255|unique:users,username',
+                '*.email'                 => 'required|without_spaces|max:255|email|unique:users,email',
+                '*.name'                  => 'required|max:255',
+                '*.password'              => 'required|max:255',
+            ]);
+
+
+            if ($validator->fails()) {
+                return response()
+                ->json(['status'=>422 ,'datas' => null, 'errors' => $validator->errors()])
+                ->withHeaders([
+                    'Content-Type'          => 'application/json',
+                ])
+                ->setStatusCode(422);
+            }
+
+            $chuck  = array_chunk($massData, 500);
+            for($x=0;$x<count($chuck);$x++){
+                User::insert($chuck[$x]);
+                usleep(1000);
+            }
+
+
+            $message = trans("translate.successfullyAdd");
+            return response()
+                    ->json(['status'=>200 ,'datas' => ['messages' => $message], 'errors' => null])
+                    ->withHeaders([
+                        'Content-Type'          => 'application/json',
+                    ])
+                ->setStatusCode(200);
+
+
+        }else{
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+            ->json(['status'=>403 ,'datas' => null, 'errors' => ["messages" => $message]])
+            ->withHeaders([
+                'Content-Type'          => 'application/json',
+            ])
+            ->setStatusCode(403);
+
+        }
+
+    }
+
+
+    public function updateStatus(Request $request,$user_id)
+    {
+        $auth               = $request->auth;
+
+        $checkPermission    = $this->additional->checkPermission($request,'UserController','method_update');
+
+        if($checkPermission){
+
+
+            $validator = Validator::make($request->all(), [
+                'status'        => 'required|in:active,deactived',
+            ]);
+
+
+            if ($validator->fails()) {
+                return response()
+                ->json(['status'=>422 ,'datas' => null, 'errors' => $validator->errors()])
+                ->withHeaders([
+                    'Content-Type'          => 'application/json',
+                ])
+                ->setStatusCode(422);
+            }
+
+            $roleCheck = User::where("user_id" , $user_id)->first();
+
+            if($roleCheck){
+
+                User::where("user_id" , $user_id)->update([
+                    "status"        => $request->status,
+                    "update_by"     => $auth->username,
+                    "updated_at"    => date('Y-m-d H:i:s')
+                ]);
+
+                $message = trans("translate.successfullyUpdate");
+                return response()
+                        ->json(['status'=>200 ,'datas' => ['messages' => $message], 'errors' => null])
+                        ->withHeaders([
+                            'Content-Type'          => 'application/json',
+                        ])
+                    ->setStatusCode(200);
+
+            }else{
+
+                $message = trans("translate.dataNotFound");
+                return response()
+                ->json(['status'=>422 ,'datas' => null, 'errors' => ["id" => [$message]]])
+                ->withHeaders([
+                    'Content-Type'          => 'application/json',
+                ])
+                ->setStatusCode(422);
+
+            }
+
+        }else{
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+            ->json(['status'=>403 ,'datas' => null, 'errors' => ["messages" => $message]])
+            ->withHeaders([
+                'Content-Type'          => 'application/json',
+            ])
+            ->setStatusCode(403);
+
+        }
+
+    }
+
+}

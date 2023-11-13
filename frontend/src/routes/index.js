@@ -1,0 +1,419 @@
+import Vue from "vue";
+import VueRouter from "vue-router";
+import { isLoggedIn } from '@/middleware/auth'
+
+import UserLogin from "@/components/UserLogin.vue";
+import ForgotPassword from "@/components/ForgotPassword.vue";
+import ResetPassword from "@/components/ResetUserPassword.vue";
+import PageNotFound from "@/components/UserPageNotFound.vue";
+import ServerErrorPage from "@/components/UserPageServerError.vue";
+import AuthorizedErrorPage from "@/components/UserPageAuthorized.vue";
+import UserDashboard from "@/components/UserDashboard.vue";
+import UserProfile from "@/components/users/Profile.vue";
+import ChangePassword from "@/components/users/ChangePassword.vue";
+import ContactUs from "@/components/support/ContactUs.vue";
+
+import Users from "@/components/administration/users/Users.vue";
+import UsersAdd from "@/components/administration/users/UsersAdd.vue";
+import UsersEdit from "@/components/administration/users/UsersEdit.vue";
+import UsersDetail from "@/components/administration/users/UsersDetail.vue";
+import UsersUpload from "@/components/administration/users/UsersUpload.vue";
+
+import Role from "@/components/administration/role/Role.vue";
+import RoleAdd from "@/components/administration/role/RoleAdd.vue";
+import RoleDetail from "@/components/administration/role/RoleDetail.vue";
+import RoleEdit from "@/components/administration/role/RoleEdit.vue";
+import RoleUpload from "@/components/administration/role/RoleUpload.vue";
+
+import Permission from "@/components/administration/permission/Permission.vue";
+import PermissionAdd from "@/components/administration/permission/PermissionAdd.vue";
+import PermissionDetail from "@/components/administration/permission/PermissionDetail.vue";
+import PermissionEdit from "@/components/administration/permission/PermissionEdit.vue";
+import PermissionUpload from "@/components/administration/permission_role/PermissionUpload.vue";
+
+import PermissionRole from "@/components/administration/permission_role/PermissionRole.vue";
+import PermissionRoleAdd from "@/components/administration/permission_role/PermissionRoleAdd.vue";
+import PermissionRoleEdit from "@/components/administration/permission_role/PermissionRoleEdit.vue";
+import PermissionRoleDetail from "@/components/administration/permission_role/PermissionRoleDetail.vue";
+
+import routesBuku from "@/components/master/buku/routes";
+import routesMember from "@/components/master/member/routes";
+import routesPeminjaman from "@/components/master/peminjaman/routes";
+
+import Buku from "@/components/master/buku/Index";
+import Member from "@/components/master/member/Index";
+import Peminjaman from "@/components/master/peminjaman/Index";
+
+
+Vue.use(VueRouter);
+
+const routes = [
+
+  /**
+   * Testing
+   */
+  
+  {
+    path: "/",
+    meta: {
+      title: "BERT",
+      allowAnonymous: true
+    },
+    name: "UserLogin",
+    component: UserLogin
+  },
+  {
+    path: "/forgot-password",
+    meta: {
+      title: "BERT",
+      allowAnonymous: true
+    },
+    name: "ForgotPassword",
+    component: ForgotPassword
+  },
+  {
+    path: "/reset-password/:email/:token",
+    meta: {
+      title: "BERT",
+      allowAnonymous: true
+    },
+    name: "ResetPassword",
+    component: ResetPassword,
+    props: true
+  },
+  {
+    path: '/server-error',
+    meta: {
+      title: "BERT",
+      allowAnonymous: true
+    },
+    name: "ServerErrorPage",
+    component: ServerErrorPage
+  },
+  {
+    path: '/authorized-error',
+    meta: {
+      title: "BERT",
+      allowAnonymous: true
+    },
+    name: "AuthorizedErrorPage",
+    component: AuthorizedErrorPage
+  },
+  {
+    path: '/page-not-found',
+    meta: {
+      title: "BERT",
+      allowAnonymous: true
+    },
+    name: "PageNotFound",
+    component: PageNotFound
+  },
+  {
+    path: '*',
+    meta: {
+      title: "BERT"
+    },
+    name: "PageNotFoundArea",
+    component: PageNotFound
+  },
+  {
+    path: '/dashboard',
+    meta: {
+      title: "BERT",
+    },
+    name: "UserDashboard",
+    component: UserDashboard
+  },
+
+  
+  /**
+   * User
+   */
+  {
+    path: '/profile',
+    meta: {
+      title: "BERT",
+    },
+    name: "UserProfile",
+    component: UserProfile
+  },
+  {
+    path: '/change-password',
+    meta: {
+      title: "BERT",
+    },
+    name: "ChangePassword",
+    component: ChangePassword
+  },
+
+
+  /**
+   * Support
+   */
+  {
+    path: '/contact-us',
+    meta: {
+      title: "BERT",
+    },
+    name: "ContactUs",
+    component: ContactUs
+  },
+
+
+  /**
+   * Administration/Users
+   */
+  {
+    path: '/users',
+    meta: {
+      title: "BERT",
+    },
+    name: "Users",
+    component: Users
+  },
+  {
+    path: '/users/add',
+    meta: {
+      title: "BERT",
+    },
+    name: "UsersAdd",
+    component: UsersAdd
+  },
+
+  {
+    path: '/users/edit/:id',
+    meta: {
+      title: "BERT",
+    },
+    name: "UsersEdit",
+    component: UsersEdit
+  },
+
+
+  {
+    path: '/users/detail/:id',
+    meta: {
+      title: "BERT",
+    },
+    name: "UsersDetail",
+    component: UsersDetail
+  },
+
+  {
+    path: '/users/upload',
+    meta: {
+      title: "BERT",
+    },
+    name: "UsersUpload",
+    component: UsersUpload
+  },
+  
+  /**
+   * Administration/Role
+   */
+  {
+    path: '/role',
+    meta: {
+      title: "BERT",
+    },
+    name: "Role",
+    component: Role
+  },
+
+
+  {
+    path: '/role/add',
+    meta: {
+      title: "BERT",
+    },
+    name: "RoleAdd",
+    component: RoleAdd
+  },
+
+  {
+    path: '/role/edit/:id',
+    meta: {
+      title: "BERT",
+    },
+    name: "RoleEdit",
+    component: RoleEdit
+  },
+
+  {
+    path: '/role/detail/:id',
+    meta: {
+      title: "BERT",
+    },
+    name: "RoleDetail",
+    component: RoleDetail
+  },
+
+
+  {
+    path: '/role/upload',
+    meta: {
+      title: "BERT",
+    },
+    name: "RoleUpload",
+    component: RoleUpload
+  },
+
+
+
+  /**
+   * Administration/Permission
+   */
+  {
+    path: '/permission',
+    meta: {
+      title: "BERT",
+    },
+    name: "Permission",
+    component: Permission
+  },
+
+  {
+    path: '/permission/add',
+    meta: {
+      title: "BERT",
+    },
+    name: "PermissionAdd",
+    component: PermissionAdd
+  },
+
+  {
+    path: '/permission/edit/:id',
+    meta: {
+      title: "BERT",
+    },
+    name: "PermissionEdit",
+    component: PermissionEdit
+  },
+
+  {
+    path: '/permission/detail/:id',
+    meta: {
+      title: "BERT",
+    },
+    name: "PermissionDetail",
+    component: PermissionDetail
+  },
+
+
+  {
+    path: '/permission/upload',
+    meta: {
+      title: "BERT",
+    },
+    name: "PermissionUpload",
+    component: PermissionUpload
+  },
+
+
+
+  /**
+   * Administration/Permission
+   */
+  {
+    path: '/rolpermis',
+    meta: {
+      title: "BERT",
+    },
+    name: "Permission Role",
+    component: PermissionRole
+  },
+
+  {
+    path: '/rolpermis/add',
+    meta: {
+      title: "BERT",
+    },
+    name: "PermissionRoleAdd",
+    component: PermissionRoleAdd
+  },
+
+  {
+    path: '/rolpermis/edit/:id',
+    meta: {
+      title: "BERT",
+    },
+    name: "PermissionRoleEdit",
+    component: PermissionRoleEdit
+  },
+
+  {
+    path: '/rolpermis/detail/:id',
+    meta: {
+      title: "BERT",
+    },
+    name: "PermissionRoleDetail",
+    component: PermissionRoleDetail
+  },
+
+  
+  {
+    path: '/buku',
+    meta: {
+      title: "BERT",
+    },
+    children:routesBuku,
+    component: Buku
+  },
+
+  {
+    path: '/member',
+    meta: {
+      title: "BERT",
+    },
+    children:routesMember,
+    component: Member
+  },
+
+  {
+    path: '/peminjaman',
+    meta: {
+      title: "BERT",
+    },
+    children:routesPeminjaman,
+    component: Peminjaman
+  },
+
+]
+
+const router = new VueRouter({
+  mode: "history",
+  routes
+});
+
+// This callback runs before every route change, including on page load.
+router.beforeEach((to, from, next) => {
+  document.title = to.meta.title;
+
+  if (to.name == 'UserLogin' && isLoggedIn() || to.name == 'ForgotPassword' && isLoggedIn() || to.name == 'ResetPassword' && isLoggedIn()) {
+
+    // var userModel = JSON.parse(localStorage.getItem("userModels"));
+
+    next({ path: '/dashboard' })
+
+    // if (userModel.sub.role.name == 'root_ct') {
+    //   next({ path: '/dashboard-ct' })
+    // } else if (userModel.sub.role.name == 'root_faktur_pajak' && userModel.sub.role.name == 'user_faktur_pajak') {
+    //   next({ path: '/dashboard-fp' })
+    // } else {
+    //   next({ path: '/dashboard' })
+    // }
+
+  }
+  else if (!to.meta.allowAnonymous && !isLoggedIn()) {
+    next({
+      path: '/',
+      query: { redirect: to.fullPath }
+    })
+  }
+  else {
+    next()
+  }
+});
+
+
+export default router;

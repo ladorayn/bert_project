@@ -1,0 +1,11 @@
+/src/vendor
+/src/.idea
+/src/Homestead.json
+/src/Homestead.yaml
+src/.env
+/src/.env.dev
+/src/.env.prod
+/src/.phpunit.result.cache
+cloudbuild-dev.yaml
+cloudbuild-prod.yaml
+.vscode

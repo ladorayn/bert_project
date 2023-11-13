@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <link rel="icon" href="<%= BASE_URL %>assets/images/getsitelogo.png">
+    <title><%= htmlWebpackPlugin.options.title %></title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <!-- End fonts -->
+
+	<!-- core:css -->
+	<link rel="stylesheet" href="<%= BASE_URL %>assets/vendors/core/core.css">
+  <link rel="stylesheet" href="<%= BASE_URL %>assets/vendors/mdi/css/materialdesignicons.min.css">
+  <link rel="stylesheet" href="<%= BASE_URL %>assets/css/vue-good-table.css">
+  <!-- <link rel="stylesheet" href="<%= BASE_URL %>assets/css/vue2-daterange-picker.css"> -->
+	<link rel="stylesheet" href="<%= BASE_URL %>assets/vendors/dropify/dist/dropify.min.css">
+  <link rel="stylesheet" href="<%= BASE_URL %>assets/css/trevoreyre-autocomplete.css">
+  <link rel="stylesheet" href="<%= BASE_URL %>assets/css/vue-select.css">
+  <link rel="stylesheet" href="<%= BASE_URL %>assets/css/vue-multiselect.min.css">
+  <!-- <link rel="stylesheet" href="<%= BASE_URL %>assets/css/simplemde.min.css"> -->
+  <link rel="stylesheet" href="<%= BASE_URL %>assets/sweetalert/sweetalert2.css">
+  <link rel="stylesheet" href="<%= BASE_URL %>assets/vendors/datatables.net-bs5/dataTables.bootstrap5.css">
+	<!-- endinject -->
+
+	<!-- Plugin css for this page -->
+  
+	<!-- End plugin css for this page -->
+
+	<!-- inject:css -->
+	<link rel="stylesheet" href="<%= BASE_URL %>assets/fonts/feather-font/css/iconfont.css">
+	<link rel="stylesheet" href="<%= BASE_URL %>assets/vendors/flag-icon-css/css/flag-icon.min.css">
+	<link rel="stylesheet" href="<%= BASE_URL %>assets/vendors/font-awesome/css/font-awesome.min.css">
+	<!-- <link rel="stylesheet" href="<%= BASE_URL %>assets/vendors/simplemde/simplemde.min.css"> -->
+	<!-- endinject -->
+
+  <!-- Layout styles -->  
+	<link rel="stylesheet" href="<%= BASE_URL %>assets/css/demo1/style.css">
+
+  <!-- End layout styles -->
+    <style>
+
+      .fc-col-header {
+        width: 100% !important;
+      }
+
+      .fc-scrollgrid-sync-table{
+        width: 100% !important;
+      }
+
+      .fc-daygrid-body {
+        width: 100% !important;
+      }
+
+    </style>
+
+  </head>
+  <body >
+    
+    <noscript>
+      <strong>We're sorry but <%= htmlWebpackPlugin.options.title %> doesn't work properly without JavaScript enabled. Please enable it to continue.</strong>
+    </noscript>
+    <div id="app"></div>
+    <!-- built files will be auto injected -->
+     
+	<!-- core:js -->
+	<script src="<%= BASE_URL %>assets/vendors/core/core.js"></script>
+	<!-- endinject -->
+ 
+
+	<!-- inject:js -->
+  <script src='<%= BASE_URL %>assets/sweetalert/sweetalert2.js'></script>
+	<script src="<%= BASE_URL %>assets/vendors/feather-icons/feather.min.js"></script>
+	<script src="<%= BASE_URL %>assets/js/template.js"></script>
+
+  
+	<script src="<%= BASE_URL %>assets/vendors/simplemde/simplemde.min.js"></script>
+	<!-- <script src="<%= BASE_URL %>assets/js/simplemde.js"></script> -->
+	<!-- endinject -->
+  <!-- <script>
+    var tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
+    var tooltipList = tooltipTriggerList.map(function (tooltipTriggerEl) {
+      return new bootstrap.Tooltip(tooltipTriggerEl)
+    })
+  </script> -->
+	<!-- Custom js for this page -->
+	<!-- <script src="<%= BASE_URL %>assets/js/email.js"></script> -->
+	<!-- End custom js for this page -->
+
+  </body>
+</html>

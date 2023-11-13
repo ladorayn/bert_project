@@ -1,0 +1,245 @@
+<?php
+use Illuminate\Http\Request;
+
+/** @var \Laravel\Lumen\Routing\Router $router */
+
+/*
+|--------------------------------------------------------------------------
+| Application Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register all of the routes for an application.
+| It is a breeze. Simply tell Lumen the URIs it should respond to
+| and give it the Closure to call when that URI is requested.
+|
+*/
+
+Route::group([
+    'middleware' => 'lang.auth'
+], function ($router) {
+
+
+    $router->get('/', 'IndexController@index');
+    //$router->get('/xxe4kjhkj','IndexController@checkPostMaxSize');
+
+    $router->get('/version', function () use ($router) {
+        return $router->app->version();
+    });
+    // $router->get('/coba','ExampleController@index');
+    // $router->post('/coba','ExampleController@indexPost');
+
+    $router->post('/store-session', 'StoreSessionController@index');
+    $router->post('/destroy-session', 'StoreSessionController@destroy');
+
+    Route::group([
+        'prefix' => 'auth'
+
+    ], function ($router) {
+
+        Route::post('login', 'AuthController@login');
+        Route::post('reset-password', 'AuthController@resetPassword');
+        Route::post('change-password', 'AuthController@changePassword');
+        // Route::post('refresh', 'AuthController@refresh');
+
+    });
+
+    Route::group([
+        'middleware' => 'jwt.scheduler'
+    ], function ($router) {
+
+    });
+
+
+    Route::group([
+        'middleware' => 'jwt.apidashboard'
+    ], function ($router) {
+        Route::get('/me', 'DashboardController@profile');
+
+        /**
+         * roles
+         */
+        Route::group([
+            'prefix' => 'role'
+
+        ], function ($router) {
+
+            Route::get('/', 'RoleController@index');
+            Route::get('/download-template', 'RoleController@downloadTemplate');
+            Route::post('/create', 'RoleController@storeMatrix');
+            Route::post('/upload', 'RoleController@upload');
+            Route::get('/detail/{role_id}', 'RoleController@detail');
+            Route::patch('/update/{role_id}', 'RoleController@updateMatrix');
+            Route::delete('/delete/{role_id}', 'RoleController@destroy');
+
+        });
+
+        /**
+         * permission
+         */
+        Route::group([
+            'prefix' => 'permission'
+
+        ], function ($router) {
+
+            Route::get('/', 'PermissionController@index');
+            Route::get('/download-template', 'PermissionController@downloadTemplate');
+            Route::post('/create', 'PermissionController@store');
+            Route::post('/upload', 'PermissionController@upload');
+            Route::get('/detail/{permission_id}', 'PermissionController@detail');
+            Route::patch('/update/{permission_id}', 'PermissionController@update');
+            Route::delete('/delete/{permission_id}', 'PermissionController@destroy');
+
+        });
+
+        /**
+         * permission role
+         */
+        Route::group([
+            'prefix' => 'permission-role'
+
+        ], function ($router) {
+
+            Route::get('/', 'PermissionRoleController@index');
+            Route::post('/create', 'PermissionRoleController@store');
+            Route::get('/detail/{permission_role_id}', 'PermissionRoleController@detail');
+            Route::patch('/update/{permission_role_id}', 'PermissionRoleController@update');
+            Route::delete('/delete/{permission_role_id}', 'PermissionRoleController@destroy');
+
+        });
+
+        /**
+         * user
+         */
+        Route::group([
+            'prefix' => 'pengguna'
+
+        ], function ($router) {
+            Route::get('/', 'UserController@index');
+            Route::post('/create', 'UserController@store');
+            Route::get('/detail/{user_id}', 'UserController@detail');
+            Route::patch('/update/{user_id}', 'UserController@update');
+            Route::patch('/update-status/{user_id}', 'UserController@updateStatus');
+            Route::delete('/delete/{user_id}', 'UserController@destroy');
+            Route::post('change-password', 'UserController@changePassword');
+            Route::post('/upload', 'UserController@upload');
+            Route::get('/download-template', 'UserController@downloadTemplate');
+            Route::get('logout', 'AuthController@logout');
+
+        });
+
+        /**
+         * Article
+         */
+
+        Route::group([
+            'prefix' => 'article'
+        ], function ($router) {
+            Route::get('/', 'ArticleController@index');
+            Route::get('/detail/{article_id}', 'ArticleController@detail');
+            Route::post('/create', 'ArticleController@store');
+            Route::post('/update/{article_id}', 'ArticleController@update');
+            Route::delete('/delete/{article_id}', 'ArticleController@destroy');
+            Route::get('/download-template', 'ArticleController@downloadTemplate');
+            Route::post('/upload', 'ArticleController@upload');
+        });
+
+        /**
+         * Banner
+         */
+        Route::group([
+            'prefix' => 'banner'
+        ], function ($router) {
+            Route::get('/', 'BannerController@index');
+            Route::get('/detail/{banner_id}', 'BannerController@detail');
+            Route::post('/create', 'BannerController@store');
+            Route::patch('/update/{banner_id}', 'BannerController@update');
+            Route::delete('/delete/{banner_id}', 'BannerController@destroy');
+            Route::get('/download-template', 'BannerController@downloadTemplate');
+            Route::post('/upload', 'BannerController@upload');
+        });
+
+        /**
+         * Event
+         */
+        Route::group([
+            'prefix' => 'event'
+        ], function ($router) {
+            Route::get('/', 'EventController@index');
+            Route::get('/detail/{event_id}', 'EventController@detail');
+            Route::post('/create', 'EventController@store');
+            Route::patch('/update/{event_id}', 'EventController@update');
+            Route::delete('/delete/{event_id}', 'EventController@destroy');
+            // Route::get('/download-template', 'EventController@downloadTemplate');
+            // Route::post('/upload', 'EventController@upload');
+        });
+
+        /**
+         * Event Type
+         */
+        Route::group([
+            'prefix' => 'event-type'
+        ], function ($router) {
+            Route::get('/', 'EventTypeController@index');
+            Route::get('/detail/{event_type_id}', 'EventTypeController@detail');
+            Route::post('/create', 'EventTypeController@store');
+            Route::patch('/update/{event_type_id}', 'EventTypeController@update');
+            Route::delete('/delete/{event_type_id}', 'EventTypeController@destroy');
+            // Route::get('/download-template', 'EventTypeController@downloadTemplate');
+            // Route::post('/upload', 'EventTypeController@upload');
+        });
+
+        /**
+         * Event Form
+         */
+        Route::group([
+            'prefix' => 'event-form'
+        ], function ($router) {
+            Route::get('/', 'EventFormController@index');
+            Route::get('/detail/{event_form_id}', 'EventFormController@detail');
+            Route::post('/create', 'EventFormController@store');
+            Route::patch('/update/{event_form_id}', 'EventFormController@update');
+            // Route::delete('/delete/{event_form_id}', 'EventFormController@destroy');
+        });
+
+        /**
+         * WA Group
+         */
+        Route::group([
+            'prefix' => 'wa-group'
+        ], function ($router) {
+            Route::get('/', 'WaGroupController@index');
+            Route::get('/detail/{wa_group_id}', 'WaGroupController@detail');
+            Route::post('/create', 'WaGroupController@store');
+            Route::patch('/update/{wa_group_id}', 'WaGroupController@update');
+            Route::delete('/delete/{wa_group_id}', 'WaGroupController@destroy');
+        });
+
+        /**
+         * Produk
+         */
+        Route::group([
+            'prefix' => 'produk'
+        ], function ($router) {
+            Route::get('/', 'ProdukController@index');
+            Route::get('/detail/{produk_id}', 'ProdukController@detail');
+            Route::post('/create', 'ProdukController@store');
+            Route::patch('/update/{produk_id}', 'ProdukController@update');
+            Route::delete('/delete/{produk_id}', 'ProdukController@destroy');
+        });
+
+        /**
+         * Redeem Produk
+         */
+        Route::group([
+            'prefix' => 'redeem-produk'
+        ], function ($router) {
+            Route::get('/', 'RedeemProdukController@index');
+            Route::get('/detail/{redeem_produk_id}', 'RedeemProdukController@detail');
+            Route::post('/create', 'RedeemProdukController@store');
+            Route::patch('/update/{redeem_produk_id}', 'RedeemProdukController@update');
+            // Route::delete('/delete/{redeem_produk_id}', 'RedeemProdukController@destroy');
+        });
+
+    });
+
+});
