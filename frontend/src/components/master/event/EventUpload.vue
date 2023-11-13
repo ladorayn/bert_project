@@ -161,7 +161,6 @@ export default {
       closeBtn: true,
       errors: [],
       userData: "",
-      companyCode: "",
       forms: { name: "", usernmae: "" },
     };
   },

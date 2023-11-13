@@ -4,7 +4,7 @@
     <div class="loadertext" v-if="this.isLoading"> {{$t('loadingTxt')}}...</div>   
     <div class="main-wrapper" :class="{'blur-content': this.isLoading}">
       <!--begin::sidebar-->
-      <sidebar-component classMenu="BukuIndex"></sidebar-component>
+      <sidebar-component classMenu="EventIndex"></sidebar-component>
       <!--end::sidebar-->
 
       <div class="page-wrapper">
@@ -30,7 +30,7 @@
             <div class="col-lg-12 col-xl-12 stretch-card">
               <div class="card">
                 <div class="card-header">
-                  <h4 style="margin-right: 5px" class="float-start">Master Buku</h4>
+                  <h4 style="margin-right: 5px" class="float-start">Master Event</h4>
                   
                   <button
                      v-if="permision_role.method_create"
@@ -52,7 +52,7 @@
                   </button> -->
                   
 
-                  <!-- <button
+                  <button
                     v-if="permision_role.method_read"
                     class="btn btn-success float-end btn-xs"
                     style="margin-right: 5px"
@@ -60,7 +60,7 @@
                   >
                      <i class="link-icon" data-feather="download"></i>
                     {{ $t("downloadData") }} .xlsx
-                  </button> -->
+                  </button>
                 </div>
 
                 <div class="card-body">
@@ -141,7 +141,7 @@ import navbarComponent from "@/components/_partials/_navbar";
 import footerComponent from "@/components/_partials/_footer";
 
 export default {
-  name: "BukuIndex",
+  name: "EventIndex",
   components: {
     "sidebar-component": sidebarComponent,
     "navbar-component": navbarComponent,
@@ -170,11 +170,11 @@ export default {
       },
       columns: [
         {
-          label: "Judul", //this.$t("buku_name_txt"),
-          field: "judul",
+          label: "Name", //this.$t("event_name_txt"),
+          field: "name",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By Judul", // +this.$t("buku_name_txt"), // placeholder for filter input
+            placeholder: "Filter By Name", // +this.$t("event_name_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
@@ -183,11 +183,23 @@ export default {
 
 
         {
-          label: "Sinopsis", //this.$t("buku_province_txt"),
-          field: "sinopsis",
+          label: "Community", //this.$t("event_province_txt"),
+          field: "community_id",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By Sinopsis",//+this.$t("buku_province_txt"), // placeholder for filter input
+            placeholder: "Filter By Community",//+this.$t("event_province_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
+          label: "Type", //this.$t("event_province_txt"),
+          field: "id_type",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By Type",//+this.$t("event_province_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
@@ -196,11 +208,11 @@ export default {
 
 
         {
-          label: "Hal",//this.$t("buku_city_txt"),
-          field: "hal",
+          label: "Poin",//this.$t("event_city_txt"),
+          field: "point",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By Hal", // +this.$t("buku_city_txt"), // placeholder for filter input
+            placeholder: "Filter By Hal", // +this.$t("event_city_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
@@ -209,11 +221,11 @@ export default {
 
 
         {
-          label: "Pengarang",//this.$t("buku_region_txt"),
-          field: "pengarang",
+          label: "Start Date",//this.$t("event_region_txt"),
+          field: "start_date",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By Pengarang", //+this.$t("buku_region_txt"), // placeholder for filter input
+            placeholder: "Filter By Start Date", //+this.$t("event_region_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
@@ -222,28 +234,16 @@ export default {
 
 
         {
-          label: "Penerbit", //this.$t("buku_address_txt"),
-          field: "penerbit",
+          label: "End Date", //this.$t("event_address_txt"),
+          field: "end_date",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By Penerbit", // +this.$t("buku_address_txt"), // placeholder for filter input
+            placeholder: "Filter By End Date", // +this.$t("event_address_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
-        },
-
-        {
-          label: "Stok", //this.$t("buku_address_txt"),
-          field: "stok",
-          filterOptions: {
-            enabled: false, // enable filter for this column
-            placeholder: "Filter By Penerbit", // +this.$t("buku_address_txt"), // placeholder for filter input
-            filterValue: "", // initial populated value for this filter
-            filterDropdownItems: [], // dropdown (with selected values) instead of text input
-            trigger: "enter", //only trigger on enter not on keyup
-          },
-        },
+        },      
 
         {
           label: "Action",
@@ -260,10 +260,9 @@ export default {
     fetchIt() {
       const userDatas     = this.$getUserInfo();
       this.detailUser     = userDatas.sub;
-      // this.permision_role = userDatas.sub.permision_role;
       let rolePermision = [];
       userDatas.sub.permision_role.forEach(function(permision){
-        if(permision.permission.controller == 'BukuController'){
+        if(permision.permission.controller == 'EventController'){
           rolePermision = permision;
         }
       });
@@ -277,7 +276,7 @@ export default {
     },
 
     downloadData() {
-      const baseURI = this.$settings.endPoint + "/buku";
+      const baseURI = this.$settings.endPoint + "/event";
       var CurrentDate = this.$moment().format("DD_MM_YYYY_HH_mm_ss");
       var file_name = "download_" + CurrentDate + ".xlsx";
 
@@ -306,24 +305,24 @@ export default {
     },
 
     createData() {
-      //window.location.href = "/buku/add";
-      this.$router.push("/buku/add");
+      //window.location.href = "/event/add";
+      this.$router.push("/event/add");
     },
 
     uploadData(){
-      window.location.href = "/buku/upload";
+      window.location.href = "/event/upload";
     },
 
     editData(index, row) {
-      var params = this.$onRandom(row.buku_id);
-     // this.$router.push("/buku/add"+ params);
-      window.location.href = "/buku/edit/" + params;
+      var params = this.$onRandom(row.id);
+     // this.$router.push("/event/add"+ params);
+      window.location.href = "/event/edit/" + params;
     },
 
     detailData(index, row) {
-      var params = this.$onRandom(row.buku_id);
-      // this.$router.push("/buku/add"+ params);
-      window.location.href = "/buku/detail/" + params;
+      var params = this.$onRandom(row.id);
+      // this.$router.push("/event/add"+ params);
+      window.location.href = "/event/detail/" + params;
     },
 
     deleteData(index, row, status) {
@@ -340,7 +339,7 @@ export default {
             status: status,
           };
           const baseURI =
-            this.$settings.endPoint + "buku/delete/" + row.buku_id;
+            this.$settings.endPoint + "event/delete/" + row.event_id;
           this.$http
             .delete(baseURI, formData)
             .then((response) => {
@@ -372,7 +371,7 @@ export default {
 
     // load items is what brings back the rows from server
     loadItems() {
-      const baseURI = this.$settings.endPoint + "buku";
+      const baseURI = this.$settings.endPoint + "event";
 
       //var columnFilters = this.serverParams.columnFilters;
       this.isLoading = true;

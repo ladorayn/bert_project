@@ -47,27 +47,27 @@
             <li class="nav-item nav-category">{{ $t("AdministrationTxt") }}</li>
 
             <span v-for="permision in permision_role" :key="permision.permission_role_id">
-              <span v-if="permision.permission.controller == 'BukuController'">
+              <span v-if="permision.permission.controller == 'EventController'">
                 <li class="nav-item">
-                  <a href="/buku" class="nav-link" @click.prevent="linkBuku()">
+                  <a href="/event" class="nav-link" @click.prevent="linkEvent()">
                     <i class="link-icon" data-feather="box"></i>
                     <span class="link-title">Master Produk</span>
                   </a>
                 </li>
               </span>
 
-              <span v-if="permision.permission.controller == 'BukuController'">
+              <span v-if="permision.permission.controller == 'EventController'">
                 <li class="nav-item">
-                  <a href="/buku" class="nav-link" @click.prevent="linkBuku()">
+                  <a href="/event" class="nav-link" @click.prevent="linkEvent()">
                     <i class="link-icon" data-feather="box"></i>
                     <span class="link-title">Master Event</span>
                   </a>
                 </li>
               </span>
 
-              <span v-if="permision.permission.controller == 'BukuController'">
+              <span v-if="permision.permission.controller == 'EventController'">
                 <li class="nav-item">
-                  <a href="/buku" class="nav-link" @click.prevent="linkBuku()">
+                  <a href="/event" class="nav-link" @click.prevent="linkEvent()">
                     <i class="link-icon" data-feather="box"></i>
                     <span class="link-title">Master Community</span>
                   </a>
@@ -188,8 +188,8 @@ export default {
     linkMember() {
       this.$router.push("/member");
     },
-    linkBuku() {
-      this.$router.push("/buku");
+    linkEvent() {
+      this.$router.push("/event");
     },
     linkPeminjaman() {
       this.$router.push("/peminjaman");

@@ -4,7 +4,7 @@
     <div class="loadertext" v-if="this.isLoading"> {{ $t('loadingTxt') }}...</div>
     <div class="main-wrapper" :class="{ 'blur-content': this.isLoading }">
       <!--begin::sidebar-->
-      <sidebar-component classMenu="BukuAdd"></sidebar-component>
+      <sidebar-component classMenu="EventAdd"></sidebar-component>
       <!--end::sidebar-->
 
       <div class="page-wrapper">
@@ -27,7 +27,7 @@
                   <!-- <i class="link-icon float-start" data-feather="arrow-left"></i> -->
                   &nbsp;&nbsp;&nbsp;
                   <h6 class="card-title mb-0 float-start" style="padding-left: 25px">
-                    {{ $t("Tambah Buku") }}
+                    {{ $t("Tambah Event") }}
                   </h6>
                   <button class="btn btn-default btn-sm float-end" @click="resetForm" type="button">
                     <i class="link-icon" data-feather="repeat"></i>
@@ -49,17 +49,27 @@
                         align-items-baseline
                         mb-2
                       "></div>
-
+                      <!-- id,
+                      ,
+                      `point`,
+                      start_date,
+                      end_date,
+                      id_type,
+                      created_at,
+                      updated_at,
+                      created_by,
+                      updated_by,
+                      community_id, -->
                     <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">{{ $t("Judul")
-                        }}</label>
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">
+                        Name</label>
                       </div>
                       <div class="col-lg-8">
-                        <input type="text" class="form-control" id="judul" :placeholder="$t('judul')"
-                          v-model="forms.judul" required />
-                        <div v-if="errors.judul">
-                          <div v-for="error in errors.judul" :key="error" class="alert alert-primary" role="alert">
+                        <input type="text" class="form-control" id="name" :placeholder="$t('name')"
+                          v-model="forms.name" required />
+                        <div v-if="errors.name">
+                          <div v-for="error in errors.name" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
                             {{ error }}
                           </div>
@@ -69,16 +79,15 @@
 
                     <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">{{ $t("Sinopsis")
-                        }}</label>
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Poin</label>
                       </div>
                       <div class="col-lg-8">
-                        <input type="text" class="form-control" id="sinopsis" :placeholder="$t('sinopsis')"
-                          v-model="forms.sinopsis" />
+                        <input type="text" class="form-control" id="point" :placeholder="$t('point')"
+                          v-model="forms.point" />
 
 
-                        <div v-if="errors.sinopsis">
-                          <div v-for="error in errors.sinopsis" :key="error" class="alert alert-primary" role="alert">
+                        <div v-if="errors.point">
+                          <div v-for="error in errors.point" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
                             {{ error }}
                           </div>
@@ -88,13 +97,12 @@
 
                     <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">{{ $t("Jumlah Halaman")
-                        }}</label>
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Type</label>
                       </div>
                       <div class="col-lg-8">
-                        <input type="number" class="form-control" id="hal" :placeholder="$t('hal')" v-model="forms.hal" />
-                        <div v-if="errors.hal">
-                          <div v-for="error in errors.hal" :key="error" class="alert alert-primary" role="alert">
+                        <input type="number" class="form-control" id="id_type" :placeholder="$t('id_type')" v-model="forms.id_type" />
+                        <div v-if="errors.id_type">
+                          <div v-for="error in errors.id_type" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
                             {{ error }}
                           </div>
@@ -104,14 +112,13 @@
 
                     <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">{{ $t("Pengarang")
-                        }}</label>
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Community</label>
                       </div>
                       <div class="col-lg-8">
-                        <input type="text" class="form-control" id="pengarang" :placeholder="$t('pengarang')"
-                          v-model="forms.pengarang" />
-                        <div v-if="errors.pengarang">
-                          <div v-for="error in errors.pengarang" :key="error" class="alert alert-primary" role="alert">
+                        <input type="text" class="form-control" id="community_id" :placeholder="$t('community_id')"
+                          v-model="forms.community_id" />
+                        <div v-if="errors.community_id">
+                          <div v-for="error in errors.community_id" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
                             {{ error }}
                           </div>
@@ -121,14 +128,14 @@
 
                     <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">{{ $t("Penerbit")
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">{{ $t("Start Date")
                         }}</label>
                       </div>
                       <div class="col-lg-8">
-                        <input type="text" class="form-control" id="penerbit" :placeholder="$t('penerbit')"
-                          v-model="forms.penerbit" />
-                        <div v-if="errors.penerbit">
-                          <div v-for="error in errors.penerbit" :key="error" class="alert alert-primary" role="alert">
+                        <input type="text" class="form-control" id="start_date" :placeholder="$t('start_date')"
+                          v-model="forms.start_date" />
+                        <div v-if="errors.start_date">
+                          <div v-for="error in errors.start_date" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
                             {{ error }}
                           </div>
@@ -138,14 +145,13 @@
 
                     <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">{{ $t("Stok")
-                        }}</label>
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">End Date</label>
                       </div>
                       <div class="col-lg-8">
-                        <input type="number" class="form-control" id="stok" :placeholder="$t('stok')"
-                          v-model="forms.stok" />
-                        <div v-if="errors.stok">
-                          <div v-for="error in errors.stok" :key="error" class="alert alert-primary" role="alert">
+                        <input type="number" class="form-control" id="end_date" :placeholder="$t('end_date')"
+                          v-model="forms.end_date" />
+                        <div v-if="errors.end_date">
+                          <div v-for="error in errors.end_date" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
                             {{ error }}
                           </div>
@@ -153,116 +159,39 @@
                       </div>
                     </div>
 
-                    <div class="row mb-3">
-                      <div class="col-lg-2">
-                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Image</label>
-                      </div>
-                      <div class="col-lg-4">
-                        <div v-if="image_temporary" class="dropify-wrapper has-preview">
-                          <div class="dropify-message">
-                            <span class="file-icon" v-if="!image_temporary">
-                              <p>
-                                Drag and drop a file here or click
-                              </p>
-                            </span>
-                            <p class="dropify-error">
-                              Ooops, something wrong appended.
-                            </p>
-                          </div>
-                          <div class="dropify-loader" style="display: none"></div>
-                          <div class="dropify-errors-container">
-                            <ul></ul>
-                          </div>
-                          <input type="file" ref="images" accept="image/*" class="form-control"
-                            @change="handleFileUpload($event)" />
-                          <button type="button" class="dropify-clear" @click="removeImages">
-                            Remove
-                          </button>
-                          <div class="dropify-preview" style="display: block">
-                            <img :src="image_temporary" width="90%" height="80%" />
-                            <span class="dropify-render"></span>
-                            <div class="dropify-infos">
-                              <div class="dropify-infos-inner">
-                                <p class="dropify-filename"></p>
-                                <p class="dropify-infos-message">
-                                  Drag and drop or click to replace
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                        <div v-else class="dropify-wrapper">
-                          <div class="dropify-message">
-                            <span class="file-icon">
-                              <p>
-                                Drag and drop a file here or click
-                              </p>
-                            </span>
-                          </div>
-                          <div class="dropify-loader" style="display: none"></div>
-                          <div class="dropify-errors-container">
-                            <ul></ul>
-                          </div>
-                          <input type="file" ref="images" accept="image/*" class="form-control"
-                            @change="handleFileUpload($event)" />
-                          <button type="button" class="dropify-clear">
-                            Remove
-                          </button>
-                          <div class="dropify-preview" style="display: none">
-                            <img :src="image_temporary" width="90%" height="80%" />
-                            <span class="dropify-render"></span>
-                            <div class="dropify-infos">
-                              <div class="dropify-infos-inner">
-                                <p class="dropify-filename"></p>
-                                <p class="dropify-infos-message">
-                                  Drag and drop or click to replace
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      
-                      <div v-if="errors.image">
-                        <div v-for="error in errors.image" :key="error" class="alert alert-primary" role="alert">
-                          <i data-feather="alert-circle"></i>
-                          {{ error }}
-                        </div>
-                      </div>
-                    </div>
-                </div>
-
-                <div class="card-footer">
-                  <button class="
+                    <div class="card-footer">
+                      <button class="
                           btn btn-warning
                           text-black
                           fw-bolder
                           btn-icon-text
                         " @click="backForm" type="button">
-                    <i class="link-icon" data-feather="arrow-left"></i>
-                    {{ $t("backMess") }}
-                  </button>
-                  &nbsp;&nbsp;&nbsp;
-                  <button class="btn btn-primary float-end btn-sm" type="submit">
-                    <i class="link-icon" data-feather="save"></i>
-                    {{ $t("submitFormTxt") }}
-                  </button>
-                </div>
+                        <i class="link-icon" data-feather="arrow-left"></i>
+                        {{ $t("backMess") }}
+                      </button>
+                      &nbsp;&nbsp;&nbsp;
+                      <button class="btn btn-primary float-end btn-sm" type="submit">
+                        <i class="link-icon" data-feather="save"></i>
+                        {{ $t("submitFormTxt") }}
+                      </button>
+                    </div>
 
-                </form>
+                  </form>
+                </div>
               </div>
+              <!--end::card-->
             </div>
-            <!--end::card-->
           </div>
         </div>
-      </div>
-      <!--end::content-->
+        <!--end::content-->
 
-      <!--begin::footer-->
-      <footer-component></footer-component>
-      <!--end::footer-->
+        <!--begin::footer-->
+        <footer-component></footer-component>
+        <!--end::footer-->
+      </div>
     </div>
   </div>
-</div></template>
+</template>
 
 
 <script>
@@ -273,7 +202,7 @@ import myMixinAddress from '@/middleware/mixinAddress.js';
 
 
 export default {
-  name: "BukuAdd",
+  name: "EventAdd",
   props: {},
   mixins: [myMixinAddress],
   components: {
@@ -292,24 +221,24 @@ export default {
       userData: "",
       forms: {},
       image_temporary: null,
-      image:""
+      image: ""
     };
   },
   watch: {},
   methods: {
     resetForm() {
-      this.forms.judul = "";
-      this.forms.sinopsis = "";
-      this.forms.hal = "";
-      this.forms.pengarang = "";
-      this.forms.penerbit = "";
+      this.forms.name = "";
+      this.forms.point = "";
+      this.forms.id_type = "";
+      this.forms.community_id = "";
+      this.forms.start_date = "";
       this.$refs.image = "";
       this.image_temporary = null;
     },
 
     backForm() {
-      // window.location.href = "/buku";
-      this.$router.push("/buku");
+      // window.location.href = "/event";
+      this.$router.push("/event");
     },
 
     removeField(index, fieldType) {
@@ -336,7 +265,7 @@ export default {
       });
 
 
-      const baseURI = this.$settings.endPoint + "buku/create";
+      const baseURI = this.$settings.endPoint + "event/create";
       this.$http
         .post(baseURI, formData, { timeout: 10000 })
         .then((response) => {
@@ -345,9 +274,9 @@ export default {
             //this.resetForm();
             this.errors = [];
             //console.log(response.data.datas.user_id);
-            var params = this.$onRandom(response.data.datas.buku_id);
-            // window.location.href = "/buku/detail/" + params + "?status=200&msg=Successfully";
-            this.$router.push("/buku/detail/" + params + "?status=200&msg=Successfully");
+            var params = this.$onRandom(response.data.datas.event_id);
+            // window.location.href = "/event/detail/" + params + "?status=200&msg=Successfully";
+            this.$router.push("/event/detail/" + params + "?status=200&msg=Successfully");
             // this.success('Berhasil');
           } else {
             this.errors = response.data.errors;
@@ -392,7 +321,7 @@ export default {
       this.detailUser = userDatas.sub;
       let rolePermision = [];
       userDatas.sub.permision_role.forEach(function (permision) {
-        if (permision.permission.controller == "BukuController") {
+        if (permision.permission.controller == "EventController") {
           rolePermision = permision;
         }
       });

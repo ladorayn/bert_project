@@ -36,11 +36,11 @@ import PermissionRoleAdd from "@/components/administration/permission_role/Permi
 import PermissionRoleEdit from "@/components/administration/permission_role/PermissionRoleEdit.vue";
 import PermissionRoleDetail from "@/components/administration/permission_role/PermissionRoleDetail.vue";
 
-import routesBuku from "@/components/master/buku/routes";
+import routesEvent from "@/components/master/event/routes";
 import routesMember from "@/components/master/member/routes";
 import routesPeminjaman from "@/components/master/peminjaman/routes";
 
-import Buku from "@/components/master/buku/Index";
+import Event from "@/components/master/event/Index";
 import Member from "@/components/master/member/Index";
 import Peminjaman from "@/components/master/peminjaman/Index";
 
@@ -352,12 +352,12 @@ const routes = [
 
   
   {
-    path: '/buku',
+    path: '/event',
     meta: {
       title: "BERT",
     },
-    children:routesBuku,
-    component: Buku
+    children:routesEvent,
+    component: Event
   },
 
   {
