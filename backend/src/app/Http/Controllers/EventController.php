@@ -44,8 +44,8 @@ class EventController extends Controller
             $id_type = $request->id_type;
             $community_id = $request->community_id;
             $page = $request->page;
-            $create_by = $request->create_by;
-            $update_by = $request->update_by;
+            $created_by = $request->created_by;
+            $updated_by = $request->updated_by;
             $sort_field = "id";
             $sort_type = "DESC";
             $perPage = $request->limit;
@@ -86,14 +86,14 @@ class EventController extends Controller
                 $query = $query->where('community_id', 'LIKE', $like);
             }
 
-            if ($create_by) {
-                $like = "%{$create_by}%";
-                $query = $query->where('create_by', 'LIKE', $like);
+            if ($created_by) {
+                $like = "%{$created_by}%";
+                $query = $query->where('created_by', 'LIKE', $like);
             }
 
-            if ($update_by) {
-                $like = "%{$update_by}%";
-                $query = $query->where('update_by', 'LIKE', $like);
+            if ($updated_by) {
+                $like = "%{$updated_by}%";
+                $query = $query->where('updated_by', 'LIKE', $like);
             }
 
             if ($perPage < 0) {
@@ -164,8 +164,8 @@ class EventController extends Controller
                 $sheet->setCellValue('E' . $x, @$data->end_date);
                 $sheet->setCellValue('F' . $x, @$data->type->type);
                 $sheet->setCellValue('G' . $x, @$data->community->community);
-                $sheet->setCellValue('H' . $x, @$data->create_by);
-                $sheet->setCellValue('I' . $x, @$data->update_by);
+                $sheet->setCellValue('H' . $x, @$data->created_by);
+                $sheet->setCellValue('I' . $x, @$data->updated_by);
                 $sheet->setCellValue('J' . $x, @$data->created_at);
                 $sheet->setCellValue('K' . $x, @$data->updated_at);
                 $x++;
@@ -265,8 +265,8 @@ class EventController extends Controller
             $model->end_date = $request->end_date;
             $model->id_type = $request->id_type;
             $model->community_id = $request->community_id;
-            $model->create_by = $auth->username;
-            $model->update_by = $auth->username;
+            $model->created_by = $auth->username;
+            $model->updated_by = $auth->username;
             $model->save();
 
             return response()
@@ -327,7 +327,7 @@ class EventController extends Controller
                 $model->end_date = $request->end_date;
                 $model->id_type = $request->id_type;
                 $model->community_id = $request->community_id;
-                $model->update_by = $auth->username;
+                $model->updated_by = $auth->username;
                 $model->updated_at = date('Y-m-d H:i:s');
                 $model->save();
 

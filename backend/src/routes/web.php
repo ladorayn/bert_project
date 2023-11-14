@@ -152,7 +152,7 @@ Route::group([
             Route::get('/', 'BannerController@index');
             Route::get('/detail/{banner_id}', 'BannerController@detail');
             Route::post('/create', 'BannerController@store');
-            Route::patch('/update/{banner_id}', 'BannerController@update');
+            Route::post('/update/{banner_id}', 'BannerController@update');
             Route::delete('/delete/{banner_id}', 'BannerController@destroy');
             Route::get('/download-template', 'BannerController@downloadTemplate');
             Route::post('/upload', 'BannerController@upload');
@@ -167,7 +167,7 @@ Route::group([
             Route::get('/', 'EventController@index');
             Route::get('/detail/{event_id}', 'EventController@detail');
             Route::post('/create', 'EventController@store');
-            Route::patch('/update/{event_id}', 'EventController@update');
+            Route::post('/update/{event_id}', 'EventController@update');
             Route::delete('/delete/{event_id}', 'EventController@destroy');
             // Route::get('/download-template', 'EventController@downloadTemplate');
             // Route::post('/upload', 'EventController@upload');
@@ -182,7 +182,7 @@ Route::group([
             Route::get('/', 'EventTypeController@index');
             Route::get('/detail/{event_type_id}', 'EventTypeController@detail');
             Route::post('/create', 'EventTypeController@store');
-            Route::patch('/update/{event_type_id}', 'EventTypeController@update');
+            Route::post('/update/{event_type_id}', 'EventTypeController@update');
             Route::delete('/delete/{event_type_id}', 'EventTypeController@destroy');
             // Route::get('/download-template', 'EventTypeController@downloadTemplate');
             // Route::post('/upload', 'EventTypeController@upload');
@@ -197,7 +197,7 @@ Route::group([
             Route::get('/', 'EventFormController@index');
             Route::get('/detail/{event_form_id}', 'EventFormController@detail');
             Route::post('/create', 'EventFormController@store');
-            Route::patch('/update/{event_form_id}', 'EventFormController@update');
+            Route::post('/update/{event_form_id}', 'EventFormController@update');
             // Route::delete('/delete/{event_form_id}', 'EventFormController@destroy');
         });
 
@@ -210,7 +210,7 @@ Route::group([
             Route::get('/', 'WaGroupController@index');
             Route::get('/detail/{wa_group_id}', 'WaGroupController@detail');
             Route::post('/create', 'WaGroupController@store');
-            Route::patch('/update/{wa_group_id}', 'WaGroupController@update');
+            Route::post('/update/{wa_group_id}', 'WaGroupController@update');
             Route::delete('/delete/{wa_group_id}', 'WaGroupController@destroy');
         });
 
@@ -223,7 +223,7 @@ Route::group([
             Route::get('/', 'ProdukController@index');
             Route::get('/detail/{produk_id}', 'ProdukController@detail');
             Route::post('/create', 'ProdukController@store');
-            Route::patch('/update/{produk_id}', 'ProdukController@update');
+            Route::post('/update/{produk_id}', 'ProdukController@update');
             Route::delete('/delete/{produk_id}', 'ProdukController@destroy');
         });
 
@@ -236,8 +236,21 @@ Route::group([
             Route::get('/', 'RedeemProdukController@index');
             Route::get('/detail/{redeem_produk_id}', 'RedeemProdukController@detail');
             Route::post('/create', 'RedeemProdukController@store');
-            Route::patch('/update/{redeem_produk_id}', 'RedeemProdukController@update');
+            Route::post('/update/{redeem_produk_id}', 'RedeemProdukController@update');
             // Route::delete('/delete/{redeem_produk_id}', 'RedeemProdukController@destroy');
+        });
+
+        /**
+         * Community
+         */
+        Route::group([
+            'prefix' => 'community'
+        ], function ($router) {
+            Route::get('/', 'CommunityController@index');
+            Route::get('/detail/{community_id}', 'CommunityController@detail');
+            Route::post('/create', 'CommunityController@store');
+            Route::post('/update/{community_id}', 'CommunityController@update');
+            Route::delete('/delete/{community_id}', 'CommunityController@destroy');
         });
 
     });

@@ -47,8 +47,8 @@ class ProdukController extends Controller
             $aktif = $request->aktif;
 
             $page = $request->page;
-            $create_by = $request->create_by;
-            $update_by = $request->update_by;
+            $created_by = $request->created_by;
+            $updated_by = $request->updated_by;
             $sort_field = "id";
             $sort_type = "DESC";
             $perPage = $request->limit;
@@ -94,14 +94,14 @@ class ProdukController extends Controller
                 $query = $query->where('aa', 'LIKE', $like);
             }
 
-            if ($create_by) {
-                $like = "%{$create_by}%";
-                $query = $query->where('create_by', 'LIKE', $like);
+            if ($created_by) {
+                $like = "%{$created_by}%";
+                $query = $query->where('created_by', 'LIKE', $like);
             }
 
-            if ($update_by) {
-                $like = "%{$update_by}%";
-                $query = $query->where('update_by', 'LIKE', $like);
+            if ($updated_by) {
+                $like = "%{$updated_by}%";
+                $query = $query->where('updated_by', 'LIKE', $like);
             }
 
             if ($perPage < 0) {
@@ -174,8 +174,8 @@ class ProdukController extends Controller
                 $sheet->setCellValue('F' . $x, @$data->stok);
                 $sheet->setCellValue('G' . $x, @$data->image);
                 $sheet->setCellValue('H' . $x, @$data->aktif);
-                $sheet->setCellValue('I' . $x, @$data->create_by);
-                $sheet->setCellValue('J' . $x, @$data->update_by);
+                $sheet->setCellValue('I' . $x, @$data->created_by);
+                $sheet->setCellValue('J' . $x, @$data->updated_by);
                 $sheet->setCellValue('K' . $x, @$data->created_at);
                 $sheet->setCellValue('L' . $x, @$data->updated_at);
                 $x++;
@@ -273,8 +273,8 @@ class ProdukController extends Controller
             $model->point = $request->point;
             $model->stok = $request->stok;
             $model->aktif = $request->aktif;
-            $model->create_by = $auth->username;
-            $model->update_by = $auth->username;
+            $model->created_by = $auth->username;
+            $model->updated_by = $auth->username;
             $model->save();
 
             if ($request->file('image')) {
@@ -348,7 +348,7 @@ class ProdukController extends Controller
                 $model->point = $request->point;
                 $model->stok = $request->stok;
                 $model->aktif = $request->aktif;
-                $model->update_by = $auth->username;
+                $model->updated_by = $auth->username;
                 $model->updated_at = date('Y-m-d H:i:s');
                 $model->save();
 

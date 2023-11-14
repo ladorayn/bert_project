@@ -43,8 +43,8 @@ class ArticleController extends Controller
             // $priority = $request->priority;
             $flag = $request->flag;
             $page = $request->page;
-            $create_by = $request->create_by;
-            $update_by = $request->update_by;
+            $created_by = $request->created_by;
+            $updated_by = $request->updated_by;
             $sort_field = "id";
             $sort_type = "DESC";
             $perPage = $request->limit;
@@ -70,14 +70,14 @@ class ArticleController extends Controller
                 $query = $query->where('title', $flag);
             }
 
-            if ($create_by) {
-                $like = "%{$create_by}%";
-                $query = $query->where('create_by', 'LIKE', $like);
+            if ($created_by) {
+                $like = "%{$created_by}%";
+                $query = $query->where('created_by', 'LIKE', $like);
             }
 
-            if ($update_by) {
-                $like = "%{$update_by}%";
-                $query = $query->where('update_by', 'LIKE', $like);
+            if ($updated_by) {
+                $like = "%{$updated_by}%";
+                $query = $query->where('updated_by', 'LIKE', $like);
             }
 
             if ($perPage < 0) {
@@ -146,8 +146,8 @@ class ArticleController extends Controller
                 $sheet->setCellValue('D' . $x, @$data->image);
                 $sheet->setCellValue('E' . $x, @$data->priority);
                 $sheet->setCellValue('F' . $x, @$data->flag);
-                $sheet->setCellValue('G' . $x, @$data->create_by);
-                $sheet->setCellValue('H' . $x, @$data->update_by);
+                $sheet->setCellValue('G' . $x, @$data->created_by);
+                $sheet->setCellValue('H' . $x, @$data->updated_by);
                 $sheet->setCellValue('I' . $x, @$data->created_at);
                 $sheet->setCellValue('J' . $x, @$data->updated_at);
                 $x++;
@@ -243,8 +243,8 @@ class ArticleController extends Controller
             $model->link = $request->link;
             $model->priority = $request->priority;
             $model->flag = $request->flag;
-            $model->create_by = $auth->username;
-            $model->update_by = $auth->username;
+            $model->created_by = $auth->username;
+            $model->updated_by = $auth->username;
             $model->save();
 
             if ($request->file('image')) {
@@ -317,7 +317,7 @@ class ArticleController extends Controller
                 $model->link = $request->link;
                 $model->priority = $request->priority;
                 $model->flag = $request->flag;
-                $model->update_by = $auth->username;
+                $model->updated_by = $auth->username;
                 $model->updated_at = date('Y-m-d H:i:s');
                 $model->save();
 

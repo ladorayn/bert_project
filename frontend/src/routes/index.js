@@ -36,11 +36,13 @@ import PermissionRoleAdd from "@/components/administration/permission_role/Permi
 import PermissionRoleEdit from "@/components/administration/permission_role/PermissionRoleEdit.vue";
 import PermissionRoleDetail from "@/components/administration/permission_role/PermissionRoleDetail.vue";
 
+import routesCommunity from "@/components/master/community/routes";
 import routesEvent from "@/components/master/event/routes";
 import routesMember from "@/components/master/member/routes";
 import routesPeminjaman from "@/components/master/peminjaman/routes";
 
 import Event from "@/components/master/event/Index";
+import Community from "@/components/master/community/Index";
 import Member from "@/components/master/member/Index";
 import Peminjaman from "@/components/master/peminjaman/Index";
 
@@ -350,6 +352,15 @@ const routes = [
     component: PermissionRoleDetail
   },
 
+
+  {
+    path: '/community',
+    meta: {
+      title: "BERT",
+    },
+    children:routesCommunity,
+    component: Community
+  },
   
   {
     path: '/event',

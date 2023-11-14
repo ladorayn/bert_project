@@ -58,16 +58,16 @@
 
               <span v-if="permision.permission.controller == 'EventController'">
                 <li class="nav-item">
-                  <a href="/event" class="nav-link" @click.prevent="linkEvent()">
+                  <a href="/event" class="nav-link">
                     <i class="link-icon" data-feather="box"></i>
                     <span class="link-title">Master Event</span>
                   </a>
                 </li>
               </span>
 
-              <span v-if="permision.permission.controller == 'EventController'">
+              <span v-if="permision.permission.controller == 'CommunityController'">
                 <li class="nav-item">
-                  <a href="/event" class="nav-link" @click.prevent="linkEvent()">
+                  <a href="/community" class="nav-link">
                     <i class="link-icon" data-feather="box"></i>
                     <span class="link-title">Master Community</span>
                   </a>
@@ -187,6 +187,9 @@ export default {
   methods: {
     linkMember() {
       this.$router.push("/member");
+    },
+    linkCommunity() {
+      this.$router.push("/community");
     },
     linkEvent() {
       this.$router.push("/event");

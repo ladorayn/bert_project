@@ -38,8 +38,8 @@ class SettingController extends Controller
         if ($checkPermission) {
             $download = $request->download;
             $page = $request->page;
-            $create_by = $request->create_by;
-            $update_by = $request->update_by;
+            $created_by = $request->created_by;
+            $updated_by = $request->updated_by;
             $sort_field = "id";
             $sort_type = "DESC";
             $perPage = $request->limit;
@@ -56,14 +56,14 @@ class SettingController extends Controller
             $query = Setting::orderBy($sort_field, $sort_type);
 
 
-            if ($create_by) {
-                $like = "%{$create_by}%";
-                $query = $query->where('create_by', 'LIKE', $like);
+            if ($created_by) {
+                $like = "%{$created_by}%";
+                $query = $query->where('created_by', 'LIKE', $like);
             }
 
-            if ($update_by) {
-                $like = "%{$update_by}%";
-                $query = $query->where('update_by', 'LIKE', $like);
+            if ($updated_by) {
+                $like = "%{$updated_by}%";
+                $query = $query->where('updated_by', 'LIKE', $like);
             }
 
             if ($perPage < 0) {
@@ -157,8 +157,8 @@ class SettingController extends Controller
 
             $model = new Setting();
             $model->hari_redeem = $request->hari_redeem;
-            $model->create_by = $auth->username;
-            $model->update_by = $auth->username;
+            $model->created_by = $auth->username;
+            $model->updated_by = $auth->username;
             $model->save();
 
             return response()
@@ -209,7 +209,7 @@ class SettingController extends Controller
 
             if ($model) {
                 $model->hari_redeem = $request->hari_redeem;
-                $model->update_by = $auth->username;
+                $model->updated_by = $auth->username;
                 $model->updated_at = date('Y-m-d H:i:s');
                 $model->save();
 
