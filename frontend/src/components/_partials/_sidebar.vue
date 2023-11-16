@@ -47,9 +47,9 @@
             <li class="nav-item nav-category">{{ $t("AdministrationTxt") }}</li>
 
             <span v-for="permision in permision_role" :key="permision.permission_role_id">
-              <span v-if="permision.permission.controller == 'EventController'">
+              <span v-if="permision.permission.controller == 'ProdukController'">
                 <li class="nav-item">
-                  <a href="/event" class="nav-link" @click.prevent="linkEvent()">
+                  <a href="/produk" class="nav-link">
                     <i class="link-icon" data-feather="box"></i>
                     <span class="link-title">Master Produk</span>
                   </a>

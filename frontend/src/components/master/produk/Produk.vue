@@ -4,7 +4,7 @@
     <div class="loadertext" v-if="this.isLoading"> {{$t('loadingTxt')}}...</div>   
     <div class="main-wrapper" :class="{'blur-content': this.isLoading}">
       <!--begin::sidebar-->
-      <sidebar-component classMenu="MemberIndex"></sidebar-component>
+      <sidebar-component classMenu="ProdukIndex"></sidebar-component>
       <!--end::sidebar-->
 
       <div class="page-wrapper">
@@ -30,7 +30,7 @@
             <div class="col-lg-12 col-xl-12 stretch-card">
               <div class="card">
                 <div class="card-header">
-                  <h4 style="margin-right: 5px" class="float-start">Data Member</h4>
+                  <h4 style="margin-right: 5px" class="float-start">Data Produk</h4>
                   <button
                      v-if="permision_role.method_create"
                     class="btn btn-primary float-end btn-xs"
@@ -140,7 +140,7 @@ import navbarComponent from "@/components/_partials/_navbar";
 import footerComponent from "@/components/_partials/_footer";
 
 export default {
-  name: "MemberIndex",
+  name: "ProdukIndex",
   components: {
     "sidebar-component": sidebarComponent,
     "navbar-component": navbarComponent,
@@ -168,12 +168,12 @@ export default {
         per_page: 12,
       },
       columns: [
-        {
-          label: "Kode Member", //this.$t("kode_member_txt"),
-          field: "kode_member",
+        {          
+          label: "Nama Produk", //this.$t("nama_txt"),
+          field: "nama",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By Kode Member", //+this.$t("kode_member_txt"), // placeholder for filter input
+            placeholder: "Filter By Kode Produk", //+this.$t("nama_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
@@ -182,11 +182,11 @@ export default {
 
 
         {
-          label: "Nama Member",//this.$t("member_txt"),
-          field: "member",
+          label: "Deskripsi",//this.$t("deskripsi_txt"),
+          field: "deskripsi",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By Member",//+this.$t("member_txt"), // placeholder for filter input
+            placeholder: "Filter By Deskripsi",//+this.$t("deskripsi_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
@@ -195,11 +195,11 @@ export default {
 
 
         {
-          label: "No Telepon",//this.$t("telepon_txt"),
-          field: "telepon",
+          label: "Satuan",//this.$t("satuan_txt"),
+          field: "satuan",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By Telepon", //+this.$t("telepon_txt"), // placeholder for filter input
+            placeholder: "Filter By Satuan", //+this.$t("satuan_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
@@ -208,11 +208,11 @@ export default {
 
 
         {
-          label: "Alamat",//this.$t("alamat_txt"),
-          field: "alamat",
+          label: "Point",//this.$t("point_txt"),
+          field: "point",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By Alamat",//+this.$t("alamat_txt"), // placeholder for filter input
+            placeholder: "Filter By Point",//+this.$t("point_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
@@ -221,13 +221,37 @@ export default {
 
 
         {
-          label: "Kategori",//this.$t("kategori_txt"),
-          field: "kategori",
+          label: "Stok",//this.$t("stok_txt"),
+          field: "stok",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By Katgori", //+this.$t("kategori_txt"), // placeholder for filter input
+            placeholder: "Filter By Stok", //+this.$t("stok_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
-            filterDropdownItems: ["Pelajar","Mahasiswa","Umum"], // dropdown (with selected values) instead of text input
+            filterDropdownItems: [],  // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
+          label: "Image",//this.$t("stok_txt"),
+          field: "image",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By Image", //+this.$t("stok_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [],  // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
+          label: "Aktif",//this.$t("stok_txt"),
+          field: "aktif",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By Aktif", //+this.$t("stok_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [],  // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
@@ -251,7 +275,7 @@ export default {
       // this.permision_role = userDatas.sub.permision_role;
       let rolePermision = [];
       userDatas.sub.permision_role.forEach(function(permision){
-        if(permision.permission.controller == 'MemberController'){
+        if(permision.permission.controller == 'ProdukController'){
           rolePermision = permision;
         }
       });
@@ -264,7 +288,7 @@ export default {
     },
 
     downloadData() {
-      const baseURI = this.$settings.endPoint + "/member";
+      const baseURI = this.$settings.endPoint + "/produk";
       var CurrentDate = this.$moment().format("DD_MM_YYYY_HH_mm_ss");
       var file_name = "download_" + CurrentDate + ".xlsx";
 
@@ -274,7 +298,7 @@ export default {
       return this.$http
         .get(
           baseURI +
-            `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&kode_member=${this.serverParams.columnFilters.kode_member}&member=${this.serverParams.columnFilters.member}&telepon=${this.serverParams.columnFilters.telepon}&telepon=${this.serverParams.columnFilters.telepon}&alamat=${this.serverParams.columnFilters.alamat}&kategori=${this.serverParams.columnFilters.kategori}&download=download`,
+            `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&nama=${this.serverParams.columnFilters.nama}&deskripsi=${this.serverParams.columnFilters.deskripsi}&satuan=${this.serverParams.columnFilters.satuan}&satuan=${this.serverParams.columnFilters.satuan}&point=${this.serverParams.columnFilters.point}&stok=${this.serverParams.columnFilters.stok}&download=download`,
           {
             responseType: "blob",
           }
@@ -293,21 +317,21 @@ export default {
     },
 
     createData() {
-      window.location.href = "/member/add";
+      window.location.href = "/produk/add";
     },
 
     uploadData(){
-      window.location.href = "/member/upload";
+      window.location.href = "/produk/upload";
     },
 
     editData(index, row) {
-      var params = this.$onRandom(row.member_id);
-      window.location.href = "/member/edit/" + params;
+      var params = this.$onRandom(row.id);
+      window.location.href = "/produk/edit/" + params;
     },
 
     detailData(index, row) {
-      var params = this.$onRandom(row.member_id);
-      window.location.href = "/member/detail/" + params;
+      var params = this.$onRandom(row.id);
+      window.location.href = "/produk/detail/" + params;
     },
 
     deleteData(index, row, status) {
@@ -324,7 +348,7 @@ export default {
             status: status,
           };
           const baseURI =
-            this.$settings.endPoint + "member/delete/" + row.member_id;
+            this.$settings.endPoint + "produk/delete/" + row.id;
           this.$http
             .delete(baseURI, formData)
             .then((response) => {
@@ -356,14 +380,14 @@ export default {
 
     // load items is what brings back the rows from server
     loadItems() {
-      const baseURI = this.$settings.endPoint + "member";
+      const baseURI = this.$settings.endPoint + "produk";
 
       //var columnFilters = this.serverParams.columnFilters;
       this.isLoading = true;
       return this.$http
         .get(
            baseURI +
-         `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&kode_member=${this.serverParams.columnFilters.kode_member}&member=${this.serverParams.columnFilters.member}&telepon=${this.serverParams.columnFilters.telepon}&telepon=${this.serverParams.columnFilters.telepon}&alamat=${this.serverParams.columnFilters.alamat}&kategori=${this.serverParams.columnFilters.kategori}`,
+         `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&nama=${this.serverParams.columnFilters.nama}&deskripsi=${this.serverParams.columnFilters.deskripsi}&satuan=${this.serverParams.columnFilters.satuan}&satuan=${this.serverParams.columnFilters.satuan}&point=${this.serverParams.columnFilters.point}&stok=${this.serverParams.columnFilters.stok}`,
           { timeout: 10000 }
         )
         .then((response) => {

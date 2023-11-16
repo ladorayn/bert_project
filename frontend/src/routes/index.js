@@ -38,12 +38,12 @@ import PermissionRoleDetail from "@/components/administration/permission_role/Pe
 
 import routesCommunity from "@/components/master/community/routes";
 import routesEvent from "@/components/master/event/routes";
-import routesMember from "@/components/master/member/routes";
+import routesProduk from "@/components/master/produk/routes";
 import routesPeminjaman from "@/components/master/peminjaman/routes";
 
 import Event from "@/components/master/event/Index";
 import Community from "@/components/master/community/Index";
-import Member from "@/components/master/member/Index";
+import Produk from "@/components/master/produk/Index";
 import Peminjaman from "@/components/master/peminjaman/Index";
 
 
@@ -372,12 +372,12 @@ const routes = [
   },
 
   {
-    path: '/member',
+    path: '/produk',
     meta: {
       title: "BERT",
     },
-    children:routesMember,
-    component: Member
+    children:routesProduk,
+    component: Produk
   },
 
   {

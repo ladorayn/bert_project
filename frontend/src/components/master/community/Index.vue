@@ -6,7 +6,7 @@
 <script>
 
 export default {
-  name: "InformasiEvent",
+  name: "InformasiCommunity",
   data () {
     return {}
   },

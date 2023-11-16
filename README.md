@@ -1,2 +1,2 @@
-# bert_communtiy
+# bert_communitiy
 Bert Community

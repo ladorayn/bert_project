@@ -141,7 +141,7 @@ import navbarComponent from "@/components/_partials/_navbar";
 import footerComponent from "@/components/_partials/_footer";
 
 export default {
-  community: "CommunityIndex",
+  name: "CommunityIndex",
   components: {
     "sidebar-component": sidebarComponent,
     "navbar-component": navbarComponent,
@@ -185,7 +185,7 @@ export default {
           field: "type",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By Community",//+this.$t("event_province_txt"), // placeholder for filter input
+            placeholder: "Filter By Type",//+this.$t("event_province_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
@@ -403,8 +403,8 @@ export default {
         timer: 3000,
         timerProgressBar: true,
         didOpen: (toast) => {
-          toast.addCommunityListener("mouseenter", this.$swal.stopTimer);
-          toast.addCommunityListener("mouseleave", this.$swal.resumeTimer);
+          toast.addEventListener("mouseenter", this.$swal.stopTimer);
+          toast.addEventListener("mouseleave", this.$swal.resumeTimer);
         },
       });
       Toast.fire({
@@ -421,8 +421,8 @@ export default {
         timer: 3000,
         timerProgressBar: true,
         didOpen: (toast) => {
-          toast.addCommunityListener("mouseenter", this.$swal.stopTimer);
-          toast.addCommunityListener("mouseleave", this.$swal.resumeTimer);
+          toast.addEventListener("mouseenter", this.$swal.stopTimer);
+          toast.addEventListener("mouseleave", this.$swal.resumeTimer);
         },
       });
       Toast.fire({

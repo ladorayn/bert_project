@@ -310,7 +310,7 @@ class ArticleController extends Controller
                     ->setStatusCode(422);
             }
 
-            $model = Article::where("article_id", $article_id)->first();
+            $model = Article::where("id", $article_id)->first();
 
             if ($model) {
                 $model->title = $request->title;

@@ -220,8 +220,7 @@ export default {
       this.forms.id_type = "";
       this.forms.community_id = "";
       this.forms.start_date = "";
-      this.$refs.image = "";
-      this.image_temporary = null;
+      this.forms.end_date = "";
     },
 
     backForm() {
@@ -293,14 +292,14 @@ export default {
         formData.append(key, this.forms[key]);
       });
 
-      const baseURI = this.$settings.endPoint + "event/update/" + this.forms.event_id;
+      const baseURI = this.$settings.endPoint + "event/update/" + this.forms.id;
       this.$http.post(baseURI, formData, { timeout: 10000 }).then((response) => {
         this.isLoading = false
         this.errors = [];
         this.success(response.data.datas.messages);
 
         //window.history.back();
-        var params = this.$onRandom(this.forms.event_id);
+        var params = this.$onRandom(this.forms.id);
         window.location.href = "/event/detail/" + params + "?status=200&msg=Successfully";
       }).catch(error => {
         this.isLoading = false;

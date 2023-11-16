@@ -27,7 +27,7 @@
                   <!-- <i class="link-icon float-start" data-feather="arrow-left"></i> -->
                   &nbsp;&nbsp;&nbsp;
                   <h6 class="card-title mb-0 float-start" style="padding-left: 25px">
-                    {{ $t("Tambah Event") }}
+                    Tambah Event
                   </h6>
                   <button class="btn btn-default btn-sm float-end" @click="resetForm" type="button">
                     <i class="link-icon" data-feather="repeat"></i>
@@ -66,7 +66,7 @@
                         Name</label>
                       </div>
                       <div class="col-lg-8">
-                        <input type="text" class="form-control" id="name" :placeholder="$t('name')"
+                        <input type="text" class="form-control" id="name" placeholder="name"
                           v-model="forms.name" required />
                         <div v-if="errors.name">
                           <div v-for="error in errors.name" :key="error" class="alert alert-primary" role="alert">
@@ -82,7 +82,7 @@
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Poin</label>
                       </div>
                       <div class="col-lg-8">
-                        <input type="text" class="form-control" id="point" :placeholder="$t('point')"
+                        <input type="text" class="form-control" id="point" placeholder="poin"
                           v-model="forms.point" />
 
 
@@ -100,7 +100,7 @@
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Type</label>
                       </div>
                       <div class="col-lg-8">
-                        <input type="number" class="form-control" id="id_type" :placeholder="$t('id_type')" v-model="forms.id_type" />
+                        <input type="number" class="form-control" id="id_type" placeholder="id_type" v-model="forms.id_type" />
                         <div v-if="errors.id_type">
                           <div v-for="error in errors.id_type" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
@@ -115,7 +115,7 @@
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Community</label>
                       </div>
                       <div class="col-lg-8">
-                        <input type="text" class="form-control" id="community_id" :placeholder="$t('community_id')"
+                        <input type="text" class="form-control" id="community_id" placeholder="community_id"
                           v-model="forms.community_id" />
                         <div v-if="errors.community_id">
                           <div v-for="error in errors.community_id" :key="error" class="alert alert-primary" role="alert">
@@ -128,11 +128,11 @@
 
                     <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">{{ $t("Start Date")
-                        }}</label>
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Start Date
+                        </label>
                       </div>
                       <div class="col-lg-8">
-                        <input type="text" class="form-control" id="start_date" :placeholder="$t('start_date')"
+                        <input type="text" class="form-control" id="start_date" placeholder="start_date"
                           v-model="forms.start_date" />
                         <div v-if="errors.start_date">
                           <div v-for="error in errors.start_date" :key="error" class="alert alert-primary" role="alert">
@@ -148,7 +148,7 @@
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">End Date</label>
                       </div>
                       <div class="col-lg-8">
-                        <input type="number" class="form-control" id="end_date" :placeholder="$t('end_date')"
+                        <input type="text" class="form-control" id="end_date" placeholder="end_date"
                           v-model="forms.end_date" />
                         <div v-if="errors.end_date">
                           <div v-for="error in errors.end_date" :key="error" class="alert alert-primary" role="alert">
@@ -220,8 +220,6 @@ export default {
       permision_role: [],
       userData: "",
       forms: {},
-      image_temporary: null,
-      image: ""
     };
   },
   watch: {},
@@ -232,8 +230,7 @@ export default {
       this.forms.id_type = "";
       this.forms.community_id = "";
       this.forms.start_date = "";
-      this.$refs.image = "";
-      this.image_temporary = null;
+      this.forms.end_date = "";
     },
 
     backForm() {
@@ -256,14 +253,11 @@ export default {
     },
     submitData() {
       this.isLoading = true
-
-      this.forms.image = this.image;
       let formData = new FormData();
 
       Object.keys(this.forms).forEach((key) => {
         formData.append(key, this.forms[key]);
       });
-
 
       const baseURI = this.$settings.endPoint + "event/create";
       this.$http
@@ -271,10 +265,8 @@ export default {
         .then((response) => {
           this.isLoading = false
           if (response.data.status === 200) {
-            //this.resetForm();
             this.errors = [];
-            //console.log(response.data.datas.user_id);
-            var params = this.$onRandom(response.data.datas.event_id);
+            var params = this.$onRandom(response.data.datas.id);
             // window.location.href = "/event/detail/" + params + "?status=200&msg=Successfully";
             this.$router.push("/event/detail/" + params + "?status=200&msg=Successfully");
             // this.success('Berhasil');

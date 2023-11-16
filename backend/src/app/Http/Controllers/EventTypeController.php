@@ -235,7 +235,7 @@ class EventTypeController extends Controller
             $model->save();
 
             return response()
-                ->json(['status' => 200, 'datas' => ["event_type_id" => $model->event_type_id], 'errors' => null])
+                ->json(['status' => 200, 'datas' => ["id" => $model->id], 'errors' => null])
                 ->withHeaders([
                     'Content-Type' => 'application/json',
                 ])

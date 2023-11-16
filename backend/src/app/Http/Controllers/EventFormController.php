@@ -310,7 +310,7 @@ class EventFormController extends Controller
             }
 
             return response()
-                ->json(['status' => 200, 'datas' => ["event_form_id" => $model->event_form_id], 'errors' => null])
+                ->json(['status' => 200, 'datas' => ["id" => $model->id], 'errors' => null])
                 ->withHeaders([
                     'Content-Type' => 'application/json',
                 ])

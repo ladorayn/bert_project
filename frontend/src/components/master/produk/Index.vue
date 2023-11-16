@@ -6,7 +6,7 @@
 <script>
 
 export default {
-  name: "InformasiMember",
+  name: "InformasiProduk",
   data () {
     return {}
   },

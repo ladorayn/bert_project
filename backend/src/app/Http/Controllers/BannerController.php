@@ -261,7 +261,7 @@ class BannerController extends Controller
             }
 
             return response()
-                ->json(['status' => 200, 'datas' => ["banner_id" => $model->banner_id], 'errors' => null])
+                ->json(['status' => 200, 'datas' => ["id" => $model->id], 'errors' => null])
                 ->withHeaders([
                     'Content-Type' => 'application/json',
                 ])
