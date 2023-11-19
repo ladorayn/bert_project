@@ -4,7 +4,7 @@
     <div class="loadertext" v-if="this.isLoading"> {{$t('loadingTxt')}}...</div>   
     <div class="main-wrapper" :class="{'blur-content': this.isLoading}">
       <!--begin::sidebar-->
-      <sidebar-component classMenu="PeminjamanIndex"></sidebar-component>
+      <sidebar-component classMenu="BannerIndex"></sidebar-component>
       <!--end::sidebar-->
 
       <div class="page-wrapper">
@@ -30,7 +30,7 @@
             <div class="col-lg-12 col-xl-12 stretch-card">
               <div class="card">
                 <div class="card-header">
-                  <h4 style="margin-right: 5px" class="float-start">Data Peminjaman</h4>
+                  <h4 style="margin-right: 5px" class="float-start">Data Banner</h4>
                   <button
                      v-if="permision_role.method_create"
                     class="btn btn-primary float-end btn-xs"
@@ -38,9 +38,8 @@
                     @click.prevent="createData()"
                   >
                     <i class="link-icon" data-feather="plus"></i>
-                    {{ $t("createNew") }}
+                    {{ $t("createNew") }} 
                   </button>
-
                   <!-- <button
                     class="btn btn-warning float-end btn-xs"
                     style="margin-right: 5px"
@@ -95,24 +94,27 @@
                             </a>
                             <a
                               href="#"
-                              v-if="permision_role.method_update && props.row.status == 'PINJAM'"
-                              title="Pengembalian"                              
-                              @click="pengembalian(props.row.id)"
+                              v-if="permision_role.method_update"
+                              title="Edit"
+                              @click.prevent="editData(props.index, props.row)"
                             >
-                              <i class="mdi mdi-receipt" style="font-size:16px"></i>
-                              <!-- @click.prevent="kembaliData(props.index, props.row)" -->
+                              <i class="mdi mdi-square-edit-outline" style="font-size:16px"></i>
+                              
                             </a>
 
                             <a
                               href="#"
-                              v-if="permision_role.method_delete && props.row.status == 'PINJAM'"
-                              title="Cancel"
+                              v-if="permision_role.method_delete"
+                              title="Delete"
                               @click.prevent="
                                 deleteData(props.index, props.row)
                               "
                             >
-                              <i class="mdi mdi-close-circle" style="font-size:16px"></i> 
+                              <i class="mdi mdi-trash-can-outline" style="font-size:16px"></i> 
                             </a>
+                      </span>
+                      <span v-else-if="props.column.field == 'image'">
+                        <img :src="props.row.image" class="img-fluid img-thumbnail" style="max-height:100px;">
                       </span>
                       <span v-else>
                         {{ props.formattedRow[props.column.field] }}
@@ -126,12 +128,6 @@
         </div>
         <!--end::content-->
 
-        <modal-pengembalian
-          :showModal="showModalPengembalian" 
-          :data="this.id"
-          @closeModal="closeMyModal">
-        </modal-pengembalian>
-
         <!--begin::footer-->
         <footer-component></footer-component>
         <!--end::footer-->
@@ -144,20 +140,16 @@
 import sidebarComponent from "@/components/_partials/_sidebar";
 import navbarComponent from "@/components/_partials/_navbar";
 import footerComponent from "@/components/_partials/_footer";
-import ModalPengembalian from "@/components/modal/modalPengembalian.vue";
 
 export default {
-  name: "PeminjamanIndex",
+  name: "BannerIndex",
   components: {
     "sidebar-component": sidebarComponent,
     "navbar-component": navbarComponent,
     "footer-component": footerComponent,
-    "modal-pengembalian": ModalPengembalian,
   },
   data() {
     return {
-      showModalPengembalian:false,
-      id:"",
       maxToasts: 100,
       position: "up right",
       closeBtn: true,
@@ -165,7 +157,10 @@ export default {
       errors: [],
       permision_role:[],
       langs: ["id", "en"],
+      detailUser: [],
+      detailDivisi: [],
       totalRecords: 0,
+      // endPoint: '',
       serverParams: {
         columnFilters: {},
         sort: {
@@ -176,13 +171,12 @@ export default {
         per_page: 12,
       },
       columns: [
-
-        {
-          label: "Kode Peminjaman",//this.$t("kode_peminjaman"),
-          field: "kode_peminjaman",
+        {          
+          label: "Location", //this.$t("location_txt"),
+          field: "location",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By "+this.$t("kode_peminjaman"), // placeholder for filter input
+            placeholder: "Filter By Location", //+this.$t("location_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
@@ -191,11 +185,11 @@ export default {
 
 
         {
-          label: "Buku",//this.$t("buku"),
-          field: "buku",
+          label: "Link",//this.$t("link_txt"),
+          field: "link",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By "+this.$t("buku"), // placeholder for filter input
+            placeholder: "Filter By Link",//+this.$t("link_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
@@ -204,63 +198,25 @@ export default {
 
 
         {
-          label: "Member",//this.$t("member"),
-          field: "member",
+          label: "Priority",//this.$t("priority_txt"),
+          field: "priority",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By "+this.$t("member"), // placeholder for filter input
+            placeholder: "Filter By Priority", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
-        },
+        },        
 
         {
-          label: "Tanggal",//this.$t("tanggal"),
-          field: "tanggal",
+          label: "Image",//this.$t("stok_txt"),
+          field: "image",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By "+this.$t("tanggal"), // placeholder for filter input
+            placeholder: "Filter By Image", //+this.$t("stok_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
-            filterDropdownItems: [], // dropdown (with selected values) instead of text input
-            trigger: "enter", //only trigger on enter not on keyup
-          },
-        },
-
-        {
-          label: "Qty",//this.$t("qty"),
-          field: "qty",
-          filterOptions: {
-            enabled: true, // enable filter for this column
-            placeholder: "Filter By "+this.$t("qty"), // placeholder for filter input
-            filterValue: "", // initial populated value for this filter
-            filterDropdownItems: [], // dropdown (with selected values) instead of text input
-            trigger: "enter", //only trigger on enter not on keyup
-          },
-        },
-
-
-        {
-          label: "Biaya Denda",//this.$t("biaya_denda"),
-          field: "biaya_denda",
-          filterOptions: {
-            enabled: true, // enable filter for this column
-            placeholder: "Filter By "+this.$t("biaya_denda"), // placeholder for filter input
-            filterValue: "", // initial populated value for this filter
-            filterDropdownItems: [], // dropdown (with selected values) instead of text input
-            trigger: "enter", //only trigger on enter not on keyup
-          },
-        },
-
-
-        {
-          label: "Status",//this.$t("status"),
-          field: "status",
-          filterOptions: {
-            enabled: true, // enable filter for this column
-            placeholder: "Filter By "+this.$t("status"), // placeholder for filter input
-            filterValue: "", // initial populated value for this filter
-            filterDropdownItems: ["PINJAM","CLOSED","VOID"], // dropdown (with selected values) instead of text input
+            filterDropdownItems: [],  // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
@@ -276,23 +232,13 @@ export default {
   },
   watch: {},
   methods: {
-    closeMyModal() {
-      this.showModalPengembalian = false;
-      this.loadItems();
-    },
-
-    pengembalian(id){
-      this.id=id;
-      this.showModalPengembalian = true;
-    },
 
     fetchIt() {
       const userDatas     = this.$getUserInfo();
       this.detailUser     = userDatas.sub;
-      // this.permision_role = userDatas.sub.permision_role;
       let rolePermision = [];
       userDatas.sub.permision_role.forEach(function(permision){
-        if(permision.permission.controller == 'PeminjamanController'){
+        if(permision.permission.controller == 'BannerController'){
           rolePermision = permision;
         }
       });
@@ -305,7 +251,7 @@ export default {
     },
 
     downloadData() {
-      const baseURI = this.$settings.endPoint + "/peminjaman";
+      const baseURI = this.$settings.endPoint + "master-banner";
       var CurrentDate = this.$moment().format("DD_MM_YYYY_HH_mm_ss");
       var file_name = "download_" + CurrentDate + ".xlsx";
 
@@ -315,7 +261,7 @@ export default {
       return this.$http
         .get(
           baseURI +
-            `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&kode_peminjaman=${this.serverParams.columnFilters.kode_peminjaman}&buku=${this.serverParams.columnFilters.buku}&member=${this.serverParams.columnFilters.member}&member=${this.serverParams.columnFilters.member}&tanggal=${this.serverParams.columnFilters.tanggal}&download=download`,
+            `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&location=${this.serverParams.columnFilters.location}&link=${this.serverParams.columnFilters.link}&priority=${this.serverParams.columnFilters.priority}&download=download`,
           {
             responseType: "blob",
           }
@@ -333,29 +279,32 @@ export default {
         });
     },
 
-    
+    imageBanner(row){
+      return this.$settings.endPoint + 'banner/' + row.image;
+    },
+
     createData() {
-      window.location.href = "/peminjaman/add";
+      window.location.href = "/banner/add";
     },
 
     uploadData(){
-      window.location.href = "/peminjaman/upload";
+      window.location.href = "/banner/upload";
     },
 
-    kembaliData(index, row) {
+    editData(index, row) {
       var params = this.$onRandom(row.id);
-      window.location.href = "/peminjaman/edit/" + params;
+      window.location.href = "/banner/edit/" + params;
     },
 
     detailData(index, row) {
       var params = this.$onRandom(row.id);
-      window.location.href = "/peminjaman/detail/" + params;
+      window.location.href = "/banner/detail/" + params;
     },
 
     deleteData(index, row, status) {
       this.$swal({
         title: this.$t("areYouSure"),
-        text: this.$t("Data ini dibatalkan"),
+        text: this.$t("yourDataDelete"),
         showCancelButton: true,
         confirmButtonColor: "#3085d6",
         cancelButtonColor: "#d33",
@@ -366,9 +315,9 @@ export default {
             status: status,
           };
           const baseURI =
-            this.$settings.endPoint + "peminjaman/batal/" + row.id;
+            this.$settings.endPoint + "master-banner/delete/" + row.id;
           this.$http
-            .post(baseURI, formData)
+            .delete(baseURI, formData)
             .then((response) => {
               this.loading();
               if (response.data.status === 200) {
@@ -398,14 +347,14 @@ export default {
 
     // load items is what brings back the rows from server
     loadItems() {
-      const baseURI = this.$settings.endPoint + "peminjaman";
+      const baseURI = this.$settings.endPoint + "master-banner";
 
       //var columnFilters = this.serverParams.columnFilters;
       this.isLoading = true;
       return this.$http
         .get(
            baseURI +
-         `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&kode_peminjaman=${this.serverParams.columnFilters.kode_peminjaman}&buku=${this.serverParams.columnFilters.buku}&member=${this.serverParams.columnFilters.member}&member=${this.serverParams.columnFilters.member}&tanggal=${this.serverParams.columnFilters.tanggal}&status=${this.serverParams.columnFilters.status}`,
+         `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&location=${this.serverParams.columnFilters.location}&link=${this.serverParams.columnFilters.link}&priority=${this.serverParams.columnFilters.priority}`,
           { timeout: 10000 }
         )
         .then((response) => {
@@ -415,7 +364,7 @@ export default {
         }).catch(error => {
            
           if(error.code == "ECONNABORTED"){
-            this.error(this.$t("check_internet_connection"));
+            this.error(this.$t("check_internet_connection_txt"));
             
           }else{
 
@@ -531,6 +480,7 @@ export default {
   mounted() {
     this.fetchIt();
     this.loading();
+    
   },
 };
 </script>

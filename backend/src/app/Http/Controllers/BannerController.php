@@ -256,7 +256,7 @@ class BannerController extends Controller
                     unlink($mediaUrl);
                 }
                 $file->move($path, $name);
-                $model->image = $mediaUrl;
+                $model->image = env("APP_URL")."banner/".$name;
                 $model->save();
             }
 
@@ -289,12 +289,18 @@ class BannerController extends Controller
 
         if ($checkPermission) {
 
-            $validator = Validator::make($request->all(), [
+            $rules = [
                 "location" => 'required|max:255',
                 "link" => 'required|max:255',
                 "priority" => 'required|integer',
                 'image' => 'max:2000|mimes:jpg,jpeg,png,gif'
-            ]);
+            ];
+
+            if (!$request->file('image')) {
+                unset($rules['image']);
+            }
+
+            $validator = Validator::make($request->all(), $rules);
 
 
             if ($validator->fails()) {
@@ -327,7 +333,7 @@ class BannerController extends Controller
                         unlink($mediaUrl);
                     }
                     $file->move($path, $name);
-                    $model->image = $mediaUrl;
+                    $model->image = env("APP_URL")."produk/".$name;
                     $model->save();
                 }
 

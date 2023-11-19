@@ -329,7 +329,7 @@ class ProdukController extends Controller
                 'image' => 'max:2000|mimes:jpg,jpeg,png,gif'
             ];
 
-            if ($request->file('image')) {
+            if (!$request->file('image')) {
                 unset($rules['image']);
             }
 

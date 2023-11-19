@@ -493,7 +493,7 @@ export default {
         this.success(response.data.datas.messages);
 
         //window.history.back();
-        var params = this.$onRandom(this.forms.member_id);
+        var params = this.$onRandom(this.forms.id);
         window.location.href = "/produk/detail/" + params + "?status=200&msg=Successfully";
       }).catch(error => {
           this.isLoading = false;

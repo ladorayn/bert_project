@@ -147,7 +147,7 @@ Route::group([
          * Banner
          */
         Route::group([
-            'prefix' => 'banner'
+            'prefix' => 'master-banner'
         ], function ($router) {
             Route::get('/', 'BannerController@index');
             Route::get('/detail/{banner_id}', 'BannerController@detail');

@@ -47,6 +47,15 @@
             <li class="nav-item nav-category">{{ $t("AdministrationTxt") }}</li>
 
             <span v-for="permision in permision_role" :key="permision.permission_role_id">
+              <span v-if="permision.permission.controller == 'BannerController'">
+                <li class="nav-item">
+                  <a href="/banner" class="nav-link">
+                    <i class="link-icon" data-feather="box"></i>
+                    <span class="link-title">Banner</span>
+                  </a>
+                </li>
+              </span>
+              
               <span v-if="permision.permission.controller == 'ProdukController'">
                 <li class="nav-item">
                   <a href="/produk" class="nav-link">

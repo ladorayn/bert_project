@@ -4,7 +4,7 @@
     <div class="loadertext" v-if="this.isLoading"> {{$t('loadingTxt')}}...</div>   
     <div class="main-wrapper" :class="{'blur-content': this.isLoading}">
       <!--begin::sidebar-->
-      <sidebar-component classMenu="BranchEdit"></sidebar-component>
+      <sidebar-component classMenu="MemberEdit"></sidebar-component>
       <!--end::sidebar-->
 
       <div class="page-wrapper">
@@ -29,7 +29,7 @@
                   <!-- <i class="link-icon float-start" data-feather="arrow-left"></i> -->
                   &nbsp;&nbsp;&nbsp;
                   <h6 class="card-title mb-0 float-start" style="padding-left: 25px">
-                    {{ $t("branchAccessEdit") }}
+                    Edit banner
                   </h6>
                   <button
                     class="btn btn-default float-end"
@@ -52,7 +52,8 @@
                     <strong>{{ $t("loadingTxt") }}...</strong>
                   </div>
                   <!--end::loading-data-->
-                   <form
+
+                  <form
                     class="forms-sample"
                     @submit.prevent="submitData"
                     method="POST"
@@ -72,21 +73,22 @@
                           for="defaultconfig"
                           class="col-form-label"
                           style="padding-left: 25px"
-                          >{{ $t("branch_name") }}</label
+                          >Location</label
                         >
                       </div>
+                      
                       <div class="col-lg-8">
                         <input
                           type="text"
                           class="form-control"
-                          id="branch_name"
-                          :placeholder="$t('branch_name')"
-                          v-model="forms.branch_name"
+                          id="location"
+                          placeholder="location"
+                          v-model="forms.location"
                           required
                         />
-                        <div v-if="errors.branch_name">
+                        <div v-if="errors.location">
                           <div
-                            v-for="error in errors.branch_name"
+                            v-for="error in errors.location"
                             :key="error"
                             class="alert alert-primary"
                             role="alert"
@@ -104,22 +106,22 @@
                           for="defaultconfig"
                           class="col-form-label"
                           style="padding-left: 25px"
-                          >{{ $t("branch_province") }}</label
+                          >Link</label
                         >
                       </div>
                       <div class="col-lg-8">
                         <input
                           type="text"
                           class="form-control"
-                          id="branch_province"
-                          :placeholder="$t('branch_province')"
-                          v-model="forms.branch_province"
+                          id="link"
+                          placeholder="link"
+                          v-model="forms.link"
                         />
                          
                         
-                        <div v-if="errors.branch_province">
+                        <div v-if="errors.link">
                           <div
-                            v-for="error in errors.branch_province"
+                            v-for="error in errors.link"
                             :key="error"
                             class="alert alert-primary"
                             role="alert"
@@ -137,20 +139,17 @@
                           for="defaultconfig"
                           class="col-form-label"
                           style="padding-left: 25px"
-                          >{{ $t("branch_city") }}</label
+                          >Priority</label
                         >
                       </div>
                       <div class="col-lg-8">
-                        <input
-                          type="text"
-                          class="form-control"
-                          id="branch_city"
-                          :placeholder="$t('branch_city')"
-                          v-model="forms.branch_city"
-                        />
-                        <div v-if="errors.branch_city">
+                        <select class="form-control" name="priority" id="priority" v-model="forms.priority">
+                          <option value=1>Show</option>
+                          <option value=0>Hide</option>
+                        </select>
+                        <div v-if="errors.priority">
                           <div
-                            v-for="error in errors.branch_city"
+                            v-for="error in errors.priority"
                             :key="error"
                             class="alert alert-primary"
                             role="alert"
@@ -168,20 +167,64 @@
                           for="defaultconfig"
                           class="col-form-label"
                           style="padding-left: 25px"
-                          >{{ $t("branch_region") }}</label
-                        >
+                          >{{ $t("images_txt") }}</label
+                        > 
                       </div>
                       <div class="col-lg-8">
-                        <input
-                          type="text"
-                          class="form-control"
-                          id="branch_region"
-                          :placeholder="$t('branch_region')"
-                          v-model="forms.branch_region"
-                        />
-                        <div v-if="errors.branch_region">
+                        <div v-if="images_temporary" class="dropify-wrapper has-preview">
+                          <div class="dropify-message"> 
+                            <span class="file-icon" v-if="!images_temporary"> 
+                              <p>Drag and drop a file here or click</p>
+                            </span>
+                            <p class="dropify-error">Ooops, something wrong appended.</p>
+                          </div>
+                          <div class="dropify-loader" style="display: none;"></div>
+                          <div class="dropify-errors-container">
+                            <ul></ul>
+                          </div>
+                          <input type="file" ref="images" accept="image/*" class="form-control" @change="handleFileUpload($event)">
+                          <button type="button" class="dropify-clear" @click="removeImages">Remove</button>
+                          <div  class="dropify-preview" style="display: block;">
+                            <img :src="images_temporary" width="90%" height="80%"/>
+                          <span class="dropify-render"></span>
+                          <div class="dropify-infos">
+                            <div class="dropify-infos-inner">
+                              <p class="dropify-filename">
+                              </p><p class="dropify-infos-message">Drag and drop or click to replace</p>
+                            </div>
+                          </div>
+                          </div>
+                          
+                          </div>
+                        <div v-else class="dropify-wrapper">
+                          <div class="dropify-message"> 
+                            <span class="file-icon"> 
+                              <p>Drag and drop a file here or click</p>
+                            </span>
+                          </div>
+                          <div class="dropify-loader" style="display: none;"></div>
+                          <div class="dropify-errors-container">
+                            <ul></ul>
+                          </div>
+                          <input type="file" ref="images" accept="image/*" class="form-control" @change="handleFileUpload($event)">
+                          <button type="button" class="dropify-clear">Remove</button>
+                          <div class="dropify-preview" style="display: none;">
+                            <img :src="images_temporary" width="90%" height="80%"/>
+                          <span class="dropify-render"></span>
+                          <div class="dropify-infos">
+                            <div class="dropify-infos-inner">
+                              <p class="dropify-filename">
+                              </p><p class="dropify-infos-message">Drag and drop or click to replace</p>
+                            </div>
+                          </div>
+                          </div>
+                          
+                          </div>
+
+
+                        <div v-if="errors.image">
                           <div
-                            v-for="error in errors.branch_region"
+                            v-for="error in errors.image"
                             :key="error"
                             class="alert alert-primary"
                             role="alert"
@@ -192,206 +235,6 @@
                         </div>
                       </div>
                     </div>
-
-
-
-                    <div class="row mb-3">
-                      <div class="col-lg-2">
-                        <label
-                          for="defaultconfig"
-                          class="col-form-label"
-                          style="padding-left: 25px"
-                          >{{ $t("branch_address") }}</label
-                        >
-                      </div>
-                      <div class="col-lg-8">
-                        <input
-                          type="text"
-                          class="form-control"
-                          id="branch_address"
-                          :placeholder="$t('branch_address')"
-                          v-model="forms.branch_address"
-                        />
-                        <div v-if="errors.branch_address">
-                          <div
-                            v-for="error in errors.branch_address"
-                            :key="error"
-                            class="alert alert-primary"
-                            role="alert"
-                          >
-                            <i data-feather="alert-circle"></i>
-                            {{ error }}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-
-                     <div class="row mb-3">
-                      <div class="col-lg-2">
-                        <label
-                          for="defaultconfig"
-                          class="col-form-label"
-                          style="padding-left: 25px"
-                          >{{$t('branch_latitude')}}</label
-                        >
-                      </div>
-                      <div class="col-lg-8">
-                        <input
-                          type="text"
-                          class="form-control"
-                          id="branch_latitude"
-                          :placeholder="$t('branch_latitude')"
-                          v-model="forms.branch_latitude"
-                        />
-                        <div v-if="errors.branch_latitude">
-                          <div
-                            v-for="error in errors.branch_latitude"
-                            :key="error"
-                            class="alert alert-primary"
-                            role="alert"
-                          >
-                            <i data-feather="alert-circle"></i>
-                            {{ error }}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-
-                     <div class="row mb-3">
-                      <div class="col-lg-2">
-                        <label
-                          for="defaultconfig"
-                          class="col-form-label"
-                          style="padding-left: 25px"
-                          >{{$t('branch_longitude')}}</label
-                        >
-                      </div>
-                      <div class="col-lg-8">
-                        <input
-                          type="text"
-                          class="form-control"
-                          id="branch_longitude"
-                          :placeholder="$t('branch_longitude')"
-                          v-model="forms.branch_longitude"
-                        />
-                        <div v-if="errors.branch_longitude">
-                          <div
-                            v-for="error in errors.branch_longitude"
-                            :key="error"
-                            class="alert alert-primary"
-                            role="alert"
-                          >
-                            <i data-feather="alert-circle"></i>
-                            {{ error }}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-
-                    <div class="row card">
-                      <div class="card-header">
-                        <h5 class="float-start">
-                          {{$t('pool_txt')}}
-                        </h5>
-
-                        <button
-                          class="
-                            btn btn-success btn-icon
-                            text-white
-                            fw-bolder
-                            btn-icon-text
-                            float-end
-                          "
-                          @click="addField()"
-                          type="button"
-                        >
-                          <i class="link-icon" data-feather="plus"></i>
-                        </button>
-                      </div>
-
-                      <div class="card-body">
-                        <div class="table-responsive">
-                          <table
-                            class="table table-hover"
-                            style="height: 300px"
-                          >
-                            <thead>
-                              <tr>
-                                <th>#</th>
-                                <th>{{$t("pool_name")}}</th>
-                                <th>{{$t("pool_province")}}</th>
-                                <th>{{$t("pool_city")}}</th>
-                                <th>{{$t("pool_postalcode")}}</th>
-                                <th>{{$t("pool_address")}}</th>
-                                <th>{{$t("pool_latitude")}}</th>
-                                <th>{{$t("pool_longitude")}}</th>
-
-                                <th></th>
-                              </tr>
-                            </thead>
-                            <tbody>
-                              <tr
-                                v-for="(input, index) in this.poolAll"
-                                :key="`phoneInput-${index}`"
-                              >
-                                <th>{{ index + 1 }}</th>
-                                <td width="200px">
-                                   <input type="text" v-model="input.pool_name" class="form-control" required>
-                                </td>
-
-                                <td width="200px">
-                                   <input type="text" v-model="input.pool_province" class="form-control">
-                                </td>
-
-                                <td width="200px">
-                                   <input type="text" v-model="input.pool_city" class="form-control">
-                                </td>
-
-                                <td width="200px">
-                                   <input type="number" maxlength="5" v-model="input.pool_postalcode" class="form-control">
-                                </td>
-
-                                <td width="200px">
-                                   <input type="text" v-model="input.pool_address" class="form-control">
-                                </td>
-
-                                <td width="200px">
-                                   <input type="text" v-model="input.pool_latitude" class="form-control" @keypress="isNumberLatLong($event)">
-                                </td>
-
-                                <td width="200px">
-                                   <input type="text" v-model="input.pool_longitude" class="form-control" @keypress="isNumberLatLong($event)">
-                                </td> 
-                                
-                                <td>
-                                  <!--          Remove Svg Icon-->
-                                  <svg
-                                    @click="removeField(index, poolAll)"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 24 24"
-                                    width="24"
-                                    height="24"
-                                    class="ml-2 cursor-pointer"
-                                  >
-                                    <path fill="none" d="M0 0h24v24H0z" />
-                                    <path
-                                      fill="red"
-                                      d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0-9.414l2.828-2.829 1.415 1.415L13.414 12l2.829 2.828-1.415 1.415L12 13.414l-2.828 2.829-1.415-1.415L10.586 12 7.757 9.172l1.415-1.415L12 10.586z"
-                                    />
-                                  </svg>
-                                </td>
-                              </tr>
-                            </tbody>
-
-                            <tfoot></tfoot>
-                          </table>
-                        </div>
-                      </div>
-                    </div>
-
 
                     <div class="card-footer">
                       <button
@@ -416,9 +259,11 @@
                         {{ $t("submitFormTxt") }}
                       </button>
                     </div>
-                  </form>
 
+                  </form>
                 </div>
+
+
               </div>
             </div>
           </div>
@@ -440,7 +285,7 @@ import navbarComponent from "@/components/_partials/_navbar";
 import footerComponent from "@/components/_partials/_footer";
 
 export default {
-  name: "CommodityEdit",
+  name: "bannerEdit",
   props: {},
   components: {
     "sidebar-component": sidebarComponent,
@@ -456,31 +301,41 @@ export default {
       closeBtn: true,
       errors: [],
       userData: "",
-      companyCode: "",
+      image:null,
+      images_temporary:null,
       forms: [],
-      poolAll:[],
     };
   },
   watch: {},
   methods: {
+    removeImages() {
+      this.$refs.image.value = "";
+      this.images_temporary = null;
+    },
+
+    handleFileUpload(event) {
+      this.image = event.target.files[0];
+      this.images_temporary = URL.createObjectURL(this.image);
+    },
+
     resetForm() {
-      this.forms.branch = "";
-      this.forms.description = "";
-      this.forms.sequence = "";
-      this.forms.value = "";
+      this.forms.location = "";
+      this.forms.link = "";
+      this.forms.priority = "";
+      this.removeImages();
     },
 
     backForm() {
-      window.location.href = "/branch";
+      window.location.href = "/banner";
     },
 
     loadData(id) {
       this.isLoading = true
-      const baseURI = this.$settings.endPointCt + "branch/detail/" + id;
+      const baseURI = this.$settings.endPoint + "master-banner/detail/" + id;
       return this.$http.get(baseURI,{ timeout: 10000 }).then((response) => {
         this.isLoading = false
         this.forms      = response.data.datas;
-        this.poolAll  = response.data.datas.pools;
+        this.images_temporary = response.data.datas.image;
       }).catch(error => {
           this.isLoading = false;
           if(error.code == "ECONNABORTED"){
@@ -510,7 +365,7 @@ export default {
       // this.permision_role = userDatas.sub.permision_role;
       let rolePermision = [];
       userDatas.sub.permision_role.forEach(function(permision){
-        if(permision.permission.controller == 'BranchController'){
+        if(permision.permission.controller == 'BannerController'){
           rolePermision = permision;
         }
       });
@@ -523,37 +378,25 @@ export default {
 
     },
 
-    addField() {
-      //fieldType.push({ value: "" });
-      this.poolAll.push({
-        master_pool_id: "",
-        pool_name: "",
-        pool_province: "",
-        pool_address: "",
-        pool_city: "",
-        pool_postalcode: "",
-        method_upload: "",
-        pool_latitude: "",
-        pool_longitude: "",
-      });
-    },
-
     removeField(index, fieldType) {
       fieldType.splice(index, 1);
     },
     submitData() {
       this.isLoading = true
-
-      this.forms.pools  = this.poolAll
-      const baseURI = this.$settings.endPointCt + "branch/update/" + this.forms.branch_id;
-      this.$http.patch(baseURI, this.forms,{ timeout: 10000 }).then((response) => {
+      let formData = new FormData();
+      formData.append("image", this.image);
+      formData.append("location", this.forms.location);
+      formData.append("link", this.forms.link);
+      formData.append("priority", this.forms.priority);
+      const baseURI = this.$settings.endPoint + "master-banner/update/" + this.forms.id;
+      this.$http.post(baseURI, formData,{ timeout: 10000 }).then((response) => {
         this.isLoading = false
         this.errors = [];
         this.success(response.data.datas.messages);
 
         //window.history.back();
-        var params = this.$onRandom(this.forms.branch_id);
-        window.location.href = "/branch/detail/" + params + "?status=200&msg=Successfully";
+        var params = this.$onRandom(this.forms.id);
+        window.location.href = "/banner/detail/" + params + "?status=200&msg=Successfully";
       }).catch(error => {
           this.isLoading = false;
           if(error.code == "ECONNABORTED"){

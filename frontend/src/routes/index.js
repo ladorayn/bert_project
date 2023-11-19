@@ -39,12 +39,12 @@ import PermissionRoleDetail from "@/components/administration/permission_role/Pe
 import routesCommunity from "@/components/master/community/routes";
 import routesEvent from "@/components/master/event/routes";
 import routesProduk from "@/components/master/produk/routes";
-import routesPeminjaman from "@/components/master/peminjaman/routes";
+import routesBanner from "@/components/master/banner/routes";
 
 import Event from "@/components/master/event/Index";
 import Community from "@/components/master/community/Index";
 import Produk from "@/components/master/produk/Index";
-import Peminjaman from "@/components/master/peminjaman/Index";
+import Banner from "@/components/master/banner/Index";
 
 
 Vue.use(VueRouter);
@@ -381,12 +381,12 @@ const routes = [
   },
 
   {
-    path: '/peminjaman',
+    path: '/banner',
     meta: {
       title: "BERT",
     },
-    children:routesPeminjaman,
-    component: Peminjaman
+    children:routesBanner,
+    component: Banner
   },
 
 ]
