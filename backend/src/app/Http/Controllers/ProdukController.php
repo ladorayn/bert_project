@@ -288,7 +288,7 @@ class ProdukController extends Controller
                     unlink($mediaUrl);
                 }
                 $file->move($path, $name);
-                $model->image = $name;
+                $model->image = env("APP_URL")."produk/".$name;
                 $model->save();
             }
 
@@ -322,13 +322,18 @@ class ProdukController extends Controller
 
         if ($checkPermission) {
 
-            $validator = Validator::make($request->all(), [
+            $rules = [
                 "nama" => 'required|max:50|unique:produk,nama,'.$produk_id.',id',
                 "point" => 'required|integer',
                 "stok" => 'required|integer',
                 'image' => 'max:2000|mimes:jpg,jpeg,png,gif'
-            ]);
+            ];
 
+            if ($request->file('image')) {
+                unset($rules['image']);
+            }
+
+            $validator = Validator::make($request->all(), $rules);
 
             if ($validator->fails()) {
                 return response()
@@ -363,7 +368,7 @@ class ProdukController extends Controller
                         unlink($mediaUrl);
                     }
                     $file->move($path, $name);
-                    $model->image = $name;
+                    $model->image = env("APP_URL")."produk/".$name;
                     $model->save();
                 }
 

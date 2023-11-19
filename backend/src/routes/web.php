@@ -218,7 +218,7 @@ Route::group([
          * Produk
          */
         Route::group([
-            'prefix' => 'produk'
+            'prefix' => 'master-produk'
         ], function ($router) {
             Route::get('/', 'ProdukController@index');
             Route::get('/detail/{produk_id}', 'ProdukController@detail');
