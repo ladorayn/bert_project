@@ -4,7 +4,7 @@
     <div class="loadertext" v-if="this.isLoading"> {{$t('loadingTxt')}}...</div>   
     <div class="main-wrapper" :class="{'blur-content': this.isLoading}">
       <!--begin::sidebar-->
-      <sidebar-component classMenu="MemberDetail"></sidebar-component>
+      <sidebar-component classMenu="deskripsiDetail"></sidebar-component>
       <!--end::sidebar-->
 
       <div class="page-wrapper">
@@ -32,7 +32,7 @@
                     class="card-title mb-0 float-start"
                     style="padding-left: 25px"
                   >
-                     {{ $t("memberAccesDetail") }}
+                     Detail Produk
                   </h6>
 
                   <button
@@ -54,7 +54,7 @@
                   >
                     <div class="col-lg-3">
                       <label class="tx-11 fw-bolder mb-0">Created By:</label>
-                      <p class="text-muted">{{ this.forms.create_by }}</p>
+                      <p class="text-muted">{{ this.forms.created_by }}</p>
                     </div>
 
                     <div class="col-lg-3">
@@ -64,7 +64,7 @@
 
                     <div class="col-lg-3">
                       <label class="tx-11 fw-bolder mb-0">Updated By:</label>
-                      <p class="text-muted">{{ this.forms.update_by }}</p>
+                      <p class="text-muted">{{ this.forms.updated_by }}</p>
                     </div>
 
                     <div class="col-lg-3">
@@ -105,23 +105,22 @@
                           for="defaultconfig"
                           class="col-form-label"
                           style="padding-left: 25px"
-                          >{{ $t("Kode Member") }}</label
+                          >Nama Produk</label
                         >
                       </div>
-                      
+
                       <div class="col-lg-8">
                         <input
                           type="text"
                           class="form-control"
-                          id="kode_member"
-                          :placeholder="$t('kode_member')"
-                          v-model="forms.kode_member"
+                          id="nama"
+                          v-model="forms.nama"
                           readonly
                           required
                         />
-                        <div v-if="errors.kode_member">
+                        <div v-if="errors.nama">
                           <div
-                            v-for="error in errors.kode_member"
+                            v-for="error in errors.nama"
                             :key="error"
                             class="alert alert-primary"
                             role="alert"
@@ -139,7 +138,7 @@
                           for="defaultconfig"
                           class="col-form-label"
                           style="padding-left: 25px"
-                          >{{ $t("Member") }}</label
+                          >Deskripsi</label
                         >
                       </div>
                       <div class="col-lg-8">
@@ -147,15 +146,14 @@
                           type="text"
                           readonly
                           class="form-control"
-                          id="member"
-                          :placeholder="$t('member')"
-                          v-model="forms.member"
+                          id="deskripsi"
+                          v-model="forms.deskripsi"
                         />
                          
                         
-                        <div v-if="errors.member">
+                        <div v-if="errors.deskripsi">
                           <div
-                            v-for="error in errors.member"
+                            v-for="error in errors.deskripsi"
                             :key="error"
                             class="alert alert-primary"
                             role="alert"
@@ -173,21 +171,20 @@
                           for="defaultconfig"
                           class="col-form-label"
                           style="padding-left: 25px"
-                          >{{ $t("Telepon") }}</label
+                          >Satuan</label
                         >
                       </div>
                       <div class="col-lg-8">
                         <input
                           type="text"
                           class="form-control"
-                          id="telepon"
+                          id="satuan"
                           readonly
-                          :placeholder="$t('telepon')"
-                          v-model="forms.telepon"
+                          v-model="forms.satuan"
                         />
-                        <div v-if="errors.telepon">
+                        <div v-if="errors.satuan">
                           <div
-                            v-for="error in errors.telepon"
+                            v-for="error in errors.satuan"
                             :key="error"
                             class="alert alert-primary"
                             role="alert"
@@ -205,21 +202,20 @@
                           for="defaultconfig"
                           class="col-form-label"
                           style="padding-left: 25px"
-                          >{{ $t("Alamat") }}</label
+                          >Point</label
                         >
                       </div>
                       <div class="col-lg-8">
                         <input
                           type="text"
                           class="form-control"
-                          id="alamat"
+                          id="point"
                           readonly
-                          :placeholder="$t('alamat')"
-                          v-model="forms.alamat"
+                          v-model="forms.point"
                         />
-                        <div v-if="errors.alamat">
+                        <div v-if="errors.point">
                           <div
-                            v-for="error in errors.alamat"
+                            v-for="error in errors.point"
                             :key="error"
                             class="alert alert-primary"
                             role="alert"
@@ -237,21 +233,20 @@
                           for="defaultconfig"
                           class="col-form-label"
                           style="padding-left: 25px"
-                          >{{ $t("Kategori") }}</label
+                          >Stok</label
                         >
                       </div>
                       <div class="col-lg-8">
                         <input
                           type="text"
                           class="form-control"
-                          id="kategori"
+                          id="stok"
                           readonly
-                          :placeholder="$t('kategori')"
-                          v-model="forms.kategori"
+                          v-model="forms.stok"
                         />
-                        <div v-if="errors.kategori">
+                        <div v-if="errors.stok">
                           <div
-                            v-for="error in errors.kategori"
+                            v-for="error in errors.stok"
                             :key="error"
                             class="alert alert-primary"
                             role="alert"
@@ -262,6 +257,62 @@
                         </div>
                       </div>
                     </div>
+
+                    <div class="row mb-3">
+                      <div class="col-lg-2">
+                        <label
+                          for="defaultconfig"
+                          class="col-form-label"
+                          style="padding-left: 25px"
+                          >Aktif</label
+                        >
+                      </div>
+                      <div class="col-lg-8">
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="aktif"
+                          readonly
+                          v-model="forms.aktif"
+                        />
+                        <div v-if="errors.aktif">
+                          <div
+                            v-for="error in errors.aktif"
+                            :key="error"
+                            class="alert alert-primary"
+                            role="alert"
+                          >
+                            <i data-feather="alert-circle"></i>
+                            {{ error }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <div class="col-lg-2">
+                        <label
+                          for="defaultconfig"
+                          class="col-form-label"
+                          style="padding-left: 25px"
+                          >Image</label
+                        >
+                      </div>
+                      <div class="col-lg-8">
+                        <img class="img-fluid" :src="forms.image"/>
+                        <div v-if="errors.image">
+                          <div
+                            v-for="error in errors.image"
+                            :key="error"
+                            class="alert alert-primary"
+                            role="alert"
+                          >
+                            <i data-feather="alert-circle"></i>
+                            {{ error }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>                    
 
                     <div class="card-footer">
                       <button
@@ -333,7 +384,7 @@ import navbarComponent from "@/components/_partials/_navbar";
 import footerComponent from "@/components/_partials/_footer";
 
 export default {
-  name: "MemberDetail",
+  name: "deskripsiDetail",
   props: {},
   components: {
     "sidebar-component": sidebarComponent,
@@ -354,15 +405,10 @@ export default {
   },
   watch: {},
   methods: {
-      isNumberLatLong(evt) {
-      evt = (evt) ? evt : window.event;
-      var charCode = (evt.which) ? evt.which : evt.keyCode;
-      if ((charCode > 31 && (charCode < 48 || charCode > 57)) && charCode !== 46 && charCode !== 45) {
-        evt.preventDefault();
-      } else {
-        return true;
-      }
+    imageProduk(){
+      return this.$settings.endPoint + 'produk/' + this.forms.image; 
     },
+
     resetForm() {
 
     },
@@ -375,7 +421,7 @@ export default {
 
     editData() {
       var params = this.$route.params.id;
-      window.location.href = "/member/edit/" + params;
+      window.location.href = "/produk/edit/" + params;
     },
 
     deleteData() {
@@ -392,14 +438,14 @@ export default {
           var formData = {
             status: status,
           };
-          const baseURI = this.$settings.endPoint + "member/delete/" + id;
+          const baseURI = this.$settings.endPoint + "master-produk/delete/" + id;
           this.$http
             .delete(baseURI, formData)
             .then((response) => {
               this.loading();
               if (response.data.status === 200) {
                 this.success(response.data.datas.messages);
-                window.location.href = "/member";
+                window.location.href = "/produk";
               } else {
                 this.errors = response.data.errors;
                 this.resultError(response.data.errors);
@@ -425,17 +471,15 @@ export default {
 
 
     backForm() {
-      window.location.href = "/member";
+      window.location.href = "/produk";
     },
 
     loadData(id) {
       this.isLoading = true
-      const baseURI = this.$settings.endPoint + "member/detail/" + id;
+      const baseURI = this.$settings.endPoint + "master-produk/detail/" + id;
       return this.$http.get(baseURI,{ timeout: 10000 }).then((response) => {
-           this.isLoading = false
-        
+          this.isLoading = false        
           this.forms    = response.data.datas;
-          this.poolAll  = response.data.datas.pools;
       }).catch(error => {
           this.isLoading = false;
           if(error.code == "ECONNABORTED"){
@@ -466,9 +510,8 @@ export default {
       // this.permision_role = userDatas.sub.permision_role;
       let rolePermision = [];
       userDatas.sub.permision_role.forEach(function(permision){
-        if(permision.permission.controller == 'MemberController'){
+        if(permision.permission.controller == 'ProdukController'){
           rolePermision = permision;
-          // console.log(permision);
         }
       });
 

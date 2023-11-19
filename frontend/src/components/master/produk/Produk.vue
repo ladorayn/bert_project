@@ -38,9 +38,8 @@
                     @click.prevent="createData()"
                   >
                     <i class="link-icon" data-feather="plus"></i>
-                    {{ $t("createNew") }}
+                    {{ $t("createNew") }} 
                   </button>
-
                   <!-- <button
                     class="btn btn-warning float-end btn-xs"
                     style="margin-right: 5px"
@@ -114,6 +113,9 @@
                               <i class="mdi mdi-trash-can-outline" style="font-size:16px"></i> 
                             </a>
                       </span>
+                      <span v-else-if="props.column.field == 'image'">
+                        <img :src="props.row.image" class="img-fluid img-thumbnail" style="max-height:100px;">
+                      </span>
                       <span v-else>
                         {{ props.formattedRow[props.column.field] }}
                       </span>
@@ -158,6 +160,7 @@ export default {
       detailUser: [],
       detailDivisi: [],
       totalRecords: 0,
+      // endPoint: '',
       serverParams: {
         columnFilters: {},
         sort: {
@@ -288,7 +291,7 @@ export default {
     },
 
     downloadData() {
-      const baseURI = this.$settings.endPoint + "/produk";
+      const baseURI = this.$settings.endPoint + "/master-produk";
       var CurrentDate = this.$moment().format("DD_MM_YYYY_HH_mm_ss");
       var file_name = "download_" + CurrentDate + ".xlsx";
 
@@ -314,6 +317,10 @@ export default {
           fileLink.click();
           this.fade(false);
         });
+    },
+
+    imageProduk(row){
+      return this.$settings.endPoint + 'produk/' + row.image;
     },
 
     createData() {
@@ -348,7 +355,7 @@ export default {
             status: status,
           };
           const baseURI =
-            this.$settings.endPoint + "produk/delete/" + row.id;
+            this.$settings.endPoint + "master-produk/delete/" + row.id;
           this.$http
             .delete(baseURI, formData)
             .then((response) => {
@@ -380,14 +387,14 @@ export default {
 
     // load items is what brings back the rows from server
     loadItems() {
-      const baseURI = this.$settings.endPoint + "produk";
+      const baseURI = this.$settings.endPoint + "master-produk";
 
       //var columnFilters = this.serverParams.columnFilters;
       this.isLoading = true;
       return this.$http
         .get(
            baseURI +
-         `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&nama=${this.serverParams.columnFilters.nama}&deskripsi=${this.serverParams.columnFilters.deskripsi}&satuan=${this.serverParams.columnFilters.satuan}&satuan=${this.serverParams.columnFilters.satuan}&point=${this.serverParams.columnFilters.point}&stok=${this.serverParams.columnFilters.stok}`,
+         `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&nama=${this.serverParams.columnFilters.nama}&deskripsi=${this.serverParams.columnFilters.deskripsi}&satuan=${this.serverParams.columnFilters.satuan}&point=${this.serverParams.columnFilters.point}&stok=${this.serverParams.columnFilters.stok}`,
           { timeout: 10000 }
         )
         .then((response) => {
@@ -513,6 +520,7 @@ export default {
   mounted() {
     this.fetchIt();
     this.loading();
+    
   },
 };
 </script>

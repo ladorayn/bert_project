@@ -29,7 +29,7 @@
                   <!-- <i class="link-icon float-start" data-feather="arrow-left"></i> -->
                   &nbsp;&nbsp;&nbsp;
                   <h6 class="card-title mb-0 float-start" style="padding-left: 25px">
-                    {{ $t("memberAccessEdit") }}
+                    Edit Produk
                   </h6>
                   <button
                     class="btn btn-default float-end"
@@ -73,7 +73,7 @@
                           for="defaultconfig"
                           class="col-form-label"
                           style="padding-left: 25px"
-                          >{{ $t("Kode_member") }}</label
+                          >Nama</label
                         >
                       </div>
                       
@@ -81,15 +81,14 @@
                         <input
                           type="text"
                           class="form-control"
-                          id="kode_member"
-                          disabled
-                          :placeholder="$t('kode_member')"
-                          v-model="forms.kode_member"
+                          id="nama"
+                          placeholder="nama"
+                          v-model="forms.nama"
                           required
                         />
-                        <div v-if="errors.kode_member">
+                        <div v-if="errors.nama">
                           <div
-                            v-for="error in errors.kode_member"
+                            v-for="error in errors.nama"
                             :key="error"
                             class="alert alert-primary"
                             role="alert"
@@ -107,22 +106,22 @@
                           for="defaultconfig"
                           class="col-form-label"
                           style="padding-left: 25px"
-                          >{{ $t("Member") }}</label
+                          >Deskripsi</label
                         >
                       </div>
                       <div class="col-lg-8">
                         <input
                           type="text"
                           class="form-control"
-                          id="member"
-                          :placeholder="$t('member')"
-                          v-model="forms.member"
+                          id="deskripsi"
+                          placeholder="deskripsi"
+                          v-model="forms.deskripsi"
                         />
                          
                         
-                        <div v-if="errors.member">
+                        <div v-if="errors.deskripsi">
                           <div
-                            v-for="error in errors.member"
+                            v-for="error in errors.deskripsi"
                             :key="error"
                             class="alert alert-primary"
                             role="alert"
@@ -140,20 +139,48 @@
                           for="defaultconfig"
                           class="col-form-label"
                           style="padding-left: 25px"
-                          >{{ $t("Telepon") }}</label
+                          >Satuan</label
+                        >
+                      </div>
+                      <div class="col-lg-8">
+                        <select class="form-control" name="satuan" id="satuan" v-model="forms.satuan">
+                          <option value="PCS">PCS</option>
+                          <option value="PACK">PACK</option>
+                        </select>
+                        <div v-if="errors.satuan">
+                          <div
+                            v-for="error in errors.satuan"
+                            :key="error"
+                            class="alert alert-primary"
+                            role="alert"
+                          >
+                            <i data-feather="alert-circle"></i>
+                            {{ error }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <div class="col-lg-2">
+                        <label
+                          for="defaultconfig"
+                          class="col-form-label"
+                          style="padding-left: 25px"
+                          >Point</label
                         >
                       </div>
                       <div class="col-lg-8">
                         <input
-                          type="text"
+                          type="number"
                           class="form-control"
-                          id="telepon"
-                          :placeholder="$t('telepon')"
-                          v-model="forms.telepon"
+                          id="point"
+                          placeholder="point"
+                          v-model="forms.point"
                         />
-                        <div v-if="errors.telepon">
+                        <div v-if="errors.point">
                           <div
-                            v-for="error in errors.telepon"
+                            v-for="error in errors.point"
                             :key="error"
                             class="alert alert-primary"
                             role="alert"
@@ -171,20 +198,21 @@
                           for="defaultconfig"
                           class="col-form-label"
                           style="padding-left: 25px"
-                          >{{ $t("Alamat") }}</label
+                          >Stok</label
                         >
                       </div>
                       <div class="col-lg-8">
                         <input
-                          type="text"
+                          type="number"
                           class="form-control"
-                          id="alamat"
-                          :placeholder="$t('alamat')"
-                          v-model="forms.alamat"
+                          id="stok"
+                          placeholder="stok"
+                          v-model="forms.stok"
                         />
-                        <div v-if="errors.alamat">
+
+                        <div v-if="errors.stok">
                           <div
-                            v-for="error in errors.alamat"
+                            v-for="error in errors.stok"
                             :key="error"
                             class="alert alert-primary"
                             role="alert"
@@ -202,19 +230,93 @@
                           for="defaultconfig"
                           class="col-form-label"
                           style="padding-left: 25px"
-                          >{{ $t("Kategori") }}</label
+                          >Aktif</label
                         >
                       </div>
                       <div class="col-lg-8">
-                        <select class="form-control" name="kategori" id="kategori" v-model="forms.kategori">
-                          <option value="Pelajar">Pelajar</option>
-                          <option value="Mahasiswa">Mahasiswa</option>
-                          <option value="Umum">Umum</option>
+                        <select class="form-control" name="aktif" id="aktif" v-model="forms.aktif">
+                          <option value=0>Tidak Aktif</option>
+                          <option value=1>Aktif</option>
                         </select>
 
-                        <div v-if="errors.kategori">
+                        <div v-if="errors.aktif">
                           <div
-                            v-for="error in errors.kategori"
+                            v-for="error in errors.aktif"
+                            :key="error"
+                            class="alert alert-primary"
+                            role="alert"
+                          >
+                            <i data-feather="alert-circle"></i>
+                            {{ error }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <div class="col-lg-2">
+                        <label
+                          for="defaultconfig"
+                          class="col-form-label"
+                          style="padding-left: 25px"
+                          >{{ $t("images_txt") }}</label
+                        > 
+                      </div>
+                      <div class="col-lg-8">
+                        <div v-if="images_temporary" class="dropify-wrapper has-preview">
+                          <div class="dropify-message"> 
+                            <span class="file-icon" v-if="!images_temporary"> 
+                              <p>Drag and drop a file here or click</p>
+                            </span>
+                            <p class="dropify-error">Ooops, something wrong appended.</p>
+                          </div>
+                          <div class="dropify-loader" style="display: none;"></div>
+                          <div class="dropify-errors-container">
+                            <ul></ul>
+                          </div>
+                          <input type="file" ref="images" accept="image/*" class="form-control" @change="handleFileUpload($event)">
+                          <button type="button" class="dropify-clear" @click="removeImages">Remove</button>
+                          <div  class="dropify-preview" style="display: block;">
+                            <img :src="images_temporary" width="90%" height="80%"/>
+                          <span class="dropify-render"></span>
+                          <div class="dropify-infos">
+                            <div class="dropify-infos-inner">
+                              <p class="dropify-filename">
+                              </p><p class="dropify-infos-message">Drag and drop or click to replace</p>
+                            </div>
+                          </div>
+                          </div>
+                          
+                          </div>
+                        <div v-else class="dropify-wrapper">
+                          <div class="dropify-message"> 
+                            <span class="file-icon"> 
+                              <p>Drag and drop a file here or click</p>
+                            </span>
+                          </div>
+                          <div class="dropify-loader" style="display: none;"></div>
+                          <div class="dropify-errors-container">
+                            <ul></ul>
+                          </div>
+                          <input type="file" ref="images" accept="image/*" class="form-control" @change="handleFileUpload($event)">
+                          <button type="button" class="dropify-clear">Remove</button>
+                          <div class="dropify-preview" style="display: none;">
+                            <img :src="images_temporary" width="90%" height="80%"/>
+                          <span class="dropify-render"></span>
+                          <div class="dropify-infos">
+                            <div class="dropify-infos-inner">
+                              <p class="dropify-filename">
+                              </p><p class="dropify-infos-message">Drag and drop or click to replace</p>
+                            </div>
+                          </div>
+                          </div>
+                          
+                          </div>
+
+
+                        <div v-if="errors.image">
+                          <div
+                            v-for="error in errors.image"
                             :key="error"
                             class="alert alert-primary"
                             role="alert"
@@ -275,7 +377,7 @@ import navbarComponent from "@/components/_partials/_navbar";
 import footerComponent from "@/components/_partials/_footer";
 
 export default {
-  name: "CommodityEdit",
+  name: "ProdukEdit",
   props: {},
   components: {
     "sidebar-component": sidebarComponent,
@@ -291,17 +393,31 @@ export default {
       closeBtn: true,
       errors: [],
       userData: "",
+      image:null,
+      images_temporary:null,
       forms: [],
     };
   },
   watch: {},
   methods: {
+    removeImages() {
+      this.$refs.image.value = "";
+      this.images_temporary = null;
+    },
+
+    handleFileUpload(event) {
+      this.image = event.target.files[0];
+      this.images_temporary = URL.createObjectURL(this.image);
+    },
+
     resetForm() {
-      this.forms.kode_member = "";
-      this.forms.member = "";
-      this.forms.telepon = "";
-      this.forms.alamat = "";
-      this.forms.kategori = "";
+      this.forms.nama = "";
+      this.forms.deskripsi = "";
+      this.forms.satuan = "";
+      this.forms.point = "";
+      this.forms.stok = "";
+      this.forms.aktif = "";
+      this.removeImages();
     },
 
     backForm() {
@@ -310,10 +426,11 @@ export default {
 
     loadData(id) {
       this.isLoading = true
-      const baseURI = this.$settings.endPoint + "member/detail/" + id;
+      const baseURI = this.$settings.endPoint + "master-produk/detail/" + id;
       return this.$http.get(baseURI,{ timeout: 10000 }).then((response) => {
         this.isLoading = false
         this.forms      = response.data.datas;
+        this.images_temporary = response.data.datas.image;
       }).catch(error => {
           this.isLoading = false;
           if(error.code == "ECONNABORTED"){
@@ -343,7 +460,7 @@ export default {
       // this.permision_role = userDatas.sub.permision_role;
       let rolePermision = [];
       userDatas.sub.permision_role.forEach(function(permision){
-        if(permision.permission.controller == 'MemberController'){
+        if(permision.permission.controller == 'ProdukController'){
           rolePermision = permision;
         }
       });
@@ -361,15 +478,23 @@ export default {
     },
     submitData() {
       this.isLoading = true
-      const baseURI = this.$settings.endPoint + "member/update/" + this.forms.member_id;
-      this.$http.patch(baseURI, this.forms,{ timeout: 10000 }).then((response) => {
+      let formData = new FormData();
+      formData.append("image", this.image);
+      formData.append("nama", this.forms.nama);
+      formData.append("deskripsi", this.forms.deskripsi);
+      formData.append("satuan", this.forms.satuan);
+      formData.append("point", this.forms.point);
+      formData.append("stok", this.forms.stok);
+      formData.append("aktif", this.forms.aktif);
+      const baseURI = this.$settings.endPoint + "master-produk/update/" + this.forms.id;
+      this.$http.post(baseURI, formData,{ timeout: 10000 }).then((response) => {
         this.isLoading = false
         this.errors = [];
         this.success(response.data.datas.messages);
 
         //window.history.back();
         var params = this.$onRandom(this.forms.member_id);
-        window.location.href = "/member/detail/" + params + "?status=200&msg=Successfully";
+        window.location.href = "/produk/detail/" + params + "?status=200&msg=Successfully";
       }).catch(error => {
           this.isLoading = false;
           if(error.code == "ECONNABORTED"){
