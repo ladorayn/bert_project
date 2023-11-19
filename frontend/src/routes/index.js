@@ -40,11 +40,13 @@ import routesCommunity from "@/components/master/community/routes";
 import routesEvent from "@/components/master/event/routes";
 import routesProduk from "@/components/master/produk/routes";
 import routesBanner from "@/components/master/banner/routes";
+import routesArticle from "@/components/master/article/routes";
 
 import Event from "@/components/master/event/Index";
 import Community from "@/components/master/community/Index";
 import Produk from "@/components/master/produk/Index";
 import Banner from "@/components/master/banner/Index";
+import Article from "@/components/master/article/Index";
 
 
 Vue.use(VueRouter);
@@ -387,6 +389,15 @@ const routes = [
     },
     children:routesBanner,
     component: Banner
+  },
+
+  {
+    path: '/article',
+    meta: {
+      title: "BERT",
+    },
+    children:routesArticle,
+    component: Article
   },
 
 ]

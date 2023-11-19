@@ -258,7 +258,7 @@ class ArticleController extends Controller
                     unlink($mediaUrl);
                 }
                 $file->move($path, $name);
-                $model->image = $mediaUrl;
+                $model->image = env("APP_URL")."article/".$name;
                 $model->save();
             }
 
@@ -292,14 +292,18 @@ class ArticleController extends Controller
 
         if ($checkPermission) {
 
-            $validator = Validator::make($request->all(), [
+            $rules = [
                 'title' => 'required|max:255',
                 'link' => 'required|max:255',
                 'priority' => 'required',
-                'image' => 'nullable|max:2000|mimes:jpg,jpeg,png,gif',
+                'image' => 'max:2000|mimes:jpg,jpeg,png,gif',
+            ];
 
-            ]);
+            if (!$request->file('image')) {
+                unset($rules['image']);
+            }
 
+            $validator = Validator::make($request->all(), $rules);
 
             if ($validator->fails()) {
                 return response()
@@ -332,7 +336,7 @@ class ArticleController extends Controller
                         unlink($mediaUrl);
                     }
                     $file->move($path, $name);
-                    $model->image = $mediaUrl;
+                    $model->image = env("APP_URL")."article/".$name;
                     $model->save();
                 }
 

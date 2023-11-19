@@ -55,6 +55,15 @@
                   </a>
                 </li>
               </span>
+
+              <span v-if="permision.permission.controller == 'ArticleController'">
+                <li class="nav-item">
+                  <a href="/article" class="nav-link">
+                    <i class="link-icon" data-feather="box"></i>
+                    <span class="link-title">Article</span>
+                  </a>
+                </li>
+              </span>
               
               <span v-if="permision.permission.controller == 'ProdukController'">
                 <li class="nav-item">

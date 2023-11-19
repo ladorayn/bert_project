@@ -132,7 +132,7 @@ Route::group([
          */
 
         Route::group([
-            'prefix' => 'article'
+            'prefix' => 'master-article'
         ], function ($router) {
             Route::get('/', 'ArticleController@index');
             Route::get('/detail/{article_id}', 'ArticleController@detail');

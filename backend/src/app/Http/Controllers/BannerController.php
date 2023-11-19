@@ -333,7 +333,7 @@ class BannerController extends Controller
                         unlink($mediaUrl);
                     }
                     $file->move($path, $name);
-                    $model->image = env("APP_URL")."produk/".$name;
+                    $model->image = env("APP_URL")."banner/".$name;
                     $model->save();
                 }
 
