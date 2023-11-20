@@ -92,9 +92,9 @@
                 </li>
               </span>
 
-              <span v-if="permision.permission.controller == 'MemberController'">
+              <span v-if="permision.permission.controller == 'WaGroupController'">
                 <li class="nav-item">
-                  <a href="/member" class="nav-link" @click.prevent="linkMember()">
+                  <a href="/wa-group" class="nav-link">
                     <i class="link-icon" data-feather="box"></i>
                     <span class="link-title">Master WA Group</span>
                   </a>

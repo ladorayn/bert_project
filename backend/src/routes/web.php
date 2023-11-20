@@ -205,7 +205,7 @@ Route::group([
          * WA Group
          */
         Route::group([
-            'prefix' => 'wa-group'
+            'prefix' => 'master-wa-group'
         ], function ($router) {
             Route::get('/', 'WaGroupController@index');
             Route::get('/detail/{wa_group_id}', 'WaGroupController@detail');

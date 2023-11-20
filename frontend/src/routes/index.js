@@ -41,12 +41,14 @@ import routesEvent from "@/components/master/event/routes";
 import routesProduk from "@/components/master/produk/routes";
 import routesBanner from "@/components/master/banner/routes";
 import routesArticle from "@/components/master/article/routes";
+import routesWaGroup from "@/components/master/wa-group/routes";
 
 import Event from "@/components/master/event/Index";
 import Community from "@/components/master/community/Index";
 import Produk from "@/components/master/produk/Index";
 import Banner from "@/components/master/banner/Index";
 import Article from "@/components/master/article/Index";
+import WaGroup from "@/components/master/wa-group/Index";
 
 
 Vue.use(VueRouter);
@@ -398,6 +400,15 @@ const routes = [
     },
     children:routesArticle,
     component: Article
+  },
+
+  {
+    path: '/wa-group',
+    meta: {
+      title: "BERT",
+    },
+    children:routesWaGroup,
+    component: WaGroup
   },
 
 ]
