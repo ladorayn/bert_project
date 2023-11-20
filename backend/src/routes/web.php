@@ -253,6 +253,19 @@ Route::group([
             Route::delete('/delete/{community_id}', 'CommunityController@destroy');
         });
 
+        /**
+         * Setting
+         */
+        Route::group([
+            'prefix' => 'setting'
+        ], function ($router) {
+            Route::get('/', 'SettingController@index');
+            Route::get('/detail/{setting_id}', 'SettingController@detail');
+            Route::post('/create', 'SettingController@store');
+            Route::post('/update/{setting_id}', 'SettingController@update');
+            // Route::delete('/delete/{setting_id}', 'SettingController@destroy');
+        });
+
     });
 
 });

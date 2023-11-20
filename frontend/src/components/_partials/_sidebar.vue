@@ -23,18 +23,18 @@
           <li class="nav-item nav-category">{{ $t("transactionData") }}</li>
 
           <span v-for="permision in permision_role" :key="permision.permission_role_id">
-            <span v-if="permision.permission.controller == 'PeminjamanController'">
+            <span v-if="permision.permission.controller == 'EventFormController'">
               <li class="nav-item">
-                <a href="/peminjaman" class="nav-link" @click.prevent="linkPeminjaman()">
+                <a href="/event-form" class="nav-link">
                   <i class="link-icon" data-feather="box"></i>
                   <span class="link-title">Event Form</span>
                 </a>
               </li>
             </span>
 
-            <span v-if="permision.permission.controller == 'PeminjamanController'">
+            <span v-if="permision.permission.controller == 'EventFormController'">
               <li class="nav-item">
-                <a href="/peminjaman" class="nav-link" @click.prevent="linkPeminjaman()">
+                <a href="/event-form" class="nav-link">
                   <i class="link-icon" data-feather="box"></i>
                   <span class="link-title">Redeem Produk</span>
                 </a>
@@ -51,7 +51,7 @@
                 <li class="nav-item">
                   <a href="/banner" class="nav-link">
                     <i class="link-icon" data-feather="box"></i>
-                    <span class="link-title">Banner</span>
+                    <span class="link-title">Master Banner</span>
                   </a>
                 </li>
               </span>
@@ -60,7 +60,7 @@
                 <li class="nav-item">
                   <a href="/article" class="nav-link">
                     <i class="link-icon" data-feather="box"></i>
-                    <span class="link-title">Article</span>
+                    <span class="link-title">Master Article</span>
                   </a>
                 </li>
               </span>
@@ -70,6 +70,15 @@
                   <a href="/produk" class="nav-link">
                     <i class="link-icon" data-feather="box"></i>
                     <span class="link-title">Master Produk</span>
+                  </a>
+                </li>
+              </span>
+
+              <span v-if="permision.permission.controller == 'EventTypeController'">
+                <li class="nav-item">
+                  <a href="/event-type" class="nav-link">
+                    <i class="link-icon" data-feather="box"></i>
+                    <span class="link-title">Master Event Type</span>
                   </a>
                 </li>
               </span>
@@ -99,22 +108,13 @@
                     <span class="link-title">Master WA Group</span>
                   </a>
                 </li>
-              </span>
+              </span>              
 
-              <span v-if="permision.permission.controller == 'MemberController'">
+              <span v-if="permision.permission.controller == 'SettingController'">
                 <li class="nav-item">
-                  <a href="/member" class="nav-link" @click.prevent="linkMember()">
+                  <a :href='setting_id' class="nav-link">
                     <i class="link-icon" data-feather="box"></i>
-                    <span class="link-title">Master Banner</span>
-                  </a>
-                </li>
-              </span>
-
-              <span v-if="permision.permission.controller == 'MemberController'">
-                <li class="nav-item">
-                  <a href="/member" class="nav-link" @click.prevent="linkMember()">
-                    <i class="link-icon" data-feather="box"></i>
-                    <span class="link-title">Master Artikel</span>
+                    <span class="link-title">Setting</span>
                   </a>
                 </li>
               </span>
@@ -193,12 +193,8 @@ export default {
       email: "",
       role: "",
       permision_role: [],
-      branchDatas: [],
-      totalTrip: 0,
-      totalDoc: 0,
-      totalSA: 0,
-      totalGate: 0,
       user_type: '',
+      setting_id : '/setting/detail/'+ this.$onRandom(1)
     };
   },
   watch: {},

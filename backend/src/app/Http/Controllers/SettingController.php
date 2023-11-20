@@ -99,7 +99,7 @@ class SettingController extends Controller
 
         if ($checkPermission) {
 
-            $roleCheck = Setting::with(["community"])->where("id", $setting_id)->first();
+            $roleCheck = Setting::where("id", $setting_id)->first();
 
             if ($roleCheck) {
 
@@ -144,6 +144,7 @@ class SettingController extends Controller
         if ($checkPermission) {
             $validator = Validator::make($request->all(), [
                 "hari_redeem" => 'required|max:10',
+                "delay_redeem" => 'required|integer',
             ]);
 
             if ($validator->fails()) {
@@ -157,6 +158,7 @@ class SettingController extends Controller
 
             $model = new Setting();
             $model->hari_redeem = $request->hari_redeem;
+            $model->delay_redeem = $request->delay_redeem;
             $model->created_by = $auth->username;
             $model->updated_by = $auth->username;
             $model->save();
@@ -193,6 +195,7 @@ class SettingController extends Controller
 
             $validator = Validator::make($request->all(), [
                 "hari_redeem" => 'required|max:10',
+                "delay_redeem" => 'required|integer',
             ]);
 
 
@@ -209,6 +212,7 @@ class SettingController extends Controller
 
             if ($model) {
                 $model->hari_redeem = $request->hari_redeem;
+                $model->delay_redeem = $request->delay_redeem;
                 $model->updated_by = $auth->username;
                 $model->updated_at = date('Y-m-d H:i:s');
                 $model->save();

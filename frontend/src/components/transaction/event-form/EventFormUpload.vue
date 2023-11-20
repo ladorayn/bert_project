@@ -1,8 +1,8 @@
-<template>
+n  <template>
   <div>
     <div class="main-wrapper">
       <!--begin::sidebar-->
-      <sidebar-component classMenu="TruckUpload"></sidebar-component>
+      <sidebar-component classMenu="SystemCodeUpload"></sidebar-component>
       <!--end::sidebar-->
 
       <div class="page-wrapper">
@@ -22,11 +22,11 @@
             "
           >
             <div class="col-lg-12 col-xl-12 col-sm-12 col-xs-12 col-md-12">
-              <div class="card">
+             <div class="card">
                 <div class="card-header">
                       <!-- <i class="link-icon float-start" data-feather="arrow-left"></i> -->
                        &nbsp;&nbsp;&nbsp;
-                      <h6 class="card-title mb-0 float-start" style="padding-left: 25px">Truck</h6>
+                      <h6 class="card-title mb-0 float-start" style="padding-left: 25px">{{ $t("systemCodeAdd") }}</h6>
                       <button
                         class="btn btn-success btn-xs float-end"
                         @click="downloadData"
@@ -144,7 +144,7 @@ import navbarComponent from "@/components/_partials/_navbar";
 import footerComponent from "@/components/_partials/_footer";
 
 export default {
-  name: "TruckUpload",
+  name: "SystemCodeUpload",
   props: {},
   components: {
     "sidebar-component": sidebarComponent,
@@ -178,9 +178,9 @@ export default {
     },
 
     downloadData() {
-      const baseURI = this.$settings.endPointCt + "/master-truck/download-template";
+      const baseURI = this.$settings.endPoint + "/system-code/download-template";
 
-      var file_name = "template_upload_driver.xlsx";
+      var file_name = "template_upload_system_code.xlsx";
 
       //var columnFilters = this.serverParams.columnFilters;
 
@@ -212,7 +212,7 @@ export default {
       // this.permision_role = userDatas.sub.permision_role;
       let rolePermision = [];
       userDatas.sub.permision_role.forEach(function(permision){
-        if(permision.permission.controller == 'MasterTruckController'){
+        if(permision.permission.controller == 'SystemCodeController'){
           rolePermision = permision;
           // console.log(permision);
         }
@@ -226,7 +226,7 @@ export default {
     },
 
     backForm() {
-       window.location.href = "/truck";
+       window.location.href = "/system-code";
     },
 
 
@@ -243,10 +243,10 @@ export default {
           this.fade(true);
 
           let formData = new FormData();
-    
+          console.log(this.file);
           formData.append("file", this.file);
          
-          const baseURI  =  this.$settings.endPointCt+"master-truck/upload";
+          const baseURI  =  this.$settings.endPoint+"system-code/upload";
           this.$http.post(baseURI,formData).then((response) => {
               this.loading();
               if(response.data.status === 200) {
@@ -254,7 +254,7 @@ export default {
                   this.errors = [];
                   //console.log(response.data.datas.user_id);
                   //var params = this.$onRandom(response.data.datas.company_id);
-                  window.location.href = "/truck";
+                  window.location.href = "/system-code";
                   // this.success('Berhasil');
               }else{
                   this.errors = response.data.errors;
@@ -267,7 +267,7 @@ export default {
                       this.errors = error.response.data.errors;
                       this.resultError(error.response.data.errors);
               }else if (error.response.status === 500) {
-                 this.error(error.response.data.errors.message);
+                  this.$router.push('/server-error');
               }else{
                   this.$router.push('/page-not-found');
               }

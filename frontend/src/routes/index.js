@@ -38,12 +38,18 @@ import PermissionRoleDetail from "@/components/administration/permission_role/Pe
 
 import routesCommunity from "@/components/master/community/routes";
 import routesEvent from "@/components/master/event/routes";
+import routesEventType from "@/components/master/event-type/routes";
+import routesSetting from "@/components/master/setting/routes";
+import routesEventForm from "@/components/transaction/event-form/routes";
 import routesProduk from "@/components/master/produk/routes";
 import routesBanner from "@/components/master/banner/routes";
 import routesArticle from "@/components/master/article/routes";
 import routesWaGroup from "@/components/master/wa-group/routes";
 
 import Event from "@/components/master/event/Index";
+import EventType from "@/components/master/event-type/Index";
+import Setting from "@/components/master/setting/Index";
+import EventForm from "@/components/transaction/event-form/Index";
 import Community from "@/components/master/community/Index";
 import Produk from "@/components/master/produk/Index";
 import Banner from "@/components/master/banner/Index";
@@ -373,6 +379,33 @@ const routes = [
     },
     children:routesEvent,
     component: Event
+  },
+
+  {
+    path: '/event-type',
+    meta: {
+      title: "BERT",
+    },
+    children:routesEventType,
+    component: EventType
+  },
+
+  {
+    path: '/setting',
+    meta: {
+      title: "BERT",
+    },
+    children:routesSetting,
+    component: Setting
+  },
+
+  {
+    path: '/event-form',
+    meta: {
+      title: "BERT",
+    },
+    children:routesEventForm,
+    component: EventForm
   },
 
   {

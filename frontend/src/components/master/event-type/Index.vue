@@ -6,7 +6,7 @@
 <script>
 
 export default {
-  name: "TruckIndex",
+  name: "InformasiEvent",
   data () {
     return {}
   },
