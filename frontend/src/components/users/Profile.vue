@@ -1,110 +1,201 @@
 <template>
   <div>
-    <div class="main-wrapper">
-      <!--begin::sidebar-->
-      <sidebar-component classMenu="UserProfile"></sidebar-component>
-      <!--end::sidebar-->
-
-      <div class="page-wrapper">
-        <!--begin::navbar-->
-        <navbar-component></navbar-component>
-        <!--end::navbar-->
-
-        <!--begin::content-->
-        <div class="page-content">
-          <div
-            class="
-              d-flex
-              justify-content-between
-              align-items-center
-              flex-wrap
-              grid-margin
-            "
-          >
-            <div class="col-lg-12 col-xl-12 stretch-card">
-              <div class="card">
-                <div class="card-body">
-                  <div
-                    class="
-                      d-flex
-                      justify-content-between
-                      align-items-baseline
-                      mb-2
-                    "
-                  >
-                    <h6 class="card-title mb-0">{{ $t("profileTxt") }}</h6>
+    <div v-if="isLoading">
+      <!--begin::Loading Content-->
+      <div class="main-wrapper">
+        <div class="page-wrapper full-page">
+          <div class="container">
+            <div class="row">
+              <!--begin::Card-->
+              <div
+                class="text-center mb-3 mt-4 overlay overlay-block"
+                style="background-color: none"
+              >
+                <div class="overlay-layer card-rounded bg-opacity-5">
+                  <div class="spinner-border text-primary" role="status">
+                    <span class="visually-hidden">Loading...</span>
                   </div>
-
-                  <div class="row mb-3">
-                    <div class="col-lg-3">
-                      <label for="defaultconfig" class="col-form-label">{{
-                        $t("name")
-                      }}</label>
-                    </div>
-                    <div class="col-lg-8">
-                      {{ this.userData.name }}
-                    </div>
-                  </div>
-
-                  <div class="row mb-3">
-                    <div class="col-lg-3">
-                      <label for="defaultconfig" class="col-form-label">{{
-                        $t("emailAddress")
-                      }}</label>
-                    </div>
-                    <div class="col-lg-8">
-                      {{ this.userData.email }}
-                    </div>
-                  </div>
-
                 </div>
               </div>
+              <!--end::Card-->
             </div>
           </div>
         </div>
-        <!--end::content-->
-
-        <!--begin::footer-->
-        <footer-component></footer-component>
-        <!--end::footer-->
       </div>
+      <!--end::Loading Content-->
     </div>
+    <div v-else>
+      <div class="App">
+        <div class="navbars-body">
+          <div class="section-profile">
+            
+            <div class="icon-edit">
+              <a href='/user/profile/edit'>
+                <img src="/assets/images/icon_edit.png" />
+              </a>
+            </div>
+  
+            <img 
+            class="profile-picture"            
+            src="/assets/images/maternity.png"            
+            alt="Profile"
+          />
+  
+            <p>{{detailUser.name}}</p>
+  
+            <div class="profile-detail">
+              <div class="detail-item">
+                <img src="/assets/images/icon_phone.png" alt="Phone"/>
+                <p>
+                  Nomor Telepon<br/>
+                  <b>{{detailUser.phone}}</b>
+                </p>
+              </div>
+              <div class="divider"/>
+              <div class="detail-item">
+                <img src="/assets/images/icon_address.png" alt="Address"/>
+                <p>
+                  Alamat Rumah<br/>
+                  <b>{{detailUser.address || '-'}}</b>
+                </p>
+              </div>
+              <div class="divider"/>
+              <div class="detail-item">
+                <img src="/assets/images/icon_wa.png" alt="Whatsapp"/>
+                <p>
+                  Asal Whatsapp Group<br/>
+                  <b>{{detailUser.wa_group || '-'}}</b>
+                </p>
+              </div>
+            </div>
+  
+            <button @click="logout()">Keluar</button>
+          </div>
+          <navbar-component page="profile"/>
+  
+        </div>    
+        
+      </div> 
+      
+    
+  </div>
   </div>
 </template>
 
 
 <script>
-import sidebarComponent from "@/components/_partials/_sidebar";
-import navbarComponent from "@/components/_partials/_navbar";
-import footerComponent from "@/components/_partials/_footer";
+import navbarComponent from "@/components/_partials/navbars";
 
 export default {
-  name: "UserProfile",
-  props: {},
+  name: "ProfileUser",
   components: {
-    "sidebar-component": sidebarComponent,
-    "navbar-component": navbarComponent,
-    "footer-component": footerComponent,
+    "navbar-component":navbarComponent,
   },
   data() {
     return {
+      code: "",
+      locale: "",
+      maxToasts: 100,
+      position: "up right",
+      closeBtn: true,
+      isLoading: false,
+      detailUser:[],
       errors: [],
-      userData: "",
     };
   },
   watch: {},
   methods: {
+    logout() {
+      //console.log(localStorage.getItem(''));
+      const baseURI = this.$settings.endPoint + "user/logout";
+      this.$http.get(baseURI, { timeout: 10000 }).then((response) => {
+        console.log(response);
+      });
+      this.$logoutUser();
+      window.location.href = '/';
+    },
     fetchIt() {
-      const userDatas = this.$getUserInfo();
-      this.userData = userDatas.sub;
+      const userDatas     = this.$getUserInfo();
+      this.detailUser     = userDatas.sub;
+      // let rolePermision = [];
+      // userDatas.sub.permision_role.forEach(function(permision){
+      //   if(permision.permission.controller == 'EventController'){
+      //     rolePermision = permision;
+      //   }
+      // });
+
+      // if(!rolePermision.method_read){
+      //   this.$router.push("/authorized-error");
+      // }
+      // this.permision_role = rolePermision;
+      
+
+    },
+    handleChange(code) {
+      this.code = code;
+    },
+    refreshCaptchaCode() {
+      this.$refs.captcha.refreshCaptcha();
+    },
+    makeOffer() {
+      
+    },
+
+    success(kata) {
+      const Toast = this.$swal.mixin({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+          toast.addEventListener("mouseenter", this.$swal.stopTimer);
+          toast.addEventListener("mouseleave", this.$swal.resumeTimer);
+        },
+      });
+      Toast.fire({
+        icon: "success",
+        title: kata,
+      });
+    },
+
+    error(kata) {
+      const Toast = this.$swal.mixin({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+          toast.addEventListener("mouseenter", this.$swal.stopTimer);
+          toast.addEventListener("mouseleave", this.$swal.resumeTimer);
+        },
+      });
+      Toast.fire({
+        icon: "error",
+        title: kata,
+      });
+    },
+
+    fade(sType) {
+      this.isLoading = sType;
+    },
+
+    loading() {
+      this.fade(true);
+      setTimeout(() => {
+        this.fade(false);
+      }, 1000); // hide the message after 3 seconds
     },
   },
   events: {},
   created: function () {},
   mounted() {
+    this.loading();
     this.fetchIt();
   },
 };
 </script>
 <style scoped>
+@import '../_partials/partial.css';
 </style>

@@ -2,17 +2,14 @@
   <div>
     <div v-if="isLoading">
       <!--begin::Loading Content-->
-      <div  class="my-component"> 
+      <div class="my-component">
 
-      <!-- </div> class="main-wrapper"> -->
+        <!-- </div> class="main-wrapper"> -->
         <div class="page-wrapper full-page">
           <div class="container">
             <div class="row">
               <!--begin::Card-->
-              <div
-                class="text-center mb-3 mt-4 overlay overlay-block"
-                style="background-color: none"
-              >
+              <div class="text-center mb-3 mt-4 overlay overlay-block" style="background-color: none">
                 <div class="overlay-layer card-rounded bg-opacity-5">
                   <div class="spinner-border text-primary" role="status">
                     <span class="visually-hidden">Loading...</span>
@@ -27,169 +24,32 @@
       <!--end::Loading Content-->
     </div>
     <div v-else>
-      <div class="main-wrapper">
-        <div class="page-wrapper full-page">
-          <div
-            class="
-              page-content
-              d-flex
-              align-items-center
-              justify-content-center
-            "
-          >
-            <div class="row w-100 mx-0 auth-page">
-              <div class="col-md-4 col-xl-4 mx-auto">
-                <div class="card">
-                  <div class="row">
-                    <div class="col-md-12 ps-md-0">
-                      <div class="auth-form-wrapper px-6 py-5">
-                        
+      <div class="App">
+        <div class='parent-login'>
+          <div class='section-login'>
+            <img src="/assets/images/logo.png" alt="Logo" />
 
-                        <a
-                          href="#"
-                          class="noble-ui-logo d-block mb-2"
-                          style="text-align: center"
-                          ><span>LOGIN BERT</span></a
-                        >
-                        <!-- <h5
-                          class="text-muted fw-normal mb-4"
-                          style="text-align: center"
-                        >
-                          {{ $t("txtLogin2") }}
-                        </h5> -->
-                        <form
-                          class="forms-sample"
-                          @submit.prevent="submitData"
-                          method="POST"
-                          autocomplete="off"
-                        >
-                          <!-- <div class="mb-3">
-                            <label for="txtLanguage" class="form-label">{{
-                              $t("txtLanguage")
-                            }}</label>
-                            <select
-                              v-model="locale"
-                              @change="langChanged($i18n.locale)"
-                              class="form-select"
-                            >
-                              <option
-                                v-for="(lang, i) in langs"
-                                :key="`Lang${i}`"
-                                :value="lang"
-                              >
-                                <font style="color: #212529">{{ lang }}</font>
-                              </option>
-                            </select>
-                          </div> -->
-                          <div class="mb-3">
-                            <label for="username" class="form-label">{{
-                              $t("usernameTxt")
-                            }}</label>
-                            <input
-                              type="text"
-                              class="form-control"
-                              id="username"
-                              :placeholder="$t('usernameTxt')"
-                              v-model="forms.username"
-                              autofocus
-                              required
-                            />
-                          </div>
-                          <div class="mb-3">
-                            <label for="userPassword" class="form-label">{{
-                              $t("password")
-                            }}</label>
-                            <input
-                              type="password"
-                              class="form-control"
-                              id="userPassword"                              
-                              :placeholder="$t('password')"
-                              v-model="forms.password"
-                              required
-                            />
-                          </div>
-                          
-                          <!-- <div class="mb-3">
-                            <div class="position-relative">
-                              <vue-captcha
-                                ref="captcha"
-                                :captcha.sync="code"
-                                @on-change="handleChange"
-                              ></vue-captcha>
-                            </div>
-                            <div class="buttons">
-                              <button
-                                type="button"
-                                @click="refreshCaptchaCode"
-                                class="btn icon icon-left btn-info"
-                              >
-                                <svg
-                                  xmlns="http://www.w3.org/2000/svg"
-                                  width="24"
-                                  height="24"
-                                  viewBox="0 0 24 24"
-                                  fill="none"
-                                  stroke="currentColor"
-                                  stroke-width="2"
-                                  stroke-linecap="round"
-                                  stroke-linejoin="round"
-                                  class="fa fa-refresh"
-                                >
-                                  <circle cx="12" cy="12" r="10"></circle>
-                                  <line x1="12" y1="16" x2="12" y2="12"></line>
-                                  <line x1="12" y1="8" x2="12.01" y2="8"></line>
-                                </svg>
-                                Refresh
-                              </button>
-                            </div>
-                          </div>
-                          <div class="mb-3">
-                            <label for="captchaCode" class="form-label">{{
-                              $t("captchaCode")
-                            }}</label>
-                            <input
-                              type="text"
-                              class="form-control"
-                              id="captchaCode"
-                              :placeholder="$t('captchaCode')"
-                              v-model="forms.captchaCode"
-                              required
-                            />
-                          </div> -->
+            <form @submit.prevent="submitData" method="POST" autocomplete="off">
+              <input type="tel" id='phone' name="phone" placeholder="No. Handphone" v-model="forms.username" autofocus
+                required />
+              <input type="password" id='password' name="password" placeholder="Kata Sandi" v-model="forms.password"
+                required />
+              <!-- { errorMessage && (<div class="error">{errorMessage}</div>) } -->
+              <input type="submit" value="Masuk" />
+            </form>
 
-                          <div class="mb-3">
-                            <button
-                              class="
-                                btn btn-primary
-                                me-2
-                                mb-2 mb-md-0
-                                text-white
-                              "
-                            >
-                              {{ $t("txtLogin") }}
-                            </button>
-                            <span style="text-align: right" class="text-muted fw-normal">
-                              <a
-                                :href="
-                                  this.$settings.endPointApp + 'forgot-password'
-                                "
-                                class="auth-link text-black"
-                                >{{ $t("forgotPassword") }}?</a
-                              >
-                            </span>
-                          </div>
-                          
-                        </form>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+            <div class='navigation'>
+              Belum punya Akun Ibu-Ibu Canggih?
+              <a href="/registrasi"><b> Daftar disini</b></a>
             </div>
           </div>
         </div>
+        <div class='footer-helper'>
+          <information-component classMenu="InformationIndex"></information-component>
+        </div>
       </div>
     </div>
+
   </div>
 </template>
 
@@ -197,11 +57,13 @@
 <script>
 // import { setSessionChainToken, setAuthLang, setSessionCtToken,setSessionFpToken,setSessionGtToken} from "@/middleware/setBackendSessions";
 import { setAuthToken, getUserInfo } from "@/middleware/auth";
+import informationComponent from "@/components/_partials/information";
 // import VueCaptcha from "vue-captcha-code";
 
 export default {
   name: "UserLogin",
   components: {
+    "information-component": informationComponent
     // VueCaptcha,
   },
   data() {
@@ -214,7 +76,7 @@ export default {
       isLoading: false,
       errors: [],
       langs: ["id", "en"],
-      forms: {  username: "", password: ""},
+      forms: { username: "", password: "" },
     };
   },
   watch: {},
@@ -226,57 +88,62 @@ export default {
     //   this.$refs.captcha.refreshCaptcha();
     // },
     makeOffer() {
-      
+
     },
     submitData() {
 
-        if (this.forms.username.trim()) {
-          let formData = new FormData();
-          formData.append("username", this.forms.username.trim());
-          formData.append("password", this.forms.password);
+      if (this.forms.username.trim()) {
+        let formData = new FormData();
+        formData.append("username", this.forms.username.trim());
+        formData.append("password", this.forms.password);
 
-          const baseURI = this.$settings.endPoint + "auth/login";
+        const baseURI = this.$settings.endPoint + "auth/login";
 
-          this.$http
-            .post(baseURI, formData)
-            .then((response) => {
-              this.loading();
-              if (response.data.status === 200) {
-                setAuthToken(response.data.datas.access_token);
+        this.$http
+          .post(baseURI, formData)
+          .then((response) => {
+            this.loading();
+            if (response.data.status === 200) {
+              setAuthToken(response.data.datas.access_token);
+
+              var userInfo = getUserInfo(response.data.datas.access_token);
+              localStorage.setItem("userModels", JSON.stringify(userInfo));
+              // var userModel=JSON.parse(localStorage.getItem("userModels"));
               
-                var userInfo = getUserInfo(response.data.datas.access_token);
-                localStorage.setItem("userModels", JSON.stringify(userInfo));
-                // var userModel=JSON.parse(localStorage.getItem("userModels"));
-               
-
+              // const userDatas = this.$getUserInfo();
+              // this.name = userDatas.sub.name;
+              console.log(userInfo)
+              if(userInfo.sub.role_id == 1){
                 window.location.href = "/dashboard";
-                
-              } else {
-                // this.forms.captchaCode = "";
-                this.errors = response.data.errors;
-                this.resultError(response.data.errors);
-                // this.refreshCaptchaCode();
-              }
-            })
-            .catch((error) => {
-              this.loading();
-              if (error.response) {
-                if (error.response.status === 422) {
-                  this.errors = error.response.data.errors;
-                  this.resultError(error.response.data.errors);
-                } else if (error.response.status === 500) {
-                  this.$router.push("/server-error");
-                } else {
-                  this.$router.push("/page-not-found");
-                }
-              }
+              }else{
+                window.location.href = "/user/home";
+              }      
+            } else {
               // this.forms.captchaCode = "";
+              this.errors = response.data.errors;
+              this.resultError(response.data.errors);
               // this.refreshCaptchaCode();
-            });
-        } else {
-          this.error("email required");
-        }
-      
+            }
+          })
+          .catch((error) => {
+            this.loading();
+            if (error.response) {
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push("/server-error");
+              } else {
+                this.$router.push("/page-not-found");
+              }
+            }
+            // this.forms.captchaCode = "";
+            // this.refreshCaptchaCode();
+          });
+      } else {
+        this.error("email required");
+      }
+
     },
 
     resultError(data) {
@@ -349,7 +216,7 @@ export default {
     },
   },
   events: {},
-  created: function () {},
+  created: function () { },
   mounted() {
     this.loading();
     // this.langChanged(this.$i18n.locale);
@@ -357,4 +224,5 @@ export default {
 };
 </script>
 <style scoped>
+@import '_partials/partial.css';
 </style>

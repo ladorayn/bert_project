@@ -135,6 +135,34 @@ class ProdukController extends Controller
 
     }
 
+    public function select(Request $request)
+    {
+        $checkPermission = $this->additional->checkPermission($request, 'ProdukController', 'method_read');
+        if ($checkPermission) {
+
+            $query = Produk::orderBy("id", "DESC");
+
+            $response = $query->get();
+
+            return response()
+                ->json(['status' => 200, 'datas' => $response, 'errors' => null])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(200);
+
+        } else {
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+        }
+
+    }
+
     private function downloadData($datas)
     {
         set_time_limit(0);
@@ -207,7 +235,7 @@ class ProdukController extends Controller
 
         if ($checkPermission) {
 
-            $roleCheck = Produk::where("id", $produk_id)->first();
+            $roleCheck = Produk::with(["community"])->where("id", $produk_id)->first();
 
             if ($roleCheck) {
 
@@ -275,6 +303,7 @@ class ProdukController extends Controller
             $model->aktif = $request->aktif;
             $model->created_by = $auth->username;
             $model->updated_by = $auth->username;
+            $model->community_id = $request->community_id;
             $model->save();
 
             if ($request->file('image')) {
@@ -288,7 +317,7 @@ class ProdukController extends Controller
                     unlink($mediaUrl);
                 }
                 $file->move($path, $name);
-                $model->image = env("APP_URL")."produk/".$name;
+                $model->image = env("APP_URL") . "produk/" . $name;
                 $model->save();
             }
 
@@ -323,7 +352,7 @@ class ProdukController extends Controller
         if ($checkPermission) {
 
             $rules = [
-                "nama" => 'required|max:50|unique:produk,nama,'.$produk_id.',id',
+                "nama" => 'required|max:50|unique:produk,nama,' . $produk_id . ',id',
                 "point" => 'required|integer',
                 "stok" => 'required|integer',
                 'image' => 'max:2000|mimes:jpg,jpeg,png,gif'
@@ -355,6 +384,7 @@ class ProdukController extends Controller
                 $model->aktif = $request->aktif;
                 $model->updated_by = $auth->username;
                 $model->updated_at = date('Y-m-d H:i:s');
+                $model->community_id = $request->community_id;
                 $model->save();
 
                 if ($request->file('image')) {
@@ -368,7 +398,7 @@ class ProdukController extends Controller
                         unlink($mediaUrl);
                     }
                     $file->move($path, $name);
-                    $model->image = env("APP_URL")."produk/".$name;
+                    $model->image = env("APP_URL") . "produk/" . $name;
                     $model->save();
                 }
 

@@ -1,8 +1,8 @@
 <template>
   <div>
-    <div class="loader" v-if="this.isLoading"></div>   
-    <div class="loadertext" v-if="this.isLoading"> {{$t('loadingTxt')}}...</div>   
-    <div class="main-wrapper" :class="{'blur-content': this.isLoading}">
+    <div class="loader" v-if="this.isLoading"></div>
+    <div class="loadertext" v-if="this.isLoading"> {{ $t('loadingTxt') }}...</div>
+    <div class="main-wrapper" :class="{ 'blur-content': this.isLoading }">
       <!--begin::sidebar-->
       <sidebar-component classMenu="EventDetail"></sidebar-component>
       <!--end::sidebar-->
@@ -14,44 +14,29 @@
 
         <!--begin::content-->
         <div class="page-content">
-          <div
-            class="
+          <div class="
               d-flex
               justify-content-between
               align-items-center
               flex-wrap
               grid-margin
-            "
-          >
+            ">
             <div class="col-lg-12 col-xl-12 col-sm-12 col-xs-12 col-md-12">
               <div class="card">
-               <div class="card-header">
+                <div class="card-header">
                   <!-- <i class="link-icon float-start" data-feather="arrow-left"></i> -->
                   &nbsp;&nbsp;&nbsp;
-                  <h6
-                    class="card-title mb-0 float-start"
-                    style="padding-left: 25px"
-                  >
-                     {{ $t("eventAccesDetail") }}
+                  <h6 class="card-title mb-0 float-start" style="padding-left: 25px">
+                    Detail Event
                   </h6>
 
-                  <button
-                    class="btn btn-light float-end"
-                    type="button"
-                    data-bs-toggle="collapse"
-                    data-bs-target="#collapseExample"
-                    aria-expanded="false"
-                    aria-controls="collapseExample"
-                  >
+                  <button class="btn btn-light float-end" type="button" data-bs-toggle="collapse"
+                    data-bs-target="#collapseExample" aria-expanded="false" aria-controls="collapseExample">
                     <i class="link-icon" data-feather="info"></i>
                     Audit Info
                   </button>
 
-                  <div
-                    class="row mb-3 collapse"
-                    id="collapseExample"
-                    style="padding-left: 20px"
-                  >
+                  <div class="row mb-3 collapse" id="collapseExample" style="padding-left: 20px">
                     <div class="col-lg-3">
                       <label class="tx-11 fw-bolder mb-0">Created By:</label>
                       <p class="text-muted">{{ this.forms.create_by }}</p>
@@ -77,54 +62,28 @@
                 <div class="card-body">
                   <!--begin::loading-data-->
                   <div v-if="isLoading" class="d-flex align-items-center">
-                    <div
-                      class="spinner-border ms-auto"
-                      role="status"
-                      aria-hidden="true"
-                    ></div>
+                    <div class="spinner-border ms-auto" role="status" aria-hidden="true"></div>
                     <strong>{{ $t("loadingTxt") }}...</strong>
                   </div>
                   <!--end::loading-data-->
-                   <form
-                    class="forms-sample"
-                    @submit.prevent="submitData"
-                    method="POST"
-                  >
-                    <div
-                      class="
+                  <form class="forms-sample" @submit.prevent="submitData" method="POST">
+                    <div class="
                         d-flex
                         justify-content-between
                         align-items-baseline
                         mb-2
-                      "
-                    ></div>
-                    
+                      "></div>
+
                     <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label
-                          for="defaultconfig"
-                          class="col-form-label"
-                          style="padding-left: 25px"
-                          >{{ $t("name") }}</label
-                        >
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">{{ $t("name")
+                        }}</label>
                       </div>
                       <div class="col-lg-8">
-                        <input
-                          type="text"
-                          class="form-control"
-                          id="name"
-                          :placeholder="$t('name')"
-                          v-model="forms.name"
-                          readonly
-                          required
-                        />
+                        <input type="text" class="form-control" id="name" :placeholder="$t('name')" v-model="forms.name"
+                          readonly required />
                         <div v-if="errors.name">
-                          <div
-                            v-for="error in errors.name"
-                            :key="error"
-                            class="alert alert-primary"
-                            role="alert"
-                          >
+                          <div v-for="error in errors.name" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
                             {{ error }}
                           </div>
@@ -134,31 +93,16 @@
 
                     <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label
-                          for="defaultconfig"
-                          class="col-form-label"
-                          style="padding-left: 25px"
-                          >{{ $t("point") }}</label
-                        >
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">{{ $t("point")
+                        }}</label>
                       </div>
                       <div class="col-lg-8">
-                        <input
-                          type="text"
-                          readonly
-                          class="form-control"
-                          id="point"
-                          :placeholder="$t('point')"
-                          v-model="forms.point"
-                        />
-                         
-                        
+                        <input type="text" readonly class="form-control" id="point" :placeholder="$t('point')"
+                          v-model="forms.point" />
+
+
                         <div v-if="errors.point">
-                          <div
-                            v-for="error in errors.point"
-                            :key="error"
-                            class="alert alert-primary"
-                            role="alert"
-                          >
+                          <div v-for="error in errors.point" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
                             {{ error }}
                           </div>
@@ -166,31 +110,34 @@
                       </div>
                     </div>
 
-                    <div class="row mb-3">
+                    <!-- <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label
-                          for="defaultconfig"
-                          class="col-form-label"
-                          style="padding-left: 25px"
-                          >{{ $t("id_type") }}</label
-                        >
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">{{ $t("id_type")
+                        }}</label>
                       </div>
                       <div class="col-lg-8">
-                        <input
-                          type="text"
-                          class="form-control"
-                          id="id_type"
-                          readonly
-                          :placeholder="$t('id_type')"
-                          v-model="forms.id_type"
-                        />
+                        <input type="text" class="form-control" id="id_type" readonly :placeholder="$t('id_type')"
+                          v-model="forms.id_type" />
                         <div v-if="errors.id_type">
-                          <div
-                            v-for="error in errors.id_type"
-                            :key="error"
-                            class="alert alert-primary"
-                            role="alert"
-                          >
+                          <div v-for="error in errors.id_type" :key="error" class="alert alert-primary" role="alert">
+                            <i data-feather="alert-circle"></i>
+                            {{ error }}
+                          </div>
+                        </div>
+                      </div>
+                    </div> -->
+
+                    <div class="row mb-3">
+                      <div class="col-lg-2">
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Type</label>
+                      </div>
+                      <div class="col-lg-8">
+
+                        <v-select disabled :options="eventType" v-model="modelEventType" label="type"
+                          return-object></v-select>
+
+                        <div v-if="errors.id_type">
+                          <div v-for="error in errors.id_type" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
                             {{ error }}
                           </div>
@@ -200,61 +147,14 @@
 
                     <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label
-                          for="defaultconfig"
-                          class="col-form-label"
-                          style="padding-left: 25px"
-                          >{{ $t("community_id") }}</label
-                        >
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">{{ $t("start_date")
+                        }}</label>
                       </div>
                       <div class="col-lg-8">
-                        <input
-                          type="text"
-                          class="form-control"
-                          id="community_id"
-                          readonly
-                          :placeholder="$t('community_id')"
-                          v-model="forms.community_id"
-                        />
-                        <div v-if="errors.community_id">
-                          <div
-                            v-for="error in errors.community_id"
-                            :key="error"
-                            class="alert alert-primary"
-                            role="alert"
-                          >
-                            <i data-feather="alert-circle"></i>
-                            {{ error }}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="row mb-3">
-                      <div class="col-lg-2">
-                        <label
-                          for="defaultconfig"
-                          class="col-form-label"
-                          style="padding-left: 25px"
-                          >{{ $t("start_date") }}</label
-                        >
-                      </div>
-                      <div class="col-lg-8">
-                        <input
-                          type="text"
-                          class="form-control"
-                          id="start_date"
-                          readonly
-                          :placeholder="$t('start_date')"
-                          v-model="forms.start_date"
-                        />
+                        <input type="text" class="form-control" id="start_date" readonly :placeholder="$t('start_date')"
+                          v-model="forms.start_date" />
                         <div v-if="errors.start_date">
-                          <div
-                            v-for="error in errors.start_date"
-                            :key="error"
-                            class="alert alert-primary"
-                            role="alert"
-                          >
+                          <div v-for="error in errors.start_date" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
                             {{ error }}
                           </div>
@@ -264,29 +164,14 @@
 
                     <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label
-                          for="defaultconfig"
-                          class="col-form-label"
-                          style="padding-left: 25px"
-                          >{{ $t("end_date") }}</label
-                        >
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">{{ $t("end_date")
+                        }}</label>
                       </div>
                       <div class="col-lg-8">
-                        <input
-                          type="text"
-                          class="form-control"
-                          id="end_date"
-                          readonly
-                          :placeholder="$t('end_date')"
-                          v-model="forms.start_date"
-                        />
-                        <div v-if="errors.start_date">
-                          <div
-                            v-for="error in errors.start_date"
-                            :key="error"
-                            class="alert alert-primary"
-                            role="alert"
-                          >
+                        <input type="text" class="form-control" id="end_date" readonly :placeholder="$t('end_date')"
+                          v-model="forms.end_date" />
+                        <div v-if="errors.end_date">
+                          <div v-for="error in errors.end_date" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
                             {{ error }}
                           </div>
@@ -295,47 +180,35 @@
                     </div>
 
                     <div class="card-footer">
-                      <button
-                        class="
+                      <button class="
                           btn btn-warning
                           text-black
                           fw-bolder
                           btn-icon-text
-                        "
-                        @click="backForm"
-                        type="button"
-                      >
+                        " @click="backForm" type="button">
                         <i class="link-icon" data-feather="arrow-left"></i>
                         {{ $t("backMess") }}
                       </button>
 
-                      <a
-                        v-if="permision_role.method_delete"
-                        class="
+                      <a v-if="permision_role.method_delete" class="
                           btn btn-danger
                           text-white
                           fw-bolder
                           btn-icon-text
                           float-end
-                        "
-                        @click="deleteData()"
-                      >
+                        " @click="deleteData()">
                         <i class="link-icon" data-feather="trash"></i>
                         {{ $t("deleteMess") }}
                       </a>
 
-                      <a
-                        v-if="permision_role.method_update"
-                        class="
+                      <a v-if="permision_role.method_update" class="
                           btn btn-primary
                           me-2
                           text-white
                           fw-bolder
                           btn-icon-text
                           float-end
-                        "
-                        @click="editData()"
-                      >
+                        " @click="editData()">
                         <i class="link-icon" data-feather="edit"></i>
                         {{ $t("editMess") }}
                       </a>
@@ -373,7 +246,7 @@ export default {
   },
   data() {
     return {
-      permision_role:[],
+      permision_role: [],
       isLoading: false,
       maxToasts: 100,
       position: "up right",
@@ -383,11 +256,87 @@ export default {
       forms: [],
       image_temporary: null,
       image: "",
+      community: [],
+      modelCommunity: [],
+      eventType: [],
+      modelEventType: []
     };
   },
   watch: {},
   methods: {
-      isNumberLatLong(evt) {
+    loadEventType() {
+      const baseURI = this.$settings.endPoint + "event-type";
+
+      //var columnFilters = this.serverParams.columnFilters;
+      this.isLoading = true;
+      return this.$http
+        .get(
+          baseURI, { timeout: 10000 }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          this.eventType = response.data.datas.data;
+          // this.totalRecords = response.data.datas.total;
+        }).catch(error => {
+
+          if (error.code == "ECONNABORTED") {
+            this.error(this.$t("check_internet_connection_txt"));
+
+          } else {
+
+            if (error.response) {
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push('/server-error');
+              } else if (error.response.status === 401) {
+                this.$router.push("/authorized-error");
+              } else {
+                this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
+    loadCommunity() {
+      const baseURI = this.$settings.endPoint + "community";
+
+      //var columnFilters = this.serverParams.columnFilters;
+      this.isLoading = true;
+      return this.$http
+        .get(
+          baseURI, { timeout: 10000 }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          this.community = response.data.datas.data;
+          // this.totalRecords = response.data.datas.total;
+        }).catch(error => {
+
+          if (error.code == "ECONNABORTED") {
+            this.error(this.$t("check_internet_connection_txt"));
+
+          } else {
+
+            if (error.response) {
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push('/server-error');
+              } else if (error.response.status === 401) {
+                this.$router.push("/authorized-error");
+              } else {
+                this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
+    isNumberLatLong(evt) {
       evt = (evt) ? evt : window.event;
       var charCode = (evt.which) ? evt.which : evt.keyCode;
       if ((charCode > 31 && (charCode < 48 || charCode > 57)) && charCode !== 46 && charCode !== 45) {
@@ -459,47 +408,48 @@ export default {
     loadData(id) {
       this.isLoading = true
       const baseURI = this.$settings.endPoint + "event/detail/" + id;
-      return this.$http.get(baseURI,{ timeout: 10000 }).then((response) => {
-          this.isLoading = false        
-          this.forms    = response.data.datas;
-          this.image_temporary = response.data.datas.image;
+      return this.$http.get(baseURI, { timeout: 10000 }).then((response) => {
+        this.isLoading = false
+        this.forms = response.data.datas;
+        this.image_temporary = response.data.datas.image;
+        this.modelEventType = response.data.datas.type;
       }).catch(error => {
-          this.isLoading = false;
-          if(error.code == "ECONNABORTED"){
-            this.error("Please Check Your Internet Connection");
-          }else{
+        this.isLoading = false;
+        if (error.code == "ECONNABORTED") {
+          this.error("Please Check Your Internet Connection");
+        } else {
 
-            if (error.response) {
-              if (error.response.status === 422) {
-                this.errors = error.response.data.errors;
-                this.resultError(error.response.data.errors);
-              } else if (error.response.status === 500) {
-                this.error(error.response.data.errors.message);
-              } else {
-                this.$router.push("/page-not-found");
-              }
+          if (error.response) {
+            if (error.response.status === 422) {
+              this.errors = error.response.data.errors;
+              this.resultError(error.response.data.errors);
+            } else if (error.response.status === 500) {
+              this.error(error.response.data.errors.message);
+            } else {
+              this.$router.push("/page-not-found");
             }
-            
           }
 
+        }
 
-        });
+
+      });
     },
 
 
     fetchIt() {
-      const userDatas     = this.$getUserInfo();
-      this.detailUser     = userDatas.sub;
+      const userDatas = this.$getUserInfo();
+      this.detailUser = userDatas.sub;
       // this.permision_role = userDatas.sub.permision_role;
       let rolePermision = [];
-      userDatas.sub.permision_role.forEach(function(permision){
-        if(permision.permission.controller == 'EventController'){
+      userDatas.sub.permision_role.forEach(function (permision) {
+        if (permision.permission.controller == 'EventController') {
           rolePermision = permision;
           // console.log(permision);
         }
       });
 
-      if(!rolePermision.method_read){
+      if (!rolePermision.method_read) {
         this.$router.push("/authorized-error");
       }
 
@@ -572,12 +522,13 @@ export default {
     },
   },
   events: {},
-  created: function () {},
+  created: function () { },
   mounted() {
     var params = this.$onBehind(this.$route.params.id);
     this.cek_message(this.$route.query.status, this.$route.query.msg);
     this.loadData(params[0]);
     this.fetchIt();
+    this.loadCommunity();
   },
 };
 </script>
@@ -586,8 +537,8 @@ button.gm-ui-hover-effect {
   visibility: hidden;
 }
 
-.blur-content{
-  filter: blur(5px); 
+.blur-content {
+  filter: blur(5px);
   pointer-events: none;
 }
 </style>

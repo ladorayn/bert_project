@@ -11,3 +11,11 @@ module.exports = {
   },  
 
 }
+
+// module.exports = {
+//   transpileDependencies: true,
+//   chainWebpack: config => {
+//     // Menghapus aturan eslint
+//     config.module.rules.delete('eslint');
+//   }
+// }

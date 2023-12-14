@@ -27,6 +27,9 @@ import { Vue2TinymceEditor } from "vue2-tinymce-editor";
 import DisableAutocomplete from 'vue-disable-autocomplete';
 import Vidle from 'v-idle';
 import VueMeta from 'vue-meta'
+import VueCarousel from 'vue-carousel';
+
+
 // import { clearSessionChainToken,clearSessionCtToken,clearSessionGtToken,clearSessionFpToken } from "@/middleware/setBackendSessions";
 
 
@@ -35,6 +38,7 @@ import VueMeta from 'vue-meta'
 moment.locale('en');
 
 require('es6-promise').polyfill();
+Vue.use(VueCarousel);
 Vue.config.productionTip = false;
 Vue.use(VueMeta, {
   // optional pluginOptions

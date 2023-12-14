@@ -166,7 +166,7 @@ export default {
           type: "",
         },
         page: 1,
-        per_page: 12,
+        per_page: 10,
       },
       columns: [
         {

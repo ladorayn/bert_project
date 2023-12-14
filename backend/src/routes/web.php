@@ -37,6 +37,7 @@ Route::group([
     ], function ($router) {
 
         Route::post('login', 'AuthController@login');
+        Route::post('register', 'AuthController@register');
         Route::post('reset-password', 'AuthController@resetPassword');
         Route::post('change-password', 'AuthController@changePassword');
         // Route::post('refresh', 'AuthController@refresh');
@@ -46,6 +47,9 @@ Route::group([
     Route::group([
         'middleware' => 'jwt.scheduler'
     ], function ($router) {
+        Route::get('/get-article', 'ArticleController@select');
+        Route::get('/get-banner', 'BannerController@select');
+        Route::get('/get-community', 'CommunityController@select');
 
     });
 
@@ -225,6 +229,7 @@ Route::group([
             Route::post('/create', 'ProdukController@store');
             Route::post('/update/{produk_id}', 'ProdukController@update');
             Route::delete('/delete/{produk_id}', 'ProdukController@destroy');
+            Route::get('/get-produk', 'ProdukController@select');
         });
 
         /**

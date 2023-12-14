@@ -18,6 +18,7 @@ class Produk extends Model
         "aktif",
         "created_by",
         "updated_by",
+        "community_id",
 
     );
     public $timestamps = true;
@@ -31,6 +32,11 @@ class Produk extends Model
     {
         return \Carbon\Carbon::parse($this->attributes['updated_at'])
            ->format('Y-m-d H:i:s');
+    }
+
+    public function community()
+    {
+		  return $this->belongsTo('App\Models\Community','community_id','id');
     }
 
 

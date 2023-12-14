@@ -123,15 +123,6 @@ export default {
       this.$http.get(baseURI, { timeout: 10000 }).then((response) => {
         console.log(response);
       });
-
-      // clearSessionChainToken(localStorage.getItem(this.$settings.jwtSecret));
-
-      // clearSessionCtToken(localStorage.getItem(this.$settings.jwtSecret));
-
-      // clearSessionGtToken(localStorage.getItem(this.$settings.jwtSecret));
-
-      // clearSessionFpToken(localStorage.getItem(this.$settings.jwtSecret));
-
       this.$logoutUser();
       window.location.href = '/';
     },

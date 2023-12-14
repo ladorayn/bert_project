@@ -41,8 +41,8 @@ class EventController extends Controller
             $point = $request->point;
             $start_date = $request->start_date;
             $end_date = $request->end_date;
-            $id_type = $request->id_type;
-            $community_id = $request->community_id;
+            $type = $request->type;
+            $community = $request->community;
             $page = $request->page;
             $created_by = $request->created_by;
             $updated_by = $request->updated_by;
@@ -59,7 +59,10 @@ class EventController extends Controller
                 $sort_type = $request->sort_type;
             }
 
-            $query = Event::orderBy($sort_field, $sort_type);
+            $query = Event::select("event.*", "event_type.type", "community.community")
+                ->leftJoin("community", "community.id", "=", "event.community_id")
+                ->leftJoin("event_type", "event_type.id", "=", "event.id_type")
+                ->orderBy($sort_field, $sort_type);
 
             if ($name) {
                 $like = "%{$name}%";
@@ -81,9 +84,14 @@ class EventController extends Controller
                 $query = $query->where('end_date', 'LIKE', $like);
             }
 
-            if ($community_id) {
-                $like = "%{$community_id}%";
-                $query = $query->where('community_id', 'LIKE', $like);
+            if ($community) {
+                $like = "%{$community}%";
+                $query = $query->where('community.community', 'LIKE', $like);
+            }
+
+            if ($type) {
+                $like = "%{$type}%";
+                $query = $query->where('event_type.type', 'LIKE', $like);
             }
 
             if ($created_by) {
@@ -162,8 +170,8 @@ class EventController extends Controller
                 $sheet->setCellValue('C' . $x, @$data->point);
                 $sheet->setCellValue('D' . $x, @$data->start_date);
                 $sheet->setCellValue('E' . $x, @$data->end_date);
-                $sheet->setCellValue('F' . $x, @$data->type->type);
-                $sheet->setCellValue('G' . $x, @$data->community->community);
+                $sheet->setCellValue('F' . $x, @$data->type);
+                $sheet->setCellValue('G' . $x, @$data->community);
                 $sheet->setCellValue('H' . $x, @$data->created_by);
                 $sheet->setCellValue('I' . $x, @$data->updated_by);
                 $sheet->setCellValue('J' . $x, @$data->created_at);
@@ -197,7 +205,7 @@ class EventController extends Controller
 
         if ($checkPermission) {
 
-            $roleCheck = Event::with(["community","type"])->where("id", $event_id)->first();
+            $roleCheck = Event::with(["community", "type"])->where("id", $event_id)->first();
 
             if ($roleCheck) {
 

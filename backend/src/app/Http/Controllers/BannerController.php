@@ -213,6 +213,24 @@ class BannerController extends Controller
 
     }
 
+    public function select(Request $request)
+    {
+
+        $sort_field = "id";
+        $sort_type = "DESC";
+
+        $query = Banner::where("priority",1)->orderBy($sort_field, $sort_type);
+
+        $response = $query->get();
+
+        return response()
+            ->json(['status' => 200, 'datas' => $response, 'errors' => null])
+            ->withHeaders([
+                'Content-Type' => 'application/json',
+            ])
+            ->setStatusCode(200);
+    }
+
 
 
     public function store(Request $request)

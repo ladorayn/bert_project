@@ -38,7 +38,7 @@ class EventTypeController extends Controller
         if ($checkPermission) {
             $download = $request->download;
             $type = $request->type;
-            $community_id = $request->community_id;
+            $community = $request->community;
             $page = $request->page;
             $created_by = $request->created_by;
             $updated_by = $request->updated_by;
@@ -55,16 +55,18 @@ class EventTypeController extends Controller
                 $sort_type = $request->sort_type;
             }
 
-            $query = EventType::orderBy($sort_field, $sort_type);
+            $query = EventType::select("event_type.*","community.community")
+            ->leftJoin("community","community.id",'=',"event_type.community_id")
+            ->orderBy($sort_field, $sort_type);
 
             if ($type) {
                 $like = "%{$type}%";
-                $query = $query->where('name', 'LIKE', $like);
+                $query = $query->where('event_type.type', 'LIKE', $like);
             }
 
-            if ($community_id) {
-                $like = "%{$community_id}%";
-                $query = $query->where('community_id', 'LIKE', $like);
+            if ($community) {
+                $like = "%{$community}%";
+                $query = $query->where('community', 'LIKE', $like);
             }
 
             if ($created_by) {
@@ -136,7 +138,7 @@ class EventTypeController extends Controller
             foreach ($datas as $data) {
                 $sheet->setCellValue('A' . $x, @$data->id);
                 $sheet->setCellValue('B' . $x, @$data->type);
-                $sheet->setCellValue('C' . $x, @$data->community->community);
+                $sheet->setCellValue('C' . $x, @$data->community);
                 $sheet->setCellValue('D' . $x, @$data->created_by);
                 $sheet->setCellValue('E' . $x, @$data->updated_by);
                 $sheet->setCellValue('F' . $x, @$data->created_at);

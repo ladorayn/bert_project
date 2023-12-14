@@ -25,7 +25,108 @@
       <!--end::Loading Content-->
     </div>
     <div v-else>
-      <div class="main-wrapper">
+      <div class="App">
+        <!-- <Carousel>
+          
+              <CarouselItem key={banner.id}>
+                <a href={banner.link} target='_blank' rel='noreferrer'>
+                  <img src="" alt="Banner"/>
+                </a>
+              </CarouselItem>
+           
+        </Carousel> -->
+        <banner-component classMenu="BannerIndex"></banner-component>
+        
+        <div class="section-why-ibu2canggih">
+          <p>Kenapa<br/>Ibu2Canggih?</p>
+          <div class='overlay-container'>
+            <div class='content top'>
+              Berbagai kegiatan seru & edukatif bersama berbagai brand & expert menanti ibu di sini!
+            </div>
+            <div class='content bot'>
+              Komunitas kami juga memiliki program reward berhadiah eksklusif untuk 10
+              ibu yang terpilih sebagai
+              Mom of The Month setiap bulan. Semakin aktif ibu mengikuti
+              kegiatan Ibu2Canggih, semakin
+              besar kesempatan untuk menang.
+            </div>
+            <img class='image' src="/assets/images/why_ibu2canggih_illustration.png" style="width:100%;opacity: 0.5;" alt="Kenapa Ibu2Canggih"/>
+          </div>
+        </div>
+  
+        <div class='section-ibu2canggih-events overlay-container'>
+          <img src="/assets/images/event_illustration.png" style="border-radius: 50%;" alt="Regular Events"/>
+          <div class='bg-purple'></div>
+          <div class='content'>
+            <div class='title-white'>Ibu2Canggih<br/>Regular Event</div>
+            
+            <ul class='content-white'>
+              <li>Youtube live bersama expert</li>
+              <li>Kelas online</li>
+              <li>Workshop</li>
+              <li>Webinar</li>
+            </ul>
+          </div>
+        </div>
+  
+        <div class='section-ibu2canggih-benefit'>
+          <p>Manfaat menjadi<br/>Ibu2Canggih</p>
+          <div class='items'>
+            <div class='item'>
+              <img src="/assets/images/benefit_sharing.png" style="border-radius: 50%;" alt="Benefit Sharing"/>
+              <div>Sharing dengan para Ibu lainnya</div>
+            </div>
+            <div class='item'>
+              <img src="/assets/images/benefit_survey.png" style="border-radius: 50%;"  alt="Benefit Survey"/>
+              <div>Mengikuti beragam survei & polling bersponsor</div>
+            </div>
+            <div class='item'>
+              <img src="/assets/images/benefit_product.png" style="border-radius: 50%;"  alt="Benefit Product"/>
+              <div>Mendapatkan produk gratis berbagai brand</div>
+            </div>
+            <div class='item'>
+              <img src="/assets/images/benefit_momfluencer.png" style="border-radius: 50%;"  alt="Benefit Momfluencer"/>
+              <div>Berkesempatan menjadi Momfluencer Ibu2Canggih</div>
+            </div>
+            <div class='item'>
+              <img src="/assets/images/benefit_reward.png"  style="border-radius: 50%;" alt="Benefit Reward"/>
+              <div>Mengikuti reward program berhadiah eksklusif</div>
+            </div>
+          </div>
+        </div>
+  
+        <div class='section-auth'>
+          <p>Ayo dapatkan berbagai manfaat dan keuntungan dengan bergabung di Ibu2Canggih!</p>
+          <div class='buttons'>
+            <div>
+              <div class='info'>Sudah punya akun?</div>
+              <!-- <Link to='/login'> -->
+                <a href="/login"><button class='login'>Masuk</button></a>
+              <!-- </Link> -->
+            </div>
+            <div>
+              <div class='info'>Belum punya akun?</div>
+              <!-- <Link to='/register'> -->
+                <a href="/registrasi"><button class='register'>Registrasi</button></a>
+              <!-- </Link> -->
+            </div>
+          </div>
+        </div>
+  
+        <div class='section-article'>
+          <div class='box-title'>
+            <p>Artikel</p>
+            <div class='line'/>
+          </div>
+          <article-component classMenu="ArticleIndex"></article-component>
+          
+        </div>
+  
+        <information-component classMenu="InformationIndex"></information-component>
+  
+      </div> 
+
+      <!-- <div class="main-wrapper">
         <div class="page-wrapper full-page">
           <div
             class="
@@ -47,7 +148,7 @@
                           href="#"
                           class="noble-ui-logo d-block mb-2"
                           style="text-align: center"
-                          ><span> BERT</span></a
+                          ><span>LANDING PAGE</span></a
                         >
                         <h5
                           class="text-muted fw-normal mb-4"
@@ -185,7 +286,9 @@
             </div>
           </div>
         </div>
-      </div>
+      </div> -->
+
+
     </div>
   </div>
 </template>
@@ -193,13 +296,19 @@
 
 <script>
 // import { setSessionChainToken, setSessionCtToken,setSessionFpToken,setSessionGtToken} from "@/middleware/setBackendSessions";
-import { setAuthToken, setAuthLang, getUserInfo } from "@/middleware/auth";
-import VueCaptcha from "vue-captcha-code";
+// import { setAuthToken, setAuthLang, getUserInfo } from "@/middleware/auth";
+// import VueCaptcha from "vue-captcha-code";
+import articleComponent from "@/components/_partials/article";
+import bannerComponent from "@/components/_partials/banner";
+import informationComponent from "@/components/_partials/information";
 
 export default {
-  name: "UserLogin",
+  name: "LandingPage",
   components: {
-    VueCaptcha,
+    // VueCaptcha,
+    "banner-component":bannerComponent,
+    "article-component":articleComponent,
+    "information-component":informationComponent
   },
   data() {
     return {
@@ -210,8 +319,6 @@ export default {
       closeBtn: true,
       isLoading: false,
       errors: [],
-      langs: ["id", "en"],
-      forms: { username: "", password: "", captchaCode: "" },
     };
   },
   watch: {},
@@ -224,94 +331,6 @@ export default {
     },
     makeOffer() {
       
-    },
-    submitData() {
-      if (this.forms.captchaCode == this.code) {
-        this.fade(true);
-
-        if (this.forms.username.trim()) {
-          let formData = new FormData();
-          formData.append("username", this.forms.username.trim());
-          formData.append("password", this.forms.password);
-          
-          const baseURI = this.$settings.endPoint + "auth/login";
-
-          this.$http
-            .post(baseURI, formData)
-            .then((response) => {
-              this.loading();
-              if (response.data.status === 200) {
-                setAuthToken(response.data.datas.access_token);
-              
-                var userInfo = getUserInfo(response.data.datas.access_token);
-                localStorage.setItem("userModels", JSON.stringify(userInfo));
-                var userModel=JSON.parse(localStorage.getItem("userModels"));
-               
-
-                if(userModel.sub.user_type=='CT'){
-                  // setSessionCtToken(response.data.datas.access_token);
-                  // setSessionChainToken(response.data.datas.access_token);
-                  // setSessionGtToken(response.data.datas.access_token);
-                  window.location.href = "/dashboard-ct";
-                }else if(userModel.sub.user_type=='FP') {
-                  // setSessionFpToken(response.data.datas.access_token);
-                  window.location.href = "/dashboard-fp";
-                }else if(userModel.sub.user_type=='CHAIN') {
-                  // setSessionCtToken(response.data.datas.access_token);
-                  // setSessionChainToken(response.data.datas.access_token);
-                  // setSessionGtToken(response.data.datas.access_token);
-                  window.location.href = "/dashboard";
-                }else if(userModel.sub.user_type=='GT') {
-                  // setSessionCtToken(response.data.datas.access_token);
-                  // setSessionChainToken(response.data.datas.access_token);
-                  // setSessionGtToken(response.data.datas.access_token);
-                  window.location.href = "/dashboard-gt";
-                }else{
-                  window.location.href = "/dashboard";
-                }
-                
-              } else {
-                this.forms.captchaCode = "";
-                this.errors = response.data.errors;
-                this.resultError(response.data.errors);
-                this.refreshCaptchaCode();
-              }
-            })
-            .catch((error) => {
-              this.loading();
-              if (error.response) {
-                if (error.response.status === 422) {
-                  this.errors = error.response.data.errors;
-                  this.resultError(error.response.data.errors);
-                } else if (error.response.status === 500) {
-                  this.$router.push("/server-error");
-                } else {
-                  this.$router.push("/page-not-found");
-                }
-              }
-              this.forms.captchaCode = "";
-              this.refreshCaptchaCode();
-            });
-        } else {
-          this.error("email required");
-        }
-      } else {
-        this.refreshCaptchaCode();
-        this.forms.captchaCode = "";
-        var wrongCaptchaCode = this.$t("wrongCaptchaCode");
-        this.error(wrongCaptchaCode);
-      }
-    },
-
-    resultError(data) {
-      var count = Object.keys(data).length;
-      for (var x = 0; x < count; x++) {
-        var nameOb = Object.keys(data)[x];
-        var objectData = data[nameOb];
-        for (var y = 0; y < objectData.length; y++) {
-          this.error(objectData[y]);
-        }
-      }
     },
 
     success(kata) {
@@ -350,19 +369,14 @@ export default {
       });
     },
 
-    langChanged(lang) {
-      if (this.locale == "") {
-        this.locale = lang;
-        setAuthLang(lang);
-      } else {
-        this.$i18n.locale = this.locale;
-        localStorage.Lang = this.locale;
-        setAuthLang(this.locale);
-      }
-    },
-
     fade(sType) {
       this.isLoading = sType;
+    },
+
+    active(){
+      if (this.$route.path !== '/') {
+  this.$router.push('/');
+}
     },
 
     loading() {
@@ -376,9 +390,10 @@ export default {
   created: function () {},
   mounted() {
     this.loading();
-    this.langChanged(this.$i18n.locale);
+    this.active();
   },
 };
 </script>
 <style scoped>
+@import '_partials/partial.css';
 </style>

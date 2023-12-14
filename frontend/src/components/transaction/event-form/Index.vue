@@ -6,7 +6,7 @@
 <script>
 
 export default {
-  name: "InformasiArticle",
+  name: "InformasiEventForm",
   data () {
     return {}
   },

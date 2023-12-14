@@ -26,7 +26,6 @@
             <div>
               <h4 class="mb-12 mb-md-0"></h4>
             </div>
-
             <div class="col-lg-12 col-xl-12 stretch-card">
               <div class="card">
                 <div class="card-header">
@@ -159,6 +158,7 @@ export default {
       detailUser: [],
       detailDivisi: [],
       totalRecords: 0,
+      community:[],
       serverParams: {
         columnFilters: {},
         sort: {
@@ -166,7 +166,7 @@ export default {
           type: "",
         },
         page: 1,
-        per_page: 12,
+        per_page: 10,
       },
       columns: [
         {
@@ -184,7 +184,7 @@ export default {
 
         {
           label: "Community", //this.$t("event_province_txt"),
-          field: "community_id",
+          field: "community",
           filterOptions: {
             enabled: true, // enable filter for this column
             placeholder: "Filter By Community",//+this.$t("event_province_txt"), // placeholder for filter input
@@ -205,6 +205,43 @@ export default {
   },
   watch: {},
   methods: {
+    loadCommunity() {
+      const baseURI = this.$settings.endPoint + "community";
+      this.isLoading = true;
+      return this.$http
+        .get(
+           baseURI,{ timeout: 10000 }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          var arrayCommunity = response.data.datas.data;
+          this.community = arrayCommunity.map(item => item.community);
+          this.columns[1].filterOptions.filterDropdownItems = this.community;
+          // this.community = arrayCommunity
+
+        }).catch(error => {
+           
+          if(error.code == "ECONNABORTED"){
+            this.error(this.$t("check_internet_connection_txt"));
+            
+          }else{
+
+            if (error.response) {
+              if(error.response.status === 422) {
+                      this.errors = error.response.data.errors;
+                      this.resultError(error.response.data.errors);
+              }else if (error.response.status === 500) {
+                  this.$router.push('/server-error');
+              }else if (error.response.status === 401) {
+                  this.$router.push("/authorized-error");
+              }else{
+                  this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
 
     fetchIt() {
       const userDatas     = this.$getUserInfo();
@@ -327,7 +364,7 @@ export default {
       return this.$http
         .get(
            baseURI +
-         `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&judul=${this.serverParams.columnFilters.judul}&sinopsis=${this.serverParams.columnFilters.sinopsis}&hal=${this.serverParams.columnFilters.hal}&pengarang=${this.serverParams.columnFilters.pengarang}&penerbit=${this.serverParams.columnFilters.penerbit}`,
+           `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&type=${this.serverParams.columnFilters.type}&community=${this.serverParams.columnFilters.community}`,
           { timeout: 10000 }
         )
         .then((response) => {
@@ -453,6 +490,8 @@ export default {
   mounted() {
     this.fetchIt();
     this.loading();
+    this.loadCommunity();
+    
   },
 };
 </script>

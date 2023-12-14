@@ -1,10 +1,10 @@
 <template>
   <div>
-    <div class="loader" v-if="this.isLoading"></div>   
-    <div class="loadertext" v-if="this.isLoading"> {{$t('loadingTxt')}}...</div>   
-    <div class="main-wrapper" :class="{'blur-content': this.isLoading}">
+    <div class="loader" v-if="this.isLoading"></div>
+    <div class="loadertext" v-if="this.isLoading"> {{ $t('loadingTxt') }}...</div>
+    <div class="main-wrapper" :class="{ 'blur-content': this.isLoading }">
       <!--begin::sidebar-->
-      <sidebar-component classMenu="ArticleIndex"></sidebar-component>
+      <sidebar-component classMenu="EventFormIndex"></sidebar-component>
       <!--end::sidebar-->
 
       <div class="page-wrapper">
@@ -14,15 +14,13 @@
 
         <!--begin::content-->
         <div class="page-content">
-          <div
-            class="
+          <div class="
               d-flex
               justify-content-between
               align-items-center
               flex-wrap
               grid-margin
-            "
-          >
+            ">
             <div>
               <h4 class="mb-12 mb-md-0"></h4>
             </div>
@@ -30,88 +28,38 @@
             <div class="col-lg-12 col-xl-12 stretch-card">
               <div class="card">
                 <div class="card-header">
-                  <h4 style="margin-right: 5px" class="float-start">Data Article</h4>
-                  <button
-                     v-if="permision_role.method_create"
-                    class="btn btn-primary float-end btn-xs"
-                    style="margin-right: 5px"
-                    @click.prevent="createData()"
-                  >
-                    <i class="link-icon" data-feather="plus"></i>
-                    {{ $t("createNew") }} 
-                  </button>
-                  <!-- <button
-                    class="btn btn-warning float-end btn-xs"
-                    style="margin-right: 5px"
-                    @click.prevent="uploadData()"
-                  >
-                     <i class="link-icon" data-feather="upload"></i>
-                    {{ $t("uploadData") }} .xlsx
-                  </button> -->
-                  
-
-                  <!-- <button
-                    v-if="permision_role.method_read"
-                    class="btn btn-success float-end btn-xs"
-                    style="margin-right: 5px"
-                    @click.prevent="downloadData()"
-                  >
-                     <i class="link-icon" data-feather="download"></i>
+                  <h4 style="margin-right: 5px" class="float-start">Data Event Form</h4>
+                  <button v-if="permision_role.method_read" class="btn btn-success float-end btn-xs"
+                    style="margin-right: 5px" @click.prevent="downloadData()">
+                    <i class="link-icon" data-feather="download"></i>
                     {{ $t("downloadData") }} .xlsx
-                  </button> -->
+                  </button>
                 </div>
 
                 <div class="card-body">
-                  <vue-good-table
-                    title="list-user"
-                    mode="remote"
-                    @on-page-change="onPageChange"
-                    @on-sort-change="onSortChange"
-                    @on-column-filter="onColumnFilter"
-                    @on-per-page-change="onPerPageChange"
-                    :totalRows="totalRecords"
-                    :line-numbers="true"
-                    :isLoading.sync="isLoading"
-                    :pagination-options="{
+                  <vue-good-table title="list-user" mode="remote" @on-page-change="onPageChange"
+                    @on-sort-change="onSortChange" @on-column-filter="onColumnFilter"
+                    @on-per-page-change="onPerPageChange" :totalRows="totalRecords" :line-numbers="true"
+                    :isLoading.sync="isLoading" :pagination-options="{
                       enabled: true,
-                    }"
-                    :rows="rows"
-                    :columns="columns"
-                   
-                  >
+                    }" :rows="rows" :columns="columns">
                     <template slot="table-row" slot-scope="props">
                       <span v-if="props.column.field == 'actions'">
-                            <a
-                              href="#"
-                              v-if="permision_role.method_read"
-                              title="Detail"
-                              @click.prevent="
-                                detailData(props.index, props.row)
-                              "
-                            >
-                              <i class="mdi mdi-eye" style="font-size:16px"></i>
-                              
-                            </a>
-                            <a
-                              href="#"
-                              v-if="permision_role.method_update"
-                              title="Edit"
-                              @click.prevent="editData(props.index, props.row)"
-                            >
-                              <i class="mdi mdi-square-edit-outline" style="font-size:16px"></i>
-                              
-                            </a>
+                        <!-- <a href="#" v-if="permision_role.method_read" title="Detail" @click.prevent="
+                          detailData(props.index, props.row)
+                          ">
+                          <i class="mdi mdi-eye" style="font-size:16px"></i>
 
-                            <a
-                              href="#"
-                              v-if="permision_role.method_delete"
-                              title="Delete"
-                              @click.prevent="
-                                deleteData(props.index, props.row)
-                              "
-                            >
-                              <i class="mdi mdi-trash-can-outline" style="font-size:16px"></i> 
-                            </a>
+                        </a> -->
+                        <a href="#" v-if="permision_role.method_update" title="Edit"
+                          
+                          @click.prevent="showModalData(props.row)">
+                          <i class="mdi mdi-square-edit-outline" style="font-size:16px"></i>
+
+                        </a>
+                      </span>
+                      <span v-else-if="props.column.field == 'link_upload'">
+                        {{ slicedString(props.row.link_upload) }}...
                       </span>
                       <span v-else-if="props.column.field == 'image'">
                         <img :src="props.row.image" class="img-fluid img-thumbnail" style="max-height:100px;">
@@ -126,6 +74,8 @@
             </div>
           </div>
         </div>
+        <modal-validation :showModal="showModal" :data="detailEventForm"
+          @closeModal="closeMyModal"></modal-validation>
         <!--end::content-->
 
         <!--begin::footer-->
@@ -140,22 +90,26 @@
 import sidebarComponent from "@/components/_partials/_sidebar";
 import navbarComponent from "@/components/_partials/_navbar";
 import footerComponent from "@/components/_partials/_footer";
+import modalValidation from "@/components/modal/modalEventForm.vue";
 
 export default {
-  name: "ArticleIndex",
+  name: "EventFormIndex",
   components: {
     "sidebar-component": sidebarComponent,
     "navbar-component": navbarComponent,
     "footer-component": footerComponent,
+    "modal-validation": modalValidation,
   },
   data() {
     return {
+      showModal: false,
+      detailEventForm:[],
       maxToasts: 100,
       position: "up right",
       closeBtn: true,
       isLoading: false,
       errors: [],
-      permision_role:[],
+      permision_role: [],
       langs: ["id", "en"],
       detailUser: [],
       detailDivisi: [],
@@ -168,16 +122,15 @@ export default {
           type: "",
         },
         page: 1,
-        per_page: 12,
+        per_page: 10,
       },
-
       columns: [
-        {          
-          label: "Title", //this.$t("title_txt"),
-          field: "title",
+        {
+          label: "Event", //this.$t("title_txt"),
+          field: "event",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By Title", //+this.$t("title_txt"), // placeholder for filter input
+            placeholder: "Filter By Event", //+this.$t("title_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
@@ -186,11 +139,11 @@ export default {
 
 
         {
-          label: "Link",//this.$t("link_txt"),
-          field: "link",
+          label: "Username",//this.$t("link_txt"),
+          field: "username",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By Link",//+this.$t("link_txt"), // placeholder for filter input
+            placeholder: "Filter By User",//+this.$t("link_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
@@ -199,16 +152,16 @@ export default {
 
 
         {
-          label: "Priority",//this.$t("priority_txt"),
-          field: "priority",
+          label: "Date",//this.$t("priority_txt"),
+          field: "date",
           filterOptions: {
             enabled: true, // enable filter for this column
-            placeholder: "Filter By Priority", //+this.$t("priority_txt"), // placeholder for filter input
+            placeholder: "Filter By Date", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
-        },        
+        },
 
         {
           label: "Image",//this.$t("stok_txt"),
@@ -221,7 +174,56 @@ export default {
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
-        
+
+        {
+          label: "Status",//this.$t("priority_txt"),
+          field: "status",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By Status", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: ["pending","valid","invalid"], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
+          label: "Poin",//this.$t("priority_txt"),
+          field: "point",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By Poin", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
+          label: "Link Upload",//this.$t("priority_txt"),
+          field: "link_upload",
+          width: '50px',
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By Link Upload", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
+          label: "Community",//this.$t("priority_txt"),
+          field: "community",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By Link Community", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
         {
           label: "Action",
           field: "actions",
@@ -233,18 +235,67 @@ export default {
   },
   watch: {},
   methods: {
+    slicedString(str) {
+      return str.substring(0, 15);
+    },
+
+    showModalData(data) {
+      this.showModal = true;
+      this.detailEventForm=data;
+    },
+    closeMyModal() {
+      this.showModal = false;
+      this.loadItems();
+    },
+
+    loadCommunity() {
+      const baseURI = this.$settings.endPoint + "community";
+      this.isLoading = true;
+      return this.$http
+        .get(
+          baseURI, { timeout: 10000 }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          var arrayCommunity = response.data.datas.data;
+          this.columns[7].filterOptions.filterDropdownItems = arrayCommunity.map(item => item.community);
+
+
+        }).catch(error => {
+
+          if (error.code == "ECONNABORTED") {
+            this.error(this.$t("check_internet_connection_txt"));
+
+          } else {
+
+            if (error.response) {
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push('/server-error');
+              } else if (error.response.status === 401) {
+                this.$router.push("/authorized-error");
+              } else {
+                this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
 
     fetchIt() {
-      const userDatas     = this.$getUserInfo();
-      this.detailUser     = userDatas.sub;
+      const userDatas = this.$getUserInfo();
+      this.detailUser = userDatas.sub;
       let rolePermision = [];
-      userDatas.sub.permision_role.forEach(function(permision){
-        if(permision.permission.controller == 'ArticleController'){
+      userDatas.sub.permision_role.forEach(function (permision) {
+        if (permision.permission.controller == 'EventFormController') {
           rolePermision = permision;
         }
       });
 
-      if(!rolePermision.method_read){
+      if (!rolePermision.method_read) {
         this.$router.push("/authorized-error");
       }
       this.permision_role = rolePermision;
@@ -252,7 +303,7 @@ export default {
     },
 
     downloadData() {
-      const baseURI = this.$settings.endPoint + "master-article";
+      const baseURI = this.$settings.endPoint + "event-form";
       var CurrentDate = this.$moment().format("DD_MM_YYYY_HH_mm_ss");
       var file_name = "download_" + CurrentDate + ".xlsx";
 
@@ -262,13 +313,13 @@ export default {
       return this.$http
         .get(
           baseURI +
-            `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&title=${this.serverParams.columnFilters.title}&link=${this.serverParams.columnFilters.link}&priority=${this.serverParams.columnFilters.priority}&download=download`,
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&event=${this.serverParams.columnFilters.event}&date=${this.serverParams.columnFilters.date}&status=${this.serverParams.columnFilters.status}&point=${this.serverParams.columnFilters.point}&username=${this.serverParams.columnFilters.username}&community=${this.serverParams.columnFilters.community}&download=download`,
           {
             responseType: "blob",
           }
         )
         .then((response) => {
-         
+
           var fileURL = window.URL.createObjectURL(new Blob([response.data]));
           var fileLink = document.createElement("a");
 
@@ -280,26 +331,18 @@ export default {
         });
     },
 
-    imageArticle(row){
-      return this.$settings.endPoint + 'article/' + row.image;
-    },
-
-    createData() {
-      window.location.href = "/article/add";
-    },
-
-    uploadData(){
-      window.location.href = "/article/upload";
+    imageEventForm(row) {
+      return this.$settings.endPoint + 'event-form/' + row.image;
     },
 
     editData(index, row) {
       var params = this.$onRandom(row.id);
-      window.location.href = "/article/edit/" + params;
+      window.location.href = "/event-form/edit/" + params;
     },
 
     detailData(index, row) {
       var params = this.$onRandom(row.id);
-      window.location.href = "/article/detail/" + params;
+      window.location.href = "/event-form/detail/" + params;
     },
 
     deleteData(index, row, status) {
@@ -316,7 +359,7 @@ export default {
             status: status,
           };
           const baseURI =
-            this.$settings.endPoint + "master-article/delete/" + row.id;
+            this.$settings.endPoint + "event-form/delete/" + row.id;
           this.$http
             .delete(baseURI, formData)
             .then((response) => {
@@ -348,14 +391,14 @@ export default {
 
     // load items is what brings back the rows from server
     loadItems() {
-      const baseURI = this.$settings.endPoint + "master-article";
+      const baseURI = this.$settings.endPoint + "event-form";
 
       //var columnFilters = this.serverParams.columnFilters;
       this.isLoading = true;
       return this.$http
         .get(
-           baseURI +
-         `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&title=${this.serverParams.columnFilters.title}&link=${this.serverParams.columnFilters.link}&priority=${this.serverParams.columnFilters.priority}`,
+          baseURI +
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&event=${this.serverParams.columnFilters.event}&date=${this.serverParams.columnFilters.date}&status=${this.serverParams.columnFilters.status}&point=${this.serverParams.columnFilters.point}&username=${this.serverParams.columnFilters.username}&community=${this.serverParams.columnFilters.community}`,
           { timeout: 10000 }
         )
         .then((response) => {
@@ -363,22 +406,22 @@ export default {
           this.rows = response.data.datas.data;
           this.totalRecords = response.data.datas.total;
         }).catch(error => {
-           
-          if(error.code == "ECONNABORTED"){
+
+          if (error.code == "ECONNABORTED") {
             this.error(this.$t("check_internet_connection_txt"));
-            
-          }else{
+
+          } else {
 
             if (error.response) {
-              if(error.response.status === 422) {
-                      this.errors = error.response.data.errors;
-                      this.resultError(error.response.data.errors);
-              }else if (error.response.status === 500) {
-                  this.$router.push('/server-error');
-              }else if (error.response.status === 401) {
-                  this.$router.push("/authorized-error");
-              }else{
-                  this.$router.push('/page-not-found');
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push('/server-error');
+              } else if (error.response.status === 401) {
+                this.$router.push("/authorized-error");
+              } else {
+                this.$router.push('/page-not-found');
               }
             }
 
@@ -477,11 +520,11 @@ export default {
     },
   },
   events: {},
-  created: function () {},
+  created: function () { },
   mounted() {
     this.fetchIt();
     this.loading();
-    
+    this.loadCommunity();
   },
 };
 </script>
@@ -490,9 +533,9 @@ button.gm-ui-hover-effect {
   visibility: hidden;
 }
 
-.blur-content{
-  filter: blur(5px); 
+.blur-content {
+  filter: blur(5px);
   pointer-events: none;
-  
+
 }
 </style>

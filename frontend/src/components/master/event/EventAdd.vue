@@ -49,17 +49,7 @@
                         align-items-baseline
                         mb-2
                       "></div>
-                      <!-- id,
-                      ,
-                      `point`,
-                      start_date,
-                      end_date,
-                      id_type,
-                      created_at,
-                      updated_at,
-                      created_by,
-                      updated_by,
-                      community_id, -->
+                      
                     <div class="row mb-3">
                       <div class="col-lg-2">
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">
@@ -95,7 +85,7 @@
                       </div>
                     </div>
 
-                    <div class="row mb-3">
+                    <!-- <div class="row mb-3">
                       <div class="col-lg-2">
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Type</label>
                       </div>
@@ -108,17 +98,33 @@
                           </div>
                         </div>
                       </div>
-                    </div>
+                    </div> -->
 
                     <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Community</label>
+                        <label
+                          for="defaultconfig"
+                          class="col-form-label"
+                          style="padding-left: 25px"
+                          >Type</label
+                        > 
                       </div>
                       <div class="col-lg-8">
-                        <input type="text" class="form-control" id="community_id" placeholder="community_id"
-                          v-model="forms.community_id" />
-                        <div v-if="errors.community_id">
-                          <div v-for="error in errors.community_id" :key="error" class="alert alert-primary" role="alert">
+                        
+                          <v-select
+                            :options="eventType"
+                            v-model="modelEventType"
+                            label="type"
+                            return-object
+                          ></v-select>
+
+                        <div v-if="errors.id_type">
+                          <div
+                            v-for="error in errors.id_type"
+                            :key="error"
+                            class="alert alert-primary"
+                            role="alert"
+                          >
                             <i data-feather="alert-circle"></i>
                             {{ error }}
                           </div>
@@ -128,14 +134,14 @@
 
                     <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Start Date
-                        </label>
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Start Date</label>
                       </div>
-                      <div class="col-lg-8">
-                        <input type="text" class="form-control" id="start_date" placeholder="start_date"
-                          v-model="forms.start_date" />
+                      <div class="col-lg-8">                          
+                          <Datepicker v-model="forms.start_date" :bootstrap-styling=true format="dd-MM-yyyy" placeholder="Please Select Date..."></Datepicker>
+
                         <div v-if="errors.start_date">
-                          <div v-for="error in errors.start_date" :key="error" class="alert alert-primary" role="alert">
+                          <div v-for="error in errors.start_date" :key="error" class="alert alert-primary"
+                            role="alert">
                             <i data-feather="alert-circle"></i>
                             {{ error }}
                           </div>
@@ -147,11 +153,12 @@
                       <div class="col-lg-2">
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">End Date</label>
                       </div>
-                      <div class="col-lg-8">
-                        <input type="text" class="form-control" id="end_date" placeholder="end_date"
-                          v-model="forms.end_date" />
+                      <div class="col-lg-8">                          
+                          <Datepicker v-model="forms.end_date" :bootstrap-styling=true format="dd-MM-yyyy" placeholder="Please Select Date..."></Datepicker>
+
                         <div v-if="errors.end_date">
-                          <div v-for="error in errors.end_date" :key="error" class="alert alert-primary" role="alert">
+                          <div v-for="error in errors.end_date" :key="error" class="alert alert-primary"
+                            role="alert">
                             <i data-feather="alert-circle"></i>
                             {{ error }}
                           </div>
@@ -199,6 +206,8 @@ import sidebarComponent from "@/components/_partials/_sidebar";
 import navbarComponent from "@/components/_partials/_navbar";
 import footerComponent from "@/components/_partials/_footer";
 import myMixinAddress from '@/middleware/mixinAddress.js';
+import Datepicker from "vuejs-datepicker";
+import moment from 'moment'
 
 
 export default {
@@ -209,6 +218,7 @@ export default {
     "sidebar-component": sidebarComponent,
     "navbar-component": navbarComponent,
     "footer-component": footerComponent,
+    Datepicker
   },
   data() {
     return {
@@ -220,10 +230,86 @@ export default {
       permision_role: [],
       userData: "",
       forms: {},
+      community:[],
+      modelCommunity:[],
+      eventType:[],
+      modelEventType:[]
     };
   },
   watch: {},
   methods: {
+    loadCommunity() {
+      const baseURI = this.$settings.endPoint + "community";
+
+      //var columnFilters = this.serverParams.columnFilters;
+      this.isLoading = true;
+      return this.$http
+        .get(
+           baseURI,{ timeout: 10000 }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          this.eventType = response.data.datas.data;
+          // this.totalRecords = response.data.datas.total;
+        }).catch(error => {
+           
+          if(error.code == "ECONNABORTED"){
+            this.error(this.$t("check_internet_connection_txt"));
+            
+          }else{
+
+            if (error.response) {
+              if(error.response.status === 422) {
+                      this.errors = error.response.data.errors;
+                      this.resultError(error.response.data.errors);
+              }else if (error.response.status === 500) {
+                  this.$router.push('/server-error');
+              }else if (error.response.status === 401) {
+                  this.$router.push("/authorized-error");
+              }else{
+                  this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
+    loadEventType() {
+      const baseURI = this.$settings.endPoint + "event-type";
+
+      //var columnFilters = this.serverParams.columnFilters;
+      this.isLoading = true;
+      return this.$http
+        .get(
+           baseURI,{ timeout: 10000 }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          this.eventType = response.data.datas.data;
+          // this.totalRecords = response.data.datas.total;
+        }).catch(error => {
+           
+          if(error.code == "ECONNABORTED"){
+            this.error(this.$t("check_internet_connection_txt"));
+            
+          }else{
+
+            if (error.response) {
+              if(error.response.status === 422) {
+                      this.errors = error.response.data.errors;
+                      this.resultError(error.response.data.errors);
+              }else if (error.response.status === 500) {
+                  this.$router.push('/server-error');
+              }else if (error.response.status === 401) {
+                  this.$router.push("/authorized-error");
+              }else{
+                  this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
     resetForm() {
       this.forms.name = "";
       this.forms.point = "";
@@ -258,6 +344,11 @@ export default {
       Object.keys(this.forms).forEach((key) => {
         formData.append(key, this.forms[key]);
       });
+
+      formData.append("community_id", this.modelEventType.community_id);
+      formData.append("id_type", this.modelEventType.id);
+      formData.append("start_date", moment(String(this.forms.start_date)).format('YYYY-MM-DD'));   
+      formData.append("end_date", moment(String(this.forms.end_date)).format('YYYY-MM-DD'));   
 
       const baseURI = this.$settings.endPoint + "event/create";
       this.$http
@@ -376,6 +467,8 @@ export default {
   created: function () { },
   mounted() {
     this.fetchIt();
+    this.loadCommunity();
+    this.loadEventType();
   },
 };
 </script>

@@ -11,7 +11,7 @@ class ApiSchedulerMiddleware
 
        if($header != $AppToken){
             // Unauthorized response if token not there
-			
+
 			$message = trans("translate.tokenprovided");
 			return response()
 				->json(['status'=>401 ,'datas' => null, 'errors' => ['message' => [$message]]])
@@ -20,7 +20,7 @@ class ApiSchedulerMiddleware
 				  ])
 				->setStatusCode(401);
         }
-          
+
         return $next($request);
     }
 

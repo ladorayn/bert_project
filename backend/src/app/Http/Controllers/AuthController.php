@@ -150,6 +150,60 @@ class AuthController extends Controller
         }
     }
 
+    public function register(Request $request)
+    {
+        $validator = Validator::make($request->all(), [
+                'phone'                 => 'required|without_spaces|max:255|unique:users,phone',
+                'email'                 => 'required|without_spaces|max:255|email|unique:users,email',
+                'name'                  => 'required|max:255',
+                'password'              => 'required',
+                'password_konf'         => 'required',
+        ]);
+
+            if ($validator->fails()) {
+                return response()
+                ->json(['status'=>422 ,'datas' => null, 'errors' => $validator->errors()])
+                ->withHeaders([
+                    'Content-Type'          => 'application/json',
+                ])
+                ->setStatusCode(422);
+            }
+
+            if($request->password == $request->password_konf){
+                $model                          = new User();
+                $model->role_id                 = 2;
+                $model->email                   = $request->email;
+                $model->name                    = $request->name;
+                $model->phone                   = $request->phone;
+                $model->username                = $request->phone;
+                $model->community_id            = $request->community_id;
+                $model->password                = sha1($request->password);
+                $model->status			        = "active";
+                $model->remember_token          = Uuid::uuid1();
+                $model->created_by               = $request->name;
+                $model->updated_by               = $request->name;
+                $model->save();
+            }else{
+                return response()
+                ->json(['status'=>422 ,'datas' => null, 'errors' => ['message'=>'password confirmation not same']])
+                ->withHeaders([
+                    'Content-Type'          => 'application/json',
+                ])
+                ->setStatusCode(422);
+
+            }
+
+
+
+            return response()
+            ->json(['status'=>200 ,'datas' => ["user_id" => $model->user_id], 'errors' => null])
+            ->withHeaders([
+                'Content-Type'          => 'application/json',
+            ])
+            ->setStatusCode(200);
+
+    }
+
     public function logout(Request $request)
     {
         $auth           = $request->auth;

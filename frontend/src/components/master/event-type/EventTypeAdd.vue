@@ -79,21 +79,35 @@
 
                     <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Community</label>
+                        <label
+                          for="defaultconfig"
+                          class="col-form-label"
+                          style="padding-left: 25px"
+                          >Community</label
+                        > 
                       </div>
                       <div class="col-lg-8">
-                        <input type="text" class="form-control" id="community_id" placeholder="community_id"
-                          v-model="forms.community_id" />
-
+                        
+                          <v-select
+                            :options="community"
+                            v-model="modelCommunity"
+                            label="community"
+                            return-object
+                          ></v-select>
 
                         <div v-if="errors.community_id">
-                          <div v-for="error in errors.community_id" :key="error" class="alert alert-primary" role="alert">
+                          <div
+                            v-for="error in errors.community_id"
+                            :key="error"
+                            class="alert alert-primary"
+                            role="alert"
+                          >
                             <i data-feather="alert-circle"></i>
                             {{ error }}
                           </div>
                         </div>
                       </div>
-                    </div>                    
+                    </div>                   
 
                     <div class="card-footer">
                       <button class="
@@ -156,13 +170,51 @@ export default {
       permision_role: [],
       userData: "",
       forms: {},
+      community:[],
+      modelCommunity:[]
     };
   },
   watch: {},
   methods: {
+    loadCommunity() {
+      const baseURI = this.$settings.endPoint + "community";
+
+      //var columnFilters = this.serverParams.columnFilters;
+      this.isLoading = true;
+      return this.$http
+        .get(
+           baseURI,{ timeout: 10000 }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          this.community = response.data.datas.data;
+          // this.totalRecords = response.data.datas.total;
+        }).catch(error => {
+           
+          if(error.code == "ECONNABORTED"){
+            this.error(this.$t("check_internet_connection_txt"));
+            
+          }else{
+
+            if (error.response) {
+              if(error.response.status === 422) {
+                      this.errors = error.response.data.errors;
+                      this.resultError(error.response.data.errors);
+              }else if (error.response.status === 500) {
+                  this.$router.push('/server-error');
+              }else if (error.response.status === 401) {
+                  this.$router.push("/authorized-error");
+              }else{
+                  this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
     resetForm() {
       this.forms.type = "";
-      this.forms.community_id = "";
+      this.modelCommunity = [];
     },
 
     backForm() {
@@ -181,6 +233,7 @@ export default {
       Object.keys(this.forms).forEach((key) => {
         formData.append(key, this.forms[key]);
       });
+      formData.append("community_id", this.modelCommunity.id);
 
       const baseURI = this.$settings.endPoint + "event-type/create";
       this.$http
@@ -299,6 +352,7 @@ export default {
   created: function () { },
   mounted() {
     this.fetchIt();
+    this.loadCommunity();
   },
 };
 </script>

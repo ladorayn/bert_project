@@ -44,6 +44,7 @@ class RedeemProdukController extends Controller
             $status = $request->status;
             $nama_lengkap = $request->nama_lengkap;
             $wa = $request->wa;
+            $community = $request->community;
             $alamat_lengkap = $request->alamat_lengkap;
             $page = $request->page;
             $created_by = $request->created_by;
@@ -61,11 +62,18 @@ class RedeemProdukController extends Controller
                 $sort_type = $request->sort_type;
             }
 
-            $query = RedeemProduk::orderBy($sort_field, $sort_type);
+            $query = RedeemProduk::select("redeem_produk.*", "community.community")
+                ->leftJoin("community", "community.id", "=", "redeem_produk.community_id")
+                ->orderBy($sort_field, $sort_type);
 
             if ($username) {
                 $like = "%{$username}%";
                 $query = $query->where('username', 'LIKE', $like);
+            }
+
+            if ($community) {
+                $like = "%{$community}%";
+                $query = $query->where('community.community', 'LIKE', $like);
             }
 
             if ($produk) {
@@ -79,7 +87,7 @@ class RedeemProdukController extends Controller
             }
 
             if ($status) {
-                $like = "%{$status}%";
+                $like = "{$status}%";
                 $query = $query->where('status', 'LIKE', $like);
             }
 
@@ -165,11 +173,12 @@ class RedeemProdukController extends Controller
         $sheet->setCellValue('G1', 'Nama Lengkap');
         $sheet->setCellValue('H1', 'No WA');
         $sheet->setCellValue('I1', 'Alamat Lengkap');
-        $sheet->setCellValue('J1', 'Create By');
-        $sheet->setCellValue('K1', 'Update By');
-        $sheet->setCellValue('L1', 'Created At');
-        $sheet->setCellValue('M1', 'Updated At');
-        $sheet->getStyle('A1:M1')->getFont()->setBold(true);
+        $sheet->setCellValue('J1', 'Community');
+        $sheet->setCellValue('K1', 'Create By');
+        $sheet->setCellValue('L1', 'Update By');
+        $sheet->setCellValue('M1', 'Created At');
+        $sheet->setCellValue('N1', 'Updated At');
+        $sheet->getStyle('A1:N1')->getFont()->setBold(true);
 
         $x = 2;
         if (count($datas) > 0) {
@@ -183,10 +192,11 @@ class RedeemProdukController extends Controller
                 $sheet->setCellValue('G' . $x, @$data->nama_lengkap);
                 $sheet->setCellValue('H' . $x, @$data->wa);
                 $sheet->setCellValue('I' . $x, @$data->alamat_lengkap);
-                $sheet->setCellValue('J' . $x, @$data->created_by);
-                $sheet->setCellValue('K' . $x, @$data->updated_by);
-                $sheet->setCellValue('L' . $x, @$data->created_at);
-                $sheet->setCellValue('M' . $x, @$data->updated_at);
+                $sheet->setCellValue('J' . $x, @$data->community);
+                $sheet->setCellValue('K' . $x, @$data->created_by);
+                $sheet->setCellValue('L' . $x, @$data->updated_by);
+                $sheet->setCellValue('M' . $x, @$data->created_at);
+                $sheet->setCellValue('N' . $x, @$data->updated_at);
                 $x++;
             }
         }
@@ -260,18 +270,18 @@ class RedeemProdukController extends Controller
 
         if ($checkPermission) {
             $validator = Validator::make($request->all(), [
-                "username"=> 'required|max:50',
-                "user_id"=> 'required|integer',
-                "produk_id"=> 'required|integer',
-                "produk"=> 'required|max:50',
-                "point"=> 'required|integer',
-                "stok"=> 'required|integer',
-                "tanggal"=> 'required|date',
+                // "username"=> 'required|max:50',
+                // "user_id"=> 'required|integer',
+                "produk_id" => 'required|integer',
+                "produk" => 'required|max:50',
+                "point" => 'required|integer',
+                // "stok"=> 'required|integer',
+                // "tanggal"=> 'required|date',
                 // "status"=> 'required|max',
 
                 "nama_lengkap" => 'required|max:70',
                 "wa" => 'required|max:14',
-                "alamat_lengkap"  => 'required|max:2000',
+                "alamat_lengkap" => 'required|max:2000',
             ]);
 
             if ($validator->fails()) {
@@ -284,14 +294,13 @@ class RedeemProdukController extends Controller
             }
 
             $model = new RedeemProduk();
-            $model->username = $request->username;
-            $model->user_id = $request->user_id;
+            $model->username = $auth->username;
+            $model->user_id = $auth->user_id;
             $model->produk_id = $request->produk_id;
             $model->produk = $request->produk;
-            $model->stok = $request->stok;
+            $model->stok = 1;
             $model->point = $request->point;
-            $model->tanggal = $request->tanggal;
-            $model->point = $request->point;
+            $model->tanggal = date('Y-m-d');
             $model->status = "pending";
             $model->nama_lengkap = $request->nama_lengkap;
             $model->wa = $request->wa;
@@ -331,18 +340,7 @@ class RedeemProdukController extends Controller
         if ($checkPermission) {
 
             $validator = Validator::make($request->all(), [
-                "username"=> 'required|max:50',
-                "user_id"=> 'required|integer',
-                "produk_id"=> 'required|integer',
-                "produk"=> 'required|max:50',
-                "point"=> 'required|integer',
-                "stok"=> 'required|integer',
-                "tanggal"=> 'required|date',
-                // "status"=> 'required|max',
-
-                "nama_lengkap" => 'required|max:70',
-                "wa" => 'required|max:14',
-                "alamat_lengkap"  => 'required|max:2000',
+                "status"=> 'required|in:valid,invalid',
             ]);
 
 
@@ -358,18 +356,7 @@ class RedeemProdukController extends Controller
             $model = RedeemProduk::where("id", $redeem_produk_id)->first();
 
             if ($model) {
-                $model->username = $request->username;
-                $model->user_id = $request->user_id;
-                $model->produk_id = $request->produk_id;
-                $model->produk = $request->produk;
-                $model->stok = $request->stok;
-                $model->point = $request->point;
-                $model->tanggal = $request->tanggal;
-                $model->point = $request->point;
-                $model->status = "valid";
-                $model->nama_lengkap = $request->nama_lengkap;
-                $model->wa = $request->wa;
-                $model->alamat_lengkap = $request->alamat_lengkap;
+                $model->status = $request->status;
                 $model->updated_by = $auth->username;
                 $model->updated_at = date('Y-m-d H:i:s');
                 $model->save();

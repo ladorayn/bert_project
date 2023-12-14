@@ -2,7 +2,9 @@ import Vue from "vue";
 import VueRouter from "vue-router";
 import { isLoggedIn } from '@/middleware/auth'
 
+import LandingPage from "@/components/LandingPage.vue";
 import UserLogin from "@/components/UserLogin.vue";
+import UserRegistrasi from "@/components/UserRegistrasi.vue";
 import ForgotPassword from "@/components/ForgotPassword.vue";
 import ResetPassword from "@/components/ResetUserPassword.vue";
 import PageNotFound from "@/components/UserPageNotFound.vue";
@@ -10,6 +12,13 @@ import ServerErrorPage from "@/components/UserPageServerError.vue";
 import AuthorizedErrorPage from "@/components/UserPageAuthorized.vue";
 import UserDashboard from "@/components/UserDashboard.vue";
 import UserProfile from "@/components/users/Profile.vue";
+import UserProfileEdit from "@/components/users/ProfileEdit.vue";
+import UserHome from "@/components/users/Home.vue";
+import UserEvent from "@/components/users/Event.vue";
+import UserArticle from "@/components/users/Article.vue";
+import UserReward from "@/components/users/Reward.vue";
+import UserRewardAdd from "@/components/users/RewardAdd.vue";
+import UserRedeem from "@/components/users/RedeemProduk.vue";
 import ChangePassword from "@/components/users/ChangePassword.vue";
 import ContactUs from "@/components/support/ContactUs.vue";
 
@@ -41,6 +50,7 @@ import routesEvent from "@/components/master/event/routes";
 import routesEventType from "@/components/master/event-type/routes";
 import routesSetting from "@/components/master/setting/routes";
 import routesEventForm from "@/components/transaction/event-form/routes";
+import routesRedeemProduk from "@/components/transaction/redeem-produk/routes";
 import routesProduk from "@/components/master/produk/routes";
 import routesBanner from "@/components/master/banner/routes";
 import routesArticle from "@/components/master/article/routes";
@@ -50,6 +60,7 @@ import Event from "@/components/master/event/Index";
 import EventType from "@/components/master/event-type/Index";
 import Setting from "@/components/master/setting/Index";
 import EventForm from "@/components/transaction/event-form/Index";
+import RedeemProduk from "@/components/transaction/redeem-produk/Index";
 import Community from "@/components/master/community/Index";
 import Produk from "@/components/master/produk/Index";
 import Banner from "@/components/master/banner/Index";
@@ -64,15 +75,33 @@ const routes = [
   /**
    * Testing
    */
-  
   {
     path: "/",
     meta: {
       title: "BERT",
       allowAnonymous: true
     },
+    name: "LandingPage",
+    component: LandingPage
+  },
+
+  {
+    path: "/login",
+    meta: {
+      title: "BERT",
+      allowAnonymous: true
+    },
     name: "UserLogin",
     component: UserLogin
+  },
+  {
+    path: "/registrasi",
+    meta: {
+      title: "BERT",
+      allowAnonymous: true
+    },
+    name: "UserRegistrasi",
+    component: UserRegistrasi
   },
   {
     path: "/forgot-password",
@@ -142,12 +171,68 @@ const routes = [
    * User
    */
   {
-    path: '/profile',
+    path: '/user/home',
+    meta: {
+      title: "BERT",
+    },
+    name: "UserHome",
+    component: UserHome
+  },
+  {
+    path: '/user/profile',
     meta: {
       title: "BERT",
     },
     name: "UserProfile",
     component: UserProfile
+  },
+  {
+    path: '/user/profile/edit',
+    meta: {
+      title: "BERT",
+    },
+    name: "UserProfileEdit",
+    component: UserProfileEdit
+  },
+  {
+    path: '/user/article',
+    meta: {
+      title: "BERT",
+    },
+    name: "UserArticle",
+    component: UserArticle
+  },
+  {
+    path: '/user/event',
+    meta: {
+      title: "BERT",
+    },
+    name: "UserEvent",
+    component: UserEvent
+  },
+  {
+    path: '/user/reward',
+    meta: {
+      title: "BERT",
+    },
+    name: "UserReward",
+    component: UserReward
+  },
+  {
+    path: '/user/reward/add',
+    meta: {
+      title: "BERT",
+    },
+    name: "UserRewardAdd",
+    component: UserRewardAdd
+  },
+  {
+    path: '/user/redeem',
+    meta: {
+      title: "BERT",
+    },
+    name: "UserRedeem",
+    component: UserRedeem
   },
   {
     path: '/change-password',
@@ -406,6 +491,15 @@ const routes = [
     },
     children:routesEventForm,
     component: EventForm
+  },
+
+  {
+    path: '/redeem-produk',
+    meta: {
+      title: "BERT",
+    },
+    children:routesRedeemProduk,
+    component: RedeemProduk
   },
 
   {

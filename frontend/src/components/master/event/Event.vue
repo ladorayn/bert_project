@@ -166,7 +166,7 @@ export default {
           type: "",
         },
         page: 1,
-        per_page: 12,
+        per_page: 10,
       },
       columns: [
         {
@@ -184,7 +184,7 @@ export default {
 
         {
           label: "Community", //this.$t("event_province_txt"),
-          field: "community_id",
+          field: "community",
           filterOptions: {
             enabled: true, // enable filter for this column
             placeholder: "Filter By Community",//+this.$t("event_province_txt"), // placeholder for filter input
@@ -196,7 +196,7 @@ export default {
 
         {
           label: "Type", //this.$t("event_province_txt"),
-          field: "id_type",
+          field: "type",
           filterOptions: {
             enabled: true, // enable filter for this column
             placeholder: "Filter By Type",//+this.$t("event_province_txt"), // placeholder for filter input
@@ -281,12 +281,10 @@ export default {
       var file_name = "download_" + CurrentDate + ".xlsx";
 
       //var columnFilters = this.serverParams.columnFilters;
-
-
       return this.$http
         .get(
           baseURI +
-            `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&judul=${this.serverParams.columnFilters.judul}&sinopsis=${this.serverParams.columnFilters.sinopsis}&hal=${this.serverParams.columnFilters.hal}&pengarang=${this.serverParams.columnFilters.pengarang}&penerbit=${this.serverParams.columnFilters.penerbit}&download=download`,
+            `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&name=${this.serverParams.columnFilters.name}&point=${this.serverParams.columnFilters.point}&start_date=${this.serverParams.columnFilters.start_date}&end_date=${this.serverParams.columnFilters.end_date}&type=${this.serverParams.columnFilters.type}&community=${this.serverParams.columnFilters.community}&download=download`,
           {
             responseType: "blob",
           }
@@ -378,7 +376,7 @@ export default {
       return this.$http
         .get(
            baseURI +
-         `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&judul=${this.serverParams.columnFilters.judul}&sinopsis=${this.serverParams.columnFilters.sinopsis}&hal=${this.serverParams.columnFilters.hal}&pengarang=${this.serverParams.columnFilters.pengarang}&penerbit=${this.serverParams.columnFilters.penerbit}`,
+           `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&name=${this.serverParams.columnFilters.name}&point=${this.serverParams.columnFilters.point}&start_date=${this.serverParams.columnFilters.start_date}&end_date=${this.serverParams.columnFilters.end_date}&type=${this.serverParams.columnFilters.type}&community=${this.serverParams.columnFilters.community}`,
           { timeout: 10000 }
         )
         .then((response) => {

@@ -32,9 +32,9 @@
               </li>
             </span>
 
-            <span v-if="permision.permission.controller == 'EventFormController'">
+            <span v-if="permision.permission.controller == 'RedeemProdukController'">
               <li class="nav-item">
-                <a href="/event-form" class="nav-link">
+                <a href="/redeem-produk" class="nav-link">
                   <i class="link-icon" data-feather="box"></i>
                   <span class="link-title">Redeem Produk</span>
                 </a>

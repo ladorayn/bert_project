@@ -112,6 +112,24 @@ class ArticleController extends Controller
 
     }
 
+    public function select(Request $request)
+    {
+
+        $sort_field = "id";
+        $sort_type = "DESC";
+
+        $query = Article::orderBy($sort_field, $sort_type);
+
+        $response = $query->get();
+
+        return response()
+            ->json(['status' => 200, 'datas' => $response, 'errors' => null])
+            ->withHeaders([
+                'Content-Type' => 'application/json',
+            ])
+            ->setStatusCode(200);
+    }
+
     private function downloadData($datas)
     {
         set_time_limit(0);
@@ -258,7 +276,7 @@ class ArticleController extends Controller
                     unlink($mediaUrl);
                 }
                 $file->move($path, $name);
-                $model->image = env("APP_URL")."article/".$name;
+                $model->image = env("APP_URL") . "article/" . $name;
                 $model->save();
             }
 
@@ -336,7 +354,7 @@ class ArticleController extends Controller
                         unlink($mediaUrl);
                     }
                     $file->move($path, $name);
-                    $model->image = env("APP_URL")."article/".$name;
+                    $model->image = env("APP_URL") . "article/" . $name;
                     $model->save();
                 }
 

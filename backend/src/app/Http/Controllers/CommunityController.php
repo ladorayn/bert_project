@@ -163,6 +163,24 @@ class CommunityController extends Controller
         }
     }
 
+    public function select(Request $request)
+    {
+
+        $sort_field = "id";
+        $sort_type = "DESC";
+
+        $query = Community::orderBy($sort_field, $sort_type);
+
+        $response = $query->get();
+
+        return response()
+            ->json(['status' => 200, 'datas' => $response, 'errors' => null])
+            ->withHeaders([
+                'Content-Type' => 'application/json',
+            ])
+            ->setStatusCode(200);
+    }
+
 
     public function detail(Request $request, $community_id)
     {

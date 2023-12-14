@@ -37,14 +37,14 @@ class EventFormController extends Controller
         $checkPermission = $this->additional->checkPermission($request, 'EventFormController', 'method_read');
         if ($checkPermission) {
             $download = $request->download;
-            $id_event = $request->id_event;
+            $event = $request->event;
             $id_user = $request->id_user;
             $date = $request->date;
             $status = $request->status;
             $point = $request->point;
             $link_upload = $request->link_upload;
             $username = $request->username;
-            $community_id = $request->community_id;
+            $community = $request->community;
             $page = $request->page;
             $created_by = $request->created_by;
             $updated_by = $request->updated_by;
@@ -61,11 +61,14 @@ class EventFormController extends Controller
                 $sort_type = $request->sort_type;
             }
 
-            $query = EventForm::orderBy($sort_field, $sort_type);
+            $query = EventForm::with(["user"])->select("event_form.*","event.name as event","community.community")
+                ->leftJoin("event", "event.id", "=", "event_form.id_event")
+                ->leftJoin("community", "community.id", "=", "event_form.community_id")
+                ->orderBy($sort_field, $sort_type);
 
-            if ($id_event) {
-                $like = "%{$id_event}%";
-                $query = $query->where('id_event', 'LIKE', $like);
+            if ($event) {
+                $like = "%{$event}%";
+                $query = $query->where('event.name', 'LIKE', $like);
             }
 
             if ($id_user) {
@@ -79,7 +82,7 @@ class EventFormController extends Controller
             }
 
             if ($status) {
-                $like = "%{$status}%";
+                $like = "{$status}%";
                 $query = $query->where('status', 'LIKE', $like);
             }
 
@@ -95,13 +98,13 @@ class EventFormController extends Controller
 
             if ($username) {
                 $like = "%{$username}%";
-                $query = $query->where('a', 'LIKE', $like);
+                $query = $query->where('username', 'LIKE', $like);
             }
 
 
-            if ($community_id) {
-                $like = "%{$community_id}%";
-                $query = $query->where('community_id', 'LIKE', $like);
+            if ($community) {
+                $like = "%{$community}%";
+                $query = $query->where('community.community', 'LIKE', $like);
             }
 
             if ($created_by) {
@@ -176,9 +179,9 @@ class EventFormController extends Controller
         if (count($datas) > 0) {
             foreach ($datas as $data) {
                 $sheet->setCellValue('A' . $x, @$data->id);
-                $sheet->setCellValue('B' . $x, @$data->event->name);
+                $sheet->setCellValue('B' . $x, @$data->event);
                 $sheet->setCellValue('C' . $x, @$data->user->name);
-                $sheet->setCellValue('D' . $x, @$data->community->community);
+                $sheet->setCellValue('D' . $x, @$data->community);
                 $sheet->setCellValue('E' . $x, @$data->date);
                 $sheet->setCellValue('F' . $x, @$data->image);
                 $sheet->setCellValue('G' . $x, @$data->status);
@@ -217,7 +220,7 @@ class EventFormController extends Controller
 
         if ($checkPermission) {
 
-            $roleCheck = EventForm::with(["community","user","event"])->where("id", $event_form_id)->first();
+            $roleCheck = EventForm::with(["community", "user", "event"])->where("id", $event_form_id)->first();
 
             if ($roleCheck) {
 
