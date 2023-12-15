@@ -47,9 +47,13 @@
               <!-- { errorMessage && (<div class="error">{errorMessage}</div>) } -->
               <input type="submit" value="Masuk" />
             </form>
+            <div className='navigation'>
+            Hubungi team IIC, jika terjadi masalah 
+            <a target="_blank" href="https://wa.me/6281326035476?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Ibu2Canggih"><img src="/assets/images/icon_wa.png" style="width:30px;height:auto;"></a>
+            </div>
 
             <div className='navigation'>
-              Sudah Akun Ibu-Ibu Canggih?
+              Sudah Punya Akun Ibu-Ibu Canggih?
               <a href="/login"><b> Masuk disini</b></a>
             </div>
           </div>

@@ -44,16 +44,38 @@
               <b>{{detailUser.point}}</b>
             </p>
 
-            <a href='/user/redeem'>
-              <button class="redeem">Redeem Poin</button>
-            </a>  
             <a href='/user/reward/add'>
               <button class="add">Tambah Poin</button>
             </a>
             <a href='/user/reward'>
               <button class="detail">Detail Poin</button>
             </a>
+            <a href='/user/redeem'>
+              <button class="redeem">Redeem Poin</button>
+            </a> 
           </div>
+
+          <div class="section-point">
+            <p>Katalog Bert</p>
+            <slick ref="slick" :options="slickOptions">
+                <div>
+                    <img src="/assets/images/katalog_bert.png" alt="Product Image" class="product-image">                    
+                </div>
+
+                <!-- Custom Previous Button -->
+                <div slot="prevArrow" class="custom-prev-arrow">
+                    <!-- You can use icons or custom content for the button -->
+                    <i class="fas fa-chevron-left"></i>
+                </div>
+
+                <!-- Custom Next Button -->
+                <div slot="nextArrow" class="custom-next-arrow">
+                    <!-- You can use icons or custom content for the button -->
+                    <i class="fas fa-chevron-right"></i>
+                </div>
+            </slick>
+
+        </div>
           <navbar-component/>
   
         </div>    
@@ -69,12 +91,15 @@
 <script>
 import navbarComponent from "@/components/_partials/navbars";
 import bannerComponent from "@/components/_partials/banner";
+import Slick from 'vue-slick';
+import 'slick-carousel/slick/slick.css';
 
 export default {
   name: "HomeUser",
   components: {
     "navbar-component":navbarComponent,
     "banner-component":bannerComponent,
+    Slick
   },
   data() {
     return {
@@ -86,6 +111,15 @@ export default {
       isLoading: false,
       detailUser:[],
       errors: [],
+      slickOptions: {
+                arrows: false,
+                slidesToShow: 1,
+                slidesToScroll: 1,
+                autoplay: true,
+                autoplaySpeed: 3000,
+                // prevArrow: '<button class="slick-prev" aria-label="Previous" title="Previous">Previous</button>',
+                // nextArrow: '<button class="slick-next" aria-label="Next" title="Next">Next</button>',
+            },
     };
   },
   watch: {},
@@ -174,4 +208,59 @@ export default {
 </script>
 <style scoped>
 @import '../_partials/partial.css';
+.product-slide {
+  position: relative;
+}
+
+.product-image {
+  width: 100%;
+  height: 300px;
+}
+
+.product-details {
+  position: absolute;
+  bottom: 20px;
+  left: 20px;
+  color: #fff;
+}
+
+.product-details h3 {
+  margin: 0;
+}
+
+.exchange-button {
+  background-color: #4f3387;
+  color: #fff;
+  border: none;
+  padding: 10px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.exchange-button:hover {
+  background-color: #45a049;
+}
+
+.custom-prev-arrow,
+.custom-next-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 24px;
+  color: #fff;
+  background-color: #333;
+  padding: 10px;
+  cursor: pointer;
+  border: none;
+  outline: none;
+}
+
+.custom-prev-arrow {
+  left: 10px;
+}
+
+.custom-next-arrow {
+  right: 10px;
+}
 </style>

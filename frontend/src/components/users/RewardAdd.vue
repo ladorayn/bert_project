@@ -31,37 +31,54 @@
                             <p>Tambah Poin</p>
                         </div>
 
-                        <form onSubmit={handleUploadForm}>
+                        <form @submit.prevent="submitData">
                             <div class='content'>
                                 <label>Tanggal</label>
-                                <input type='date' name='date' onChange={onDatePicked} />
+                                <input required type='date' name='date' v-model="forms.date" />
 
                                 <label>Jenis Event</label>
-                                <select name='type' onChange={onTypePicked}>
-                                    <option>-</option>
-                                    {types.length > 0 && renderOption(types)}
+                                <select name='type' v-model="modelEventType" @change="callEvent()">
+                                    <option value="">Select an option</option>
+                                    <option v-for="item in eventType" :value="item.id" :key="item">{{ item.type }}</option>
                                 </select>
 
                                 <label>Nama Event</label>
-                                <select name='event' onChange={onEventPicked}>
-                                    <option>-</option>
-                                    {filteredEvents.map(event => (
-                                    <option key={event.id} id={event.id}>{event.name}</option>
-                                    ))}
+                                <select name='event' v-model="modelEvent">
+                                    <option value="">Select an option</option>
+                                    <option v-for="item in event" :value="item.id" :key="item">{{ item.name }}</option>
                                 </select>
 
+                                <label>Link (Kosongkan Bila Upload)</label>
+                                <input type='text' name='date' v-model="forms.link" />
+
+                                <div v-if="!forms.link">
                                 <label>Upload Bukti Partisipan</label>
                                 <div>
                                     <label class='upload' htmlFor='image'>
-                                        <div>
+                                        <!-- <div>
                                             <img src="/assets/images/upload_icon.png" alt='Upload' />
                                             <p>Upload</p>
                                         </div>
+                                        <label for="image"><u>Ganti Foto</u></label> -->
+                                        <span v-if="file">File yang Dipilih: {{ file.name }}</span>
+                                        <br v-if="file"/>
+                                        <div>
+                                            
+                                            <img src="/assets/images/upload_icon.png" alt='Upload' />
+                                            <p>Upload</p>                                          
+                                            
+                                        </div>
+                                        <input type="file" id="image" name="image" accept="image/*" ref="fileInput"
+                                            @change="handleFileChange" />
+                                        
+                                        
                                     </label>
-                                    { filename && (<div class='file-uploaded'>{filename}</div>) }
+
                                     <input type='file' id='image' name='image' accept='image/*' onChange={onImagePicked} />
                                 </div>
-                                { errorMessage && (<div class="error">{errorMessage}</div>) }
+
+                                </div>
+
                             </div>
                             <input type='submit' />
                         </form>
@@ -95,10 +112,83 @@ export default {
             isLoading: false,
             detailUser: [],
             errors: [],
+            forms: [],
+            eventType: [],
+            modelEventType: [],
+            event: [],
+            modelEvent: [],
+            file: null,
         };
     },
     watch: {},
     methods: {
+        handleFileChange(event) {
+            this.file = event.target.files[0];
+        },
+        callEvent() {
+            const baseURI = this.$settings.endPoint + "event" + "?id_type=" + this.modelEventType + "&source=user&date=" + this.forms.date;
+            return this.$http
+                .get(
+                    baseURI, { timeout: 10000 }
+                )
+                .then((response) => {
+                    this.event = response.data.datas.data;
+                }).catch(error => {
+
+                    if (error.code == "ECONNABORTED") {
+                        this.error(this.$t("check_internet_connection_txt"));
+
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.$router.push('/server-error');
+                            } else if (error.response.status === 401) {
+                                this.$router.push("/authorized-error");
+                            } else {
+                                this.$router.push('/page-not-found');
+                            }
+                        }
+
+                    }
+                });
+        },
+        loadEventType() {
+            const baseURI = this.$settings.endPoint + "event-type?source=user";
+            this.isLoading = true;
+            return this.$http
+                .get(
+                    baseURI, { timeout: 10000 }
+                )
+                .then((response) => {
+                    this.isLoading = false;
+                    this.eventType = response.data.datas.data;
+                }).catch(error => {
+
+                    if (error.code == "ECONNABORTED") {
+                        this.error(this.$t("check_internet_connection_txt"));
+
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.$router.push('/server-error');
+                            } else if (error.response.status === 401) {
+                                this.$router.push("/authorized-error");
+                            } else {
+                                this.$router.push('/page-not-found');
+                            }
+                        }
+
+                    }
+                });
+        },
         previousPage() {
             this.$router.go(-1);
             //window.history.back();
@@ -182,6 +272,7 @@ export default {
     mounted() {
         this.loading();
         this.fetchIt();
+        this.loadEventType();
     },
 };
 </script>

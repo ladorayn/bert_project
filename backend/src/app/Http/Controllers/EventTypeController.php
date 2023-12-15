@@ -34,9 +34,11 @@ class EventTypeController extends Controller
 
     public function index(Request $request)
     {
+        $auth = $request->auth;
         $checkPermission = $this->additional->checkPermission($request, 'EventTypeController', 'method_read');
         if ($checkPermission) {
             $download = $request->download;
+            $source = $request->source;
             $type = $request->type;
             $community = $request->community;
             $page = $request->page;
@@ -62,6 +64,11 @@ class EventTypeController extends Controller
             if ($type) {
                 $like = "%{$type}%";
                 $query = $query->where('event_type.type', 'LIKE', $like);
+            }
+
+            if($source && $source == "user"){
+                $perPage = -1;
+                $query = $query->where('event_type.community_id', '=', $auth->community_id);
             }
 
             if ($community) {

@@ -38,6 +38,11 @@
               <input type="submit" value="Masuk" />
             </form>
 
+            <div className='navigation'>
+              Hubungi team IIC, jika terjadi masalah 
+              <a target="_blank" href="https://wa.me/6281326035476?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Ibu2Canggih"><img src="/assets/images/icon_wa.png" style="width:30px;height:auto;"></a>
+              </div>
+
             <div class='navigation'>
               Belum punya Akun Ibu-Ibu Canggih?
               <a href="/registrasi"><b> Daftar disini</b></a>

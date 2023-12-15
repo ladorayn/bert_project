@@ -34,14 +34,18 @@ class EventController extends Controller
 
     public function index(Request $request)
     {
+        $auth = $request->auth;
         $checkPermission = $this->additional->checkPermission($request, 'EventController', 'method_read');
         if ($checkPermission) {
             $download = $request->download;
+            $source = $request->source;
+            $date = $request->date?$request->date:'null';
             $name = $request->name;
             $point = $request->point;
             $start_date = $request->start_date;
             $end_date = $request->end_date;
             $type = $request->type;
+            $id_type = $request->id_type;
             $community = $request->community;
             $page = $request->page;
             $created_by = $request->created_by;
@@ -69,6 +73,12 @@ class EventController extends Controller
                 $query = $query->where('name', 'LIKE', $like);
             }
 
+            if($source && $source == "user"){
+                $query = $query->where('event.community_id', '=', $auth->community_id)
+                            ->where('event.start_date', '<=', $date)
+                            ->where('event.end_date', '>=', $date);
+            }
+
             if ($point) {
                 $like = "%{$point}%";
                 $query = $query->where('priority', 'LIKE', $like);
@@ -87,6 +97,10 @@ class EventController extends Controller
             if ($community) {
                 $like = "%{$community}%";
                 $query = $query->where('community.community', 'LIKE', $like);
+            }
+
+            if ($id_type) {
+                $query = $query->where('event.id_type', '=', $id_type);
             }
 
             if ($type) {
