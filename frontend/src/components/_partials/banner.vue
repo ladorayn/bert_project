@@ -73,8 +73,7 @@ export default {
           {
             timeout: 10000,
             'headers': {
-              'Apptoken': this.$settings.jwtSecret,
-              'Content-Type': 'application/json',
+              'AppToken': this.$settings.jwtSecret,
             }
           }
         )
