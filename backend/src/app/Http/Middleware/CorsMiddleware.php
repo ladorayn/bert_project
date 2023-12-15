@@ -23,9 +23,9 @@ class CorsMiddleware
     {
         $APP_ENV 	= env('APP_ENV');
         if($APP_ENV == "development"){
-            $allowedOrigins = ['*','https://app','http://localhost:8080'];
+            $allowedOrigins = ['*','https://bertscommunity.com','http://localhost:8080'];
         }else{
-            $allowedOrigins = ['*','https://app'];
+            $allowedOrigins = ['*','https://bertscommunity.com'];
         }
 
         $origin = isset($_SERVER['HTTP_ORIGIN'])?$_SERVER['HTTP_ORIGIN']:'*';
