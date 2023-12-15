@@ -8,7 +8,7 @@ class ApiSchedulerMiddleware
     {
 		$header	    = $request->header('AppToken');
 		$AppToken   = env('JWT_SECRET');
-
+        // tambah
        if($header != $AppToken){
             // Unauthorized response if token not there
 
