@@ -118,7 +118,7 @@ class ArticleController extends Controller
         $sort_field = "id";
         $sort_type = "DESC";
 
-        $query = Article::orderBy($sort_field, $sort_type);
+        $query = Article::where("priority",1)->orderBy($sort_field, $sort_type);
 
         $response = $query->get();
 

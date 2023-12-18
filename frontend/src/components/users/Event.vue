@@ -28,7 +28,9 @@
           <div class="section-calendar">
             <p>All Events</p>
             <div v-for="(item, index) in rows" :key="index">
-              <div class="item">
+              <div class="community"><b>{{ item.community }}</b></div>
+              <div class="divider" />
+              <div class="item">                
                 <div class="date">
                   <b>{{ formattedDate(item.start_date) }}</b><br />
                   {{ formattedMonth(item.start_date) }}
@@ -38,7 +40,7 @@
                   {{ item.name }}
                 </div>
               </div>
-              <div v-if="index < (rows.length - 1)" class="divider" />
+              <!--div v-if="index < (rows.length - 1)" class="divider" /-->
             </div>
           </div>
         </div>

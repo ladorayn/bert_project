@@ -81,7 +81,7 @@ class EventController extends Controller
 
             if ($point) {
                 $like = "%{$point}%";
-                $query = $query->where('priority', 'LIKE', $like);
+                $query = $query->where('point', 'LIKE', $like);
             }
 
             if ($start_date) {

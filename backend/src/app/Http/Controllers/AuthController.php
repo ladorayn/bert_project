@@ -87,7 +87,8 @@ class AuthController extends Controller
 
         $check  = User::with(["role",
                               "permision_role.role",
-                              "permision_role.permission"
+                              "permision_role.permission",
+                              "community"
                               ])
                               ->where([["username",$request->username],
                                       ["password",sha1($request->password)],

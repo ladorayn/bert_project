@@ -109,6 +109,25 @@ class WaGroupController extends Controller
 
     }
 
+    public function select(Request $request)
+    {
+        $auth = $request->auth;
+
+        $sort_field = "name";
+        $sort_type = "ASC";
+
+        $query = WaGroup::where("community_id",$auth->community_id)->orderBy($sort_field, $sort_type);
+
+        $response = $query->get();
+
+        return response()
+            ->json(['status' => 200, 'datas' => $response, 'errors' => null])
+            ->withHeaders([
+                'Content-Type' => 'application/json',
+            ])
+            ->setStatusCode(200);
+    }
+
     private function downloadData($datas)
     {
         set_time_limit(0);

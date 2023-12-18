@@ -35,9 +35,14 @@
               </a>
             </div>
   
-            <img 
+            <img v-if="!detailUser.image"
             class="profile-picture"            
             src="/assets/images/maternity.png"            
+            alt="Profile"
+          />
+          <img v-else
+            class="profile-picture"            
+            :src="detailUser.image"            
             alt="Profile"
           />
   
@@ -65,6 +70,14 @@
                 <p>
                   Asal Whatsapp Group<br/>
                   <b>{{detailUser.wa_group || '-'}}</b>
+                </p>
+              </div>
+              <div class="divider"/>
+              <div class="detail-item">
+                <img src="/assets/images/icon_address.png" alt="Address"/>
+                <p>
+                  Community<br/>
+                  <b>{{detailUser.community.community || '-'}}</b>
                 </p>
               </div>
             </div>

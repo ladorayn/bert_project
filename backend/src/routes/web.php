@@ -121,7 +121,7 @@ Route::group([
             Route::get('/', 'UserController@index');
             Route::post('/create', 'UserController@store');
             Route::get('/detail/{user_id}', 'UserController@detail');
-            Route::patch('/update/{user_id}', 'UserController@update');
+            Route::post('/update/{user_id}', 'UserController@update');
             Route::patch('/update-status/{user_id}', 'UserController@updateStatus');
             Route::delete('/delete/{user_id}', 'UserController@destroy');
             Route::post('change-password', 'UserController@changePassword');
@@ -212,6 +212,7 @@ Route::group([
             'prefix' => 'master-wa-group'
         ], function ($router) {
             Route::get('/', 'WaGroupController@index');
+            Route::get('/get-wa-group', 'WaGroupController@select');
             Route::get('/detail/{wa_group_id}', 'WaGroupController@detail');
             Route::post('/create', 'WaGroupController@store');
             Route::post('/update/{wa_group_id}', 'WaGroupController@update');

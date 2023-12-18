@@ -42,16 +42,12 @@
 
             </div> -->
 
-
-
             <div class="picture-selector">
               <label for="image"><u>Ganti Foto</u></label>
               <input type="file" id="image" name="image" accept="image/*" ref="fileInput" @change="handleFileChange" />
               <!-- <button @click="uploadFile">Unggah File</button>
                 <div v-if="file">File yang Dipilih: {{ file.name }}</div> -->
             </div>
-
-
 
             <div class="overlay-container">
               <label>Nama</label>
@@ -70,17 +66,28 @@
 
             <div class="overlay-container">
               <label>Asal Group Whatsapp</label>
-              <select />
+              <select name='wagroup' v-model="modelWagroup">
+                <option value="">Select an option</option>
+                <option v-for="item in wagroup" :value="item.name" :key="item">{{ item.name }}</option>
+              </select>
             </div>
 
             <div class="overlay-container">
               <label>Email</label>
               <input type="text" name='name' v-model="forms.email" />
             </div>
-            
+
             <div class="overlay-container">
               <label>Ubah Kata Sandi</label>
-              <input type="password" name='name' v-model="forms.password" />
+              <input type="password" name='name' v-model="modelPassword" />
+            </div>
+
+            <div class="overlay-container">
+              <label>Community</label>
+              <select name='community' v-model="modelCommunity">
+                <option value="">Select an option</option>
+                <option v-for="item in community" :value="item.id" :key="item">{{ item.community }}</option>
+              </select>
             </div>
 
             <!-- { errorMessage && (<div class="error">{errorMessage}</div>) } -->
@@ -145,11 +152,151 @@ export default {
       },
       file: null,
       imageUrl: "/assets/images/maternity.png",
+      community: [],
+      modelCommunity: 0,
+      wagroup: [],
+      modelWagroup: "",
+      modelPassword: null
     };
   },
   watch: {},
   methods: {
-    previousPage(){
+    submitData() {
+      this.isLoading = true
+      let formData = new FormData();
+      formData.append("name", this.forms.name);
+      formData.append("phone", this.forms.phone);
+      formData.append("address", this.forms.address);
+      formData.append("email", this.forms.email);
+      formData.append("password", this.modelPassword);
+      formData.append("wa_group", this.modelWagroup);
+      formData.append("community_id", this.modelCommunity);
+      formData.append("image", this.file);
+
+      const baseURI = this.$settings.endPoint + "pengguna/update/" + this.forms.user_id;
+      this.$http
+        .post(baseURI, formData, { timeout: 10000 })
+        .then((response) => {
+          this.isLoading = false
+          if (response.data.status === 200) {
+            //this.resetForm();
+            this.errors = [];
+            //console.log(response.data.datas.user_id);
+            // var params = this.$onRandom(response.data.datas.id);
+            // window.location.href = "/article/detail/" + params + "?status=200&msg=Successfully";
+            this.success('Berhasil');
+          } else {
+            this.errors = response.data.errors;
+            this.resultError(response.data.errors);
+          }
+        }).catch(error => {
+          this.isLoading = false;
+          if (error.code == "ECONNABORTED") {
+            this.error("Please Check Your Internet Connection");
+          } else {
+
+            if (error.response) {
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.error(error.response.data.errors.message);
+              } else {
+                this.$router.push("/page-not-found");
+              }
+            }
+
+          }
+
+
+        });
+    },
+    loadCommunity() {
+      const baseURI = this.$settings.endPoint + "get-community";
+      this.isLoading = true;
+      return this.$http
+        .get(
+          baseURI,
+          {
+            timeout: 10000,
+            'headers': {
+              'AppToken': this.$settings.jwtSecret,
+            }
+          }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          console.log(response)
+          this.community = response.data.datas;
+          this.modelCommunity = this.detailUser.community_id;
+        }).catch(error => {
+
+          console.log('Error:', error);
+
+          if (error.code == "ECONNABORTED") {
+            this.error(this.$t("check_internet_connection_txt"));
+
+          } else {
+
+            if (error.response) {
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push('/server-error');
+              } else if (error.response.status === 401) {
+                this.$router.push("/authorized-error");
+              } else {
+                this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
+    loadWagroup() {
+      const baseURI = this.$settings.endPoint + "master-wa-group/get-wa-group";
+      this.isLoading = true;
+      return this.$http
+        .get(
+          baseURI,
+          {
+            timeout: 10000,
+            'headers': {
+              'AppToken': this.$settings.jwtSecret,
+            }
+          }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          this.wagroup = response.data.datas;
+          this.modelWagroup = this.detailUser.wa_group;
+        }).catch(error => {
+
+          console.log('Error:', error);
+
+          if (error.code == "ECONNABORTED") {
+            this.error(this.$t("check_internet_connection_txt"));
+
+          } else {
+
+            if (error.response) {
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push('/server-error');
+              } else if (error.response.status === 401) {
+                this.$router.push("/authorized-error");
+              } else {
+                this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
+    previousPage() {
       this.$router.go(-1);
       //window.history.back();
     },
@@ -181,11 +328,14 @@ export default {
     fetchIt() {
       const userDatas = this.$getUserInfo();
       this.detailUser = userDatas.sub;
+      this.forms.user_id = userDatas.sub.user_id;
       this.forms.name = userDatas.sub.name;
       this.forms.phone = userDatas.sub.phone;
       this.forms.email = userDatas.sub.email;
       this.forms.address = userDatas.sub.address;
       this.forms.wa_group = userDatas.sub.wa_group;
+
+      this.imageUrl = userDatas.sub.image?userDatas.sub.image:this.imageUrl
       // let rolePermision = [];
       // userDatas.sub.permision_role.forEach(function(permision){
       //   if(permision.permission.controller == 'EventController'){
@@ -262,6 +412,8 @@ export default {
   mounted() {
     this.loading();
     this.fetchIt();
+    this.loadCommunity();
+    this.loadWagroup();
   },
 };
 </script>
