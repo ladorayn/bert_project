@@ -369,7 +369,7 @@ export default {
 
     // load items is what brings back the rows from server
     loadItems() {
-      const baseURI = this.$settings.endPoint + "event";
+      const baseURI = this.$settings.endPoint + "master-event";
 
       //var columnFilters = this.serverParams.columnFilters;
       this.isLoading = true;

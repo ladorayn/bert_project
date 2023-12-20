@@ -350,7 +350,7 @@ export default {
       formData.append("start_date", moment(String(this.forms.start_date)).format('YYYY-MM-DD'));   
       formData.append("end_date", moment(String(this.forms.end_date)).format('YYYY-MM-DD'));   
 
-      const baseURI = this.$settings.endPoint + "event/create";
+      const baseURI = this.$settings.endPoint + "master-event/create";
       this.$http
         .post(baseURI, formData, { timeout: 10000 })
         .then((response) => {

@@ -46,7 +46,7 @@ class EventForm extends Model
 
     public function event()
     {
-		  return $this->belongsTo('App\Models\Event','event_id','id');
+		  return $this->belongsTo('App\Models\Event','id_event','id');
     }
 
 }

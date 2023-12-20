@@ -310,7 +310,7 @@ export default {
 
     loadData(id) {
       this.isLoading = true
-      const baseURI = this.$settings.endPoint + "event/detail/" + id;
+      const baseURI = this.$settings.endPoint + "master-event/detail/" + id;
       return this.$http.get(baseURI, { timeout: 10000 }).then((response) => {
         this.isLoading = false
         this.forms = response.data.datas;
@@ -378,7 +378,7 @@ export default {
       formData.append("start_date", moment(String(this.forms.start_date)).format('YYYY-MM-DD'));   
       formData.append("end_date", moment(String(this.forms.end_date)).format('YYYY-MM-DD'));  
 
-      const baseURI = this.$settings.endPoint + "event/update/" + this.forms.id;
+      const baseURI = this.$settings.endPoint + "master-event/update/" + this.forms.id;
       this.$http.post(baseURI, formData, { timeout: 10000 }).then((response) => {
         this.isLoading = false
         this.errors = [];

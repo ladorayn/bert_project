@@ -34,13 +34,13 @@
             alt="Profile"
           />
           <p>
-            Halo, Ibu Canggih<br/>
-            <b>{{ detailUser.name }}</b>
+            Halo, {{ detailUser.name }}<br/>
+            <!-- <b>{{ detailUser.name }}</b> -->
           </p>
           
           <div class="section-point">
             <p>
-              Poin Ibu sekarang<br/>
+              Total Poin<br/>
               <b>{{detailUser.point}}</b>
             </p>
 

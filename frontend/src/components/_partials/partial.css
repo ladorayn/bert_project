@@ -196,6 +196,12 @@ a {
   color: #fff;
 }
 
+.section-auth p img {
+  margin:10px 0;
+  max-width: 30%;
+  max-height: 100px;
+}
+
 .section-auth .buttons {
   margin-top: 32px;
   display: flex;

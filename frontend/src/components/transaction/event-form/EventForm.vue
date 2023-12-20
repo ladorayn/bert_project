@@ -35,14 +35,28 @@
                     {{ $t("downloadData") }} .xlsx
                   </button>
                 </div>
-
+                {{ids}}
                 <div class="card-body">
-                  <vue-good-table title="list-user" mode="remote" @on-page-change="onPageChange"
-                    @on-sort-change="onSortChange" @on-column-filter="onColumnFilter"
+                  <vue-good-table title="list-user" mode="remote" :select-options="{
+                    enabled: true,
+                    selectOnCheckboxOnly: true,
+                    selectionText: $t('data_selected'),
+                    clearSelectionText: $t('clear'),
+                  }" @on-selected-rows-change="selectionChanged"
+                    @on-page-change="onPageChange" @on-sort-change="onSortChange" @on-column-filter="onColumnFilter"
                     @on-per-page-change="onPerPageChange" :totalRows="totalRecords" :line-numbers="true"
                     :isLoading.sync="isLoading" :pagination-options="{
                       enabled: true,
                     }" :rows="rows" :columns="columns">
+                    <div slot="table-actions">
+                      {{ $t("no_select_data") }}
+                    </div>
+                    <div slot="selected-row-actions">
+                      <button class="btn btn-success btn-xs" style="margin-right:20px;" @click="validate"> <i
+                          class="mdi mdi-send-outline"></i>Validate</button>
+
+                      <button class="btn btn-danger btn-xs" @click="reject"><i class="mdi mdi-close"></i> Reject</button>
+                    </div>
                     <template slot="table-row" slot-scope="props">
                       <span v-if="props.column.field == 'actions'">
                         <!-- <a href="#" v-if="permision_role.method_read" title="Detail" @click.prevent="
@@ -52,7 +66,6 @@
 
                         </a> -->
                         <a href="#" v-if="permision_role.method_update" title="Edit"
-                          
                           @click.prevent="showModalData(props.row)">
                           <i class="mdi mdi-square-edit-outline" style="font-size:16px"></i>
 
@@ -62,7 +75,7 @@
                         {{ slicedString(props.row.link_upload) }}...
                       </span>
                       <span v-else-if="props.column.field == 'image'">
-                        <img :src="props.row.image" class="img-fluid img-thumbnail" style="max-height:100px;">
+                        <img :src="props.row.image" class="img-fluid" style="max-width:200px;">
                       </span>
                       <span v-else>
                         {{ props.formattedRow[props.column.field] }}
@@ -74,8 +87,7 @@
             </div>
           </div>
         </div>
-        <modal-validation :showModal="showModal" :data="detailEventForm"
-          @closeModal="closeMyModal"></modal-validation>
+        <modal-validation :showModal="showModal" :data="detailEventForm" @closeModal="closeMyModal"></modal-validation>
         <!--end::content-->
 
         <!--begin::footer-->
@@ -103,7 +115,7 @@ export default {
   data() {
     return {
       showModal: false,
-      detailEventForm:[],
+      detailEventForm: [],
       maxToasts: 100,
       position: "up right",
       closeBtn: true,
@@ -166,6 +178,7 @@ export default {
         {
           label: "Image",//this.$t("stok_txt"),
           field: "image",
+          width: 200,
           filterOptions: {
             enabled: true, // enable filter for this column
             placeholder: "Filter By Image", //+this.$t("stok_txt"), // placeholder for filter input
@@ -182,7 +195,7 @@ export default {
             enabled: true, // enable filter for this column
             placeholder: "Filter By Status", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
-            filterDropdownItems: ["pending","valid","invalid"], // dropdown (with selected values) instead of text input
+            filterDropdownItems: ["pending", "valid", "invalid"], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
@@ -231,17 +244,156 @@ export default {
         },
       ],
       rows: [],
+      ids: [],
+      rowsSelection:[],
     };
   },
   watch: {},
   methods: {
+    validate() {
+
+      this.$swal({
+        title: this.$t("areYouSure"),
+        text: this.$t("yourDataSend"),
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes!",
+      }).then((result) => {
+        if (result.value) {
+          // this.loadingSubmiting();
+          this.fade(true);
+          let data = {
+            ids: this.ids
+          }
+          const baseURI =
+            this.$settings.endPoint + "event-form/validate";
+          this.$http
+            .post(baseURI, data, { timeout: 30000 })
+            .then((response) => {
+              // this.loading();
+              if (response.data.status === 200) {
+
+                // response.data.datas.messages.forEach((item) => {
+                //   this.success(item);
+                // });
+                this.success(response.data.datas.messages);
+                this.loadItems();
+                this.isloading = false;
+              } else {
+                this.errors = response.data.errors;
+                this.resultError(response.data.errors);
+              }
+            }).catch(error => {
+              this.isLoading = false;
+              if (error.code == "ECONNABORTED") {
+                this.error(this.$t("check_internet_connection_txt"));
+              } else {
+
+                if (error.response) {
+                  if (error.response.status === 422) {
+                    this.errors = error.response.data.errors;
+                    this.resultError(error.response.data.errors);
+                  } else if (error.response.status === 500) {
+                    this.$router.push('/server-error');
+                  } else if (error.response.status === 401) {
+                    this.$router.push("/authorized-error");
+                  } else {
+                    this.$router.push('/page-not-found');
+                  }
+                }
+
+              }
+
+            });
+        }
+      });
+
+
+
+
+    },
+    reject() {
+
+      this.$swal({
+        title: this.$t("areYouSure"),
+        text: this.$t("yourDataSend"),
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes!",
+      }).then((result) => {
+        if (result.value) {
+          // this.loadingSubmiting();
+          this.fade(true);
+          let data = {
+            ids: this.ids
+          }
+          const baseURI =
+            this.$settings.endPoint + "event-form/reject";
+          this.$http
+            .post(baseURI, data, { timeout: 30000 })
+            .then((response) => {
+              // this.loading();
+              if (response.data.status === 200) {
+
+                // response.data.datas.messages.forEach((item) => {
+                //   this.success(item);
+                // });
+                this.success(response.data.datas.messages);
+                this.loadItems();
+                this.isloading = false;
+              } else {
+                this.errors = response.data.errors;
+                this.resultError(response.data.errors);
+              }
+            }).catch(error => {
+              this.isLoading = false;
+              if (error.code == "ECONNABORTED") {
+                this.error(this.$t("check_internet_connection_txt"));
+              } else {
+
+                if (error.response) {
+                  if (error.response.status === 422) {
+                    this.errors = error.response.data.errors;
+                    this.resultError(error.response.data.errors);
+                  } else if (error.response.status === 500) {
+                    this.$router.push('/server-error');
+                  } else if (error.response.status === 401) {
+                    this.$router.push("/authorized-error");
+                  } else {
+                    this.$router.push('/page-not-found');
+                  }
+                }
+
+              }
+
+            });
+        }
+      });
+
+
+
+
+    },
+    selectionChanged(ev) {
+      this.rowsSelection = [];
+      this.ids = [];
+      this.rowsSelection = ev.selectedRows;
+
+      this.btnClearSelection = false;
+      this.rowsSelection.forEach((item) => {
+        this.ids.push(item.id);
+      });
+
+    },
     slicedString(str) {
       return str.substring(0, 15);
     },
 
     showModalData(data) {
       this.showModal = true;
-      this.detailEventForm=data;
+      this.detailEventForm = data;
     },
     closeMyModal() {
       this.showModal = false;

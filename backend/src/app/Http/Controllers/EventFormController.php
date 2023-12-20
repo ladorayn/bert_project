@@ -19,6 +19,8 @@ use Illuminate\Support\Facades\File;
 use App\Http\Controllers\AdditionalController as Additional;
 
 use App\Models\EventForm;
+use App\Models\Event;
+use App\Models\User;
 use Closure;
 use DB;
 use Exception;
@@ -61,7 +63,7 @@ class EventFormController extends Controller
                 $sort_type = $request->sort_type;
             }
 
-            $query = EventForm::with(["user"])->select("event_form.*","event.name as event","community.community")
+            $query = EventForm::with(["user"])->select("event_form.*", "event.name as event", "community.community")
                 ->leftJoin("event", "event.id", "=", "event_form.id_event")
                 ->leftJoin("community", "community.id", "=", "event_form.community_id")
                 ->orderBy($sort_field, $sort_type);
@@ -147,6 +149,25 @@ class EventFormController extends Controller
                 ->setStatusCode(403);
         }
 
+    }
+
+    public function select(Request $request)
+    {
+        $auth = $request->auth;
+
+        $sort_field = "id";
+        $sort_type = "DESC";
+
+        $query = EventForm::with(["event.type"])->where("id_user", $auth->user_id)->orderBy($sort_field, $sort_type);
+
+        $response = $query->get();
+
+        return response()
+            ->json(['status' => 200, 'datas' => $response, 'errors' => null])
+            ->withHeaders([
+                'Content-Type' => 'application/json',
+            ])
+            ->setStatusCode(200);
     }
 
     private function downloadData($datas)
@@ -264,10 +285,10 @@ class EventFormController extends Controller
 
         if ($checkPermission) {
             $validator = Validator::make($request->all(), [
-                'community_id' => 'required|integer',
+                // 'community_id' => 'required|integer',
                 "id_event" => 'required|integer',
-                "id_user" => 'required|integer',
-                "username" => 'required|max:',
+                // "id_user" => 'required|integer',
+                // "username" => 'required|max:',
                 "date" => 'required|date',
                 'image' => 'max:2000|mimes:jpg,jpeg,png,gif'
                 // `status`,
@@ -284,14 +305,17 @@ class EventFormController extends Controller
                     ->setStatusCode(422);
             }
 
+            $id_event = $request->id_event;
+            $event = Event::where("id", $id_event)->first();
+
             $model = new EventForm();
-            $model->id_event = $request->id_event;
-            $model->id_user = $request->id_user;
-            $model->community_id = $request->community_id;
-            $model->username = $request->username;
+            $model->id_event = $id_event;
+            $model->id_user = $auth->user_id;
+            $model->community_id = $auth->community_id;
+            $model->username = $auth->username;
             $model->date = $request->date;
             $model->status = "pending";
-            $model->point = $request->point;
+            $model->point = $event->point;
             $model->created_by = $auth->username;
             $model->updated_by = $auth->username;
             $model->save();
@@ -396,6 +420,127 @@ class EventFormController extends Controller
         }
 
     }
+
+    public function approve(Request $request)
+    {
+        $auth = $request->auth;
+
+        $checkPermission = $this->additional->checkPermission($request, 'EventFormController', 'method_update');
+
+        if ($checkPermission) {
+            $ids = $request->ids;
+
+            // $validator = Validator::make($request->all(), [
+            //      "ids" => "required|array"
+            // ]);
+
+
+            // if ($validator->fails()) {
+            //     return response()
+            //         ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+            //         ->withHeaders([
+            //             'Content-Type' => 'application/json',
+            //         ])
+            //         ->setStatusCode(422);
+            // }
+
+            for ($x = 0; $x < count($ids); $x++) {
+                $model = EventForm::where("id", $ids[$x])->first();
+                $model->status = "valid";
+                $model->updated_by = $auth->username;
+                $model->updated_at = date('Y-m-d H:i:s');
+                $model->save();
+
+                $user = User::where('user_id', $model->id_user)->first();
+                $user->point = $user->point + $model->point;
+                $user->save();
+            }
+
+            $message = trans("translate.successfullyUpdate");
+            return response()
+                ->json(['status' => 200, 'datas' => ['messages' => $message], 'errors' => null])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(200);
+
+
+        } else {
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+
+        }
+
+    }
+
+    public function reject(Request $request)
+    {
+        $auth = $request->auth;
+
+        $checkPermission = $this->additional->checkPermission($request, 'EventFormController', 'method_update');
+
+        if ($checkPermission) {
+            $ids = $request->ids;
+
+            $validator = Validator::make($request->all(), [
+                "ids" => "required|array"
+            ]);
+
+
+            if ($validator->fails()) {
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
+
+            for ($x = 0; $x < count($ids); $x++) {
+                $model = EventForm::where("id", $ids[$x])->first();
+                $statusOld = $model->status;
+                $model->status = "invalid";
+                $model->updated_by = $auth->username;
+                $model->updated_at = date('Y-m-d H:i:s');
+                $model->save();
+
+                $user = User::where('user_id', $model->id_user)->first();
+                if($statusOld == "valid"){
+                    $user->point = $user->point - $model->point;
+                    $user->save();
+                }
+            }
+
+            $message = trans("translate.successfullyUpdate");
+            return response()
+                ->json(['status' => 200, 'datas' => ['messages' => $message], 'errors' => null])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(200);
+
+
+        } else {
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+
+        }
+
+    }
+
+
 
 
     public function destroy(Request $request, $event_form_id)

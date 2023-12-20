@@ -371,7 +371,7 @@ export default {
           var formData = {
             status: status,
           };
-          const baseURI = this.$settings.endPoint + "event/delete/" + id;
+          const baseURI = this.$settings.endPoint + "master-event/delete/" + id;
           this.$http
             .delete(baseURI, formData)
             .then((response) => {
@@ -407,7 +407,7 @@ export default {
 
     loadData(id) {
       this.isLoading = true
-      const baseURI = this.$settings.endPoint + "event/detail/" + id;
+      const baseURI = this.$settings.endPoint + "master-event/detail/" + id;
       return this.$http.get(baseURI, { timeout: 10000 }).then((response) => {
         this.isLoading = false
         this.forms = response.data.datas;

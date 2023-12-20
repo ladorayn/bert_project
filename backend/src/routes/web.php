@@ -166,7 +166,7 @@ Route::group([
          * Event
          */
         Route::group([
-            'prefix' => 'event'
+            'prefix' => 'master-event'
         ], function ($router) {
             Route::get('/', 'EventController@index');
             Route::get('/detail/{event_id}', 'EventController@detail');
@@ -199,9 +199,12 @@ Route::group([
             'prefix' => 'event-form'
         ], function ($router) {
             Route::get('/', 'EventFormController@index');
+            Route::get('/select', 'EventFormController@select');
             Route::get('/detail/{event_form_id}', 'EventFormController@detail');
             Route::post('/create', 'EventFormController@store');
             Route::post('/update/{event_form_id}', 'EventFormController@update');
+            Route::post('/validate', 'EventFormController@approve');
+            Route::post('/reject', 'EventFormController@reject');
             // Route::delete('/delete/{event_form_id}', 'EventFormController@destroy');
         });
 

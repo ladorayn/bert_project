@@ -53,7 +53,7 @@
             </div>
 
             <div className='navigation'>
-              Sudah Punya Akun Ibu-Ibu Canggih?
+              Sudah Punya Akun?
               <a href="/login"><b> Masuk disini</b></a>
             </div>
           </div>

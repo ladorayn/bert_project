@@ -3,7 +3,7 @@
         <div class="footer-user overlay-container">
             <img class='background' style="border-radius: 50%;"  src="/assets/images/footer_bg.png" alt='Footer Background'/>
             <div class='content'>
-              <p>FOR BUSINESS INQUIRIES</p>
+              <!-- <p>FOR BUSINESS INQUIRIES</p> -->
         
               <div class='contact'>
                 <!-- <Link to='/' class='box-logo'> -->
@@ -11,13 +11,13 @@
                 <!-- </Link> -->
                 <div class='contact-info'>
                   <a href="" target='_blank' rel="noreferrer">
-                    <b>Email</b><br/>Ibu2canggih@gmail.com
+                    <b>Email</b><br/>busdev@bertsolution.com
                   </a>
                 </div>
                 <div class='divider' />
                 <div class='contact-info'>
-                  <a href="https://wa.me/6281326035476?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Ibu2Canggih" target='_blank' rel="noreferrer">
-                    <b>Whatsapp</b><br/>(+62) 813-2603-5476
+                  <a href="https://wa.me/6281323663240?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Ibu2Canggih" target='_blank' rel="noreferrer">
+                    <b>Whatsapp</b><br/>(+62) 813-2366-3240
                   </a>
                 </div>
               </div>
@@ -34,7 +34,7 @@
                 </a>
               </div>
         
-              <div class='copyright'>© 2022 Ibu2Canggih</div>
+              <div class='copyright'>©2023 Bert's</div>
             </div>
           </div>
 

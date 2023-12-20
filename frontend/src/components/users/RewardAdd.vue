@@ -52,30 +52,31 @@
                                 <input type='text' name='date' v-model="forms.link" />
 
                                 <div v-if="!forms.link">
-                                <label>Upload Bukti Partisipan</label>
-                                <div>
-                                    <label class='upload' htmlFor='image'>
-                                        <!-- <div>
+                                    <label>Upload Bukti Partisipan</label>
+                                    <div>
+                                        <label class='upload' htmlFor='image'>
+                                            <!-- <div>
                                             <img src="/assets/images/upload_icon.png" alt='Upload' />
                                             <p>Upload</p>
                                         </div>
                                         <label for="image"><u>Ganti Foto</u></label> -->
-                                        <span v-if="file">File yang Dipilih: {{ file.name }}</span>
-                                        <br v-if="file"/>
-                                        <div>
-                                            
-                                            <img src="/assets/images/upload_icon.png" alt='Upload' />
-                                            <p>Upload</p>                                          
-                                            
-                                        </div>
-                                        <input type="file" id="image" name="image" accept="image/*" ref="fileInput"
-                                            @change="handleFileChange" />
-                                        
-                                        
-                                    </label>
+                                            <span v-if="file">File yang Dipilih: {{ file.name }}</span>
+                                            <br v-if="file" />
+                                            <div>
 
-                                    <input type='file' id='image' name='image' accept='image/*' onChange={onImagePicked} />
-                                </div>
+                                                <img src="/assets/images/upload_icon.png" alt='Upload' />
+                                                <p>Upload</p>
+
+                                            </div>
+                                            <input type="file" id="image" name="image" accept="image/*" ref="fileInput"
+                                                @change="handleFileChange" />
+
+
+                                        </label>
+
+                                        <input type='file' id='image' name='image' accept='image/*'
+                                            onChange={onImagePicked} />
+                                    </div>
 
                                 </div>
 
@@ -122,11 +123,60 @@ export default {
     },
     watch: {},
     methods: {
+        submitData() {
+            this.isLoading = true
+            let formData = new FormData();
+            formData.append("date", this.forms.date);
+            formData.append("id_event", this.modelEvent);
+            formData.append("image", this.file);
+
+            const baseURI = this.$settings.endPoint + "event-form/create";
+            this.$http
+                .post(baseURI, formData, { timeout: 10000 })
+                .then((response) => {
+                    this.isLoading = false
+                    if (response.data.status === 200) {
+                        //this.resetForm();
+                        this.errors = [];
+                        //console.log(response.data.datas.user_id);
+                        // var params = this.$onRandom(response.data.datas.id);
+                        // window.location.href = "/article/detail/" + params + "?status=200&msg=Successfully";
+                        this.success('Berhasil');
+                        this.modelEventType= []
+                        this.modelEvent= []
+                        this.file= null
+                        this.forms.date = null
+                    } else {
+                        this.errors = response.data.errors;
+                        this.resultError(response.data.errors);
+                    }
+                }).catch(error => {
+                    this.isLoading = false;
+                    if (error.code == "ECONNABORTED") {
+                        this.error("Please Check Your Internet Connection");
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.error(error.response.data.errors.message);
+                            } else {
+                                this.$router.push("/page-not-found");
+                            }
+                        }
+
+                    }
+
+
+                });
+        },
         handleFileChange(event) {
             this.file = event.target.files[0];
         },
         callEvent() {
-            const baseURI = this.$settings.endPoint + "event" + "?id_type=" + this.modelEventType + "&source=user&date=" + this.forms.date;
+            const baseURI = this.$settings.endPoint + "master-event" + "?id_type=" + this.modelEventType + "&source=user&date=" + this.forms.date;
             return this.$http
                 .get(
                     baseURI, { timeout: 10000 }

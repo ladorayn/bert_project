@@ -48,10 +48,11 @@
                             <div>
                                 <img src='/assets/images/maternity.png' alt='Profile' />
                                 <p>
-                                    Ibu Canggih<br />
+                                    {{detailUser.community.community}}<br />
                                     <b>{{detailUser.name}}</b>
                                 </p>
                             </div>
+                            
                             <div>
                                 <img src='/assets/images/point_icon.png' alt='Profile' />
                                 <p>
@@ -62,20 +63,21 @@
                         </div>
 
 
-                        <div key={form.id} class='item'>
+                        <!-- <div key={form.id} class='item'> -->
+                        <div v-for="form in forms" :key="form.id"  class='item'>
                             <img src='/assets/images/whatsapp_icon.png' alt='Event Icon' />
                             <div class='detail'>
                                 <div class='content'>
                                     <div>
                                         <div class='text'>
-                                            <div class='title'>{form.type}</div>
-                                            <div><b>{form.name}</b></div>
+                                            <div class='title'>{{form.event.type.type}}</div>
+                                            <div><b>{{form.event.name}}</b></div>
                                         </div>
                                         <div class="">
 
                                             <!-- {`status status-${form.status}`}> -->
                                             <img src='/assets/images/close_icon.png' alt='Status Icon' />
-                                            <div>{form.status_detail}</div>
+                                            <div>{{form.status}}</div>
                                         </div>
                                     </div>
                                     <!-- {
@@ -120,10 +122,44 @@ export default {
             isLoading: false,
             detailUser: [],
             errors: [],
+            forms: []
         };
     },
     watch: {},
     methods: {
+        loadEventForm() {
+            const baseURI = this.$settings.endPoint + "event-form/select";
+            this.isLoading = true;
+            return this.$http
+                .get(
+                    baseURI, { timeout: 10000 }
+                )
+                .then((response) => {
+                    this.isLoading = false;
+                    this.forms = response.data.datas;
+                }).catch(error => {
+
+                    if (error.code == "ECONNABORTED") {
+                        this.error(this.$t("check_internet_connection_txt"));
+
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.$router.push('/server-error');
+                            } else if (error.response.status === 401) {
+                                this.$router.push("/authorized-error");
+                            } else {
+                                this.$router.push('/page-not-found');
+                            }
+                        }
+
+                    }
+                });
+        },
         previousPage() {
             this.$router.go(-1);
             //window.history.back();
@@ -207,6 +243,7 @@ export default {
     mounted() {
         this.loading();
         this.fetchIt();
+        this.loadEventForm();
     },
 };
 </script>

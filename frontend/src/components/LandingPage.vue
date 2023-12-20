@@ -7,10 +7,7 @@
           <div class="container">
             <div class="row">
               <!--begin::Card-->
-              <div
-                class="text-center mb-3 mt-4 overlay overlay-block"
-                style="background-color: none"
-              >
+              <div class="text-center mb-3 mt-4 overlay overlay-block" style="background-color: none">
                 <div class="overlay-layer card-rounded bg-opacity-5">
                   <div class="spinner-border text-primary" role="status">
                     <span class="visually-hidden">Loading...</span>
@@ -36,25 +33,40 @@
            
         </Carousel> -->
         <banner-component classMenu="BannerIndex"></banner-component>
-        
+
         <div class="section-why-ibu2canggih">
-          <p>Kenapa<br/>Ibu2Canggih?</p>
+          <p>Bert's<br />Community</p>
           <div class='overlay-container'>
             <div class='content top'>
-              Berbagai kegiatan seru & edukatif bersama berbagai brand & expert menanti ibu di sini!
+              Bert's Community memiliki 3 Komunitas utama, yaitu Ibu2Canggih, Geng Glowing & IkanGalau.
+
             </div>
             <div class='content bot'>
-              Komunitas kami juga memiliki program reward berhadiah eksklusif untuk 10
-              ibu yang terpilih sebagai
-              Mom of The Month setiap bulan. Semakin aktif ibu mengikuti
-              kegiatan Ibu2Canggih, semakin
-              besar kesempatan untuk menang.
+              Setiap bulannya, komunitas kita memiliki Program Reward <br />
+              untuk mengapresiasi keaktifan setiap anggota dalam<br />
+              kegiatan masing-masing Komunitas.
             </div>
-            <img class='image' src="/assets/images/why_ibu2canggih_illustration.png" style="width:100%;opacity: 0.5;" alt="Kenapa Ibu2Canggih"/>
+            <!--img class='image' src="/assets/images/why_ibu2canggih_illustration.png" style="width:100%;opacity: 0.5;" alt="Kenapa Ibu2Canggih"/-->
           </div>
         </div>
-  
-        <div class='section-ibu2canggih-events overlay-container'>
+
+        <div class='section-auth'>
+          <p>Our Previous Sponsor: </p>
+          <p>
+          <img class='image' src="/assets/images/maspion.png" alt="Maspion" />
+          <img class='image' src="/assets/images/skin1004.png" alt="Skin1004" />
+          <img class='image' src="/assets/images/kistchy.png" alt="Kitschy" />
+          <img class='image' src="/assets/images/pero.png" alt="Pero" />
+          <img class='image' src="/assets/images/whitelab.png" alt="Whitelab" />
+          <img class='image' src="/assets/images/mac-bear.png" alt="Mac Bear" />
+          </p>
+
+
+          <p>and many more..</p>
+
+        </div>
+
+        <!-- <div class='section-ibu2canggih-events overlay-container'>
           <img src="/assets/images/event_illustration.png" style="border-radius: 50%;" alt="Regular Events"/>
           <div class='bg-purple'></div>
           <div class='content'>
@@ -67,64 +79,64 @@
               <li>Webinar</li>
             </ul>
           </div>
-        </div>
-  
+        </div> -->
+
         <div class='section-ibu2canggih-benefit'>
-          <p>Manfaat menjadi<br/>Ibu2Canggih</p>
+          <p>Manfaat tergabung dalam<br />Bert's Community</p>
           <div class='items'>
             <div class='item'>
-              <img src="/assets/images/benefit_sharing.png" style="border-radius: 50%;" alt="Benefit Sharing"/>
-              <div>Sharing dengan para Ibu lainnya</div>
+              <img src="/assets/images/benefit_sharing.png" style="border-radius: 50%;" alt="Benefit Sharing" />
+              <div>Sharing dengan para member komunitas</div>
             </div>
             <div class='item'>
-              <img src="/assets/images/benefit_survey.png" style="border-radius: 50%;"  alt="Benefit Survey"/>
-              <div>Mengikuti beragam survei & polling bersponsor</div>
+              <img src="/assets/images/benefit_survey.png" style="border-radius: 50%;" alt="Benefit Survey" />
+              <div>Mengikuti berbagai event Brand & Komunitas</div>
             </div>
             <div class='item'>
-              <img src="/assets/images/benefit_product.png" style="border-radius: 50%;"  alt="Benefit Product"/>
+              <img src="/assets/images/benefit_product.png" style="border-radius: 50%;" alt="Benefit Product" />
               <div>Mendapatkan produk gratis berbagai brand</div>
             </div>
             <div class='item'>
-              <img src="/assets/images/benefit_momfluencer.png" style="border-radius: 50%;"  alt="Benefit Momfluencer"/>
-              <div>Berkesempatan menjadi Momfluencer Ibu2Canggih</div>
+              <img src="/assets/images/benefit_momfluencer.png" style="border-radius: 50%;" alt="Benefit Momfluencer" />
+              <div>Berkesempatan menjadi Bert's Influencers</div>
             </div>
             <div class='item'>
-              <img src="/assets/images/benefit_reward.png"  style="border-radius: 50%;" alt="Benefit Reward"/>
-              <div>Mengikuti reward program berhadiah eksklusif</div>
+              <img src="/assets/images/benefit_reward.png" style="border-radius: 50%;" alt="Benefit Reward" />
+              <div>Mengikuti Program Reward berhadiah ekslusif</div>
             </div>
           </div>
         </div>
-  
+
         <div class='section-auth'>
-          <p>Ayo dapatkan berbagai manfaat dan keuntungan dengan bergabung di Ibu2Canggih!</p>
+          <p>Ayo dapatkan berbagai manfaat & keuntungan dengan bergabung di Bert's Community!</p>
           <div class='buttons'>
             <div>
               <div class='info'>Sudah punya akun?</div>
               <!-- <Link to='/login'> -->
-                <a href="/login"><button class='login'>Masuk</button></a>
+              <a href="/login"><button class='login'>Masuk</button></a>
               <!-- </Link> -->
             </div>
             <div>
               <div class='info'>Belum punya akun?</div>
               <!-- <Link to='/register'> -->
-                <a href="/registrasi"><button class='register'>Registrasi</button></a>
+              <a href="/registrasi"><button class='register'>Registrasi</button></a>
               <!-- </Link> -->
             </div>
           </div>
         </div>
-  
+
         <div class='section-article'>
           <div class='box-title'>
             <p>Artikel</p>
-            <div class='line'/>
+            <div class='line' />
           </div>
           <article-component classMenu="ArticleIndex"></article-component>
-          
+
         </div>
-  
+
         <information-component classMenu="InformationIndex"></information-component>
-  
-      </div> 
+
+      </div>
 
       <!-- <div class="main-wrapper">
         <div class="page-wrapper full-page">
@@ -306,9 +318,9 @@ export default {
   name: "LandingPage",
   components: {
     // VueCaptcha,
-    "banner-component":bannerComponent,
-    "article-component":articleComponent,
-    "information-component":informationComponent
+    "banner-component": bannerComponent,
+    "article-component": articleComponent,
+    "information-component": informationComponent
   },
   data() {
     return {
@@ -330,7 +342,7 @@ export default {
       this.$refs.captcha.refreshCaptcha();
     },
     makeOffer() {
-      
+
     },
 
     success(kata) {
@@ -373,10 +385,10 @@ export default {
       this.isLoading = sType;
     },
 
-    active(){
+    active() {
       if (this.$route.path !== '/') {
-  this.$router.push('/');
-}
+        this.$router.push('/');
+      }
     },
 
     loading() {
@@ -387,7 +399,7 @@ export default {
     },
   },
   events: {},
-  created: function () {},
+  created: function () { },
   mounted() {
     this.loading();
     this.active();
