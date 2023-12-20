@@ -316,6 +316,7 @@ class EventFormController extends Controller
             $model->date = $request->date;
             $model->status = "pending";
             $model->point = $event->point;
+            $model->link_upload = $request->link_upload;
             $model->created_by = $auth->username;
             $model->updated_by = $auth->username;
             $model->save();
@@ -331,8 +332,8 @@ class EventFormController extends Controller
                     unlink($mediaUrl);
                 }
                 $file->move($path, $name);
-                $model->image = $name;
-                $model->link_upload = $mediaUrl;
+                $model->image = env('APP_URL').$name;
+                // $model->link_upload = $mediaUrl;
                 $model->save();
             }
 
