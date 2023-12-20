@@ -21,6 +21,7 @@ use App\Http\Controllers\AdditionalController as Additional;
 use App\Models\EventForm;
 use App\Models\Event;
 use App\Models\User;
+use App\Models\Community;
 use Closure;
 use DB;
 use Exception;
@@ -311,8 +312,13 @@ class EventFormController extends Controller
             $model = new EventForm();
             $model->id_event = $id_event;
             $model->id_user = $auth->user_id;
-            $model->community_id = $auth->community_id;
-            $model->username = $auth->username;
+            if($request->community && $request->community <> "undefined"){
+                $check = Community::where('community',$request->community)->first();
+                $model->community_id = $check->id;
+            }else{
+                $model->community_id = $auth->community_id;
+            }
+            $model->username = $request->username;
             $model->date = $request->date;
             $model->status = "pending";
             $model->point = $event->point;
@@ -332,7 +338,7 @@ class EventFormController extends Controller
                     unlink($mediaUrl);
                 }
                 $file->move($path, $name);
-                $model->image = env('APP_URL').$name;
+                $model->image = env('APP_URL')."event/".$name;
                 // $model->link_upload = $mediaUrl;
                 $model->save();
             }

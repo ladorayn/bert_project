@@ -48,10 +48,21 @@
                                     <option v-for="item in event" :value="item.id" :key="item">{{ item.name }}</option>
                                 </select>
 
-                                <label>Link (Kosongkan Bila Upload)</label>
-                                <input type='text' name='date' v-model="forms.link" />
+                                <label>Username</label>
+                                <input required type='text' name='date' v-model="forms.username" />
 
-                                <div v-if="!forms.link">
+                                <label v-if="detailUser.community.community == 'Bert Influencer'">Community</label>
+                                <select v-if="detailUser.community.community == 'Bert Influencer'" name='community' v-model="forms.community">
+                                    <option value="">Select an option</option>
+                                    <option value="Geng Glowing">Geng Glowing</option>
+                                    <option value="Ibu2Canggih">Ibu2Canggih</option>
+                                    <option value="Ikan Galau">Ikan Galau</option>
+                                </select>
+
+                                <label>Link (Kosongkan Bila Upload)</label>
+                                <input type='text' name='link-upload' v-model="forms.link_upload" />
+
+                                <div v-if="!forms.link_upload">
                                     <label>Upload Bukti Partisipan</label>
                                     <div>
                                         <label class='upload' htmlFor='image'>
@@ -127,6 +138,11 @@ export default {
             this.isLoading = true
             let formData = new FormData();
             formData.append("date", this.forms.date);
+            if(this.detailUser.community.community){
+                formData.append("community", this.forms.community);
+            }            
+            formData.append("username", this.forms.username);
+            formData.append("link_upload", this.forms.link_upload);
             formData.append("id_event", this.modelEvent);
             formData.append("image", this.file);
 
