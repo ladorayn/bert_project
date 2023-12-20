@@ -53,6 +53,7 @@ class EventController extends Controller
             $sort_field = "id";
             $sort_type = "DESC";
             $perPage = $request->limit;
+            $dateNow = date('Y-m-d');
 
             if (!$perPage) {
                 $perPage = 10;
@@ -75,8 +76,8 @@ class EventController extends Controller
 
             if($source && $source == "user"){
                 $query = $query->where('event.community_id', '=', $auth->community_id)
-                            ->where('event.start_date', '<=', $date)
-                            ->where('event.end_date', '>=', $date);
+                            ->where('event.start_date', '<=', $dateNow)
+                            ->where('event.end_date', '>=', $dateNow);
             }
 
             if ($point) {
