@@ -55,8 +55,14 @@
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Redeem Day</label>
                       </div>
                       <div class="col-lg-8">
-                        <input type="text" class="form-control" id="hari_redeem" placeholder="hari_redeem"
-                          v-model="forms.hari_redeem" required />
+                        <v-select
+                            :options="hari_redeem"
+                            v-model="forms.hari_redeem"
+                            label="type"
+                            return-object
+                          ></v-select>
+
+                        
                         <div v-if="errors.hari_redeem">
                           <div v-for="error in errors.hari_redeem" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
@@ -132,6 +138,7 @@ export default {
   },
   data() {
     return {
+      hari_redeem: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
       isLoading: false,
       maxToasts: 100,
       position: "up right",

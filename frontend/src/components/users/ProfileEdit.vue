@@ -84,7 +84,7 @@
 
             <div class="overlay-container">
               <label>Community</label>
-              <select name='community' v-model="modelCommunity">
+              <select disabled name='community' v-model="modelCommunity">
                 <option value="">Select an option</option>
                 <option v-for="item in community" :value="item.id" :key="item">{{ item.community }}</option>
               </select>
@@ -161,6 +161,16 @@ export default {
   },
   watch: {},
   methods: {
+    resultError(data) {
+            var count = Object.keys(data).length;
+            for (var x = 0; x < count; x++) {
+                var nameOb = Object.keys(data)[x];
+                var objectData = data[nameOb];
+                for (var y = 0; y < objectData.length; y++) {
+                    this.error(objectData[y]);
+                }
+            }
+        },
     submitData() {
       this.isLoading = true
       let formData = new FormData();

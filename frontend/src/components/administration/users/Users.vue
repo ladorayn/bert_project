@@ -228,16 +228,29 @@ export default {
         },
        
         {
-          label: "Status",
-          field: "status",
+          label: "Community",
+          field: "community",
           filterOptions: {
             enabled: true, // enable filter for this column
             placeholder: "Filter By Status", // placeholder for filter input
             filterValue: "", // initial populated value for this filter
-            filterDropdownItems: ["active", "deactived"], // dropdown (with selected values) instead of text input
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
+
+        {
+          label: "Point",
+          field: "point",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By Point", // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
         {
           label: "Action",
           field: "actions",
@@ -255,7 +268,7 @@ export default {
     },
 
     downloadData() {
-      const baseURI = this.$settings.endPoint + "user";
+      const baseURI = this.$settings.endPoint + "pengguna";
       var CurrentDate = this.$moment().format("DD_MM_YYYY_HH_mm_ss");
       var file_name = "download_" + CurrentDate + ".xlsx";
 
@@ -266,7 +279,7 @@ export default {
       return this.$http
         .get(
           baseURI +
-            `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&username=${this.serverParams.columnFilters.username}&name=${this.serverParams.columnFilters.name}&email=${this.serverParams.columnFilters.email}&role=${role}&status=${this.serverParams.columnFilters.status}&download=download`,
+            `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&username=${this.serverParams.columnFilters.username}&name=${this.serverParams.columnFilters.name}&email=${this.serverParams.columnFilters.email}&role=${role}&community=${this.serverParams.columnFilters.community}&point=${this.serverParams.columnFilters.point}&download=download`,
           {
             responseType: "blob",
           }
@@ -343,6 +356,43 @@ export default {
       });
     },
 
+    loadCommunity() {
+      const baseURI = this.$settings.endPoint + "community";
+      this.isLoading = true;
+      return this.$http
+        .get(
+           baseURI,{ timeout: 10000 }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          var arrayCommunity = response.data.datas.data;
+          this.columns[4].filterOptions.filterDropdownItems = arrayCommunity.map(item => item.community);
+          // this.community = arrayCommunity
+
+        }).catch(error => {
+           
+          if(error.code == "ECONNABORTED"){
+            this.error(this.$t("check_internet_connection_txt"));
+            
+          }else{
+
+            if (error.response) {
+              if(error.response.status === 422) {
+                      this.errors = error.response.data.errors;
+                      this.resultError(error.response.data.errors);
+              }else if (error.response.status === 500) {
+                  this.$router.push('/server-error');
+              }else if (error.response.status === 401) {
+                  this.$router.push("/authorized-error");
+              }else{
+                  this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
+
     // load items is what brings back the rows from server
     loadItems() {
       const baseURI = this.$settings.endPoint + "pengguna";
@@ -354,8 +404,8 @@ export default {
       return this.$http
         .get(
           baseURI +
-            `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&username=${this.serverParams.columnFilters.username}&name=${this.serverParams.columnFilters.name}&email=${this.serverParams.columnFilters.email}&role=${role}&status=${this.serverParams.columnFilters.status}`,
-             {timeout: 10000 }
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&username=${this.serverParams.columnFilters.username}&name=${this.serverParams.columnFilters.name}&email=${this.serverParams.columnFilters.email}&role=${role}&community=${this.serverParams.columnFilters.community}&point=${this.serverParams.columnFilters.point}`,
+           {timeout: 10000 }
         )
         .then((response) => {
           this.rows = response.data.datas.data;
@@ -500,6 +550,7 @@ export default {
   mounted() {
     this.fetchIt();
     this.loading();
+    this.loadCommunity();
   },
 };
 </script>

@@ -35,7 +35,7 @@
                     {{ $t("downloadData") }} .xlsx
                   </button>
                 </div>
-                {{ids}}
+                
                 <div class="card-body">
                   <vue-good-table title="list-user" mode="remote" :select-options="{
                     enabled: true,
@@ -238,6 +238,20 @@ export default {
         },
 
         {
+          label: "Community Base",//this.$t("priority_txt"),
+          field: "community_base",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By Community Base", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        
+
+        {
           label: "Action",
           field: "actions",
           sortable: false,
@@ -411,7 +425,7 @@ export default {
           this.isLoading = false;
           var arrayCommunity = response.data.datas.data;
           this.columns[7].filterOptions.filterDropdownItems = arrayCommunity.map(item => item.community);
-
+          this.columns[8].filterOptions.filterDropdownItems = arrayCommunity.map(item => item.community);
 
         }).catch(error => {
 
@@ -465,7 +479,7 @@ export default {
       return this.$http
         .get(
           baseURI +
-          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&event=${this.serverParams.columnFilters.event}&date=${this.serverParams.columnFilters.date}&status=${this.serverParams.columnFilters.status}&point=${this.serverParams.columnFilters.point}&username=${this.serverParams.columnFilters.username}&community=${this.serverParams.columnFilters.community}&download=download`,
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&event=${this.serverParams.columnFilters.event}&date=${this.serverParams.columnFilters.date}&status=${this.serverParams.columnFilters.status}&point=${this.serverParams.columnFilters.point}&username=${this.serverParams.columnFilters.username}&community=${this.serverParams.columnFilters.community}&community_base=${this.serverParams.columnFilters.community_base}&download=download`,
           {
             responseType: "blob",
           }
@@ -550,7 +564,7 @@ export default {
       return this.$http
         .get(
           baseURI +
-          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&event=${this.serverParams.columnFilters.event}&date=${this.serverParams.columnFilters.date}&status=${this.serverParams.columnFilters.status}&point=${this.serverParams.columnFilters.point}&username=${this.serverParams.columnFilters.username}&community=${this.serverParams.columnFilters.community}`,
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&event=${this.serverParams.columnFilters.event}&date=${this.serverParams.columnFilters.date}&status=${this.serverParams.columnFilters.status}&point=${this.serverParams.columnFilters.point}&username=${this.serverParams.columnFilters.username}&community=${this.serverParams.columnFilters.community}&community_base=${this.serverParams.columnFilters.community_base}`,
           { timeout: 10000 }
         )
         .then((response) => {

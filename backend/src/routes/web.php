@@ -246,6 +246,9 @@ Route::group([
             Route::get('/detail/{redeem_produk_id}', 'RedeemProdukController@detail');
             Route::post('/create', 'RedeemProdukController@store');
             Route::post('/update/{redeem_produk_id}', 'RedeemProdukController@update');
+            Route::post('/validate', 'RedeemProdukController@approve');
+            Route::post('/reject', 'RedeemProdukController@reject');
+            Route::get('/select', 'RedeemProdukController@select');
             // Route::delete('/delete/{redeem_produk_id}', 'RedeemProdukController@destroy');
         });
 

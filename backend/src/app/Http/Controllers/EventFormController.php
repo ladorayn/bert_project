@@ -48,6 +48,7 @@ class EventFormController extends Controller
             $link_upload = $request->link_upload;
             $username = $request->username;
             $community = $request->community;
+            $community_base = $request->community_base;
             $page = $request->page;
             $created_by = $request->created_by;
             $updated_by = $request->updated_by;
@@ -64,9 +65,10 @@ class EventFormController extends Controller
                 $sort_type = $request->sort_type;
             }
 
-            $query = EventForm::with(["user"])->select("event_form.*", "event.name as event", "community.community")
+            $query = EventForm::with(["user"])->select("event_form.*", "event.name as event", "c.community","b.community as community_base")
                 ->leftJoin("event", "event.id", "=", "event_form.id_event")
-                ->leftJoin("community", "community.id", "=", "event_form.community_id")
+                ->leftJoin("community as c", "c.id", "=", "event_form.community_id")
+                ->leftJoin("community as b", "b.id", "=", "event_form.community_base")
                 ->orderBy($sort_field, $sort_type);
 
             if ($event) {
@@ -77,6 +79,11 @@ class EventFormController extends Controller
             if ($id_user) {
                 $like = "%{$id_user}%";
                 $query = $query->where('id_user', 'LIKE', $like);
+            }
+
+            if ($community_base) {
+                $like = "%{$community_base}%";
+                $query = $query->where('b.community', 'like', $like);
             }
 
             if ($date) {
@@ -107,7 +114,7 @@ class EventFormController extends Controller
 
             if ($community) {
                 $like = "%{$community}%";
-                $query = $query->where('community.community', 'LIKE', $like);
+                $query = $query->where('c.community', 'LIKE', $like);
             }
 
             if ($created_by) {
@@ -186,16 +193,17 @@ class EventFormController extends Controller
         $sheet->setCellValue('B1', 'Event');
         $sheet->setCellValue('C1', 'User');
         $sheet->setCellValue('D1', 'Community');
-        $sheet->setCellValue('E1', 'Date');
-        $sheet->setCellValue('F1', 'Image');
-        $sheet->setCellValue('G1', 'Statue');
-        $sheet->setCellValue('H1', 'Point');
-        $sheet->setCellValue('I1', 'Link Upload');
-        $sheet->setCellValue('J1', 'Create By');
-        $sheet->setCellValue('K1', 'Update By');
-        $sheet->setCellValue('L1', 'Created At');
-        $sheet->setCellValue('M1', 'Updated At');
-        $sheet->getStyle('A1:M1')->getFont()->setBold(true);
+        $sheet->setCellValue('E1', 'Community Base');
+        $sheet->setCellValue('F1', 'Date');
+        $sheet->setCellValue('G1', 'Image');
+        $sheet->setCellValue('H1', 'Statue');
+        $sheet->setCellValue('I1', 'Point');
+        $sheet->setCellValue('J1', 'Link Upload');
+        $sheet->setCellValue('K1', 'Create By');
+        $sheet->setCellValue('L1', 'Update By');
+        $sheet->setCellValue('M1', 'Created At');
+        $sheet->setCellValue('N1', 'Updated At');
+        $sheet->getStyle('A1:N1')->getFont()->setBold(true);
 
         $x = 2;
         if (count($datas) > 0) {
@@ -204,15 +212,16 @@ class EventFormController extends Controller
                 $sheet->setCellValue('B' . $x, @$data->event);
                 $sheet->setCellValue('C' . $x, @$data->user->name);
                 $sheet->setCellValue('D' . $x, @$data->community);
-                $sheet->setCellValue('E' . $x, @$data->date);
-                $sheet->setCellValue('F' . $x, @$data->image);
-                $sheet->setCellValue('G' . $x, @$data->status);
-                $sheet->setCellValue('H' . $x, @$data->point);
-                $sheet->setCellValue('I' . $x, @$data->link_upload);
-                $sheet->setCellValue('J' . $x, @$data->created_by);
-                $sheet->setCellValue('K' . $x, @$data->updated_by);
-                $sheet->setCellValue('L' . $x, @$data->created_at);
-                $sheet->setCellValue('M' . $x, @$data->updated_at);
+                $sheet->setCellValue('E' . $x, @$data->community_base);
+                $sheet->setCellValue('F' . $x, @$data->date);
+                $sheet->setCellValue('G' . $x, @$data->image);
+                $sheet->setCellValue('H' . $x, @$data->status);
+                $sheet->setCellValue('I' . $x, @$data->point);
+                $sheet->setCellValue('J' . $x, @$data->link_upload);
+                $sheet->setCellValue('K' . $x, @$data->created_by);
+                $sheet->setCellValue('L' . $x, @$data->updated_by);
+                $sheet->setCellValue('M' . $x, @$data->created_at);
+                $sheet->setCellValue('N' . $x, @$data->updated_at);
                 $x++;
             }
         }
@@ -285,17 +294,20 @@ class EventFormController extends Controller
         $checkPermission = $this->additional->checkPermission($request, 'EventFormController', 'method_create');
 
         if ($checkPermission) {
-            $validator = Validator::make($request->all(), [
-                // 'community_id' => 'required|integer',
+
+            $rules = [
                 "id_event" => 'required|integer',
                 // "id_user" => 'required|integer',
                 // "username" => 'required|max:',
                 "date" => 'required|date',
                 'image' => 'max:2000|mimes:jpg,jpeg,png,gif'
-                // `status`,
-                // `point`,
-                // link_upload,
-            ]);
+                ];
+
+            if (!$request->file('image')) {
+                unset($rules['image']);
+            }
+
+            $validator = Validator::make($request->all(), $rules);
 
             if ($validator->fails()) {
                 return response()
@@ -318,6 +330,7 @@ class EventFormController extends Controller
             }else{
                 $model->community_id = $auth->community_id;
             }
+            $model->community_base = $auth->community_id;
             $model->username = $request->username;
             $model->date = $request->date;
             $model->status = "pending";
@@ -485,7 +498,6 @@ class EventFormController extends Controller
         }
 
     }
-
     public function reject(Request $request)
     {
         $auth = $request->auth;
@@ -495,19 +507,19 @@ class EventFormController extends Controller
         if ($checkPermission) {
             $ids = $request->ids;
 
-            $validator = Validator::make($request->all(), [
-                "ids" => "required|array"
-            ]);
+            // $validator = Validator::make($request->all(), [
+            //     "ids" => "required|array"
+            // ]);
 
 
-            if ($validator->fails()) {
-                return response()
-                    ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
-                    ->withHeaders([
-                        'Content-Type' => 'application/json',
-                    ])
-                    ->setStatusCode(422);
-            }
+            // if ($validator->fails()) {
+            //     return response()
+            //         ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+            //         ->withHeaders([
+            //             'Content-Type' => 'application/json',
+            //         ])
+            //         ->setStatusCode(422);
+            // }
 
             for ($x = 0; $x < count($ids); $x++) {
                 $model = EventForm::where("id", $ids[$x])->first();
@@ -546,10 +558,6 @@ class EventFormController extends Controller
         }
 
     }
-
-
-
-
     public function destroy(Request $request, $event_form_id)
     {
         $auth = $request->auth;

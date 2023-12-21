@@ -38,5 +38,10 @@ class RedeemProduk extends Model
            ->format('Y-m-d H:i:s');
     }
 
+    public function user()
+    {
+		  return $this->belongsTo('App\Models\User','user_id','user_id');
+    }
+
 
 }

@@ -28,11 +28,17 @@
       <div class="App">
         <div class="navbars-body section-home">
           <banner-component/>  
-          <img 
+          <img v-if="!detailUser.image" 
             class="profile-picture"            
             src="/assets/images/maternity.png"            
             alt="Profile"
           />
+          <img v-else 
+            class="profile-picture"            
+            :src="detailUser.image"             
+            alt="Profile"
+          />
+          
           <p>
             Halo, {{ detailUser.name }}<br/>
             <!-- <b>{{ detailUser.name }}</b> -->
@@ -124,6 +130,16 @@ export default {
   },
   watch: {},
   methods: {
+    resultError(data) {
+            var count = Object.keys(data).length;
+            for (var x = 0; x < count; x++) {
+                var nameOb = Object.keys(data)[x];
+                var objectData = data[nameOb];
+                for (var y = 0; y < objectData.length; y++) {
+                    this.error(objectData[y]);
+                }
+            }
+        },
     fetchIt() {
       const userDatas     = this.$getUserInfo();
       this.detailUser     = userDatas.sub;

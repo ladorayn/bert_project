@@ -95,44 +95,29 @@ class SettingController extends Controller
 
     public function detail(Request $request, $setting_id)
     {
-        $checkPermission = $this->additional->checkPermission($request, 'SettingController', 'method_read');
+        $roleCheck = Setting::where("id", $setting_id)->first();
 
-        if ($checkPermission) {
+        if ($roleCheck) {
 
-            $roleCheck = Setting::where("id", $setting_id)->first();
-
-            if ($roleCheck) {
-
-                return response()
-                    ->json(['status' => 200, 'datas' => $roleCheck, 'errors' => null])
-                    ->withHeaders([
-                        'Content-Type' => 'application/json',
-                    ])
-                    ->setStatusCode(200);
-
-            } else {
-
-                $message = trans("translate.dataNotFound");
-                return response()
-                    ->json(['status' => 422, 'datas' => null, 'errors' => ["id" => [$message]]])
-                    ->withHeaders([
-                        'Content-Type' => 'application/json',
-                    ])
-                    ->setStatusCode(422);
-
-            }
-
-        } else {
-
-            $message = trans("translate.forbiddenAccess");
             return response()
-                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->json(['status' => 200, 'datas' => $roleCheck, 'errors' => null])
                 ->withHeaders([
                     'Content-Type' => 'application/json',
                 ])
-                ->setStatusCode(403);
+                ->setStatusCode(200);
+
+        } else {
+
+            $message = trans("translate.dataNotFound");
+            return response()
+                ->json(['status' => 422, 'datas' => null, 'errors' => ["id" => [$message]]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(422);
 
         }
+
 
     }
 

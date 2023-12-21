@@ -19,6 +19,8 @@ use Illuminate\Support\Facades\File;
 use App\Http\Controllers\AdditionalController as Additional;
 
 use App\Models\RedeemProduk;
+use App\Models\Produk;
+use App\Models\User;
 use Closure;
 use DB;
 use Exception;
@@ -263,6 +265,25 @@ class RedeemProdukController extends Controller
 
     }
 
+    public function select(Request $request)
+    {
+        $auth = $request->auth;
+
+        $sort_field = "id";
+        $sort_type = "DESC";
+
+        $query = RedeemProduk::with(["user"])->where("user_id", $auth->user_id)->orderBy($sort_field, $sort_type);
+
+        $response = $query->get();
+
+        return response()
+            ->json(['status' => 200, 'datas' => $response, 'errors' => null])
+            ->withHeaders([
+                'Content-Type' => 'application/json',
+            ])
+            ->setStatusCode(200);
+    }
+
     public function store(Request $request)
     {
         $auth = $request->auth;
@@ -293,9 +314,75 @@ class RedeemProdukController extends Controller
                     ->setStatusCode(422);
             }
 
+            $produk = Produk::where("id", $request->produk_id)->first();
+            if ($produk->stok == 0) {
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf stok produk kosong"]]])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            } else {
+                $produk->stok = $produk->stok - 1;
+                $produk->save();
+            }
+
+            $user = User::where("user_id",$auth->user_id)->first();
+            if ($request->point > $user->point) {
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Point anda tidak cukup"]]])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }else{
+                if($user->status_redeem == "process"){
+                    return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf, redeem sebelumnya masih dalam proses"]]])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+
+                }else{
+                    if($user->status_redeem == "first"){
+                        if ($request->point > (0.5 * $user->last_redeem)) {
+                            return response()
+                                ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Redeem yang dapat Anda lakukan hanya ".(0.5 * $user->last_redeem)." Poin"]]])
+                                ->withHeaders([
+                                    'Content-Type' => 'application/json',
+                                ])
+                                ->setStatusCode(422);
+                        }else{
+                            $user->point = $user->point - $request->point;
+                            $user->status_redeem = "process";
+                            $user->save();
+                        }
+                    }else if($user->status_redeem == "second"){
+                        return response()
+                                ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf, anda telah mencapai batas maksimal Redeem"]]])
+                                ->withHeaders([
+                                    'Content-Type' => 'application/json',
+                                ])
+                                ->setStatusCode(422);
+
+                    }else{
+                        $user->point = $user->point - $request->point;
+                        $user->status_redeem = "process";
+                        $user->save();
+                    }
+
+                }
+
+            }
+
+
+
+
             $model = new RedeemProduk();
             $model->username = $auth->username;
             $model->user_id = $auth->user_id;
+            $model->community_id = $auth->community_id;
             $model->produk_id = $request->produk_id;
             $model->produk = $request->produk;
             $model->stok = 1;
@@ -308,6 +395,8 @@ class RedeemProdukController extends Controller
             $model->created_by = $auth->username;
             $model->updated_by = $auth->username;
             $model->save();
+
+
 
             return response()
                 ->json(['status' => 200, 'datas' => ["id" => $model->id], 'errors' => null])
@@ -329,8 +418,6 @@ class RedeemProdukController extends Controller
         }
 
     }
-
-
     public function update(Request $request, $redeem_produk_id)
     {
         $auth = $request->auth;
@@ -340,7 +427,7 @@ class RedeemProdukController extends Controller
         if ($checkPermission) {
 
             $validator = Validator::make($request->all(), [
-                "status"=> 'required|in:valid,invalid',
+                "status" => 'required|in:valid,invalid',
             ]);
 
 
@@ -394,7 +481,127 @@ class RedeemProdukController extends Controller
 
     }
 
+    public function approve(Request $request)
+    {
+        $auth = $request->auth;
 
+        $checkPermission = $this->additional->checkPermission($request, 'EventFormController', 'method_update');
+
+        if ($checkPermission) {
+            $ids = $request->ids;
+
+            // $validator = Validator::make($request->all(), [
+            //      "ids" => "required|array"
+            // ]);
+
+
+            // if ($validator->fails()) {
+            //     return response()
+            //         ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+            //         ->withHeaders([
+            //             'Content-Type' => 'application/json',
+            //         ])
+            //         ->setStatusCode(422);
+            // }
+
+            for ($x = 0; $x < count($ids); $x++) {
+                $model = RedeemProduk::where("id", $ids[$x])->first();
+                $model->status = "valid";
+                $model->updated_by = $auth->username;
+                $model->updated_at = date('Y-m-d H:i:s');
+                $model->save();
+
+                $user = User::where('user_id', $model->user_id)->first();
+                $user->status_redeem = $user->last_redeem==null?"first":"second";
+                $user->last_redeem = $model->point;
+                $user->save();
+            }
+
+            $message = trans("translate.successfullyUpdate");
+            return response()
+                ->json(['status' => 200, 'datas' => ['messages' => $message], 'errors' => null])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(200);
+
+
+        } else {
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+
+        }
+
+    }
+    public function reject(Request $request)
+    {
+        $auth = $request->auth;
+
+        $checkPermission = $this->additional->checkPermission($request, 'EventFormController', 'method_update');
+
+        if ($checkPermission) {
+            $ids = $request->ids;
+
+            // $validator = Validator::make($request->all(), [
+            //     "ids" => "required|array"
+            // ]);
+
+
+            // if ($validator->fails()) {
+            //     return response()
+            //         ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+            //         ->withHeaders([
+            //             'Content-Type' => 'application/json',
+            //         ])
+            //         ->setStatusCode(422);
+            // }
+
+            for ($x = 0; $x < count($ids); $x++) {
+                $model = RedeemProduk::where("id", $ids[$x])->first();
+                $model->status = "invalid";
+                $model->updated_by = $auth->username;
+                $model->updated_at = date('Y-m-d H:i:s');
+                $model->save();
+
+                $user = User::where('user_id', $model->user_id)->first();
+                $user->status_redeem = "rejected";
+                $user->point = $user->point + $model->point ;
+                $user->save();
+
+                $produk = Produk::where('id', $model->produk_id)->first();
+                $produk->stok = $produk->stok + 1;
+                $produk->save();
+
+            }
+
+            $message = trans("translate.successfullyUpdate");
+            return response()
+                ->json(['status' => 200, 'datas' => ['messages' => $message], 'errors' => null])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(200);
+
+
+        } else {
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+
+        }
+
+    }
     public function destroy(Request $request, $redeem_produk_id)
     {
         $auth = $request->auth;

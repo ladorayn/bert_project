@@ -46,7 +46,15 @@
 
                         <div class='profile'>
                             <div>
-                                <img src='/assets/images/maternity.png' alt='Profile' />
+                                <!-- <img src='/assets/images/maternity.png' alt='Profile' /> -->
+                                <img v-if="!detailUser.image"         
+                                    src="/assets/images/maternity.png"            
+                                    alt="Profile"
+                                />
+                                <img v-else          
+                                    :src="detailUser.image"            
+                                    alt="Profile"
+                                />
                                 <p>
                                     {{detailUser.community.community}}<br />
                                     <b>{{detailUser.name}}</b>
@@ -64,8 +72,8 @@
 
 
                         <!-- <div key={form.id} class='item'> -->
-                        <div v-for="form in forms" :key="form.id"  class='item'>
-                            <img src='/assets/images/whatsapp_icon.png' alt='Event Icon' />
+                        <div v-for="(form, index) in forms" :key="form.id"  class='item'>
+                            <img src='/assets/images/internet_icon.png' alt='Event Icon' />
                             <div class='detail'>
                                 <div class='content'>
                                     <div>
@@ -73,22 +81,18 @@
                                             <div class='title'>{{form.event.type.type}}</div>
                                             <div><b>{{form.event.name}}</b></div>
                                         </div>
-                                        <div class="">
+                                        <div class="status" :class="form.status=='valid'?'status-valid':'status-invalid'">
 
                                             <!-- {`status status-${form.status}`}> -->
-                                            <img src='/assets/images/close_icon.png' alt='Status Icon' />
+                                            <img :src="form.status=='valid'?'/assets/images/done_icon.png':'/assets/images/close_icon.png'" alt='Status Icon' />
                                             <div>{{form.status}}</div>
                                         </div>
                                     </div>
-                                    <!-- {
-                            form.status !== 'invalid' && (
-                              <div class={`point point-${form.status}`}>{form.point}</div>
-                            )
-                          } -->
+                                  
+                              <div v-if="form.status !== 'invalid'" class='point' :class="form.status=='valid'?'point-valid':'point-pending'">{{form.point}}</div>
+                            
                                 </div>
-                                <!-- {index < (forms.length - 1) && ( -->
-                                <div class='divider' />
-                                <!-- )} -->
+                                <div v-if="index < (forms.length - 1)" class='divider' />
                             </div>
                         </div>
 
@@ -127,6 +131,16 @@ export default {
     },
     watch: {},
     methods: {
+        resultError(data) {
+            var count = Object.keys(data).length;
+            for (var x = 0; x < count; x++) {
+                var nameOb = Object.keys(data)[x];
+                var objectData = data[nameOb];
+                for (var y = 0; y < objectData.length; y++) {
+                    this.error(objectData[y]);
+                }
+            }
+        },
         loadEventForm() {
             const baseURI = this.$settings.endPoint + "event-form/select";
             this.isLoading = true;

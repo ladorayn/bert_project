@@ -42,13 +42,15 @@ class UserController extends Controller
             $download = $request->download;
             $name = $request->name;
             $email = $request->email;
+            $community = $request->community;
+            $point = $request->point;
             $username = $request->username;
             $status = $request->status;
             $role_code = $request->role_code;
             $page = $request->page;
             $create_by = $request->create_by;
             $update_by = $request->update_by;
-            $sort_field = "user_id";
+            $sort_field = "point";
             $sort_type = "DESC";
 
             $perPage = $request->limit;
@@ -61,7 +63,9 @@ class UserController extends Controller
                 $sort_type = $request->sort_type;
             }
 
-            $query = User::with(["role"])->orderBy($sort_field, $sort_type);
+            $query = User::with(["role"])
+                    ->leftJoin("community","community.id","=","users.community_id")
+                    ->orderBy($sort_field, $sort_type);
 
 
             if ($role_code) {
@@ -75,9 +79,19 @@ class UserController extends Controller
                 $query = $query->where('status', $status);
             }
 
+            if ($community) {
+                $like = "%{$community}%";
+                $query = $query->where('community.community', 'LIKE', $like);
+            }
+
             if ($name) {
                 $like = "%{$name}%";
                 $query = $query->where('name', 'LIKE', $like);
+            }
+
+            if ($point) {
+                $like = "%{$point}%";
+                $query = $query->where('point', 'LIKE', $like);
             }
 
             if ($email) {
@@ -146,35 +160,37 @@ class UserController extends Controller
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
         $sheet->setCellValue('A1', 'User ID');
-        $sheet->setCellValue('D1', 'Role Code');
-        $sheet->setCellValue('E1', 'Role Description');
-        $sheet->setCellValue('F1', 'Name');
-        $sheet->setCellValue('G1', 'User Type');
-        $sheet->setCellValue('H1', 'Username');
-        $sheet->setCellValue('I1', 'Email');
-        $sheet->setCellValue('J1', 'Status');
-        $sheet->setCellValue('K1', 'Create By');
-        $sheet->setCellValue('L1', 'Update By');
-        $sheet->setCellValue('M1', 'Created At');
-        $sheet->setCellValue('N1', 'Updated At');
-        $sheet->getStyle('A1:N1')->getFont()->setBold(true);
+        $sheet->setCellValue('B1', 'Role Code');
+        $sheet->setCellValue('C1', 'Role Description');
+        $sheet->setCellValue('D1', 'Name');
+        $sheet->setCellValue('E1', 'User Type');
+        $sheet->setCellValue('F1', 'Username');
+        $sheet->setCellValue('G1', 'Email');
+        $sheet->setCellValue('H1', 'Community');
+        $sheet->setCellValue('I1', 'Point');
+        $sheet->setCellValue('J1', 'Create By');
+        $sheet->setCellValue('K1', 'Update By');
+        $sheet->setCellValue('L1', 'Created At');
+        $sheet->setCellValue('M1', 'Updated At');
+        $sheet->getStyle('A1:M1')->getFont()->setBold(true);
 
         $x = 2;
         if (count($datas) > 0) {
 
             foreach ($datas as $data) {
                 $sheet->setCellValue('A' . $x, @$data->user_id);
-                $sheet->setCellValue('D' . $x, @$data->role->name);
-                $sheet->setCellValue('E' . $x, @$data->role->description);
-                $sheet->setCellValue('F' . $x, @$data->name);
-                $sheet->setCellValue('G' . $x, @$data->user_type);
-                $sheet->setCellValue('H' . $x, @$data->username);
-                $sheet->setCellValue('I' . $x, @$data->email);
-                $sheet->setCellValue('J' . $x, @$data->status);
-                $sheet->setCellValue('K' . $x, @$data->create_by);
-                $sheet->setCellValue('L' . $x, @$data->update_by);
-                $sheet->setCellValue('M' . $x, $data->created_at);
-                $sheet->setCellValue('N' . $x, $data->updated_at);
+                $sheet->setCellValue('B' . $x, @$data->role->name);
+                $sheet->setCellValue('C' . $x, @$data->role->description);
+                $sheet->setCellValue('D' . $x, @$data->name);
+                $sheet->setCellValue('E' . $x, @$data->user_type);
+                $sheet->setCellValue('F' . $x, @$data->username);
+                $sheet->setCellValue('G' . $x, @$data->email);
+                $sheet->setCellValue('H' . $x, @$data->community);
+                $sheet->setCellValue('I' . $x, @$data->point);
+                $sheet->setCellValue('J' . $x, @$data->created_by);
+                $sheet->setCellValue('K' . $x, @$data->updated_by);
+                $sheet->setCellValue('L' . $x, $data->created_at);
+                $sheet->setCellValue('M' . $x, $data->updated_at);
                 $x++;
             }
         }

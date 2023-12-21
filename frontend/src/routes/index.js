@@ -19,6 +19,7 @@ import UserArticle from "@/components/users/Article.vue";
 import UserReward from "@/components/users/Reward.vue";
 import UserRewardAdd from "@/components/users/RewardAdd.vue";
 import UserRedeem from "@/components/users/RedeemProduk.vue";
+import UserRedeemHistory from "@/components/users/Redeem.vue";
 import ChangePassword from "@/components/users/ChangePassword.vue";
 import ContactUs from "@/components/support/ContactUs.vue";
 
@@ -233,6 +234,14 @@ const routes = [
     },
     name: "UserRedeem",
     component: UserRedeem
+  },
+  {
+    path: '/user/redeem-history',
+    meta: {
+      title: "BERT",
+    },
+    name: "UserRedeemHistory",
+    component: UserRedeemHistory
   },
   {
     path: '/change-password',

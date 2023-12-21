@@ -28,9 +28,24 @@
                         <img @click="previousPage" src="/assets/images/icon_back.png" alt="Back Icon" />
                         Poin Anda : {{ detailUser.point }}
                     </div>
+                    <p>Redeem Poin
+                        <a href='/user/redeem-history'> >> </a> 
+                    </p>
+                    
+                    <div v-if="show == false" class="product-container">
+                        <div class="product" v-for="product in products" :key="product.id">
+                            <img :src="product.image" :alt="product.nama">
+                            <h3 class="product-name">{{ product.nama }}</h3>
+                            <p class="product-stock">In Stock: {{ product.stok }} {{ product.satuan }}</p>
+                            <p class="product-description">Point: {{ product.point }}</p>
+                            <button :disabled="setting.hari_redeem != todayName"
+                                @click="exchangePoints(product.id, product.nama, product.point)" class="btn btn-primary"
+                                style="width:100%">Exchange Points</button>
+                        </div>
+                    </div>
 
-                    <div class="section-point">
-                        <p>Redeem Poin</p>
+                    <!--div class="section-point">
+                        
                         <slick ref="slick" :options="slickOptions">
                             <div v-for="product in products" :key="product.id">
                                 <img :src="product.image" alt="Product Image" class="product-image">
@@ -40,40 +55,37 @@
                                 <button @click="exchangePoints(product.id,product.nama,product.point)" class="exchange-button">Exchange Points</button>
                             </div>
 
-                            <!-- Custom Previous Button -->
+                            
                             <div slot="prevArrow" class="custom-prev-arrow">
-                                <!-- You can use icons or custom content for the button -->
                                 <i class="fas fa-chevron-left"></i>
                             </div>
-
-                            <!-- Custom Next Button -->
                             <div slot="nextArrow" class="custom-next-arrow">
-                                <!-- You can use icons or custom content for the button -->
                                 <i class="fas fa-chevron-right"></i>
                             </div>
-                        </slick>
+                        </slick>                       
 
-                    </div>
+                    </div>-->
 
                     <div v-if="show" class="section-point" style="margin-top:0px !important;">
                         <form @submit.prevent="submitData" class="section-edit-profile">
+                            <a href="#" @click="changeShow">Cancel</a>
                             <div class="overlay-container">
                                 <label>Produk</label>
                                 <input type="text" name='produk' v-model="forms.produk" />
                             </div>
                             <div class="overlay-container">
                                 <label>Nama</label>
-                                <input type="text" name='name' v-model="forms.nama_lengkap" />
+                                <input required type="text" name='name' v-model="forms.nama_lengkap" />
                             </div>
 
                             <div class="overlay-container">
                                 <label>No. Handphone</label>
-                                <input type="tel" name='phone' v-model="forms.wa" />
+                                <input required type="tel" name='phone' v-model="forms.wa" />
                             </div>
 
                             <div class="overlay-container">
                                 <label>Alamat Lengkap</label>
-                                <textarea type="text" name='address' v-model="forms.alamat_lengkap" />
+                                <textarea required type="text" name='address' v-model="forms.alamat_lengkap" />
                             </div>
 
                             <button class="btn btn-primary btn-sm" type="submit">
@@ -98,17 +110,19 @@
   
 <script>
 import navbarComponent from "@/components/_partials/navbars";
-import Slick from 'vue-slick';
-import 'slick-carousel/slick/slick.css';
+// import Slick from 'vue-slick';
+// import 'slick-carousel/slick/slick.css';
 
 export default {
     name: "RedeemUser",
     components: {
         "navbar-component": navbarComponent,
-        Slick
+        // Slick
     },
     data() {
         return {
+            todayName: '',
+            setting: [],
             code: "",
             locale: "",
             maxToasts: 100,
@@ -119,20 +133,28 @@ export default {
             errors: [],
             products: [],
             show: false,
-            slickOptions: {
-                arrows: false,
-                slidesToShow: 1,
-                slidesToScroll: 1,
-                autoplay: true,
-                autoplaySpeed: 3000,
-                // prevArrow: '<button class="slick-prev" aria-label="Previous" title="Previous">Previous</button>',
-                // nextArrow: '<button class="slick-next" aria-label="Next" title="Next">Next</button>',
-            },
+            // slickOptions: {
+            //     arrows: false,
+            //     slidesToShow: 1,
+            //     slidesToScroll: 1,
+            //     autoplay: true,
+            //     autoplaySpeed: 3000,
+            //     // prevArrow: '<button class="slick-prev" aria-label="Previous" title="Previous">Previous</button>',
+            //     // nextArrow: '<button class="slick-next" aria-label="Next" title="Next">Next</button>',
+            // },
             forms: [],
         };
     },
     watch: {},
     methods: {
+        resetForm() {
+            this.forms.produk = "";
+            this.forms.produk_id = "";
+            this.forms.point = "";
+            this.forms.nama_lengkap = "";
+            this.forms.wa = "";
+            this.forms.alamat_lengkap = "";
+        },
         submitData() {
             this.isLoading = true
             let formData = new FormData();
@@ -150,7 +172,8 @@ export default {
                 .then((response) => {
                     this.isLoading = false
                     if (response.data.status === 200) {
-                        //this.resetForm();
+                        this.resetForm();
+                        this.changeShow()
                         this.errors = [];
                         //console.log(response.data.datas.user_id);
                         // var params = this.$onRandom(response.data.datas.id);
@@ -183,7 +206,7 @@ export default {
                 });
         },
 
-       
+
         changeShow() {
             if (this.show === false) {
                 this.show = true
@@ -196,11 +219,11 @@ export default {
             this.$router.go(-1);
             //window.history.back();
         },
-        exchangePoints(productId,productNama,productPoint) {
+        exchangePoints(productId, productNama, productPoint) {
             this.changeShow()
             this.forms.produk_id = productId
-            this.forms.produk = productNama  
-            this.forms.point = productPoint           
+            this.forms.produk = productNama
+            this.forms.point = productPoint
         },
         fetchIt() {
             const userDatas = this.$getUserInfo();
@@ -241,6 +264,53 @@ export default {
 
                     }
                 });
+        },
+        loadSetting() {
+            const baseURI = this.$settings.endPoint + "setting/detail/1";
+            this.isLoading = true;
+            return this.$http
+                .get(
+                    baseURI,
+                    { timeout: 10000 }
+                )
+                .then((response) => {
+                    this.isLoading = false;
+                    this.setting = response.data.datas;
+                    var today = new Date();
+                    var options = { weekday: 'long' };
+                    this.todayName = today.toLocaleDateString('en-US', options);
+                }).catch(error => {
+
+                    if (error.code == "ECONNABORTED") {
+                        this.error(this.$t("check_internet_connection_txt"));
+
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.$router.push('/server-error');
+                            } else if (error.response.status === 401) {
+                                this.$router.push("/authorized-error");
+                            } else {
+                                this.$router.push('/page-not-found');
+                            }
+                        }
+
+                    }
+                });
+        },
+        resultError(data) {
+            var count = Object.keys(data).length;
+            for (var x = 0; x < count; x++) {
+                var nameOb = Object.keys(data)[x];
+                var objectData = data[nameOb];
+                for (var y = 0; y < objectData.length; y++) {
+                    this.error(objectData[y]);
+                }
+            }
         },
         handleChange(code) {
             this.code = code;
@@ -305,6 +375,7 @@ export default {
         this.loading();
         this.fetchIt();
         this.loadProduct();
+        this.loadSetting();
     },
 };
 </script>
@@ -337,7 +408,7 @@ export default {
     padding: 16px 24px;
 }
 
-.section-home p {
+/*.section-home p {
     font-style: normal;
     font-weight: 900;
     font-size: 24px;
@@ -346,7 +417,7 @@ export default {
     color: #295985;
     margin: 0px;
     padding: 16px 22px 0px 22px;
-}
+}*/
 
 .section-home .header {
     display: flex;
@@ -361,59 +432,55 @@ export default {
     cursor: pointer;
 }
 
-.product-slide {
-    position: relative;
+.product-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    max-width: 100%;
+    margin: 10px;
+
 }
 
-.product-image {
-    width: 100%;
-    height: 250px;
+.product {
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 5px;
+    padding: 5px;
+    text-align: left;
+    width: 45%;
+    /* Adjust the width as needed */
+    font-size: 13pt;
 }
 
-.product-details {
-    position: absolute;
-    bottom: 20px;
-    left: 20px;
-    color: #fff;
+.product p {
+    font-style: normal;
+    font-weight: 900;
+    font-size: 14px;
+    line-height: 20px;
+    color: #295985;
+    margin: 5px;
+    /* padding: 16px 22px 0px 22px; */
 }
 
-.product-details h3 {
-    margin: 0;
+.product img {
+    max-width: 100%;
+    height: 150px;
 }
 
-.exchange-button {
-    background-color: #4f3387;
-    color: #fff;
-    border: none;
-    padding: 10px;
-    cursor: pointer;
-    font-size: 16px;
-    transition: background-color 0.3s;
+.product-name {
+    font-size: 1.5em;
+    color: #333;
+    margin: 5px;
 }
 
-.exchange-button:hover {
-    background-color: #45a049;
+.product-stock {
+    color: #4CAF50;
+    /* Green color for in-stock items */
+    margin: 5px 0;
 }
 
-.custom-prev-arrow,
-.custom-next-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    font-size: 24px;
-    color: #fff;
-    background-color: #333;
-    padding: 10px;
-    cursor: pointer;
-    border: none;
-    outline: none;
-}
-
-.custom-prev-arrow {
-    left: 10px;
-}
-
-.custom-next-arrow {
-    right: 10px;
+.product-description {
+    color: #666;
+    line-height: 1.4;
 }
 </style>

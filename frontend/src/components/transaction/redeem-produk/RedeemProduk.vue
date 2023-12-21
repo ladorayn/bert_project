@@ -1,8 +1,8 @@
 <template>
   <div>
-    <div class="loader" v-if="this.isLoading"></div>   
-    <div class="loadertext" v-if="this.isLoading"> {{$t('loadingTxt')}}...</div>   
-    <div class="main-wrapper" :class="{'blur-content': this.isLoading}">
+    <div class="loader" v-if="this.isLoading"></div>
+    <div class="loadertext" v-if="this.isLoading"> {{ $t('loadingTxt') }}...</div>
+    <div class="main-wrapper" :class="{ 'blur-content': this.isLoading }">
       <!--begin::sidebar-->
       <sidebar-component classMenu="RedeemProdukIndex"></sidebar-component>
       <!--end::sidebar-->
@@ -14,15 +14,13 @@
 
         <!--begin::content-->
         <div class="page-content">
-          <div
-            class="
+          <div class="
               d-flex
               justify-content-between
               align-items-center
               flex-wrap
               grid-margin
-            "
-          >
+            ">
             <div>
               <h4 class="mb-12 mb-md-0"></h4>
             </div>
@@ -31,38 +29,33 @@
               <div class="card">
                 <div class="card-header">
                   <h4 style="margin-right: 5px" class="float-start">Redeem Produk</h4>
-                  <button
-                    v-if="permision_role.method_read"
-                    class="btn btn-success float-end btn-xs"
-                    style="margin-right: 5px"
-                    @click.prevent="downloadData()"
-                  >
-                     <i class="link-icon" data-feather="download"></i>
+                  <button v-if="permision_role.method_read" class="btn btn-success float-end btn-xs"
+                    style="margin-right: 5px" @click.prevent="downloadData()">
+                    <i class="link-icon" data-feather="download"></i>
                     {{ $t("downloadData") }} .xlsx
                   </button>
                 </div>
-
                 <div class="card-body">
-                  <vue-good-table
-                    title="list-user"
-                    mode="remote"
-                    @on-page-change="onPageChange"
-                    @on-sort-change="onSortChange"
-                    @on-column-filter="onColumnFilter"
-                    @on-per-page-change="onPerPageChange"
-                    :totalRows="totalRecords"
-                    :line-numbers="true"
-                    :isLoading.sync="isLoading"
-                    :pagination-options="{
+                  <vue-good-table title="list-user" mode="remote" :select-options="{
+                    enabled: true,
+                    selectOnCheckboxOnly: true,
+                    selectionText: $t('data_selected'),
+                    clearSelectionText: $t('clear'),
+                  }" @on-selected-rows-change="selectionChanged" @on-page-change="onPageChange"
+                    @on-sort-change="onSortChange" @on-column-filter="onColumnFilter"
+                    @on-per-page-change="onPerPageChange" :totalRows="totalRecords" :line-numbers="true"
+                    :isLoading.sync="isLoading" :pagination-options="{
                       enabled: true,
-                    }"
-                    :rows="rows"
-                    :columns="columns"
-                   
-                  >
+                    }" :rows="rows" :columns="columns">
+                    <div slot="selected-row-actions">
+                      <button class="btn btn-success btn-xs" style="margin-right:20px;" @click="validate"> <i
+                          class="mdi mdi-send-outline"></i>Validate</button>
+
+                      <button class="btn btn-danger btn-xs" @click="reject"><i class="mdi mdi-close"></i> Reject</button>
+                    </div>
                     <template slot="table-row" slot-scope="props">
                       <span v-if="props.column.field == 'actions'">
-                            <!-- <a
+                        <!-- <a
                               href="#"
                               v-if="permision_role.method_read"
                               title="Detail"
@@ -73,18 +66,14 @@
                               <i class="mdi mdi-eye" style="font-size:16px"></i>
                               
                             </a> -->
-                            <a
-                              href="#"
-                              v-if="permision_role.method_update"
-                              title="Edit"
-                              @click.prevent="showModalData(props.row)"
-                            >
-                              <i class="mdi mdi-square-edit-outline" style="font-size:16px"></i>
-                              
-                            </a>
-                      </span>                      
+                        <a href="#" v-if="permision_role.method_update" title="Edit"
+                          @click.prevent="showModalData(props.row)">
+                          <i class="mdi mdi-square-edit-outline" style="font-size:16px"></i>
+
+                        </a>
+                      </span>
                       <span v-else-if="props.column.field == 'link_upload'">
-                        {{slicedString(props.row.link_upload)}}...
+                        {{ slicedString(props.row.link_upload) }}...
                       </span>
                       <span v-else-if="props.column.field == 'image'">
                         <img :src="props.row.image" class="img-fluid img-thumbnail" style="max-height:100px;">
@@ -99,8 +88,7 @@
             </div>
           </div>
         </div>
-        <modal-validation :showModal="showModal" :data="detailRedeemProduk"
-          @closeModal="closeMyModal"></modal-validation>
+        <modal-validation :showModal="showModal" :data="detailRedeemProduk" @closeModal="closeMyModal"></modal-validation>
         <!--end::content-->
 
         <!--begin::footer-->
@@ -128,13 +116,13 @@ export default {
   data() {
     return {
       showModal: false,
-      detailRedeemProduk:[],
+      detailRedeemProduk: [],
       maxToasts: 100,
       position: "up right",
       closeBtn: true,
       isLoading: false,
       errors: [],
-      permision_role:[],
+      permision_role: [],
       langs: ["id", "en"],
       detailUser: [],
       totalRecords: 0,
@@ -149,7 +137,7 @@ export default {
         per_page: 10,
       },
       columns: [
-        
+
         // {
         //   label: "Username",//this.$t("link_txt"),
         //   field: "username",
@@ -172,7 +160,7 @@ export default {
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
-        },        
+        },
 
         {
           label: "Poin",//this.$t("stok_txt"),
@@ -196,7 +184,7 @@ export default {
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
-        },   
+        },
         {
           label: "Nama Lengkap",//this.$t("priority_txt"),
           field: "nama_lengkap",
@@ -207,7 +195,7 @@ export default {
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
-        },   
+        },
 
         {
           label: "WA",//this.$t("priority_txt"),
@@ -220,7 +208,7 @@ export default {
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
-        },   
+        },
 
         {
           label: "Alamat Lengkap",//this.$t("priority_txt"),
@@ -232,8 +220,8 @@ export default {
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
-        },  
-        
+        },
+
         {
           label: "Status",//this.$t("priority_txt"),
           field: "status",
@@ -241,10 +229,10 @@ export default {
             enabled: true, // enable filter for this column
             placeholder: "Filter By Status", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
-            filterDropdownItems: ["pending","valid","invalid"], // dropdown (with selected values) instead of text input
+            filterDropdownItems: ["pending", "valid", "invalid"], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
-        }, 
+        },
 
         {
           label: "Community",//this.$t("priority_txt"),
@@ -256,8 +244,8 @@ export default {
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
-        }, 
-        
+        },
+
         {
           label: "Action",
           field: "actions",
@@ -265,13 +253,137 @@ export default {
         },
       ],
       rows: [],
+      ids: [],
+      rowsSelection: [],
     };
   },
   watch: {},
   methods: {
+    validate() {
+
+      this.$swal({
+        title: this.$t("areYouSure"),
+        text: this.$t("yourDataSend"),
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes!",
+      }).then((result) => {
+        if (result.value) {
+          // this.loadingSubmiting();
+          this.fade(true);
+          let data = {
+            ids: this.ids
+          }
+          const baseURI =
+            this.$settings.endPoint + "redeem-produk/validate";
+          this.$http
+            .post(baseURI, data, { timeout: 30000 })
+            .then((response) => {
+              if (response.data.status === 200) {
+                this.success(response.data.datas.messages);
+                this.loadItems();
+                this.isloading = false;
+              } else {
+                this.errors = response.data.errors;
+                this.resultError(response.data.errors);
+              }
+            }).catch(error => {
+              this.isLoading = false;
+              if (error.code == "ECONNABORTED") {
+                this.error(this.$t("check_internet_connection_txt"));
+              } else {
+
+                if (error.response) {
+                  if (error.response.status === 422) {
+                    this.errors = error.response.data.errors;
+                    this.resultError(error.response.data.errors);
+                  } else if (error.response.status === 500) {
+                    this.$router.push('/server-error');
+                  } else if (error.response.status === 401) {
+                    this.$router.push("/authorized-error");
+                  } else {
+                    this.$router.push('/page-not-found');
+                  }
+                }
+
+              }
+
+            });
+        }
+      });
+
+    },
+    reject() {
+
+      this.$swal({
+        title: this.$t("areYouSure"),
+        text: this.$t("yourDataSend"),
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes!",
+      }).then((result) => {
+        if (result.value) {
+          // this.loadingSubmiting();
+          this.fade(true);
+          let data = {
+            ids: this.ids
+          }
+          const baseURI =
+            this.$settings.endPoint + "redeem-produk/reject";
+          this.$http
+            .post(baseURI, data, { timeout: 30000 })
+            .then((response) => {
+              // this.loading();
+              if (response.data.status === 200) {
+                this.success(response.data.datas.messages);
+                this.loadItems();
+                this.isloading = false;
+              } else {
+                this.errors = response.data.errors;
+                this.resultError(response.data.errors);
+              }
+            }).catch(error => {
+              this.isLoading = false;
+              if (error.code == "ECONNABORTED") {
+                this.error(this.$t("check_internet_connection_txt"));
+              } else {
+
+                if (error.response) {
+                  if (error.response.status === 422) {
+                    this.errors = error.response.data.errors;
+                    this.resultError(error.response.data.errors);
+                  } else if (error.response.status === 500) {
+                    this.$router.push('/server-error');
+                  } else if (error.response.status === 401) {
+                    this.$router.push("/authorized-error");
+                  } else {
+                    this.$router.push('/page-not-found');
+                  }
+                }
+
+              }
+
+            });
+        }
+      });
+
+    },
+    selectionChanged(ev) {
+      this.rowsSelection = [];
+      this.ids = [];
+      this.rowsSelection = ev.selectedRows;
+
+      this.btnClearSelection = false;
+      this.rowsSelection.forEach((item) => {
+        this.ids.push(item.id);
+      });
+
+    },
     showModalData(data) {
       this.showModal = true;
-      this.detailRedeemProduk=data;
+      this.detailRedeemProduk = data;
     },
     closeMyModal() {
       this.showModal = false;
@@ -314,21 +426,21 @@ export default {
         });
     },
 
-    slicedString(str){
+    slicedString(str) {
       return str.substring(0, 15);
-    },    
+    },
 
     fetchIt() {
-      const userDatas     = this.$getUserInfo();
-      this.detailUser     = userDatas.sub;
+      const userDatas = this.$getUserInfo();
+      this.detailUser = userDatas.sub;
       let rolePermision = [];
-      userDatas.sub.permision_role.forEach(function(permision){
-        if(permision.permission.controller == 'RedeemProdukController'){
+      userDatas.sub.permision_role.forEach(function (permision) {
+        if (permision.permission.controller == 'RedeemProdukController') {
           rolePermision = permision;
         }
       });
 
-      if(!rolePermision.method_read){
+      if (!rolePermision.method_read) {
         this.$router.push("/authorized-error");
       }
       this.permision_role = rolePermision;
@@ -346,13 +458,13 @@ export default {
       return this.$http
         .get(
           baseURI +
-            `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&produk=${this.serverParams.columnFilters.produk}&point=${this.serverParams.columnFilters.point}&tanggal=${this.serverParams.columnFilters.tanggal}&nama_lengkap=${this.serverParams.columnFilters.nama_lengkap}&wa=${this.serverParams.columnFilters.wa}&alamat_lengkap=${this.serverParams.columnFilters.alamat_lengkap}&status=${this.serverParams.columnFilters.status}&community=${this.serverParams.columnFilters.community}&download=download`,
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&produk=${this.serverParams.columnFilters.produk}&point=${this.serverParams.columnFilters.point}&tanggal=${this.serverParams.columnFilters.tanggal}&nama_lengkap=${this.serverParams.columnFilters.nama_lengkap}&wa=${this.serverParams.columnFilters.wa}&alamat_lengkap=${this.serverParams.columnFilters.alamat_lengkap}&status=${this.serverParams.columnFilters.status}&community=${this.serverParams.columnFilters.community}&download=download`,
           {
             responseType: "blob",
           }
         )
         .then((response) => {
-         
+
           var fileURL = window.URL.createObjectURL(new Blob([response.data]));
           var fileLink = document.createElement("a");
 
@@ -364,7 +476,7 @@ export default {
         });
     },
 
-    imageRedeemProduk(row){
+    imageRedeemProduk(row) {
       return this.$settings.endPoint + 'redeem-produk/' + row.image;
     },
 
@@ -430,8 +542,8 @@ export default {
       this.isLoading = true;
       return this.$http
         .get(
-           baseURI +
-           `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&produk=${this.serverParams.columnFilters.produk}&point=${this.serverParams.columnFilters.point}&tanggal=${this.serverParams.columnFilters.tanggal}&nama_lengkap=${this.serverParams.columnFilters.nama_lengkap}&wa=${this.serverParams.columnFilters.wa}&alamat_lengkap=${this.serverParams.columnFilters.alamat_lengkap}&status=${this.serverParams.columnFilters.status}&community=${this.serverParams.columnFilters.community}`,
+          baseURI +
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&produk=${this.serverParams.columnFilters.produk}&point=${this.serverParams.columnFilters.point}&tanggal=${this.serverParams.columnFilters.tanggal}&nama_lengkap=${this.serverParams.columnFilters.nama_lengkap}&wa=${this.serverParams.columnFilters.wa}&alamat_lengkap=${this.serverParams.columnFilters.alamat_lengkap}&status=${this.serverParams.columnFilters.status}&community=${this.serverParams.columnFilters.community}`,
           { timeout: 10000 }
         )
         .then((response) => {
@@ -439,22 +551,22 @@ export default {
           this.rows = response.data.datas.data;
           this.totalRecords = response.data.datas.total;
         }).catch(error => {
-           
-          if(error.code == "ECONNABORTED"){
+
+          if (error.code == "ECONNABORTED") {
             this.error(this.$t("check_internet_connection_txt"));
-            
-          }else{
+
+          } else {
 
             if (error.response) {
-              if(error.response.status === 422) {
-                      this.errors = error.response.data.errors;
-                      this.resultError(error.response.data.errors);
-              }else if (error.response.status === 500) {
-                  this.$router.push('/server-error');
-              }else if (error.response.status === 401) {
-                  this.$router.push("/authorized-error");
-              }else{
-                  this.$router.push('/page-not-found');
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push('/server-error');
+              } else if (error.response.status === 401) {
+                this.$router.push("/authorized-error");
+              } else {
+                this.$router.push('/page-not-found');
               }
             }
 
@@ -553,12 +665,12 @@ export default {
     },
   },
   events: {},
-  created: function () {},
+  created: function () { },
   mounted() {
     this.fetchIt();
     this.loading();
     this.loadCommunity();
-    
+
   },
 };
 </script>
@@ -567,9 +679,9 @@ button.gm-ui-hover-effect {
   visibility: hidden;
 }
 
-.blur-content{
-  filter: blur(5px); 
+.blur-content {
+  filter: blur(5px);
   pointer-events: none;
-  
+
 }
 </style>

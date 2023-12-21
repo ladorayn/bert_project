@@ -91,14 +91,14 @@ export default {
       return monthAbbreviation;
     },
     loadItems() {
-      const baseURI = this.$settings.endPoint + "event";
+      const baseURI = this.$settings.endPoint + "master-event";
 
       //var columnFilters = this.serverParams.columnFilters;
       this.isLoading = true;
       return this.$http
         .get(
           baseURI +
-          `?limit=10&page=1&sort_field=&sort_type=&name=`,
+          `?limit=10&page=1&sort_field=&sort_type=&source=user`,
           { timeout: 10000 }
         )
         .then((response) => {

@@ -137,10 +137,11 @@ class ProdukController extends Controller
 
     public function select(Request $request)
     {
+        $auth = $request->auth;
         $checkPermission = $this->additional->checkPermission($request, 'ProdukController', 'method_read');
         if ($checkPermission) {
 
-            $query = Produk::orderBy("id", "DESC");
+            $query = Produk::where("community_id",$auth->community_id)->orderBy("id", "DESC");
 
             $response = $query->get();
 
