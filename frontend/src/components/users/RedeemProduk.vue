@@ -31,14 +31,13 @@
                     <p>Redeem Poin
                         <a href='/user/redeem-history'> >> </a> 
                     </p>
-                    
                     <div v-if="show == false" class="product-container">
                         <div class="product" v-for="product in products" :key="product.id">
                             <img :src="product.image" :alt="product.nama">
                             <h3 class="product-name">{{ product.nama }}</h3>
                             <p class="product-stock">In Stock: {{ product.stok }} {{ product.satuan }}</p>
                             <p class="product-description">Point: {{ product.point }}</p>
-                            <button :disabled="setting.hari_redeem != todayName"
+                            <button v-if="setting.hari_redeem == todayName"
                                 @click="exchangePoints(product.id, product.nama, product.point)" class="btn btn-primary"
                                 style="width:100%">Exchange Points</button>
                         </div>
@@ -69,6 +68,7 @@
                     <div v-if="show" class="section-point" style="margin-top:0px !important;">
                         <form @submit.prevent="submitData" class="section-edit-profile">
                             <a href="#" @click="changeShow">Cancel</a>
+                            
                             <div class="overlay-container">
                                 <label>Produk</label>
                                 <input type="text" name='produk' v-model="forms.produk" />
@@ -213,7 +213,7 @@ export default {
             } else {
                 this.show = false
             }
-            this.slickOptions.autoplay = false
+            // this.slickOptions.autoplay = false
         },
         previousPage() {
             this.$router.go(-1);
@@ -221,6 +221,7 @@ export default {
         },
         exchangePoints(productId, productNama, productPoint) {
             this.changeShow()
+            console.log('33333333333333333333')
             this.forms.produk_id = productId
             this.forms.produk = productNama
             this.forms.point = productPoint
