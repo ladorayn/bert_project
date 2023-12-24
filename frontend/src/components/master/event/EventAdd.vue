@@ -166,6 +166,23 @@
                       </div>
                     </div>
 
+                    <div class="row mb-3">
+                      <div class="col-lg-2">
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Deskripsi</label>
+                      </div>
+                      <div class="col-lg-8">                          
+                        <vue2-tinymce-editor v-model="forms.deskripsi"></vue2-tinymce-editor>
+
+                        <div v-if="errors.deskripsi">
+                          <div v-for="error in errors.deskripsi" :key="error" class="alert alert-primary"
+                            role="alert">
+                            <i data-feather="alert-circle"></i>
+                            {{ error }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    
                     <div class="card-footer">
                       <button class="
                           btn btn-warning
@@ -349,7 +366,7 @@ export default {
       formData.append("id_type", this.modelEventType.id);
       formData.append("start_date", moment(String(this.forms.start_date)).format('YYYY-MM-DD'));   
       formData.append("end_date", moment(String(this.forms.end_date)).format('YYYY-MM-DD'));   
-
+      
       const baseURI = this.$settings.endPoint + "master-event/create";
       this.$http
         .post(baseURI, formData, { timeout: 10000 })

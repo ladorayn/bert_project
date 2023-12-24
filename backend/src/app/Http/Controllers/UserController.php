@@ -475,8 +475,7 @@ class UserController extends Controller
     {
         $auth = $request->auth;
 
-
-        $checkPermission = $this->additional->checkPermission($request, 'UserController', 'method_read');
+        $checkPermission = $this->additional->checkPermission($request, 'UserController', 'method_update');
 
         if ($checkPermission) {
             $userCheck = User::with(["role"])->where("user_id", $user_id)->first();

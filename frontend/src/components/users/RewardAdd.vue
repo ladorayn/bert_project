@@ -23,7 +23,7 @@
         </div>
         <div v-else>
             <div class="App">
-                <div class="overlay-container">
+                <div class="navbars-body overlay-container">
                     <img class='header-add-reward' src="/assets/images/header_reward.png" alt='Header' />
                     <div class='section-add-reward'>
                         <div class='toolbar'>
@@ -52,7 +52,8 @@
                                 <input required type='text' name='date' v-model="forms.username" />
 
                                 <label v-if="detailUser.community.community == 'Bert Influencer'">Community</label>
-                                <select v-if="detailUser.community.community == 'Bert Influencer'" name='community' v-model="forms.community">
+                                <select v-if="detailUser.community.community == 'Bert Influencer'" name='community'
+                                    v-model="forms.community">
                                     <option value="">Select an option</option>
                                     <option value="Geng Glowing">Geng Glowing</option>
                                     <option value="Ibu2Canggih">Ibu2Canggih</option>
@@ -95,8 +96,10 @@
                             <input type='submit' />
                         </form>
                     </div>
-                    <navbar-component />
+
                 </div>
+
+                <navbar-component />
 
             </div>
 
@@ -148,9 +151,9 @@ export default {
             this.isLoading = true
             let formData = new FormData();
             formData.append("date", this.forms.date);
-            if(this.detailUser.community.community){
+            if (this.detailUser.community.community) {
                 formData.append("community", this.forms.community);
-            }            
+            }
             formData.append("username", this.forms.username);
             formData.append("link_upload", this.forms.link_upload);
             formData.append("id_event", this.modelEvent);
@@ -168,9 +171,9 @@ export default {
                         // var params = this.$onRandom(response.data.datas.id);
                         // window.location.href = "/article/detail/" + params + "?status=200&msg=Successfully";
                         this.success('Berhasil');
-                        this.modelEventType= []
-                        this.modelEvent= []
-                        this.file= null
+                        this.modelEventType = []
+                        this.modelEvent = []
+                        this.file = null
                         this.forms.date = null
                     } else {
                         this.errors = response.data.errors;

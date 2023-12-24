@@ -270,6 +270,7 @@ class EventController extends Controller
                 "end_date" => 'required|date',
                 'id_type' => 'required|integer',
                 'community_id' => 'required|integer',
+                'deskripsi' => 'required|max:2000',
             ]);
 
             if ($validator->fails()) {
@@ -288,6 +289,7 @@ class EventController extends Controller
             $model->end_date = $request->end_date;
             $model->id_type = $request->id_type;
             $model->community_id = $request->community_id;
+            $model->deskripsi = $request->deskripsi;
             $model->created_by = $auth->username;
             $model->updated_by = $auth->username;
             $model->save();
@@ -329,6 +331,7 @@ class EventController extends Controller
                 "end_date" => 'required|date',
                 'id_type' => 'required|integer',
                 'community_id' => 'required|integer',
+                'deskripsi' => 'required|max:2000',
             ]);
 
 
@@ -350,6 +353,7 @@ class EventController extends Controller
                 $model->end_date = $request->end_date;
                 $model->id_type = $request->id_type;
                 $model->community_id = $request->community_id;
+                $model->deskripsi = $request->deskripsi;
                 $model->updated_by = $auth->username;
                 $model->updated_at = date('Y-m-d H:i:s');
                 $model->save();

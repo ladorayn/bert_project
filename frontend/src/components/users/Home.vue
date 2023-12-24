@@ -7,10 +7,7 @@
           <div class="container">
             <div class="row">
               <!--begin::Card-->
-              <div
-                class="text-center mb-3 mt-4 overlay overlay-block"
-                style="background-color: none"
-              >
+              <div class="text-center mb-3 mt-4 overlay overlay-block" style="background-color: none">
                 <div class="overlay-layer card-rounded bg-opacity-5">
                   <div class="spinner-border text-primary" role="status">
                     <span class="visually-hidden">Loading...</span>
@@ -27,27 +24,19 @@
     <div v-else>
       <div class="App">
         <div class="navbars-body section-home">
-          <banner-component/>  
-          <img v-if="!detailUser.image" 
-            class="profile-picture"            
-            src="/assets/images/maternity.png"            
-            alt="Profile"
-          />
-          <img v-else 
-            class="profile-picture"            
-            :src="detailUser.image"             
-            alt="Profile"
-          />
-          
+          <banner-component />
+          <img v-if="!detailUser.image" class="profile-picture" src="/assets/images/maternity.png" alt="Profile" />
+          <img v-else class="profile-picture" :src="detailUser.image" alt="Profile" />
+
           <p>
-            Halo, {{ detailUser.name }}<br/>
+            Halo, {{ detailUser.name }}<br />
             <!-- <b>{{ detailUser.name }}</b> -->
           </p>
-          
+
           <div class="section-point">
             <p>
-              Total Poin<br/>
-              <b>{{detailUser.point}}</b>
+              Total Poin<br />
+              <b>{{points.point}}</b>
             </p>
 
             <a href='/user/reward/add'>
@@ -56,40 +45,40 @@
             <a href='/user/reward'>
               <button class="detail">Detail Poin</button>
             </a>
-            <a href='/user/redeem'>
+            <a v-if="detailUser.community.community !== 'Bert Influencer'" href='/user/redeem'>
               <button class="redeem">Redeem Poin</button>
-            </a> 
+            </a>
           </div>
 
           <div class="section-point">
             <p>Katalog Bert</p>
             <slick ref="slick" :options="slickOptions">
-                <div>
-                    <img src="/assets/images/katalog_bert.png" alt="Product Image" class="product-image">                    
-                </div>
+              <div>
+                <img src="/assets/images/katalog_bert.png" alt="Product Image" class="product-image">
+              </div>
 
-                <!-- Custom Previous Button -->
-                <div slot="prevArrow" class="custom-prev-arrow">
-                    <!-- You can use icons or custom content for the button -->
-                    <i class="fas fa-chevron-left"></i>
-                </div>
+              <!-- Custom Previous Button -->
+              <div slot="prevArrow" class="custom-prev-arrow">
+                <!-- You can use icons or custom content for the button -->
+                <i class="fas fa-chevron-left"></i>
+              </div>
 
-                <!-- Custom Next Button -->
-                <div slot="nextArrow" class="custom-next-arrow">
-                    <!-- You can use icons or custom content for the button -->
-                    <i class="fas fa-chevron-right"></i>
-                </div>
+              <!-- Custom Next Button -->
+              <div slot="nextArrow" class="custom-next-arrow">
+                <!-- You can use icons or custom content for the button -->
+                <i class="fas fa-chevron-right"></i>
+              </div>
             </slick>
 
+          </div>
+
         </div>
-          <navbar-component/>
-  
-        </div>    
-        
-      </div> 
-      
-    
-  </div>
+        <navbar-component />
+
+      </div>
+
+
+    </div>
   </div>
 </template>
 
@@ -103,46 +92,47 @@ import 'slick-carousel/slick/slick.css';
 export default {
   name: "HomeUser",
   components: {
-    "navbar-component":navbarComponent,
-    "banner-component":bannerComponent,
+    "navbar-component": navbarComponent,
+    "banner-component": bannerComponent,
     Slick
   },
   data() {
     return {
+      points:[],
       code: "",
       locale: "",
       maxToasts: 100,
       position: "up right",
       closeBtn: true,
       isLoading: false,
-      detailUser:[],
+      detailUser: [],
       errors: [],
       slickOptions: {
-                arrows: false,
-                slidesToShow: 1,
-                slidesToScroll: 1,
-                autoplay: true,
-                autoplaySpeed: 3000,
-                // prevArrow: '<button class="slick-prev" aria-label="Previous" title="Previous">Previous</button>',
-                // nextArrow: '<button class="slick-next" aria-label="Next" title="Next">Next</button>',
-            },
+        arrows: false,
+        slidesToShow: 1,
+        slidesToScroll: 1,
+        autoplay: true,
+        autoplaySpeed: 3000,
+        // prevArrow: '<button class="slick-prev" aria-label="Previous" title="Previous">Previous</button>',
+        // nextArrow: '<button class="slick-next" aria-label="Next" title="Next">Next</button>',
+      },
     };
   },
   watch: {},
-  methods: {
+  methods: {    
     resultError(data) {
-            var count = Object.keys(data).length;
-            for (var x = 0; x < count; x++) {
-                var nameOb = Object.keys(data)[x];
-                var objectData = data[nameOb];
-                for (var y = 0; y < objectData.length; y++) {
-                    this.error(objectData[y]);
-                }
-            }
-        },
+      var count = Object.keys(data).length;
+      for (var x = 0; x < count; x++) {
+        var nameOb = Object.keys(data)[x];
+        var objectData = data[nameOb];
+        for (var y = 0; y < objectData.length; y++) {
+          this.error(objectData[y]);
+        }
+      }
+    },
     fetchIt() {
-      const userDatas     = this.$getUserInfo();
-      this.detailUser     = userDatas.sub;
+      const userDatas = this.$getUserInfo();
+      this.detailUser = userDatas.sub;
       // let rolePermision = [];
       // userDatas.sub.permision_role.forEach(function(permision){
       //   if(permision.permission.controller == 'EventController'){
@@ -154,7 +144,45 @@ export default {
       //   this.$router.push("/authorized-error");
       // }
       // this.permision_role = rolePermision;
-      
+
+
+    },
+
+    getPoint() {
+      const userDatas = this.$getUserInfo();
+      var user_id = userDatas.sub.user_id;
+      const baseURI = this.$settings.endPoint + "pengguna/detail/" + user_id;
+      this.isLoading = true;
+      return this.$http
+        .get(
+          baseURI,{ timeout: 10000 }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          this.points = response.data.datas;
+        }).catch(error => {
+
+          if (error.code == "ECONNABORTED") {
+            this.error(this.$t("check_internet_connection_txt"));
+
+          } else {
+
+            if (error.response) {
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push('/server-error');
+              } else if (error.response.status === 401) {
+                this.$router.push("/authorized-error");
+              } else {
+                this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+
 
     },
     handleChange(code) {
@@ -164,7 +192,7 @@ export default {
       this.$refs.captcha.refreshCaptcha();
     },
     makeOffer() {
-      
+
     },
 
     success(kata) {
@@ -215,15 +243,17 @@ export default {
     },
   },
   events: {},
-  created: function () {},
+  created: function () { },
   mounted() {
     this.loading();
     this.fetchIt();
+    this.getPoint();
   },
 };
 </script>
 <style scoped>
 @import '../_partials/partial.css';
+
 .product-slide {
   position: relative;
 }

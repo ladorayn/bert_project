@@ -1,5 +1,5 @@
 <template>
-  <div class='navbars'>
+  <div class='navbars-container'>
     <div class='navbars'>
       <a href='/user/home' class='item' :class="isactiveHome">
         <img :src="homeImage" alt="Home"/>

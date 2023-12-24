@@ -24,13 +24,13 @@
     <div v-else>
       <div class="App">
 
-        <div class="navbar-body">
-          <div class="section-calendar">
+        <div class="navbars-body">
+          <div v-if="!show" class="section-calendar">
             <p>All Events</p>
             <div v-for="(item, index) in rows" :key="index">
               <div class="community"><b>{{ item.community }}</b></div>
               <div class="divider" />
-              <div class="item">                
+              <div class="item">
                 <div class="date">
                   <b>{{ formattedDate(item.start_date) }}</b><br />
                   {{ formattedMonth(item.start_date) }}
@@ -38,9 +38,27 @@
                 <div class="event">
                   <div><b>{{ item.type.type }}</b></div>
                   {{ item.name }}
+                  <div class='see-full'>
+                    <a href="#" @click="changeShow(index)">
+                      <div>Selengkapnya</div>
+                    </a>
+                    <img src="/assets/images/arrow_purple.png" alt="Arrow" />
+                  </div>
                 </div>
               </div>
               <!--div v-if="index < (rows.length - 1)" class="divider" /-->
+            </div>
+          </div>
+
+          <div v-if="show" class="article-container">  
+            <h1 class="article-title">{{ eventDetail.name }}</h1>
+            <div class="article-details">                      
+              <p class="article-content" v-html="eventDetail.deskripsi"></p>
+              <p class="article-dates">Mulai: {{ eventDetail.start_date }} | Berakhir: {{ eventDetail.end_date }}</p>
+              <p class="article-points"><button class="btn btn-sm btn-outline-warning"> Nilai Point: {{ eventDetail.point }}</button></p>
+              <br/><br/>
+              <button class="btn btn-sm btn-primary" @click="hide">Kembali</button>
+              
             </div>
           </div>
         </div>
@@ -74,10 +92,29 @@ export default {
       isLoading: false,
       detailUser: [],
       rows: [],
+      eventDetail: [],
+      show: false
     };
   },
   watch: {},
   methods: {
+    resultError(data) {
+      var count = Object.keys(data).length;
+      for (var x = 0; x < count; x++) {
+        var nameOb = Object.keys(data)[x];
+        var objectData = data[nameOb];
+        for (var y = 0; y < objectData.length; y++) {
+          this.error(objectData[y]);
+        }
+      }
+    },
+    hide() {
+      this.show = false
+    },
+    changeShow(index) {
+      this.eventDetail = this.rows[index];
+      this.show = true
+    },
     formattedDate(inputDate) {
       const dateObj = new Date(inputDate);
       const day = dateObj.getDate();
@@ -213,4 +250,59 @@ export default {
 </script>
 <style scoped>
 @import '../_partials/partial.css';
+.article-container{
+  margin: 20px;
+  padding: 0;
+  align-items: center;
+  justify-content: center;
+}
+.article-details {
+  max-width: 100%;
+  background-color: #fff;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+}
+
+.article-title {  
+  font-weight: 900;
+  font-size: 24px;
+  line-height: 33px;
+  color: #295985;
+}
+
+.article-content {
+  color: #000;
+  font-size: 12px;
+  line-height: 19px;
+}
+
+.article-meta {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 20px;
+}
+
+.article-dates,
+.article-points {  
+  color: #4c5e6b;
+  margin-top:10px;
+  font-size: 12px;
+}
+
+.back-button {
+  background-color: #3498db;
+  color: #fff;
+  padding: 10px 15px;
+  margin:10px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1em;
+  transition: background-color 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: #2980b9;
+}
 </style>

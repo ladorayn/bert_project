@@ -118,10 +118,8 @@
             </Link>
           </div> -->
 
-
-          <navbar-component page="profile" />
-
         </div>
+        <navbar-component page="profile" />
 
       </div>
 
@@ -161,6 +159,7 @@ export default {
   },
   watch: {},
   methods: {
+    
     resultError(data) {
             var count = Object.keys(data).length;
             for (var x = 0; x < count; x++) {

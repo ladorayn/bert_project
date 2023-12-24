@@ -784,6 +784,13 @@ a {
 
 /** Navbar */
 
+.navbars-container {
+  position: sticky;
+  position: -webkit-sticky;
+  left: 0;
+  bottom: 0;
+}
+
 .navbars {
   position: sticky;
   position: -webkit-sticky;
@@ -950,12 +957,27 @@ a {
 
 .section-calendar .item .event {
   font-style: normal;
-  font-weight: 400;
+  font-weight: 800;
   font-size: 12px;
   line-height: 19px;
 
   color: #2F2F2F;
   text-align: left;
+  margin-top: -8px !important;
+}
+
+.section-calendar .item .event .see-full {
+  font-style: normal;
+  font-weight: 800;
+  font-size: 12px;
+  line-height: 8px;
+  color: #85296B;
+
+  display: flex;
+  flex-direction: row;
+  gap: 6px;
+  align-items: center;
+  margin-top: -3px;
 }
 
 .section-calendar .item .event div {

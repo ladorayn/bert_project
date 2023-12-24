@@ -23,7 +23,7 @@
         </div>
         <div v-else>
             <div class="App">
-                <div class="overlay-container">
+                <div class="navbars-body overlay-container">
 
                     <!-- 
                 import Header from '../../../assets/header_reward.png';
@@ -97,8 +97,9 @@
                         </div>
 
                     </div>
-                    <navbar-component page="home" />
+                    
                 </div>
+                <navbar-component page="home" />
 
             </div>
 

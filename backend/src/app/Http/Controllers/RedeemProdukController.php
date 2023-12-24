@@ -66,6 +66,7 @@ class RedeemProdukController extends Controller
 
             $query = RedeemProduk::select("redeem_produk.*", "community.community")
                 ->leftJoin("community", "community.id", "=", "redeem_produk.community_id")
+                ->where("reem_produk.status","pending")
                 ->orderBy($sort_field, $sort_type);
 
             if ($username) {

@@ -179,6 +179,23 @@
                       </div>
                     </div>
 
+                    <div class="row mb-3">
+                      <div class="col-lg-2">
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Deskripsi</label>
+                      </div>
+                      <div class="col-lg-8">                          
+                        <vue2-tinymce-editor :disabled=true v-model="forms.deskripsi"></vue2-tinymce-editor>
+
+                        <div v-if="errors.deskripsi">
+                          <div v-for="error in errors.deskripsi" :key="error" class="alert alert-primary"
+                            role="alert">
+                            <i data-feather="alert-circle"></i>
+                            {{ error }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
                     <div class="card-footer">
                       <button class="
                           btn btn-warning

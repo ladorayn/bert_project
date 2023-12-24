@@ -7,10 +7,7 @@
           <div class="container">
             <div class="row">
               <!--begin::Card-->
-              <div
-                class="text-center mb-3 mt-4 overlay overlay-block"
-                style="background-color: none"
-              >
+              <div class="text-center mb-3 mt-4 overlay overlay-block" style="background-color: none">
                 <div class="overlay-layer card-rounded bg-opacity-5">
                   <div class="spinner-border text-primary" role="status">
                     <span class="visually-hidden">Loading...</span>
@@ -27,17 +24,15 @@
     <div v-else>
       <div class="App">
         <div class="navbars-body">
-          <article-component/>  
-          <br/>  
-          
-          <navbar-component page="article"/>
-  
-        </div>    
-        
-      </div> 
-      
-    
-  </div>
+          <article-component />
+          <br />
+        </div>
+        <navbar-component page="article" />
+
+      </div>
+
+
+    </div>
   </div>
 </template>
 
@@ -49,8 +44,8 @@ import articleComponent from "@/components/_partials/article";
 export default {
   name: "HomeUser",
   components: {
-    "navbar-component":navbarComponent,
-    "article-component":articleComponent,
+    "navbar-component": navbarComponent,
+    "article-component": articleComponent,
   },
   data() {
     return {
@@ -60,15 +55,25 @@ export default {
       position: "up right",
       closeBtn: true,
       isLoading: false,
-      detailUser:[],
+      detailUser: [],
       errors: [],
     };
   },
   watch: {},
   methods: {
+    resultError(data) {
+      var count = Object.keys(data).length;
+      for (var x = 0; x < count; x++) {
+        var nameOb = Object.keys(data)[x];
+        var objectData = data[nameOb];
+        for (var y = 0; y < objectData.length; y++) {
+          this.error(objectData[y]);
+        }
+      }
+    },
     fetchIt() {
-      const userDatas     = this.$getUserInfo();
-      this.detailUser     = userDatas.sub;
+      const userDatas = this.$getUserInfo();
+      this.detailUser = userDatas.sub;
       // let rolePermision = [];
       // userDatas.sub.permision_role.forEach(function(permision){
       //   if(permision.permission.controller == 'EventController'){
@@ -80,7 +85,7 @@ export default {
       //   this.$router.push("/authorized-error");
       // }
       // this.permision_role = rolePermision;
-      
+
 
     },
     handleChange(code) {
@@ -90,7 +95,7 @@ export default {
       this.$refs.captcha.refreshCaptcha();
     },
     makeOffer() {
-      
+
     },
 
     success(kata) {
@@ -141,7 +146,7 @@ export default {
     },
   },
   events: {},
-  created: function () {},
+  created: function () { },
   mounted() {
     this.loading();
     this.fetchIt();

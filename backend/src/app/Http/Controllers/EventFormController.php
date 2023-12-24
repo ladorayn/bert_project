@@ -69,6 +69,7 @@ class EventFormController extends Controller
                 ->leftJoin("event", "event.id", "=", "event_form.id_event")
                 ->leftJoin("community as c", "c.id", "=", "event_form.community_id")
                 ->leftJoin("community as b", "b.id", "=", "event_form.community_base")
+                ->where("event_form.status","pending")
                 ->orderBy($sort_field, $sort_type);
 
             if ($event) {
@@ -166,7 +167,7 @@ class EventFormController extends Controller
         $sort_field = "id";
         $sort_type = "DESC";
 
-        $query = EventForm::with(["event.type"])->where("id_user", $auth->user_id)->orderBy($sort_field, $sort_type);
+        $query = EventForm::with(["event.type","user"])->where("id_user", $auth->user_id)->orderBy($sort_field, $sort_type);
 
         $response = $query->get();
 

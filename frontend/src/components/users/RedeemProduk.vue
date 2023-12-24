@@ -26,15 +26,15 @@
                 <div class="navbars-body section-home">
                     <div class="header">
                         <img @click="previousPage" src="/assets/images/icon_back.png" alt="Back Icon" />
-                        Poin Anda : {{ detailUser.point }}
+                        Poin Anda : {{points.point}}
                     </div>
                     <p>Redeem Poin
-                        <a href='/user/redeem-history'> >> </a> 
+                        <a href='/user/redeem-history'> >> </a>
                     </p>
                     <div v-if="show == false" class="product-container">
                         <div class="product" v-for="product in products" :key="product.id">
                             <img :src="product.image" :alt="product.nama">
-                            <h3 class="product-name">{{ product.nama }}</h3>
+                            <h5 class="product-name">{{ product.nama }}</h5>
                             <p class="product-stock">In Stock: {{ product.stok }} {{ product.satuan }}</p>
                             <p class="product-description">Point: {{ product.point }}</p>
                             <button v-if="setting.hari_redeem == todayName"
@@ -68,7 +68,7 @@
                     <div v-if="show" class="section-point" style="margin-top:0px !important;">
                         <form @submit.prevent="submitData" class="section-edit-profile">
                             <a href="#" @click="changeShow">Cancel</a>
-                            
+
                             <div class="overlay-container">
                                 <label>Produk</label>
                                 <input type="text" name='produk' v-model="forms.produk" />
@@ -121,6 +121,7 @@ export default {
     },
     data() {
         return {
+            points:[],
             todayName: '',
             setting: [],
             code: "",
@@ -147,6 +148,43 @@ export default {
     },
     watch: {},
     methods: {
+        getPoint() {
+            const userDatas = this.$getUserInfo();
+            var user_id = userDatas.sub.user_id;
+            const baseURI = this.$settings.endPoint + "pengguna/detail/" + user_id;
+            this.isLoading = true;
+            return this.$http
+                .get(
+                    baseURI, { timeout: 10000 }
+                )
+                .then((response) => {
+                    this.isLoading = false;
+                    this.points = response.data.datas;
+                }).catch(error => {
+
+                    if (error.code == "ECONNABORTED") {
+                        this.error(this.$t("check_internet_connection_txt"));
+
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.$router.push('/server-error');
+                            } else if (error.response.status === 401) {
+                                this.$router.push("/authorized-error");
+                            } else {
+                                this.$router.push('/page-not-found');
+                            }
+                        }
+
+                    }
+                });
+
+
+        },
         resetForm() {
             this.forms.produk = "";
             this.forms.produk_id = "";
@@ -221,7 +259,6 @@ export default {
         },
         exchangePoints(productId, productNama, productPoint) {
             this.changeShow()
-            console.log('33333333333333333333')
             this.forms.produk_id = productId
             this.forms.produk = productNama
             this.forms.point = productPoint
@@ -377,6 +414,7 @@ export default {
         this.fetchIt();
         this.loadProduct();
         this.loadSetting();
+        this.getPoint();
     },
 };
 </script>
@@ -469,15 +507,16 @@ export default {
 }
 
 .product-name {
-    font-size: 1.5em;
+    font-size: 15px;
     color: #333;
     margin: 5px;
 }
 
 .product-stock {
-    color: #4CAF50;
-    /* Green color for in-stock items */
-    margin: 5px 0;
+    color: #2d2a43;
+    margin: 5px 2px;
+    font-size: 12px;
+    line-height: 10;
 }
 
 .product-description {
