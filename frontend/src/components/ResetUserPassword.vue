@@ -53,8 +53,7 @@
 
 
 <script>
-// import { setSessionChainToken, setAuthLang, setSessionCtToken,setSessionFpToken,setSessionGtToken} from "@/middleware/setBackendSessions";
-import { setAuthToken, getUserInfo } from "@/middleware/auth";
+// import { setAuthToken, getUserInfo } from "@/middleware/auth";
 import informationComponent from "@/components/_partials/information";
 // import VueCaptcha from "vue-captcha-code";
 
@@ -178,17 +177,6 @@ export default {
         icon: "error",
         title: kata,
       });
-    },
-
-    langChanged(lang) {
-      if (this.locale == "") {
-        this.locale = lang;
-        setAuthLang(lang);
-      } else {
-        this.$i18n.locale = this.locale;
-        localStorage.Lang = this.locale;
-        setAuthLang(this.locale);
-      }
     },
 
     fade(sType) {
