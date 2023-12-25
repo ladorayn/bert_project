@@ -39,7 +39,7 @@
             </form>
 
             <div className='navigation'>
-              Lupa password? 
+              <a href="/forgot-password">Lupa password? </a>
               <!--a target="_blank" href="https://wa.me/6281326035476?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Ibu2Canggih"><img src="/assets/images/icon_wa.png" style="width:30px;height:auto;"></a-->
               </div>
 

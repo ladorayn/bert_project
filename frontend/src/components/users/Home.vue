@@ -23,7 +23,7 @@
     </div>
     <div v-else>
       <div class="App">
-        <div class="navbars-body section-home">
+        <div class="navbars-body section-home" v-scroll="handleScroll">
           <banner-component />
           <img v-if="!detailUser.image" class="profile-picture" src="/assets/images/maternity.png" alt="Profile" />
           <img v-else class="profile-picture" :src="detailUser.image" alt="Profile" />
@@ -36,7 +36,7 @@
           <div class="section-point">
             <p>
               Total Poin<br />
-              <b>{{points.point}}</b>
+              <b>{{ points.point }}</b>
             </p>
 
             <a href='/user/reward/add'>
@@ -98,7 +98,7 @@ export default {
   },
   data() {
     return {
-      points:[],
+      points: [],
       code: "",
       locale: "",
       maxToasts: 100,
@@ -119,7 +119,8 @@ export default {
     };
   },
   watch: {},
-  methods: {    
+  methods: {
+    
     resultError(data) {
       var count = Object.keys(data).length;
       for (var x = 0; x < count; x++) {
@@ -155,7 +156,7 @@ export default {
       this.isLoading = true;
       return this.$http
         .get(
-          baseURI,{ timeout: 10000 }
+          baseURI, { timeout: 10000 }
         )
         .then((response) => {
           this.isLoading = false;
@@ -253,7 +254,9 @@ export default {
 </script>
 <style scoped>
 @import '../_partials/partial.css';
-
+body, html {
+  overscroll-behavior: none;
+}
 .product-slide {
   position: relative;
 }

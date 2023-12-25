@@ -29,7 +29,7 @@
           <div class='section-register'>
             <img src="/assets/images/logo.png" alt="Logo" />
 
-            <form @submit.prevent="submitData" method="POST" autocomplete="off">              
+            <form @submit.prevent="submitData" method="POST" autocomplete="off">
               <input type="text" id='name' name="name" placeholder="Nama Lengkap" v-model="forms.name" />
               <input type="email" id='email' name="email" placeholder="Email" v-model="forms.email" />
               <input type="tel" id='phone' name="phone" placeholder="No. Handphone" v-model="forms.phone" />
@@ -43,13 +43,21 @@
               <input type="password" id='password' name="password" placeholder="Kata Sandi" v-model="forms.password" />
               <input type="password" id='password_conf' name="password_conf" placeholder="Ulangi Kata Sandi"
                 v-model="forms.password_konf" />
-              
+
               <!-- { errorMessage && (<div class="error">{errorMessage}</div>) } -->
               <input type="submit" value="Masuk" />
             </form>
+
             <div className='navigation'>
-            Hubungi team IIC, jika terjadi masalah 
-            <a target="_blank" href="https://wa.me/6281326035476?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Ibu2Canggih"><img src="/assets/images/icon_wa.png" style="width:30px;height:auto;"></a>
+              <a href="/forgot-password">Lupa password? </a>
+              <!--a target="_blank" href="https://wa.me/6281326035476?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Ibu2Canggih"><img src="/assets/images/icon_wa.png" style="width:30px;height:auto;"></a-->
+            </div>
+
+            <div className='navigation'>
+              Hubungi team IIC, jika terjadi masalah
+              <a target="_blank"
+                href="https://wa.me/6281326035476?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Ibu2Canggih"><img
+                  src="/assets/images/icon_wa.png" style="width:30px;height:auto;"></a>
             </div>
 
             <div className='navigation'>
@@ -280,6 +288,4 @@ export default {
   },
 };
 </script>
-<style scoped>
-@import '_partials/partial.css';
-</style>
+<style scoped>@import '_partials/partial.css';</style>

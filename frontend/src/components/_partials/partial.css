@@ -547,6 +547,10 @@ a {
   padding: 0px 24px;
 }
 
+.section-login input[type="email"] {
+  padding: 0px 24px;
+}
+
 .section-login input[type="submit"] {
   margin-top: 8px;
   background: #85296B;
@@ -794,8 +798,7 @@ a {
 .navbars {
   position: sticky;
   position: -webkit-sticky;
-  left: 0;
-  bottom: 0;
+  top: 0; /* ubah bottom: 0 menjadi top: 0 */
   width: 100%;
   height: 70px;
   background-color: #fff;
@@ -820,6 +823,7 @@ a {
 
 .navbars-body {
   min-height: calc(100vh - 70px);
+  /*padding-top: 70px;*/
 }
 
 .navbars .item {

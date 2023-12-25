@@ -3,7 +3,7 @@
   <head>
     <meta name="viewport" content="width=device-width">
     <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <title>Linc Group</title>
+    <title>Bert's Community</title>
     <style>
     /* -------------------------------------
         INLINED WITH htmlemail.io/inline
@@ -108,7 +108,7 @@
                 </tr>
                 <tr>
                   <td class="content-block powered-by" style="font-family: sans-serif; vertical-align: top; padding-bottom: 10px; padding-top: 10px; font-size: 12px; color: #999999; text-align: center;">
-                    Powered by <a href="http://www.lincgrp.com/en" style="color: #999999; font-size: 12px; text-align: center; text-decoration: none;">Linc Group</a>.
+                    Powered by <a href="https://bertsolution.com" style="color: #999999; font-size: 12px; text-align: center; text-decoration: none;">Bert's</a>.
                   </td>
                 </tr>
               </table>

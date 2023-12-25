@@ -13,7 +13,8 @@ export default {
       return {
         title: "BERT",
         meta: [
-          { 'http-equiv': 'Permissions-Policy', content: "autoplay=(self), camera=(), encrypted-media=(self), fullscreen=(), geolocation=(self), gyroscope=(self), magnetometer=(), microphone=(), midi=(), payment=(), sync-xhr=(self), usb=()"},
+          
+          { 'http-equiv': 'Permissions-Policy', content: "width=device-width, initial-scale=1.0, autoplay=(self), camera=(), encrypted-media=(self), fullscreen=(), geolocation=(self), gyroscope=(self), magnetometer=(), microphone=(), midi=(), payment=(), sync-xhr=(self), usb=()"},
         ]
       }
     },

@@ -29,9 +29,9 @@ button:active {
       <table border="0" cellpadding="0" cellspacing="0" style="border-collapse: separate; mso-table-lspace: 0pt; mso-table-rspace: 0pt; width: 100%;">
         <tr>
           <td style="font-family: sans-serif; font-size: 14px; vertical-align: top;">
-            <p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; Margin-bottom: 15px;">Hi {{$datas->name}},</p>
+            <p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; Margin-bottom: 15px;">Halo {{$datas->name}},</p>
             <p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; Margin-bottom: 15px;">
-              You have requested a password change, ignore this Email if you don't make a request.
+              Kamu request perubahan password, abaikan email ini jika kamu tidak merasa melakukan permintaan.
             </p>
             <br>
             <br>
@@ -41,7 +41,7 @@ button:active {
             <br>
             <br>
             <p style="font-family: sans-serif; font-size: 14px; font-weight: normal; margin: 0; Margin-bottom: 15px;">
-              Copy and paste this link if button not working. <a href="<?php echo $link;?>" target="_blank"><?php echo $link;?></a>
+              Copy dan paste link ini jika tombol tidak bekerja. <a href="<?php echo $link;?>" target="_blank"><?php echo $link;?></a>
             </p>
 
 
@@ -54,5 +54,5 @@ button:active {
     </td>
   </tr>
 <!-- END MAIN CONTENT AREA -->
-</table>             
+</table>
 @endsection

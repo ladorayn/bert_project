@@ -311,7 +311,7 @@ class AuthController extends Controller
 
             $message = trans("translate.successfullySend");
             return response()
-            ->json(['status'=>200 ,'datas' =>["messages" => $message], 'errors' => null])
+            ->json(['status'=>200 ,'datas' =>["messages" => "Permintaan sukses, cek email anda"], 'errors' => null])
             ->withHeaders([
                 'Content-Type'          => 'application/json',
             ])
