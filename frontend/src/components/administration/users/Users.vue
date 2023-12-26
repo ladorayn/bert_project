@@ -272,13 +272,10 @@ export default {
         confirmButtonText: "Yes!",
       }).then((result) => {
         if (result.value) {
-          var formData = {
-            status: status,
-          };
           const baseURI =
-            this.$settings.endPoint + "pengguna/reset-point/";
+            this.$settings.endPoint + "pengguna/reset-point";
           this.$http
-            .patch(baseURI, formData)
+            .post(baseURI)
             .then((response) => {
               this.loading();
               if (response.data.status === 200) {

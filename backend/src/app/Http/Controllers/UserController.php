@@ -429,7 +429,7 @@ class UserController extends Controller
 
         if ($checkPermission) {
 
-            User::update([
+            User::query()->update([
                 "point" => 0,
                 "status_redeem"=>null,
                 "last_redeem"=>null,

@@ -518,6 +518,7 @@ a {
   justify-content: space-between;
   align-items: center;
   font-size:8px;
+  opacity: 0.5;
 }
 
 .section-login .header img {

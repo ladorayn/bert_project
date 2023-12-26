@@ -53,7 +53,7 @@
                 v-model="forms.password_konf" />
 
               <!-- { errorMessage && (<div class="error">{errorMessage}</div>) } -->
-              <input type="submit" value="Masuk" />
+              <input type="submit" value="Daftar" />
             </form>
 
             <div class='navigation'>              
