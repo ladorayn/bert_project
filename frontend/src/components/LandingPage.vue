@@ -386,9 +386,22 @@ export default {
     },
 
     active() {
-      if (this.$route.path !== '/') {
+      const userDatas = this.$getUserInfo();
+      var check = userDatas.sub?userDatas.sub:null;
+      if(check){
+        if(check.role_id === 1){
+          this.$router.push('/dashboard');
+        }else{
+          this.$router.push('/user/home');
+        }
+      }else{
+        if (this.$route.path !== '/') {
         this.$router.push('/');
       }
+
+      }
+
+      
     },
 
     loading() {
@@ -403,6 +416,7 @@ export default {
   mounted() {
     this.loading();
     this.active();
+    
   },
 };
 </script>

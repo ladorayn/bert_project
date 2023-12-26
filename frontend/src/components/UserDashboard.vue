@@ -108,6 +108,9 @@ export default {
     fetchIt() {
       const userDatas = this.$getUserInfo();
       this.detailUser = userDatas.sub;
+      if(this.detailUser !== 1){
+          this.$router.push('/user/home');
+      }
     },
 
     loadItems() {
