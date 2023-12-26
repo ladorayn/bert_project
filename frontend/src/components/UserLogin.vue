@@ -26,24 +26,44 @@
     <div v-else>
       <div class="App">
         <div class='parent-login'>
+          <div class='section-help'>
+            <div class="header">
+              <a target="_blank"
+                href="https://wa.me/6285804880519?text=Mohon%20bantuan%20atas%20kendala%20yang%20saya%20alami%20yaitu:"><img
+                  src="/assets/images/operator.png" style="width:40px;height:auto;"><br/>
+                CS Support</a>
+            </div>
+          </div>
           <div class='section-login'>
             <img src="/assets/images/logo.png" alt="Logo" />
 
             <form @submit.prevent="submitData" method="POST" autocomplete="off">
               <input type="tel" id='phone' name="phone" placeholder="No. Handphone" v-model="forms.username" autofocus
                 required />
-              <input type="password" id='password' name="password" placeholder="Kata Sandi" v-model="forms.password"
-                required />
+                <div class="container-password">
+                  <input v-if="showPassword" type="text" placeholder="Kata Sandi" v-model="forms.password" required/>
+                  <input v-else type="password" placeholder="Kata Sandi" v-model="forms.password" required>
+                  
+                  
+                  
+                  <div class="feather-eye">
+                    <a @click="toggleShow"><span class="icon is-small is-right">
+                    <i class="fa" :class="{ 'fa-eye-slash': showPassword, 'fa-eye': !showPassword }"></i>
+                  </span>
+                </a>
+                </div>
+
+
+
+                </div>
               <!-- { errorMessage && (<div class="error">{errorMessage}</div>) } -->
               <input type="submit" value="Masuk" />
             </form>
 
-            <div className='navigation'>
-              <a href="/forgot-password">Lupa password? </a>
-              <!--a target="_blank" href="https://wa.me/6281326035476?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Ibu2Canggih"><img src="/assets/images/icon_wa.png" style="width:30px;height:auto;"></a-->
-              </div>
-
             <div class='navigation'>
+              <a href="/forgot-password"><b>Lupa password? </b></a>
+              <!--a target="_blank" href="https://wa.me/6281326035476?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Ibu2Canggih"><img src="/assets/images/icon_wa.png" style="width:30px;height:auto;"></a-->
+              <br/><br/>
               Belum punya Akun?
               <a href="/registrasi"><b> Daftar disini</b></a>
             </div>
@@ -73,6 +93,7 @@ export default {
   },
   data() {
     return {
+      showPassword:false,
       code: "",
       locale: "",
       maxToasts: 100,
@@ -86,6 +107,9 @@ export default {
   },
   watch: {},
   methods: {
+    toggleShow() {
+      this.showPassword = !this.showPassword;
+    },
     handleChange(code) {
       this.code = code;
     },
@@ -114,15 +138,15 @@ export default {
               var userInfo = getUserInfo(response.data.datas.access_token);
               localStorage.setItem("userModels", JSON.stringify(userInfo));
               // var userModel=JSON.parse(localStorage.getItem("userModels"));
-              
+
               // const userDatas = this.$getUserInfo();
               // this.name = userDatas.sub.name;
               console.log(userInfo)
-              if(userInfo.sub.role_id == 1){
+              if (userInfo.sub.role_id == 1) {
                 window.location.href = "/dashboard";
-              }else{
+              } else {
                 window.location.href = "/user/home";
-              }      
+              }
             } else {
               // this.forms.captchaCode = "";
               this.errors = response.data.errors;
@@ -222,6 +246,11 @@ export default {
   },
   events: {},
   created: function () { },
+  computed: {
+    buttonLabel() {
+      return (this.showPassword) ? "Hide" : "Show";
+    }
+  },
   mounted() {
     this.loading();
     // this.langChanged(this.$i18n.locale);
@@ -230,4 +259,21 @@ export default {
 </script>
 <style scoped>
 @import '_partials/partial.css';
+.container-password{
+  width: 100%;
+  position: relative;
+}
+
+.container-password .feather-eye{
+  position: absolute;
+  top: 20%;
+  right: 4%;
+  cursor: pointer;
+  color: lightgray;
+}
+
+.container-password input[type="text"] {
+  padding: 0px 24px;
+}
+
 </style>

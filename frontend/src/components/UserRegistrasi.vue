@@ -26,6 +26,14 @@
     <div v-else>
       <div class="App">
         <div class='parent-register'>
+          <div class='section-help'>
+            <div class="header">
+              <a target="_blank"
+                href="https://wa.me/6285804880519?text=Mohon%20bantuan%20atas%20kendala%20yang%20saya%20alami%20yaitu:"><img
+                  src="/assets/images/operator.png" style="width:40px;height:auto;"><br/>
+                CS Support</a>
+            </div>
+          </div>
           <div class='section-register'>
             <img src="/assets/images/logo.png" alt="Logo" />
 
@@ -48,19 +56,7 @@
               <input type="submit" value="Masuk" />
             </form>
 
-            <div className='navigation'>
-              <a href="/forgot-password">Lupa password? </a>
-              <!--a target="_blank" href="https://wa.me/6281326035476?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Ibu2Canggih"><img src="/assets/images/icon_wa.png" style="width:30px;height:auto;"></a-->
-            </div>
-
-            <div className='navigation'>
-              Hubungi team IIC, jika terjadi masalah
-              <a target="_blank"
-                href="https://wa.me/6281326035476?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Ibu2Canggih"><img
-                  src="/assets/images/icon_wa.png" style="width:30px;height:auto;"></a>
-            </div>
-
-            <div className='navigation'>
+            <div class='navigation'>              
               Sudah Punya Akun?
               <a href="/login"><b> Masuk disini</b></a>
             </div>

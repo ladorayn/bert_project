@@ -46,10 +46,10 @@
                      v-if="this.permision_role.method_upload"
                     class="btn btn-warning float-end btn-xs"
                     style="margin-right: 5px"
-                    @click.prevent="uploadData()"
+                    @click.prevent="resetPoint()"
                   >
-                     <i class="link-icon" data-feather="upload"></i>
-                    {{ $t("uploadData") }} .xlsx
+                     <i class="link-icon" data-feather="stop-circle"></i>
+                    Reset Point
                   </button>
                   <button
                     v-if="this.permision_role.method_read"
@@ -262,9 +262,50 @@ export default {
   },
   watch: {},
   methods: {
-
-    uploadData(){
-      window.location.href = "/users/upload";
+    resetPoint(){
+      this.$swal({
+        title: this.$t("areYouSure"),
+        text: status,
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes!",
+      }).then((result) => {
+        if (result.value) {
+          var formData = {
+            status: status,
+          };
+          const baseURI =
+            this.$settings.endPoint + "pengguna/reset-point/";
+          this.$http
+            .patch(baseURI, formData)
+            .then((response) => {
+              this.loading();
+              if (response.data.status === 200) {
+                this.success(response.data.datas.messages);
+                this.loadItems();
+              } else {
+                this.errors = response.data.errors;
+                this.resultError(response.data.errors);
+              }
+            })
+            .catch((error) => {
+              this.loading();
+              if (error.response) {
+                if (error.response.status === 422) {
+                  this.errors = error.response.data.errors;
+                  this.resultError(error.response.data.errors);
+                } else if (error.response.status === 401) {
+                  this.$router.push("/authorized-error");
+                } else if (error.response.status === 500) {
+                  this.$router.push("/server-error");
+                }  else {
+                  this.$router.push("/page-not-found");
+                }
+              }
+            });
+        }
+      });
     },
 
     downloadData() {
@@ -324,7 +365,7 @@ export default {
             status: status,
           };
           const baseURI =
-            this.$settings.endPoint + "user/update-status/" + row.user_id;
+            this.$settings.endPoint + "pengguna/update-status/" + row.user_id;
           this.$http
             .patch(baseURI, formData)
             .then((response) => {

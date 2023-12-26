@@ -82,15 +82,15 @@ export default {
       this.code = code;
     },
     submitData() {
-      this.$swal({
-        title: this.$t('areYouSure'),
-        text: this.$t('yourData'),
-        showCancelButton: true,
-        confirmButtonColor: '#3085d6',
-        cancelButtonColor: '#d33',
-        confirmButtonText: 'Yes!'
-      }).then((result) => {
-        if (result.value) {
+      // this.$swal({
+      //   title: this.$t('areYouSure'),
+      //   text: this.$t('yourData'),
+      //   showCancelButton: true,
+      //   confirmButtonColor: '#3085d6',
+      //   cancelButtonColor: '#d33',
+      //   confirmButtonText: 'Yes!'
+      // }).then((result) => {
+      //  if (result.value) {
           this.fade(true);
           let formData = new FormData();
           formData.append("email", this.$route.params.email);
@@ -126,10 +126,8 @@ export default {
               }
             });
 
-
-
-        }
-      })
+       // }
+      // })
     },
 
     resultError(data) {

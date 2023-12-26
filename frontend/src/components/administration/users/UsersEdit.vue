@@ -392,8 +392,8 @@ export default {
     submitData() {
        this.fade(true);
           this.forms.role_id=this.role.role_id;
-          const baseURI  =  this.$settings.endPoint+"user/update/"+this.forms.user_id;
-          this.$http.patch(baseURI,this.forms).then((response) => {
+          const baseURI  =  this.$settings.endPoint+"pengguna/update/"+this.forms.user_id;
+          this.$http.post(baseURI,this.forms).then((response) => {
               this.loading();
               if(response.data.status === 200) {
                   this.errors = [];

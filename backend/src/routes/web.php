@@ -128,6 +128,7 @@ Route::group([
             Route::post('/upload', 'UserController@upload');
             Route::get('/download-template', 'UserController@downloadTemplate');
             Route::get('logout', 'AuthController@logout');
+            Route::post('/reset-point', 'UserController@resetPoint');
 
         });
 

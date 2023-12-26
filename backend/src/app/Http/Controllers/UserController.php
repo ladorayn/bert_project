@@ -64,8 +64,8 @@ class UserController extends Controller
             }
 
             $query = User::with(["role"])
-                    ->leftJoin("community","community.id","=","users.community_id")
-                    ->orderBy($sort_field, $sort_type);
+                ->leftJoin("community", "community.id", "=", "users.community_id")
+                ->orderBy($sort_field, $sort_type);
 
 
             if ($role_code) {
@@ -221,28 +221,28 @@ class UserController extends Controller
     {
         $auth = $request->auth;
 
-
         $checkPermission = $this->additional->checkPermission($request, 'UserController', 'method_create');
 
         if ($checkPermission) {
-
 
             $validator = Validator::make($request->all(), [
                 'role_id' => 'required|numeric',
                 'username' => 'required|without_spaces|max:255|unique:users,username',
                 'email' => 'required|without_spaces|max:255|email|unique:users,email',
                 'name' => 'required|max:255',
-                'password' => [
-                    'required',
-                    'string',
-                    'min:10',
-                    'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z])/s',
-                    // Rule::unique('users')->ignore($user->id),
-                ],
+                // 'password' => [
+                //     'required',
+                //     'string',
+                //     'min:10',
+                //     'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z])/s',
+                //     // Rule::unique('users')->ignore($user->id),
+                // ],
                 'status' => 'required|in:active,deactived',
-            ], [
-                'password.regex' => 'Password harus terdiri dari minimal 1 huruf besar, 1 huruf kecil, 1 angka, dan 1 karakter khusus.',
             ]);
+
+            // , [
+            //     'password.regex' => 'Password harus terdiri dari minimal 1 huruf besar, 1 huruf kecil, 1 angka, dan 1 karakter khusus.',
+            // ]);
 
             if ($validator->fails()) {
                 return response()
@@ -311,10 +311,10 @@ class UserController extends Controller
                 //     // Rule::unique('users')->ignore($user->id),
                 // ],
                 // 'status' => 'required|in:active,deactived',
-                ];
-                //  [
-                //     'password.regex' => 'Password harus terdiri dari minimal 1 huruf besar, 1 huruf kecil, 1 angka, dan 1 karakter khusus.',
-                // ]
+            ];
+            //  [
+            //     'password.regex' => 'Password harus terdiri dari minimal 1 huruf besar, 1 huruf kecil, 1 angka, dan 1 karakter khusus.',
+            // ]
             //];
 
             if (!$request->file('image')) {
@@ -339,15 +339,15 @@ class UserController extends Controller
                 if ($request->password <> 'null') {
 
                     User::where("user_id", $user_id)->update([
-                        "role_id" => $request->role_id?$request->role_id:$userCheck->role_id,
+                        "role_id" => $request->role_id ? $request->role_id : $userCheck->role_id,
                         "name" => $request->name,
                         "address" => $request->address,
-                        "username" => $request->username?$request->username:$userCheck->username,
+                        "username" => $request->username ? $request->username : $userCheck->username,
                         "email" => $request->email,
                         "wa_group" => $request->wa_group,
                         "community_id" => $request->community_id,
                         "password" => sha1($request->password),
-                        "status" => $request->status?$request->status:$userCheck->status,
+                        "status" => $request->status ? $request->status : $userCheck->status,
                         "updated_by" => $auth->username,
                         "updated_at" => date('Y-m-d H:i:s')
                     ]);
@@ -355,14 +355,14 @@ class UserController extends Controller
                 } else {
 
                     User::where("user_id", $user_id)->update([
-                        "role_id" => $request->role_id?$request->role_id:$userCheck->role_id,
+                        "role_id" => $request->role_id ? $request->role_id : $userCheck->role_id,
                         "name" => $request->name,
                         "address" => $request->address,
-                        "username" => $request->username?$request->username:$userCheck->username,
+                        "username" => $request->username ? $request->username : $userCheck->username,
                         "email" => $request->email,
                         "wa_group" => $request->wa_group,
                         "community_id" => $request->community_id,
-                        "status" => $request->status?$request->status:$userCheck->status,
+                        "status" => $request->status ? $request->status : $userCheck->status,
                         "updated_by" => $auth->username,
                         "updated_at" => date('Y-m-d H:i:s')
                     ]);
@@ -381,7 +381,7 @@ class UserController extends Controller
                     $file->move($path, $name);
 
                     User::where("user_id", $user_id)->update([
-                        "image" => env("APP_URL")."user/".$name,
+                        "image" => env("APP_URL") . "user/" . $name,
                     ]);
                 }
 
@@ -406,6 +406,48 @@ class UserController extends Controller
                     ->setStatusCode(422);
 
             }
+
+        } else {
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+
+        }
+
+    }
+
+    public function resetPoint(Request $request)
+    {
+        $auth = $request->auth;
+
+        $checkPermission = $this->additional->checkPermission($request, 'UserController', 'method_update');
+
+        if ($checkPermission) {
+
+            User::update([
+                "point" => 0,
+                "status_redeem"=>null,
+                "last_redeem"=>null,
+                "updated_at"=>date('Y-m-d H:i:s'),
+                "updated_by"=> $auth->username,
+                "reset_by"=>$auth->username,
+                "reset_at"=>date('Y-m-d')
+            ]);
+
+            $message = trans("translate.successfullyUpdate");
+            return response()
+                ->json(['status' => 200, 'datas' => ['messages' => $message], 'errors' => null])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(200);
+
+
 
         } else {
 

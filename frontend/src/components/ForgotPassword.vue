@@ -80,16 +80,16 @@ export default {
       this.code = code;
     },
     submitData() {
-      this.$swal({
-        title: this.$t("areYouSure"),
-        text: this.$t("yourData"),
-        showCancelButton: true,
-        confirmButtonColor: "#3085d6",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "Yes!",
-      }).then((result) => {
-        if (result.value) {
-          this.fade(true);
+      // this.$swal({
+      //   title: this.$t("areYouSure"),
+      //   text: this.$t("yourData"),
+      //   showCancelButton: true,
+      //   confirmButtonColor: "#3085d6",
+      //   cancelButtonColor: "#d33",
+      //   confirmButtonText: "Yes!",
+      // }).then((result) => {
+      //   if (result.value) {
+         // this.fade(true);
 
           if (this.forms.email.trim()) {
             let formData = new FormData();
@@ -104,7 +104,9 @@ export default {
                 if (response.data.status === 200) {
                   this.errors = [];
                   this.success(response.data.datas.messages);
-                  window.location.href = "/";
+                  setTimeout(() => {
+                    window.location.href = "/";                    
+                  }, 3000); //    
                 } else {
                   this.forms.captchaCode = "";
                   this.errors = response.data.errors;
@@ -129,8 +131,8 @@ export default {
             this.error("email required");
           }
 
-        }
-      });
+        //}
+      // });
     },
 
     resultError(data) {

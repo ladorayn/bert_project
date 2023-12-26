@@ -16,7 +16,7 @@
                 </div>
                 <div class='divider' />
                 <div class='contact-info'>
-                  <a href="https://wa.me/6281323663240?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Ibu2Canggih" target='_blank' rel="noreferrer">
+                  <a href="https://wa.me/6285804880519?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Ibu2Canggih" target='_blank' rel="noreferrer">
                     <b>Whatsapp</b><br/>(+62) 813-2366-3240
                   </a>
                 </div>
