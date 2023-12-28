@@ -28,9 +28,9 @@
                         <img @click="previousPage" src="/assets/images/icon_back.png" alt="Back Icon" />
                         Poin Anda : {{points.point}}
                     </div>
-                    <p>Redeem Poin
+                    <span>Redeem Poin
                         <a href='/user/redeem-history'> >> </a>
-                    </p>
+                    </span>
                     <div v-if="show == false" class="product-container">
                         <div class="product" v-for="product in products" :key="product.id">
                             <img :src="product.image" :alt="product.nama">

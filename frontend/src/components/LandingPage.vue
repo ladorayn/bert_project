@@ -50,16 +50,16 @@
           </div>
         </div>
 
-        <div class='section-auth'>
+        <div class='section-partner'>
           <p>Our Previous Sponsor: </p>
-          <p>
-          <img class='image' src="/assets/images/maspion.png" alt="Maspion" />
-          <img class='image' src="/assets/images/skin1004.png" alt="Skin1004" />
+          
+          <img class='image' src="/assets/images/partner.png" alt="Maspion" />
+          <!-- <img class='image' src="/assets/images/skin1004.png" alt="Skin1004" />
           <img class='image' src="/assets/images/kistchy.png" alt="Kitschy" />
           <img class='image' src="/assets/images/pero.png" alt="Pero" />
           <img class='image' src="/assets/images/whitelab.png" alt="Whitelab" />
-          <img class='image' src="/assets/images/mac-bear.png" alt="Mac Bear" />
-          </p>
+          <img class='image' src="/assets/images/mac-bear.png" alt="Mac Bear" /> -->
+         
 
 
           <p>and many more..</p>

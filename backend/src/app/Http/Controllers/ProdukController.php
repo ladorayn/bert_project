@@ -313,8 +313,9 @@ class ProdukController extends Controller
                 $file = @$request->file('image');
                 $path = public_path('produk');
                 $file_name = $file->getClientOriginalName();
-                $extension = explode('.', $file_name);
-                $name = $model->id . "." . end($extension);
+                // $extension = explode('.', $file_name);
+                // $name = $model->id . "." . end($extension);
+                $name = $model->id."_" . $file_name;
                 $mediaUrl = $path . "/" . $name;
                 if (File::exists($mediaUrl)) {
                     unlink($mediaUrl);
@@ -394,8 +395,10 @@ class ProdukController extends Controller
                     $file = @$request->file('image');
                     $path = public_path('produk');
                     $file_name = $file->getClientOriginalName();
-                    $extension = explode('.', $file_name);
-                    $name = $model->id . "." . end($extension);
+                    $file_name = $file->getClientOriginalName();
+                    // $extension = explode('.', $file_name);
+                    // $name = $model->id . "." . end($extension);
+                    $name = $model->id."_" . $file_name;
                     $mediaUrl = $path . "/" . $name;
                     if (File::exists($mediaUrl)) {
                         unlink($mediaUrl);

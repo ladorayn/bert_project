@@ -162,6 +162,18 @@ export default {
           },
         },
 
+        {
+          label: "Name",//this.$t("link_txt"),
+          field: "user.name",
+          filterOptions: {
+            enabled: false, // enable filter for this column
+            placeholder: "Filter By User",//+this.$t("link_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
 
         {
           label: "Date",//this.$t("priority_txt"),
@@ -424,8 +436,8 @@ export default {
         .then((response) => {
           this.isLoading = false;
           var arrayCommunity = response.data.datas.data;
-          this.columns[7].filterOptions.filterDropdownItems = arrayCommunity.map(item => item.community);
           this.columns[8].filterOptions.filterDropdownItems = arrayCommunity.map(item => item.community);
+          this.columns[9].filterOptions.filterDropdownItems = arrayCommunity.map(item => item.community);
 
         }).catch(error => {
 

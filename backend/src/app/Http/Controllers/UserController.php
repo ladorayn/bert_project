@@ -18,7 +18,10 @@ use App\Http\Controllers\AdditionalController as Additional;
 use Illuminate\Support\Facades\File;
 
 use App\Models\User;
-use App\Models\SystemCode;
+use App\Models\RedeemProduk;
+use App\Models\RedeemProdukBackup;
+use App\Models\EventForm;
+use App\Models\EventFormBackup;
 
 use App\Models\Roles;
 
@@ -48,8 +51,8 @@ class UserController extends Controller
             $status = $request->status;
             $role_code = $request->role_code;
             $page = $request->page;
-            $create_by = $request->create_by;
-            $update_by = $request->update_by;
+            $created_by = $request->created_by;
+            $updated_by = $request->updated_by;
             $sort_field = "point";
             $sort_type = "DESC";
 
@@ -65,6 +68,7 @@ class UserController extends Controller
 
             $query = User::with(["role"])
                 ->leftJoin("community", "community.id", "=", "users.community_id")
+                ->where("status","active")
                 ->orderBy($sort_field, $sort_type);
 
 
@@ -104,14 +108,14 @@ class UserController extends Controller
                 $query = $query->where('username', 'LIKE', $like);
             }
 
-            if ($create_by) {
-                $like = "%{$create_by}%";
-                $query = $query->where('create_by', 'LIKE', $like);
+            if ($created_by) {
+                $like = "%{$created_by}%";
+                $query = $query->where('created_by', 'LIKE', $like);
             }
 
-            if ($update_by) {
-                $like = "%{$update_by}%";
-                $query = $query->where('update_by', 'LIKE', $like);
+            if ($updated_by) {
+                $like = "%{$updated_by}%";
+                $query = $query->where('updated_by', 'LIKE', $like);
             }
 
             if ($perPage < 0) {
@@ -257,13 +261,14 @@ class UserController extends Controller
             $model->role_id = $request->role_id;
             $model->email = $request->email;
             $model->name = $request->name;
-            $model->user_type = $request->user_type;
+            $model->community_id = $request->community_id;
+            // $model->user_type = $request->user_type;
             $model->username = $request->username;
             $model->password = sha1($request->password);
             $model->status = $request->status;
             $model->remember_token = Uuid::uuid1();
-            $model->create_by = $auth->username;
-            $model->update_by = $auth->username;
+            $model->created_by = $auth->username;
+            $model->updated_by = $auth->username;
             $model->save();
 
             return response()
@@ -520,7 +525,7 @@ class UserController extends Controller
         $checkPermission = $this->additional->checkPermission($request, 'UserController', 'method_update');
 
         if ($checkPermission) {
-            $userCheck = User::with(["role"])->where("user_id", $user_id)->first();
+            $userCheck = User::with(["role","community"])->where("user_id", $user_id)->first();
             if ($userCheck) {
                 return response()
                     ->json(['status' => 200, 'datas' => $userCheck, 'errors' => null])
@@ -667,8 +672,8 @@ class UserController extends Controller
                     "password" => sha1($datas[$x][5]),
                     "remember_token" => Uuid::uuid1(),
                     "status" => 'active',
-                    "create_by" => $auth->username,
-                    "update_by" => $auth->username,
+                    "created_by" => $auth->username,
+                    "updated_by" => $auth->username,
                     "created_at" => date('Y-m-d H:i:s'),
                     "updated_at" => date('Y-m-d H:i:s'),
                 ];
@@ -753,7 +758,7 @@ class UserController extends Controller
 
                 User::where("user_id", $user_id)->update([
                     "status" => $request->status,
-                    "update_by" => $auth->username,
+                    "updated_by" => $auth->username,
                     "updated_at" => date('Y-m-d H:i:s')
                 ]);
 

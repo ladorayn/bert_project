@@ -38,7 +38,7 @@
             <img src="/assets/images/logo.png" alt="Logo" />
 
             <form @submit.prevent="submitData" method="POST" autocomplete="off">
-              <input type="tel" id='phone' name="phone" placeholder="No. Handphone" v-model="forms.username" autofocus
+              <input type="email" id='email' name="email" placeholder="Email" v-model="forms.username" autofocus
                 required />
                 <div class="container-password">
                   <input v-if="showPassword" type="text" placeholder="Kata Sandi" v-model="forms.password" required/>

@@ -197,7 +197,7 @@ a {
 }
 
 .section-auth p img {
-  margin:10px 0;
+  margin: 10px 0;
   max-width: 30%;
   max-height: 100px;
 }
@@ -254,6 +254,29 @@ a {
   color: #85296B;
 
   cursor: pointer;
+}
+
+.section-partner {
+  /* background: linear-gradient(180deg, #9D4F87 0%, #85296B 100%);
+  padding: 32px 30px 32px 30px; */
+  width: 100%;
+  position: relative;
+}
+
+.section-partner p {
+  position: relative;
+  margin: 15px 0 15px 0;
+  font-size: 18px;
+  font-weight: 900;
+  line-height: 25px;
+  text-align: center;
+  color: #85296B;
+}
+
+.section-partner img {
+  position:relative;
+  width: 107%;
+  margin-left: -14px;
 }
 
 .section-article {
@@ -421,7 +444,8 @@ a {
 
 .footer-user .socmed {
   height: 32px;
-  margin-top: 16px;
+  /* margin-top: 16px; */
+  margin-top: 36px;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -436,7 +460,8 @@ a {
 }
 
 .footer-user .copyright {
-  margin-top: 16px;
+  /* margin-top: 16px; */
+  margin-top: 26px;
   font-style: normal;
   font-weight: 350;
   font-size: 12px;
@@ -512,12 +537,12 @@ a {
 
 .section-help .header {
   padding: 16px 24px !important;
-  text-align: right; 
+  text-align: right;
   display: flex-end;
   flex-direction: row-reverse;
   justify-content: space-between;
   align-items: center;
-  font-size:8px;
+  font-size: 8px;
   opacity: 0.5;
 }
 
@@ -592,7 +617,7 @@ a {
 }
 
 .section-login .navigation {
-  
+
   font-style: normal;
   font-weight: 400;
   font-size: 14px;
@@ -690,7 +715,8 @@ a {
   box-sizing: border-box;
   box-shadow: 0px 3px 6px 1px rgba(0, 0, 0, 0.08);
   border-radius: 67px;
-  appearance: none; /* Menghilangkan gaya bawaan browser */
+  appearance: none;
+  /* Menghilangkan gaya bawaan browser */
   padding: 0px 24px;
 }
 
@@ -817,7 +843,8 @@ a {
 .navbars {
   position: sticky;
   position: -webkit-sticky;
-  top: 0; /* ubah bottom: 0 menjadi top: 0 */
+  top: 0;
+  /* ubah bottom: 0 menjadi top: 0 */
   width: 100%;
   height: 70px;
   background-color: #fff;
@@ -1366,6 +1393,13 @@ select:focus {
   flex-direction: row;
   align-items: center;
   gap: 40px;
+}
+
+.section-home span {
+  margin: 0px;
+  font-size: 24px !important;
+  font-weight: 900 !important;
+  color: #85296B !important;
 }
 
 .section-reward .toolbar img {

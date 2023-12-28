@@ -60,7 +60,7 @@
                                     <option value="Ikan Galau">Ikan Galau</option>
                                 </select>
 
-                                <label>Link (Kosongkan Bila Upload)</label>
+                                <label>Link Postingan (Kosongkan Bila Upload)</label>
                                 <input type='text' name='link-upload' v-model="forms.link_upload" />
 
                                 <div v-if="!forms.link_upload">

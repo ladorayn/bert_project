@@ -90,7 +90,7 @@ class AuthController extends Controller
                               "permision_role.permission",
                               "community"
                               ])
-                              ->where([["username",$request->username],
+                              ->where([["email",$request->username],
                                       ["password",sha1($request->password)],
                                       ["status","active"]])->first();
 

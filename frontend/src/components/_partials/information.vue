@@ -5,35 +5,39 @@
             <div class='content'>
               <!-- <p>FOR BUSINESS INQUIRIES</p> -->
         
-              <div class='contact'>
-                <!-- <Link to='/' class='box-logo'> -->
+              <!--div class='contact'>
+                <!- <Link to='/' class='box-logo'> ->
                     <img class='logo' src="/assets/images/logo.png" alt="Logo"/>
-                <!-- </Link> -->
+                <!- </Link> ->
                 <div class='contact-info'>
                   <a href="" target='_blank' rel="noreferrer">
                     <b>Email</b><br/>busdev@bertsolution.com
                   </a>
                 </div>
                 <div class='divider' />
+
                 <div class='contact-info'>
                   <a href="https://wa.me/6285804880519?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Ibu2Canggih" target='_blank' rel="noreferrer">
                     <b>Whatsapp</b><br/>(+62) 813-2366-3240
                   </a>
                 </div>
-              </div>
+              </div-->
         
               <div class='socmed'>
-                <a href="" target='_blank' rel="noreferrer">
-                  <img src="/assets/images/fb_logo.png" alt="Facebook"/>
+                <a href="https://www.linkedin.com/company/berts-solution/" target='_blank' rel="noreferrer">
+                  <img src="/assets/images/Linkedin.png" alt="Linkedin"/>
                 </a>
-                <a href="" target='_blank' rel="noreferrer">
-                  <img src="/assets/images/ig_logo.png" alt="Instagram"/>
+                <a href="https://wa.me/6285804880519?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Berts%20Community" target='_blank' rel="noreferrer">
+                  <img src="/assets/images/Whatsapp.png" alt="Whatsapp"/>
                 </a>
-                <a href="" target='_blank' rel="noreferrer">
-                  <img src="/assets/images/youtube_logo.png" alt="Youtube"/>
+                <a href="https://instagram.com/berts_id" target='_blank' rel="noreferrer">
+                  <img src="/assets/images/Instagram.png" alt="Instagram"/>
+                </a>
+                <a href="mailto:busdev@bertsolution.com" target='_blank' rel="noreferrer">
+                  <img src="/assets/images/Email.png" alt="Email"/>
                 </a>
               </div>
-        
+              
               <div class='copyright'>©2023 Bert's</div>
             </div>
           </div>

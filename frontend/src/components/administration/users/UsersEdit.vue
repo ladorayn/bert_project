@@ -226,7 +226,37 @@
                       </div>
                     </div>
 
+                    <div class="row mb-3">
+                      <div class="col-lg-2">
+                        <label
+                          for="defaultconfig"
+                          class="col-form-label"
+                          style="padding-left: 25px"
+                          >Community</label
+                        > 
+                      </div>
+                      <div class="col-lg-8">
+                        
+                          <v-select
+                            :options="community"
+                            v-model="modelCommunity"
+                            label="community"
+                            return-object
+                          ></v-select>
 
+                        <div v-if="errors.community_id">
+                          <div
+                            v-for="error in errors.community_id"
+                            :key="error"
+                            class="alert alert-primary"
+                            role="alert"
+                          >
+                            <i data-feather="alert-circle"></i>
+                            {{ error }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>  
                    
                     <div class="card-footer">
                      <button
@@ -292,10 +322,48 @@ export default {
       role:[],
       permision_role:[],
       fetchUserType:[],
+      community:[],
+      modelCommunity:[]
     };
   },
   watch: {},
   methods: {
+    loadCommunity() {
+      const baseURI = this.$settings.endPoint + "community";
+
+      //var columnFilters = this.serverParams.columnFilters;
+      this.isLoading = true;
+      return this.$http
+        .get(
+           baseURI,{ timeout: 10000 }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          this.community = response.data.datas.data;
+          // this.totalRecords = response.data.datas.total;
+        }).catch(error => {
+           
+          if(error.code == "ECONNABORTED"){
+            this.error(this.$t("check_internet_connection_txt"));
+            
+          }else{
+
+            if (error.response) {
+              if(error.response.status === 422) {
+                      this.errors = error.response.data.errors;
+                      this.resultError(error.response.data.errors);
+              }else if (error.response.status === 500) {
+                  this.$router.push('/server-error');
+              }else if (error.response.status === 401) {
+                  this.$router.push("/authorized-error");
+              }else{
+                  this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
 
     resetForm() {
       this.forms.name = "";
@@ -318,9 +386,9 @@ export default {
         .get(
           baseURI,{ timeout: 10000 }
         )
-        .then((response) => {
-            
+        .then((response) => {            
             this.forms=response.data.datas;
+            this.modelCommunity = response.data.datas.community;
             this.role=this.forms.role;
             this.isLoading = false;
         }).catch(error => {
@@ -392,6 +460,7 @@ export default {
     submitData() {
        this.fade(true);
           this.forms.role_id=this.role.role_id;
+          this.forms.community_id = this.modelCommunity.id;
           const baseURI  =  this.$settings.endPoint+"pengguna/update/"+this.forms.user_id;
           this.$http.post(baseURI,this.forms).then((response) => {
               this.loading();
@@ -507,11 +576,11 @@ export default {
   events: {},
   created: function () {},
   mounted() {
-
       var params = this.$onBehind(this.$route.params.id);
       this.loadData(params[0]);
       this.loadRole();
       this.fetchIt();
+      this.loadCommunity();
   },
 };
 </script>
