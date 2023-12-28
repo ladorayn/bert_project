@@ -21,6 +21,7 @@ use App\Http\Controllers\AdditionalController as Additional;
 use App\Models\RedeemProduk;
 use App\Models\Produk;
 use App\Models\User;
+use App\Models\Setting;
 use Closure;
 use DB;
 use Exception;
@@ -368,9 +369,35 @@ class RedeemProdukController extends Controller
                                 ->setStatusCode(422);
 
                     }else{
-                        $user->point = $user->point - $request->point;
-                        $user->status_redeem = "process";
-                        $user->save();
+                        if($user->last_redeem_date){
+                            $tanggalAwal = new \DateTime($user->last_redeem_date);
+                            $delay_redeem = Setting::first()->delay_redeem;
+                            $tanggalAkhir = $tanggalAwal->modify("+$delay_redeem days");
+                            $tanggalAkhirFormat = $tanggalAkhir->format('Y-m-d');
+                            $today = date('Y-m-d');
+                            if($today < $tanggalAkhirFormat){
+                                return response()
+                                ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf, anda baru dapat redeem kembali pada tanggal $tanggalAkhirFormat"]]])
+                                ->withHeaders([
+                                    'Content-Type' => 'application/json',
+                                ])
+                                ->setStatusCode(422);
+                            }else{
+                                $user->point = $user->point - $request->point;
+                                $user->status_redeem = "process";
+                                $user->last_redeem_date = date('Y-m-d');
+                                $user->save();
+
+                            }
+
+
+                        }else{
+                            $user->point = $user->point - $request->point;
+                            $user->status_redeem = "process";
+                            $user->last_redeem_date = date('Y-m-d');
+                            $user->save();
+                        }
+
                     }
 
                 }

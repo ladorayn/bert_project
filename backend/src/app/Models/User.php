@@ -23,7 +23,7 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
     protected $table = 'users';
     protected $primaryKey = 'user_id';
     protected $fillable = [
-        'name', 'email','status','username','role_id',"address","wa_group","image","phone","community_id","status_redeem","last_redeem","created_by", "updated_by,reset_at,reset_by"
+        'name', 'email','status','username','role_id',"address","wa_group","image","phone","community_id","status_redeem","last_redeem","last_redeem_date","created_by", "updated_by,reset_at,reset_by"
     ];
 
     /**

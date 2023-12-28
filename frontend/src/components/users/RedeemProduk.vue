@@ -28,9 +28,8 @@
                         <img @click="previousPage" src="/assets/images/icon_back.png" alt="Back Icon" />
                         Poin Anda : {{points.point}}
                     </div>
-                    <span>Redeem Poin
-                        <a href='/user/redeem-history'> >> </a>
-                    </span>
+                    <button class="redeem" @click.prevent="riwayat"> Riwayat Redeem >> </button>
+                    
                     <div v-if="show == false" class="product-container">
                         <div class="product" v-for="product in products" :key="product.id">
                             <img :src="product.image" :alt="product.nama">
@@ -148,6 +147,9 @@ export default {
     },
     watch: {},
     methods: {
+        riwayat(){
+            this.$router.push("/user/redeem-history");
+        },
         getPoint() {
             const userDatas = this.$getUserInfo();
             var user_id = userDatas.sub.user_id;

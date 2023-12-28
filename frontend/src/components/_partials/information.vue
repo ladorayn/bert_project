@@ -27,7 +27,7 @@
                 <a href="https://www.linkedin.com/company/berts-solution/" target='_blank' rel="noreferrer">
                   <img src="/assets/images/Linkedin.png" alt="Linkedin"/>
                 </a>
-                <a href="https://wa.me/6285804880519?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Berts%20Community" target='_blank' rel="noreferrer">
+                <a href="https://wa.me/6281323663240?text=Halo%2C%20saya%20ingin%20bekerjasama%20dengan%20Berts%20Community" target='_blank' rel="noreferrer">
                   <img src="/assets/images/Whatsapp.png" alt="Whatsapp"/>
                 </a>
                 <a href="https://instagram.com/berts_id" target='_blank' rel="noreferrer">

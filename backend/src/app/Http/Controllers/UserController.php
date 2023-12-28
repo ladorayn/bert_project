@@ -434,6 +434,56 @@ class UserController extends Controller
 
         if ($checkPermission) {
 
+            $redeemProduk = RedeemProduk::where('status',"<>","pending")->get()->toArray();
+            $backUpRedeem = array_map(function ($redeemProduk) {
+                return [
+                    'id' => null,
+                    'user_id' => $redeemProduk['user_id'],
+                    'username' => $redeemProduk['username'],
+                    'produk_id' => $redeemProduk['produk_id'],
+                    'produk' => $redeemProduk['produk'],
+                    'point' => $redeemProduk['point'],
+                    'stok' => $redeemProduk['stok'],
+                    'tanggal' => $redeemProduk['tanggal'],
+                    'status' => $redeemProduk['status'],
+                    'nama_lengkap' => $redeemProduk['nama_lengkap'],
+                    'wa' => $redeemProduk['wa'],
+                    'alamat_lengkap' => $redeemProduk['alamat_lengkap'],
+                    'created_at' => $redeemProduk['created_at'],
+                    'updated_at' => $redeemProduk['updated_at'],
+                    'created_by' => $redeemProduk['created_by'],
+                    'updated_by' => $redeemProduk['updated_by'],
+                    'community_id' => $redeemProduk['community_id']
+                ];
+            }, $redeemProduk);
+
+            RedeemProdukBackup::insert($backUpRedeem);
+            RedeemProduk::where('status',"<>","pending")->delete();
+
+            $eventForm = EventForm::where('status',"<>","pending")->get()->toArray();
+            $backUpEvent = array_map(function ($eventForm) {
+                return [
+                    'id' => null,
+                    'id_event' => $eventForm['id_event'],
+                    'id_user' => $eventForm['id_user'],
+                    'date' => $eventForm['date'],
+                    'image' => $eventForm['image'],
+                    'status' => $eventForm['status'],
+                    'point' => $eventForm['point'],
+                    'link_upload' => $eventForm['link_upload'],
+                    'username' => $eventForm['username'],
+                    'created_at' => $eventForm['created_at'],
+                    'updated_at' => $eventForm['updated_at'],
+                    'created_by' => $eventForm['created_by'],
+                    'updated_by' => $eventForm['updated_by'],
+                    'community_id' => $eventForm['community_id'],
+                    'community_base' => $eventForm['community_base'],
+                ];
+            }, $eventForm);
+
+            EventFormBackup::insert($backUpEvent);
+            EventForm::where('status',"<>","pending")->delete();
+
             User::query()->update([
                 "point" => 0,
                 "status_redeem"=>null,
