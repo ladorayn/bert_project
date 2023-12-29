@@ -279,7 +279,7 @@ class RedeemProdukController extends Controller
         $response = $query->get();
 
         if(count($response)==0){
-            $response = null;
+            $response = [];
         }
 
         return response()

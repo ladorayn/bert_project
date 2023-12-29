@@ -47,57 +47,57 @@
                         <div class='profile'>
                             <div>
                                 <!-- <img src='/assets/images/maternity.png' alt='Profile' /> -->
-                                <img v-if="!detailUser.image"         
-                                    src="/assets/images/maternity.png"            
-                                    alt="Profile"
-                                />
-                                <img v-else          
-                                    :src="detailUser.image"            
-                                    alt="Profile"
-                                />
+                                <img v-if="!detailUser.image" src="/assets/images/maternity.png" alt="Profile" />
+                                <img v-else :src="detailUser.image" alt="Profile" />
                                 <p>
-                                    {{detailUser.community.community}}<br />
-                                    <b>{{detailUser.name}}</b>
+                                    {{ detailUser.community.community }}<br />
+                                    <b>{{ detailUser.name }}</b>
                                 </p>
                             </div>
-                            
+
                             <div>
                                 <img src='/assets/images/point_icon.png' alt='Profile' />
                                 <p>
                                     Total Poin<br />
-                                    <b>{{ typeof forms[0].user.point !== 'undefined'? forms[0].user.point:detailUser.point}}</b>
+                                    <b v-if="forms">0</b>
+
+                                    <b v-else>{{ typeof forms[0].user.point !== 'undefined' ?
+                                        forms[0].user.point : detailUser.point }}</b>
                                 </p>
                             </div>
                         </div>
 
 
-                        <!-- <div key={form.id} class='item'> -->
-                        <div v-for="(form, index) in forms" :key="form.id"  class='item'>
+
+                        <div v-for="(form, index) in forms" :key="form.id" class='item'>
                             <img src='/assets/images/internet_icon.png' alt='Event Icon' />
                             <div class='detail'>
                                 <div class='content'>
                                     <div>
                                         <div class='text'>
-                                            <div class='title'>Nama Produk : {{form.produk}}</div>
-                                            <div><b>Nilai Point : {{form.point}}</b></div>
+                                            <div class='title'>Nama Produk : {{ form.produk }}</div>
+                                            <div><b>Nilai Point : {{ form.point }}</b></div>
                                         </div>
-                                        <div class="status" :class="form.status=='valid'?'status-valid':'status-invalid'">
+                                        <div class="status"
+                                            :class="form.status == 'valid' ? 'status-valid' : 'status-invalid'">
 
                                             <!-- {`status status-${form.status}`}> -->
-                                            <img :src="form.status=='valid'?'/assets/images/done_icon.png':'/assets/images/close_icon.png'" alt='Status Icon' />
-                                            <div>{{form.status}}</div>
+                                            <img :src="form.status == 'valid' ? '/assets/images/done_icon.png' : '/assets/images/close_icon.png'"
+                                                alt='Status Icon' />
+                                            <div>{{ form.status }}</div>
                                         </div>
                                     </div>
-                                  
-                              <!-- <div v-if="form.status !== 'invalid'" class='point' :class="form.status=='valid'?'point-valid':'point-pending'">{{form.point}}</div> -->
-                            
+
+                                    <!-- <div v-if="form.status !== 'invalid'" class='point' :class="form.status=='valid'?'point-valid':'point-pending'">{{form.point}}</div> -->
+
                                 </div>
                                 <div v-if="index < (forms.length - 1)" class='divider' />
                             </div>
+
                         </div>
 
                     </div>
-                    
+
                 </div>
                 <navbar-component page="home" />
 

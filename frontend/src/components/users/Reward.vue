@@ -59,8 +59,11 @@
                                 <img src='/assets/images/point_icon.png' alt='Profile' />
                                 <p>
                                     Total Poin<br />
-                                    <b>{{ forms[0].user.point!== 'undefined'?forms[0].user.point:detailUser.point }}</b> 
-                                </p>
+                                    <b v-if="forms">0</b>
+
+                                    <b v-else>{{ typeof forms[0].user.point !== 'undefined' ?
+                                        forms[0].user.point : detailUser.point }}</b>
+                                </p>                                
                             </div>
                         </div>
 
