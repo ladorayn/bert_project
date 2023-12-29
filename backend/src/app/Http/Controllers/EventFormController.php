@@ -171,6 +171,10 @@ class EventFormController extends Controller
 
         $response = $query->get();
 
+        if(count($response)==0){
+            $response = null;
+        }
+
         return response()
             ->json(['status' => 200, 'datas' => $response, 'errors' => null])
             ->withHeaders([
