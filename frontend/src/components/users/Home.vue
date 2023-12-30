@@ -54,7 +54,7 @@
             <p>Katalog Bert</p>
             <slick ref="slick" :options="slickOptions">
               <div>
-                <img src="/assets/images/katalog_bert.png" alt="Product Image" class="product-image">
+                <img src="/assets/images/katalog_bert_new.png" alt="Product Image" class="product-image">
               </div>
 
               <!-- Custom Previous Button -->
@@ -263,7 +263,7 @@ body, html {
 
 .product-image {
   width: 100%;
-  height: 300px;
+  height: 350px;
 }
 
 .product-details {
