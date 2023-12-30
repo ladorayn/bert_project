@@ -337,7 +337,7 @@ export default {
             status: status,
           };
           const baseURI =
-            this.$settings.endPoint + "event/delete/" + row.id;
+            this.$settings.endPoint + "master-event/delete/" + row.id;
           this.$http
             .delete(baseURI, formData)
             .then((response) => {

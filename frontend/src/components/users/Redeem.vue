@@ -59,7 +59,7 @@
                                 <img src='/assets/images/point_icon.png' alt='Profile' />
                                 <p>
                                     Total Poin<br />
-                                    <b v-if="forms">0</b>
+                                    <b v-if="!forms">0</b>
 
                                     <b v-else>{{ typeof forms[0].user.point !== 'undefined' ?
                                         forms[0].user.point : detailUser.point }}</b>
@@ -67,7 +67,9 @@
                             </div>
                         </div>
 
-
+                        <div v-if="!forms" class='item'>
+                            No Data
+                        </div>
 
                         <div v-for="(form, index) in forms" :key="form.id" class='item'>
                             <img src='/assets/images/internet_icon.png' alt='Event Icon' />

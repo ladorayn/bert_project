@@ -279,7 +279,7 @@ class RedeemProdukController extends Controller
         $response = $query->get();
 
         if(count($response)==0){
-            $response = [];
+            $response = null;
         }
 
         return response()
@@ -320,18 +320,6 @@ class RedeemProdukController extends Controller
                     ->setStatusCode(422);
             }
 
-            $produk = Produk::where("id", $request->produk_id)->first();
-            if ($produk->stok == 0) {
-                return response()
-                    ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf stok produk kosong"]]])
-                    ->withHeaders([
-                        'Content-Type' => 'application/json',
-                    ])
-                    ->setStatusCode(422);
-            } else {
-                $produk->stok = $produk->stok - 1;
-                $produk->save();
-            }
 
             $user = User::where("user_id",$auth->user_id)->first();
             if ($request->point > $user->point) {
@@ -360,6 +348,19 @@ class RedeemProdukController extends Controller
                                 ])
                                 ->setStatusCode(422);
                         }else{
+                            $produk = Produk::where("id", $request->produk_id)->first();
+                            if ($produk->stok == 0) {
+                                return response()
+                                    ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf stok produk kosong"]]])
+                                    ->withHeaders([
+                                        'Content-Type' => 'application/json',
+                                    ])
+                                    ->setStatusCode(422);
+                            } else {
+                                $produk->stok = $produk->stok - 1;
+                                $produk->save();
+                            }
+
                             $user->point = $user->point - $request->point;
                             $user->status_redeem = "process";
                             $user->save();
@@ -387,6 +388,19 @@ class RedeemProdukController extends Controller
                                 ])
                                 ->setStatusCode(422);
                             }else{
+                                $produk = Produk::where("id", $request->produk_id)->first();
+                                if ($produk->stok == 0) {
+                                    return response()
+                                        ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf stok produk kosong"]]])
+                                        ->withHeaders([
+                                            'Content-Type' => 'application/json',
+                                        ])
+                                        ->setStatusCode(422);
+                                } else {
+                                    $produk->stok = $produk->stok - 1;
+                                    $produk->save();
+                                }
+
                                 $user->point = $user->point - $request->point;
                                 $user->status_redeem = "process";
                                 $user->last_redeem_date = date('Y-m-d');
@@ -396,6 +410,19 @@ class RedeemProdukController extends Controller
 
 
                         }else{
+                            $produk = Produk::where("id", $request->produk_id)->first();
+                            if ($produk->stok == 0) {
+                                return response()
+                                    ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf stok produk kosong"]]])
+                                    ->withHeaders([
+                                        'Content-Type' => 'application/json',
+                                    ])
+                                    ->setStatusCode(422);
+                            } else {
+                                $produk->stok = $produk->stok - 1;
+                                $produk->save();
+                            }
+
                             $user->point = $user->point - $request->point;
                             $user->status_redeem = "process";
                             $user->last_redeem_date = date('Y-m-d');
