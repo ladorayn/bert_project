@@ -28,8 +28,8 @@
         <div class='parent-register'>
           <div class='section-help'>
             <div class="header">
-              <a target="_blank"
-                href="https://wa.me/6285804880519?text=Mohon%20bantuan%20atas%20kendala%20yang%20saya%20alami%20yaitu:"><img
+              <a target="_blank" 
+                href="https://wa.me/6285706236160?text=Mohon%20bantuan%20atas%20kendala%20yang%20saya%20alami%20yaitu:"><img
                   src="/assets/images/operator.png" style="width:40px;height:auto;"><br/>
                 CS Support</a>
             </div>
