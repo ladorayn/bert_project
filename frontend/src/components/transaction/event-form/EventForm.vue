@@ -143,7 +143,7 @@ export default {
           filterOptions: {
             enabled: true, // enable filter for this column
             placeholder: "Filter By Event", //+this.$t("title_txt"), // placeholder for filter input
-            filterValue: "", // initial populated value for this filter
+            filterValue: "Like & Comment Tiktok Ibu2Canggih", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
@@ -606,13 +606,13 @@ export default {
     // load items is what brings back the rows from server
     loadItems() {
       const baseURI = this.$settings.endPoint + "event-form";
-
+      let encodedEvent = encodeURIComponent(this.serverParams.columnFilters.event);
       //var columnFilters = this.serverParams.columnFilters;
       this.isLoading = true;
       return this.$http
         .get(
           baseURI +
-          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&event=${this.serverParams.columnFilters.event}&date=${this.serverParams.columnFilters.date}&status=${this.serverParams.columnFilters.status}&point=${this.serverParams.columnFilters.point}&username=${this.serverParams.columnFilters.username}&community=${this.serverParams.columnFilters.community}&community_base=${this.serverParams.columnFilters.community_base}`,
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&event=${encodedEvent}&date=${this.serverParams.columnFilters.date}&status=${this.serverParams.columnFilters.status}&point=${this.serverParams.columnFilters.point}&username=${this.serverParams.columnFilters.username}&community=${this.serverParams.columnFilters.community}&community_base=${this.serverParams.columnFilters.community_base}`,
           { timeout: 10000 }
         )
         .then((response) => {
