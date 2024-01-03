@@ -174,7 +174,7 @@ Route::group([
             Route::post('/create', 'EventController@store');
             Route::post('/update/{event_id}', 'EventController@update');
             Route::delete('/delete/{event_id}', 'EventController@destroy');
-            Route::delete('/select', 'EventController@select');
+            Route::get('/select', 'EventController@select');
             // Route::get('/download-template', 'EventController@downloadTemplate');
             // Route::post('/upload', 'EventController@upload');
         });
