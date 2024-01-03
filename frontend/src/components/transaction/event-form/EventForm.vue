@@ -739,6 +739,8 @@ export default {
     this.fetchIt();
     this.loading();
     this.loadCommunity();
+    this.loadEvent();
+    
   },
 };
 </script>
