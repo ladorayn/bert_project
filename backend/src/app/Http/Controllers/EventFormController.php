@@ -73,8 +73,8 @@ class EventFormController extends Controller
                 ->orderBy($sort_field, $sort_type);
 
             if ($event) {
-                $like = "%{$event}%";
-                $query = $query->where('event.name', 'LIKE', $like);
+                $data = urldecode($event);
+                $query = $query->where('event.name',$data);
             }
 
             if ($id_user) {
