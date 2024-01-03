@@ -305,7 +305,7 @@ class EventFormController extends Controller
                 // "id_user" => 'required|integer',
                 // "username" => 'required|max:',
                 "date" => 'required|date',
-                'image' => 'max:2000|mimes:jpg,jpeg,png,gif,webp'
+                'image' => 'max:10000|mimes:jpg,jpeg,png,gif,webp'
                 ];
 
             if (!$request->file('image')) {
