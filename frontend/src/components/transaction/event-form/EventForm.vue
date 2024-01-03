@@ -463,6 +463,42 @@ export default {
         });
     },
 
+    loadEvent() {
+      const baseURI = this.$settings.endPoint + "master-event/select";
+      this.isLoading = true;
+      return this.$http
+        .get(
+          baseURI, { timeout: 10000 }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          var arrayEvent = response.data.datas;
+          this.columns[0].filterOptions.filterDropdownItems = arrayEvent.map(item => item.name);
+
+        }).catch(error => {
+
+          if (error.code == "ECONNABORTED") {
+            this.error(this.$t("check_internet_connection_txt"));
+
+          } else {
+
+            if (error.response) {
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push('/server-error');
+              } else if (error.response.status === 401) {
+                this.$router.push("/authorized-error");
+              } else {
+                this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
+
     fetchIt() {
       const userDatas = this.$getUserInfo();
       this.detailUser = userDatas.sub;

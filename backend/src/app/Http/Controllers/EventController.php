@@ -151,6 +151,8 @@ class EventController extends Controller
 
     }
 
+
+
     private function downloadData($datas)
     {
         set_time_limit(0);
@@ -226,6 +228,49 @@ class EventController extends Controller
 
                 return response()
                     ->json(['status' => 200, 'datas' => $roleCheck, 'errors' => null])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(200);
+
+            } else {
+
+                $message = trans("translate.dataNotFound");
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => ["id" => [$message]]])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+
+            }
+
+        } else {
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+
+        }
+
+    }
+
+    public function select(Request $request)
+    {
+        $checkPermission = $this->additional->checkPermission($request, 'EventController', 'method_read');
+
+        if ($checkPermission) {
+
+            $response = Event::select('name')->get();
+
+            if ($response) {
+
+                return response()
+                    ->json(['status' => 200, 'datas' => $response, 'errors' => null])
                     ->withHeaders([
                         'Content-Type' => 'application/json',
                     ])
