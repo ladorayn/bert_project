@@ -197,18 +197,19 @@ class EventFormController extends Controller
         $sheet->setCellValue('A1', 'ID');
         $sheet->setCellValue('B1', 'Event');
         $sheet->setCellValue('C1', 'User');
-        $sheet->setCellValue('D1', 'Community');
-        $sheet->setCellValue('E1', 'Community Base');
-        $sheet->setCellValue('F1', 'Date');
-        $sheet->setCellValue('G1', 'Image');
-        $sheet->setCellValue('H1', 'Statue');
-        $sheet->setCellValue('I1', 'Point');
-        $sheet->setCellValue('J1', 'Link Upload');
-        $sheet->setCellValue('K1', 'Create By');
-        $sheet->setCellValue('L1', 'Update By');
-        $sheet->setCellValue('M1', 'Created At');
-        $sheet->setCellValue('N1', 'Updated At');
-        $sheet->getStyle('A1:N1')->getFont()->setBold(true);
+        $sheet->setCellValue('D1', 'Username');
+        $sheet->setCellValue('E1', 'Community');
+        $sheet->setCellValue('F1', 'Community Base');
+        $sheet->setCellValue('G1', 'Date');
+        $sheet->setCellValue('H1', 'Image');
+        $sheet->setCellValue('I1', 'Statue');
+        $sheet->setCellValue('J1', 'Point');
+        $sheet->setCellValue('K1', 'Link Upload');
+        $sheet->setCellValue('L1', 'Create By');
+        $sheet->setCellValue('M1', 'Update By');
+        $sheet->setCellValue('N1', 'Created At');
+        $sheet->setCellValue('O1', 'Updated At');
+        $sheet->getStyle('A1:O1')->getFont()->setBold(true);
 
         $x = 2;
         if (count($datas) > 0) {
@@ -216,17 +217,18 @@ class EventFormController extends Controller
                 $sheet->setCellValue('A' . $x, @$data->id);
                 $sheet->setCellValue('B' . $x, @$data->event);
                 $sheet->setCellValue('C' . $x, @$data->user->name);
-                $sheet->setCellValue('D' . $x, @$data->community);
-                $sheet->setCellValue('E' . $x, @$data->community_base);
-                $sheet->setCellValue('F' . $x, @$data->date);
-                $sheet->setCellValue('G' . $x, @$data->image);
-                $sheet->setCellValue('H' . $x, @$data->status);
-                $sheet->setCellValue('I' . $x, @$data->point);
-                $sheet->setCellValue('J' . $x, @$data->link_upload);
-                $sheet->setCellValue('K' . $x, @$data->created_by);
-                $sheet->setCellValue('L' . $x, @$data->updated_by);
-                $sheet->setCellValue('M' . $x, @$data->created_at);
-                $sheet->setCellValue('N' . $x, @$data->updated_at);
+                $sheet->setCellValue('D' . $x, @$data->username);
+                $sheet->setCellValue('E' . $x, @$data->community);
+                $sheet->setCellValue('F' . $x, @$data->community_base);
+                $sheet->setCellValue('G' . $x, @$data->date);
+                $sheet->setCellValue('H' . $x, @$data->image);
+                $sheet->setCellValue('I' . $x, @$data->status);
+                $sheet->setCellValue('J' . $x, @$data->point);
+                $sheet->setCellValue('K' . $x, @$data->link_upload);
+                $sheet->setCellValue('L' . $x, @$data->created_by);
+                $sheet->setCellValue('M' . $x, @$data->updated_by);
+                $sheet->setCellValue('N' . $x, @$data->created_at);
+                $sheet->setCellValue('O' . $x, @$data->updated_at);
                 $x++;
             }
         }
