@@ -90,12 +90,15 @@ class EventTypeController extends Controller
                 $perPage = $query->count();
             }
 
+            $allData = $query->count();
+
 
             if ($download == "download") {
                 $response = $query->get();
                 return $this->downloadData($response);
             } else {
-                $response = $query->paginate($perPage);
+                // $response = $query->paginate($perPage);
+                $response = $query->paginate($allData);
 
                 return response()
                     ->json(['status' => 200, 'datas' => $response, 'errors' => null])
