@@ -72,7 +72,7 @@
                         </a>
                       </span>
                       <span v-else-if="props.column.field == 'link_upload'">
-                        {{ slicedString(props.row.link_upload) }}...
+                        <a :href="props.row.link_upload" target="_blank">{{ slicedString(props.row.link_upload) }}... </a>
                       </span>
                       <span v-else-if="props.column.field == 'image'">
                         <img :src="props.row.image" class="img-fluid" style="max-width:150px;">
