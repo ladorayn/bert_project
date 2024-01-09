@@ -66,7 +66,7 @@
                 <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Image</label>
               </div>
               <div class="col-lg-10">
-                <img class="form-control" :src="data.link_upload" />
+                <img class="form-control" :src="data.image" />
               </div>
             </div>
 
@@ -75,8 +75,8 @@
             <button type="button" class="btn btn-secondary" v-on:click="$emit('closeModal')">
               {{ $t("close_txt") }}
             </button>
-            <button class="btn btn-success" type="submit" @click.prevent="validate('valid')">Validate</button>
-            <button class="btn btn-danger" type="submit" @click.prevent="validate('invalid')">Reject</button>
+            <button disabled class="btn btn-success" type="submit" @click.prevent="validate('valid')">Validate</button>
+            <button disabled class="btn btn-danger" type="submit" @click.prevent="validate('invalid')">Reject</button>
           </div>
         </form>
       </div>

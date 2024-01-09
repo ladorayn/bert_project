@@ -75,7 +75,7 @@
                         {{ slicedString(props.row.link_upload) }}...
                       </span>
                       <span v-else-if="props.column.field == 'image'">
-                        <img :src="props.row.image" class="img-fluid" style="max-width:200px;">
+                        <img :src="props.row.image" class="img-fluid" style="max-width:150px;">
                       </span>
                       <span v-else>
                         {{ props.formattedRow[props.column.field] }}
@@ -518,6 +518,7 @@ export default {
 
     downloadData() {
       const baseURI = this.$settings.endPoint + "event-form";
+      let encodedEvent = encodeURIComponent(this.serverParams.columnFilters.event);
       var CurrentDate = this.$moment().format("DD_MM_YYYY_HH_mm_ss");
       var file_name = "download_" + CurrentDate + ".xlsx";
 
@@ -527,7 +528,7 @@ export default {
       return this.$http
         .get(
           baseURI +
-          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&event=${this.serverParams.columnFilters.event}&date=${this.serverParams.columnFilters.date}&status=${this.serverParams.columnFilters.status}&point=${this.serverParams.columnFilters.point}&username=${this.serverParams.columnFilters.username}&community=${this.serverParams.columnFilters.community}&community_base=${this.serverParams.columnFilters.community_base}&download=download`,
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&event=${encodedEvent}&date=${this.serverParams.columnFilters.date}&status=${this.serverParams.columnFilters.status}&point=${this.serverParams.columnFilters.point}&username=${this.serverParams.columnFilters.username}&community=${this.serverParams.columnFilters.community}&community_base=${this.serverParams.columnFilters.community_base}&download=download`,
           {
             responseType: "blob",
           }
