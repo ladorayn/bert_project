@@ -80,14 +80,22 @@
                                             <div class='title'>Nama Produk : {{ form.produk }}</div>
                                             <div><b>Nilai Point : {{ form.point }}</b></div>
                                         </div>
-                                        <div class="status"
-                                            :class="form.status == 'valid' ? 'status-valid' : 'status-invalid'">
+                                        <div class="status" :class="form.status == 'valid' ? 'status-valid' : (form.status == 'invalid' ? 'status-invalid':'status-pending')">
 
                                             <!-- {`status status-${form.status}`}> -->
-                                            <img :src="form.status == 'valid' ? '/assets/images/done_icon.png' : '/assets/images/close_icon.png'"
+                                            <img :src="form.status == 'valid' ? '/assets/images/done_icon.png' : (form.status == 'invalid' ? '/assets/images/close_icon.png':'/assets/images/pending.png')"
                                                 alt='Status Icon' />
                                             <div>{{ form.status }}</div>
                                         </div>
+                                        
+                                        <!-- <div class="status"
+                                            :class="form.status == 'valid' ? 'status-valid' : 'status-invalid'">
+
+                                            
+                                            <img :src="form.status == 'valid' ? '/assets/images/done_icon.png' : '/assets/images/close_icon.png'"
+                                                alt='Status Icon' />
+                                            <div>{{ form.status }}</div>
+                                        </div> -->
                                     </div>
 
                                     <!-- <div v-if="form.status !== 'invalid'" class='point' :class="form.status=='valid'?'point-valid':'point-pending'">{{form.point}}</div> -->
