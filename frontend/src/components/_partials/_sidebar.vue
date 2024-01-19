@@ -40,6 +40,15 @@
                 </a>
               </li>
             </span>
+
+            <span v-if="permision.permission.controller == 'CampaignController'">
+              <li class="nav-item">
+                <a href="/campaign" class="nav-link">
+                  <i class="link-icon" data-feather="box"></i>
+                  <span class="link-title">Campaign</span>
+                </a>
+              </li>
+            </span>
           </span>
           <br />
 

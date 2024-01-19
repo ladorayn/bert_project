@@ -52,6 +52,7 @@ import routesEventType from "@/components/master/event-type/routes";
 import routesSetting from "@/components/master/setting/routes";
 import routesEventForm from "@/components/transaction/event-form/routes";
 import routesRedeemProduk from "@/components/transaction/redeem-produk/routes";
+import routesCampaign from "@/components/transaction/campaign/routes";
 import routesProduk from "@/components/master/produk/routes";
 import routesBanner from "@/components/master/banner/routes";
 import routesArticle from "@/components/master/article/routes";
@@ -62,6 +63,7 @@ import EventType from "@/components/master/event-type/Index";
 import Setting from "@/components/master/setting/Index";
 import EventForm from "@/components/transaction/event-form/Index";
 import RedeemProduk from "@/components/transaction/redeem-produk/Index";
+import Campaign from "@/components/transaction/campaign/Index";
 import Community from "@/components/master/community/Index";
 import Produk from "@/components/master/produk/Index";
 import Banner from "@/components/master/banner/Index";
@@ -509,6 +511,15 @@ const routes = [
     },
     children:routesRedeemProduk,
     component: RedeemProduk
+  },
+
+  {
+    path: '/campaign',
+    meta: {
+      title: "BERT",
+    },
+    children:routesCampaign,
+    component: Campaign
   },
 
   {

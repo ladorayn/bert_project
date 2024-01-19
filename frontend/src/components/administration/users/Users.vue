@@ -263,6 +263,8 @@ export default {
   watch: {},
   methods: {
     resetPoint(){
+      let formData = new FormData();
+      formData.append("community", this.serverParams.columnFilters.community);
       this.$swal({
         title: this.$t("areYouSure"),
         text: status,
@@ -275,7 +277,7 @@ export default {
           const baseURI =
             this.$settings.endPoint + "pengguna/reset-point";
           this.$http
-            .post(baseURI)
+            .post(baseURI,formData)
             .then((response) => {
               this.loading();
               if (response.data.status === 200) {
