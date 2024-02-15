@@ -8,6 +8,7 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Auth;
 use Mail;
 use Firebase\JWT\JWT;
+use Firebase\JWT\Key;
 use Tymon\JWTAuth\Facades\JWTAuth;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Validator;
@@ -95,8 +96,9 @@ class AuthController extends Controller
                                       ["status","active"]])->first();
 
         if($check){
-            $token  = $this->jwt($check,$request->ip(),$request->userAgent());
 
+            $token  = $this->jwt($check,$request->ip(),$request->userAgent());
+            // return '1111';
             User::where("user_id",$check->user_id)->update([
                 "updated_at"    => date("Y-m-d H:i:s")
             ]);
@@ -272,7 +274,7 @@ class AuthController extends Controller
             'exp'           => time() + (60*60*6)
         ];
 
-        return JWT::encode($payload, env('JWT_SECRET'));
+        return JWT::encode($payload, env('JWT_SECRET'), 'HS256');
 
     }
 

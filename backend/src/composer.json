@@ -7,8 +7,8 @@
     "require": {
         "php": "^7.3|^8.0",
         "avadim/fast-excel-reader": "^2.3",
+        "google/apiclient": "^2.1",
         "firebase/php-jwt": "^5.2",
-        "google/cloud": "^0.169.0",
         "guzzlehttp/guzzle": "^7.3",
         "illuminate/mail": "^8.34",
         "itelmenko/laravel-mysql-logger": "^0.1.15",
@@ -28,7 +28,8 @@
         "psr-4": {
             "App\\": "app/",
             "Database\\Factories\\": "database/factories/",
-            "Database\\Seeders\\": "database/seeders/"
+            "Database\\Seeders\\": "database/seeders/",
+            "Google\\": "vendor/google/apiclient/src/"
         },
         "files": [
             "app/Helpers/helpers.php"
@@ -43,6 +44,9 @@
         "preferred-install": "dist",
         "sort-packages": true,
         "optimize-autoloader": true
+    },
+    "platform-overrides": {
+        "ext-zip": "ext-zip"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,

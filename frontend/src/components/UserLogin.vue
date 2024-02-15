@@ -142,7 +142,7 @@ export default {
               // const userDatas = this.$getUserInfo();
               // this.name = userDatas.sub.name;
               console.log(userInfo)
-              if (userInfo.sub.role_id == 1) {
+              if (userInfo.sub.role_id !== 2) {
                 window.location.href = "/dashboard";
               } else {
                 window.location.href = "/user/home";

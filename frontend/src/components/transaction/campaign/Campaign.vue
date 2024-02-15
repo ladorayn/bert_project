@@ -42,7 +42,7 @@
                 </div>
                 <div class="card-body">
                   <vue-good-table title="list-user" mode="remote" :select-options="{
-                    enabled: true,
+                    enabled: false,
                     selectOnCheckboxOnly: true,
                     selectionText: $t('data_selected'),
                     clearSelectionText: $t('clear'),
@@ -77,6 +77,18 @@
                           ">
                           <i class="mdi mdi-trash-can-outline" style="font-size:16px"></i>
                         </a>
+
+                        <a href="#" v-if="permision_role.method_update" title="User" @click.prevent="
+                          participant(props.index, props.row)
+                          ">
+                          <i class="mdi mdi-account-multiple-outline" style="font-size:16px"></i>
+                        </a>
+
+                        <a href="#" v-if="permision_role.method_update" title="Edit"
+                          @click.prevent="showModalData(props.row)">
+                          <i class="mdi mdi-plus-box" style="font-size:16px"></i>
+
+                        </a>
                       </span>
                       <span v-else-if="props.column.field == 'link_upload'">
                         {{ slicedString(props.row.link_upload) }}...
@@ -87,6 +99,15 @@
                       <span v-else>
                         {{ props.formattedRow[props.column.field] }}
                       </span>
+
+                      <span v-if="props.column.field == 'publish'">                        
+                        <a href="#" v-if="permision_role.method_update" title="Edit" class="btn" :class="props.row.status == 'PUBLISH'?'btn-outline-warning':'btn-outline-success'"
+                          @click.prevent="publish(props.row)">
+                          <!-- <i class="mdi mdi-plus-box" style="font-size:16px"></i> -->
+                          {{props.row.status == 'PUBLISH'?'UNPUBLISH':'PUBLISH'}}
+                        </a>
+                      </span>
+
                     </template>
                   </vue-good-table>
                 </div>
@@ -94,7 +115,7 @@
             </div>
           </div>
         </div>
-        <!-- <modal-validation :showModal="showModal" :data="detailCampaign" @closeModal="closeMyModal"></modal-validation> -->
+        <modal-campaign :showModal="showModal" :data="detailCampaign" @closeModal="closeMyModal"></modal-campaign>
         <!--end::content-->
 
         <!--begin::footer-->
@@ -109,7 +130,7 @@
 import sidebarComponent from "@/components/_partials/_sidebar";
 import navbarComponent from "@/components/_partials/_navbar";
 import footerComponent from "@/components/_partials/_footer";
-// import modalValidation from "@/components/modal/modalCampaign.vue";
+import modalCampaign from "@/components/modal/modalCampaign.vue";
 
 export default {
   name: "CampaignIndex",
@@ -117,7 +138,7 @@ export default {
     "sidebar-component": sidebarComponent,
     "navbar-component": navbarComponent,
     "footer-component": footerComponent,
-    // "modal-validation": modalValidation,
+    "modal-campaign": modalCampaign,
   },
   data() {
     return {
@@ -143,18 +164,6 @@ export default {
         per_page: 10,
       },
       columns: [
-        // {
-        //   label: "Username",//this.$t("link_txt"),
-        //   field: "username",
-        //   filterOptions: {
-        //     enabled: true, // enable filter for this column
-        //     placeholder: "Filter By User",//+this.$t("link_txt"), // placeholder for filter input
-        //     filterValue: "", // initial populated value for this filter
-        //     filterDropdownItems: [], // dropdown (with selected values) instead of text input
-        //     trigger: "enter", //only trigger on enter not on keyup
-        //   },
-        // },
-
         {
           label: "Name",//this.$t("priority_txt"),
           field: "name",
@@ -203,8 +212,37 @@ export default {
         },
 
         {
+          label: "Start Registration",//this.$t("priority_txt"),
+          field: "start_reg",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By Start", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
+          label: "End Registration",//this.$t("priority_txt"),
+          field: "end_reg",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By End", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
           label: "Action",
           field: "actions",
+          sortable: false,
+        },
+        {
+          label: "Update Status",
+          field: "publish",
           sortable: false,
         },
       ],
@@ -215,6 +253,57 @@ export default {
   },
   watch: {},
   methods: {
+    publish(row){
+      this.$swal({
+        title: this.$t("areYouSure"),
+        text: this.$t("yourDataSend"),
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes!",
+      }).then((result) => {
+        if (result.value) {
+          // this.loadingSubmiting();
+          this.fade(true);
+          const baseURI =
+            this.$settings.endPoint + "campaign/update-status/" + row.campaign_id;
+          this.$http
+            .post(baseURI, { timeout: 30000 })
+            .then((response) => {
+              if (response.data.status === 200) {
+                this.success(response.data.datas.messages);
+                this.loadItems();
+                this.isloading = false;
+              } else {
+                this.errors = response.data.errors;
+                this.resultError(response.data.errors);
+              }
+            }).catch(error => {
+              this.isLoading = false;
+              if (error.code == "ECONNABORTED") {
+                this.error(this.$t("check_internet_connection_txt"));
+              } else {
+
+                if (error.response) {
+                  if (error.response.status === 422) {
+                    this.errors = error.response.data.errors;
+                    this.resultError(error.response.data.errors);
+                  } else if (error.response.status === 500) {
+                    this.$router.push('/server-error');
+                  } else if (error.response.status === 401) {
+                    this.$router.push("/authorized-error");
+                  } else {
+                    this.$router.push('/page-not-found');
+                  }
+                }
+
+              }
+
+            });
+        }
+      });
+
+    },
     validate() {
 
       this.$swal({
@@ -233,7 +322,7 @@ export default {
           }
           const baseURI =
             this.$settings.endPoint + "campaign/validate";
-          this.$http
+          this.$httploadItems
             .post(baseURI, data, { timeout: 30000 })
             .then((response) => {
               if (response.data.status === 200) {
@@ -441,13 +530,18 @@ export default {
     },
 
     editData(index, row) {
-      var params = this.$onRandom(row.id);
+      var params = this.$onRandom(row.campaign_id);
       window.location.href = "/campaign/edit/" + params;
     },
 
     detailData(index, row) {
-      var params = this.$onRandom(row.id);
+      var params = this.$onRandom(row.campaign_id);
       window.location.href = "/campaign/detail/" + params;
+    },
+
+    participant(index, row) {
+      var params = this.$onRandom(row.campaign_id);
+      window.location.href = "/campaign-user/" + params;
     },
 
     deleteData(index, row, status) {
@@ -464,7 +558,7 @@ export default {
             status: status,
           };
           const baseURI =
-            this.$settings.endPoint + "campaign/delete/" + row.id;
+            this.$settings.endPoint + "campaign/delete/" + row.campaign_id;
           this.$http
             .delete(baseURI, formData)
             .then((response) => {

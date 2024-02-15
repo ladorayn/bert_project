@@ -4,6 +4,7 @@ use Closure;
 use Exception;
 use App\Models\User;
 use Firebase\JWT\JWT;
+use Firebase\JWT\Key;
 use Firebase\JWT\ExpiredException;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Crypt;
@@ -120,10 +121,13 @@ class ApiDashboardJwtMiddleware
         }
 
         try {
+            // $decoded = JWT::decode($token, $key, ['HS256']);
 
+            // $credentials    = JWT::decode($token, env('JWT_SECRET'), ['HS256']);
 
-            $credentials    = JWT::decode($token, env('JWT_SECRET'), ['HS256']);
-			$sub            = json_decode(base64_decode($credentials->sub), false);
+            $credentials    = JWT::decode($token, new Key(env('JWT_SECRET'), 'HS256'));
+
+            $sub            = json_decode(base64_decode($credentials->sub), false);
 
         } catch(ExpiredException $e) {
 			$message = trans("translate.ProvidedTokenexpired");

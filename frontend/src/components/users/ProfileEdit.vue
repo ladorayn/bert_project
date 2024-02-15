@@ -90,6 +90,123 @@
               </select>
             </div>
 
+            <div class="overlay-container">
+              <label>Jenis Kelamin</label>
+              <select name='jenis_kelamin' v-model="forms.jenis_kelamin">
+                <option value="">Select an option</option>
+                <option value="Laki-laki">Laki-laki</option>
+                <option value="Wanita">Wanita</option>
+              </select>
+            </div>
+
+            <div class="overlay-container">
+              <label>Profile Sosial Media</label>
+              <select name='profile' v-model="forms.hijab">
+                <option value="">Select an option</option>
+                <option value="Hijab">Hijab</option>
+                <option value="Non Hijab">Non Hijab</option>
+              </select>
+            </div>
+
+            <div class="overlay-container">
+              <label>Tanggal Lahir</label>
+              <input required type='date' name='tanggal_lahir' v-model="forms.tanggal_lahir" />
+            </div>
+
+            <div class="overlay-container">
+              <label>Tanggal Lahir Anak Pertama</label>
+              <input required type='date' name='tanggal_lahir_anak_pertama' v-model="forms.tanggal_lahir_anak_pertama" />
+            </div>
+
+            <div class="overlay-container">
+              <label>Tanggal Lahir Anak Kedua</label>
+              <input required type='date' name='tanggal_lahir_anak_kedua' v-model="forms.tanggal_lahir_anak_kedua" />
+            </div>
+
+            <div class="overlay-container">
+              <label>Tanggal Lahir Anak Kedua</label>
+              <input required type='date' name='tanggal_lahir_anak_kedua' v-model="forms.tanggal_lahir_anak_kedua" />
+            </div>
+
+            <!-- tanggal_lahir_anak_ketiga,
+            tanggal_lahir_anak_keempat, -->
+
+            <div class="overlay-container">
+              <label>Area Domisili</label>
+              <select name='profile' v-model="forms.area_domisili">
+                <option value="">Select an option</option>
+                <option value="Jabodetabek">Jabodetabek</option>
+                <option value="Luar Jabodetabek">Luar Jabodetabek</option>
+              </select>
+            </div>
+
+            <div class="overlay-container">
+              <label>Provinsi</label> 
+              <!-- provinsi -->
+              <select name='provinsi' v-model="modelProvinsi" @change="loadKota()">
+                <option value="">Select an option</option>
+                <option v-for="item in provinsi" :value="item.province" :key="item">{{ item.province }}</option>
+              </select>
+            </div>
+
+            <div class="overlay-container">
+              <label>Kota</label> 
+              <!-- kota -->
+              <select name='kota' v-model="modelKota">
+                <option value="">Select an option</option>
+                <option v-for="item in kota" :value="item.city" :key="item">{{ item.city }}</option>
+              </select>
+            </div>
+            
+            <div class="overlay-container">
+              <label>Personal KOL</label> 
+              <!-- personal -->
+              <select name='personal' v-model="modelPersonal">
+                <option value="">Select an option</option>
+                <option v-for="item in personal" :value="item.personal" :key="item">{{ item.personal }}</option>
+              </select>
+            </div>
+
+            <div class="overlay-container">
+              <label>Username Instagram</label>
+              <input type="text" name='username_instagram' v-model="forms.username_instagram" />
+            </div>
+
+            <div class="overlay-container">
+              <label>Link Profile Instagram</label>
+              <input type="text" name='profile_instagram' v-model="forms.profile_instagram" />
+            </div>
+
+            <div class="overlay-container">
+              <label>Followers Instagram</label>
+              <input type="number" name='followers_instagram' v-model="forms.followers_instagram" />
+            </div>
+
+            <div class="overlay-container">
+              <label>Engagement Instagram</label>
+              <input type="number" name='engagement_rate_instagram' v-model="forms.engagement_rate_instagram" />
+            </div>
+
+            <div class="overlay-container">
+              <label>Username Tiktok</label>
+              <input type="text" name='username_tiktok' v-model="forms.username_tiktok" />
+            </div>
+
+            <div class="overlay-container">
+              <label>Link Profile Tiktok</label>
+              <input type="text" name='profile_tiktok' v-model="forms.profile_tiktok" />
+            </div>
+
+            <div class="overlay-container">
+              <label>Followers Tiktok</label>
+              <input type="number" name='followers_tiktok' v-model="forms.followers_tiktok" />
+            </div>
+
+            <div class="overlay-container">
+              <label>Engagement Tiktok</label>
+              <input type="number" name='engagement_rate_tiktok' v-model="forms.engagement_rate_tiktok" />
+            </div>
+
             <!-- { errorMessage && (<div class="error">{errorMessage}</div>) } -->
 
           </form>
@@ -153,8 +270,14 @@ export default {
       community: [],
       modelCommunity: 0,
       wagroup: [],
+      provinsi: [],
+      kota: [],
+      personal: [],
       modelWagroup: "",
-      modelPassword: null
+      modelPassword: null,
+      modelProvinsi: "",
+      modelKota: "",
+      modelPersonal: "",
     };
   },
   watch: {},
@@ -173,13 +296,23 @@ export default {
     submitData() {
       this.isLoading = true
       let formData = new FormData();
-      formData.append("name", this.forms.name);
-      formData.append("phone", this.forms.phone);
-      formData.append("address", this.forms.address);
-      formData.append("email", this.forms.email);
+      // formData.append("name", this.forms.name);
+      // formData.append("phone", this.forms.phone);
+      // formData.append("address", this.forms.address);
+      // formData.append("email", this.forms.email);          
+
+      Object.keys(this.forms).forEach((key) => {
+        formData.append(key, this.forms[key]);
+      });
+
       formData.append("password", this.modelPassword);
       formData.append("wa_group", this.modelWagroup);
       formData.append("community_id", this.modelCommunity);
+
+      formData.append("provinsi", this.modelProvinsi);
+      formData.append("kota", this.modelKota);
+      formData.append("personal", this.modelPersonal);
+
       formData.append("image", this.file);
 
       const baseURI = this.$settings.endPoint + "pengguna/update/" + this.forms.user_id;
@@ -305,6 +438,136 @@ export default {
           }
         });
     },
+
+    loadProvinsi() {
+      const baseURI = this.$settings.endPoint + "master-kota/province";
+      this.isLoading = true;   
+      return this.$http
+        .get(
+          baseURI,
+          {
+            timeout: 10000,
+            'headers': {
+              'AppToken': this.$settings.jwtSecret,
+            }
+          }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          this.provinsi = response.data.datas;
+          this.modelProvinsi = this.detailUser.provinsi;
+          this.loadKota();
+        }).catch(error => {
+
+          console.log('Error:', error);
+
+          if (error.code == "ECONNABORTED") {
+            this.error(this.$t("check_internet_connection_txt"));
+
+          } else {
+
+            if (error.response) {
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push('/server-error');
+              } else if (error.response.status === 401) {
+                this.$router.push("/authorized-error");
+              } else {
+                this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
+
+    loadPersonal() {
+      const baseURI = this.$settings.endPoint + "master-personal";
+      this.isLoading = true;   
+      return this.$http
+        .get(
+          baseURI,
+          {
+            timeout: 10000,
+            'headers': {
+              'AppToken': this.$settings.jwtSecret,
+            }
+          }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          this.personal = response.data.datas;
+          this.modelPersonal = this.detailUser.personal;
+        }).catch(error => {
+
+          console.log('Error:', error);
+
+          if (error.code == "ECONNABORTED") {
+            this.error(this.$t("check_internet_connection_txt"));
+
+          } else {
+
+            if (error.response) {
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push('/server-error');
+              } else if (error.response.status === 401) {
+                this.$router.push("/authorized-error");
+              } else {
+                this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
+
+    loadKota() {      
+      const baseURI = this.$settings.endPoint + "master-kota/city/"+ this.modelProvinsi;
+      
+      return this.$http
+        .get(
+          baseURI,
+          {
+            timeout: 10000,
+            'headers': {
+              'AppToken': this.$settings.jwtSecret,
+            }
+          }
+        )
+        .then((response) => {
+          this.kota = response.data.datas;
+          this.modelKota = this.detailUser.kota;
+        }).catch(error => {
+
+          console.log('Error:', error);
+
+          if (error.code == "ECONNABORTED") {
+            this.error(this.$t("check_internet_connection_txt"));
+
+          } else {
+
+            if (error.response) {
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push('/server-error');
+              } else if (error.response.status === 401) {
+                this.$router.push("/authorized-error");
+              } else {
+                this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
+
     previousPage() {
       this.$router.go(-1);
       //window.history.back();
@@ -337,12 +600,13 @@ export default {
     fetchIt() {
       const userDatas = this.$getUserInfo();
       this.detailUser = userDatas.sub;
-      this.forms.user_id = userDatas.sub.user_id;
-      this.forms.name = userDatas.sub.name;
-      this.forms.phone = userDatas.sub.phone;
-      this.forms.email = userDatas.sub.email;
-      this.forms.address = userDatas.sub.address;
-      this.forms.wa_group = userDatas.sub.wa_group;
+      // this.forms.user_id = userDatas.sub.user_id;
+      // this.forms.name = userDatas.sub.name;
+      // this.forms.phone = userDatas.sub.phone;
+      // this.forms.email = userDatas.sub.email;
+      // this.forms.address = userDatas.sub.address;
+      // this.forms.wa_group = userDatas.sub.wa_group;
+      this.forms = userDatas.sub;
 
       this.imageUrl = userDatas.sub.image?userDatas.sub.image:this.imageUrl
       // let rolePermision = [];
@@ -423,6 +687,8 @@ export default {
     this.fetchIt();
     this.loadCommunity();
     this.loadWagroup();
+    this.loadProvinsi();
+    this.loadPersonal();
   },
 };
 </script>

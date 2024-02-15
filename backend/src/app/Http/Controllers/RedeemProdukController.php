@@ -67,7 +67,7 @@ class RedeemProdukController extends Controller
 
             $query = RedeemProduk::select("redeem_produk.*", "community.community")
                 ->leftJoin("community", "community.id", "=", "redeem_produk.community_id")
-                ->where("redeem_produk.status","pending")
+                ->where("redeem_produk.status", "pending")
                 ->orderBy($sort_field, $sort_type);
 
             if ($username) {
@@ -278,7 +278,7 @@ class RedeemProdukController extends Controller
 
         $response = $query->get();
 
-        if(count($response)==0){
+        if (count($response) == 0) {
             $response = null;
         }
 
@@ -321,7 +321,7 @@ class RedeemProdukController extends Controller
             }
 
 
-            $user = User::where("user_id",$auth->user_id)->first();
+            $user = User::where("user_id", $auth->user_id)->first();
             if ($request->point > $user->point) {
                 return response()
                     ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Point anda tidak cukup"]]])
@@ -329,65 +329,81 @@ class RedeemProdukController extends Controller
                         'Content-Type' => 'application/json',
                     ])
                     ->setStatusCode(422);
-            }else{
-                if($user->status_redeem == "process"){
+            } else {
+                if ($user->status_redeem == "process") {
                     return response()
-                    ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf, redeem sebelumnya masih dalam proses"]]])
-                    ->withHeaders([
-                        'Content-Type' => 'application/json',
-                    ])
-                    ->setStatusCode(422);
+                        ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf, redeem sebelumnya masih dalam proses"]]])
+                        ->withHeaders([
+                            'Content-Type' => 'application/json',
+                        ])
+                        ->setStatusCode(422);
 
-                }else{
-                    if($user->status_redeem == "first"){
-                        if ($request->point > (0.5 * $user->last_redeem)) {
+                } else {
+                    if ($user->status_redeem == "first") {
+                        $produk = Produk::where("id", $request->produk_id)->first();
+                        if ($produk->stok == 0) {
                             return response()
-                                ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Redeem yang dapat Anda lakukan hanya ".(0.5 * $user->last_redeem)." Poin"]]])
+                                ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf stok produk kosong"]]])
                                 ->withHeaders([
                                     'Content-Type' => 'application/json',
                                 ])
                                 ->setStatusCode(422);
-                        }else{
-                            $produk = Produk::where("id", $request->produk_id)->first();
-                            if ($produk->stok == 0) {
-                                return response()
-                                    ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf stok produk kosong"]]])
-                                    ->withHeaders([
-                                        'Content-Type' => 'application/json',
-                                    ])
-                                    ->setStatusCode(422);
-                            } else {
-                                $produk->stok = $produk->stok - 1;
-                                $produk->save();
-                            }
-
-                            $user->point = $user->point - $request->point;
-                            $user->status_redeem = "process";
-                            $user->save();
+                        } else {
+                            $produk->stok = $produk->stok - 1;
+                            $produk->save();
                         }
-                    }else if($user->status_redeem == "second"){
-                        return response()
-                                ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf, anda telah mencapai batas maksimal Redeem"]]])
-                                ->withHeaders([
-                                    'Content-Type' => 'application/json',
-                                ])
-                                ->setStatusCode(422);
 
-                    }else{
-                        if($user->last_redeem_date){
+                        $user->point = $user->point - $request->point;
+                        $user->status_redeem = "process";
+                        $user->save();
+                        // if ($request->point > (0.5 * $user->last_redeem)) {
+                        //     return response()
+                        //         ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Redeem yang dapat Anda lakukan hanya ".(0.5 * $user->last_redeem)." Poin"]]])
+                        //         ->withHeaders([
+                        //             'Content-Type' => 'application/json',
+                        //         ])
+                        //         ->setStatusCode(422);
+                        // }else{
+                        //     $produk = Produk::where("id", $request->produk_id)->first();
+                        //     if ($produk->stok == 0) {
+                        //         return response()
+                        //             ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf stok produk kosong"]]])
+                        //             ->withHeaders([
+                        //                 'Content-Type' => 'application/json',
+                        //             ])
+                        //             ->setStatusCode(422);
+                        //     } else {
+                        //         $produk->stok = $produk->stok - 1;
+                        //         $produk->save();
+                        //     }
+
+                        //     $user->point = $user->point - $request->point;
+                        //     $user->status_redeem = "process";
+                        //     $user->save();
+                        // }
+                    } else if ($user->status_redeem == "second") {
+                        return response()
+                            ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf, anda telah mencapai batas maksimal Redeem"]]])
+                            ->withHeaders([
+                                'Content-Type' => 'application/json',
+                            ])
+                            ->setStatusCode(422);
+
+                    } else {
+                        if ($user->last_redeem_date) {
                             $tanggalAwal = new \DateTime($user->last_redeem_date);
                             $delay_redeem = Setting::first()->delay_redeem;
                             $tanggalAkhir = $tanggalAwal->modify("+$delay_redeem days");
                             $tanggalAkhirFormat = $tanggalAkhir->format('Y-m-d');
                             $today = date('Y-m-d');
-                            if($today < $tanggalAkhirFormat){
+                            if ($today < $tanggalAkhirFormat) {
                                 return response()
-                                ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf, anda baru dapat redeem kembali pada tanggal $tanggalAkhirFormat"]]])
-                                ->withHeaders([
-                                    'Content-Type' => 'application/json',
-                                ])
-                                ->setStatusCode(422);
-                            }else{
+                                    ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf, anda baru dapat redeem kembali pada tanggal $tanggalAkhirFormat"]]])
+                                    ->withHeaders([
+                                        'Content-Type' => 'application/json',
+                                    ])
+                                    ->setStatusCode(422);
+                            } else {
                                 $produk = Produk::where("id", $request->produk_id)->first();
                                 if ($produk->stok == 0) {
                                     return response()
@@ -409,7 +425,7 @@ class RedeemProdukController extends Controller
                             }
 
 
-                        }else{
+                        } else {
                             $produk = Produk::where("id", $request->produk_id)->first();
                             if ($produk->stok == 0) {
                                 return response()
@@ -571,7 +587,7 @@ class RedeemProdukController extends Controller
                 $model->save();
 
                 $user = User::where('user_id', $model->user_id)->first();
-                $user->status_redeem = $user->last_redeem==null?"first":"second";
+                $user->status_redeem = $user->last_redeem == null ? "first" : "second";
                 $user->last_redeem = $model->point;
                 $user->save();
             }
@@ -630,7 +646,7 @@ class RedeemProdukController extends Controller
 
                 $user = User::where('user_id', $model->user_id)->first();
                 $user->status_redeem = "rejected";
-                $user->point = $user->point + $model->point ;
+                $user->point = $user->point + $model->point;
                 $user->save();
 
                 $produk = Produk::where('id', $model->produk_id)->first();

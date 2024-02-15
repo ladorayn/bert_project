@@ -108,7 +108,7 @@ export default {
     fetchIt() {
       const userDatas = this.$getUserInfo();
       this.detailUser = userDatas.sub;
-      if(this.detailUser.role_id !== 1){
+      if(this.detailUser.role_id == 2){
           this.$router.push('/user/home');
       }
     },

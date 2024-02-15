@@ -11,6 +11,11 @@
         <p>Profil</p>
       </a>
 
+      <a href='/user/campaign' class='item' :class="isactiveProfile">
+        <img :src="campaignImage" alt="Profile"/>
+        <p>Campaign</p>
+      </a>
+
       <a href="/user/article" class='item' :class="isactiveArticle">
         <img :src="articleImage" alt="Article"/>
         <p>Article</p>
@@ -49,6 +54,7 @@ export default {
       profileImage : '/assets/images/profile_inactive.png',
       articleImage : '/assets/images/article_inactive.png',
       calendarImage : '/assets/images/calendar_inactive.png',
+      campaignImage : '/assets/images/campaign.png',
       isactiveHome: 'active',
       isactiveProfile: 'inactive',
       isactiveArticle: 'inactive',
@@ -60,6 +66,23 @@ export default {
 
   },
   methods: {
+    error(kata) {
+            const Toast = this.$swal.mixin({
+                toast: true,
+                position: "top-end",
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                didOpen: (toast) => {
+                    toast.addEventListener("mouseenter", this.$swal.stopTimer);
+                    toast.addEventListener("mouseleave", this.$swal.resumeTimer);
+                },
+            });
+            Toast.fire({
+                icon: "error",
+                title: kata,
+            });
+        },
     load_nav(){
       if(this.page == 'home'){
       // window.location.href = "/user/home";
@@ -175,7 +198,7 @@ export default {
 
   },
   mounted() {
-    this.loadItems();
+   //  this.loadItems();
     this.load_nav();
 
   }

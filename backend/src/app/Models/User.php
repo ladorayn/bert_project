@@ -23,7 +23,34 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
     protected $table = 'users';
     protected $primaryKey = 'user_id';
     protected $fillable = [
-        'name', 'email','status','username','role_id',"address","wa_group","image","phone","community_id","status_redeem","last_redeem","last_redeem_date","created_by", "updated_by,reset_at,reset_by"
+        'name',
+        'email','status',
+        'username','role_id',"address",
+        "wa_group","image","phone","community_id",
+        "status_redeem","last_redeem",
+        "last_redeem_date","created_by",
+        "updated_by,reset_at,reset_by",
+        "jenis_kelamin",
+        "hijab",
+        "tanggal_lahir",
+        "tanggal_lahir_anak_pertama",
+        "tanggal_lahir_anak_kedua",
+        "tanggal_lahir_anak_ketiga",
+        "tanggal_lahir_anak_keempat",
+        "area_domisili",
+        "provinsi",
+        "kota",
+        "alamat",
+        "personal",
+        "skintype",
+        "username_instagram",
+        "profile_instagram",
+        "followers_instagram",
+        "engagement_rate_instagram",
+        "username_tiktok",
+        "profile_tiktok",
+        "followers_tiktok",
+        "engagement_rate_tiktok",
     ];
 
     /**

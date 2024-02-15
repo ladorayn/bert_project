@@ -20,6 +20,9 @@ import UserReward from "@/components/users/Reward.vue";
 import UserRewardAdd from "@/components/users/RewardAdd.vue";
 import UserRedeem from "@/components/users/RedeemProduk.vue";
 import UserRedeemHistory from "@/components/users/Redeem.vue";
+import UserCampaign from "@/components/users/Campaign.vue";
+import UserCampaignDetail from "@/components/users/CampaignDetail.vue";
+import UserCampaignHistory from "@/components/users/CampaignHistory.vue";
 import ChangePassword from "@/components/users/ChangePassword.vue";
 import ContactUs from "@/components/support/ContactUs.vue";
 
@@ -53,6 +56,7 @@ import routesSetting from "@/components/master/setting/routes";
 import routesEventForm from "@/components/transaction/event-form/routes";
 import routesRedeemProduk from "@/components/transaction/redeem-produk/routes";
 import routesCampaign from "@/components/transaction/campaign/routes";
+import routesCampaignUser from "@/components/transaction/campaign-user/routes";
 import routesProduk from "@/components/master/produk/routes";
 import routesBanner from "@/components/master/banner/routes";
 import routesArticle from "@/components/master/article/routes";
@@ -64,6 +68,7 @@ import Setting from "@/components/master/setting/Index";
 import EventForm from "@/components/transaction/event-form/Index";
 import RedeemProduk from "@/components/transaction/redeem-produk/Index";
 import Campaign from "@/components/transaction/campaign/Index";
+import CampaignUser from "@/components/transaction/campaign-user/Index";
 import Community from "@/components/master/community/Index";
 import Produk from "@/components/master/produk/Index";
 import Banner from "@/components/master/banner/Index";
@@ -245,6 +250,34 @@ const routes = [
     name: "UserRedeemHistory",
     component: UserRedeemHistory
   },
+
+  {
+    path: '/user/campaign',
+    meta: {
+      title: "BERT",
+    },
+    name: "UserCampaign",
+    component: UserCampaign
+  },
+  {
+    path: '/user/campaign-detail/:id',
+    meta: {
+      title: "BERT",
+    },
+    name: "UserCampaignDetail",
+    component: UserCampaignDetail
+  },
+
+  {
+    path: '/user/campaign-history',
+    meta: {
+      title: "BERT",
+    },
+    name: "UserCampaignHistory",
+    component: UserCampaignHistory
+  },
+
+  
   {
     path: '/change-password',
     meta: {
@@ -520,6 +553,15 @@ const routes = [
     },
     children:routesCampaign,
     component: Campaign
+  },
+
+  {
+    path: '/campaign-user',
+    meta: {
+      title: "BERT",
+    },
+    children:routesCampaignUser,
+    component: CampaignUser
   },
 
   {

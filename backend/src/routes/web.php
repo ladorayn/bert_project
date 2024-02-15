@@ -129,6 +129,7 @@ Route::group([
             Route::get('/download-template', 'UserController@downloadTemplate');
             Route::get('logout', 'AuthController@logout');
             Route::post('/reset-point', 'UserController@resetPoint');
+            Route::get('/get-token', 'UserController@getToken');
 
         });
 
@@ -278,6 +279,69 @@ Route::group([
             Route::post('/create', 'SettingController@store');
             Route::post('/update/{setting_id}', 'SettingController@update');
             // Route::delete('/delete/{setting_id}', 'SettingController@destroy');
+        });
+
+        /**
+         * Campaign
+         */
+        Route::group([
+            'prefix' => 'campaign'
+        ], function ($router) {
+            Route::get('/', 'CampaignController@index');
+            Route::get('/select', 'CampaignController@select');
+            Route::get('/detail/{campaign_id}', 'CampaignController@detail');
+            Route::get('/detail-user/{campaign_id}', 'CampaignController@detailUser');
+            Route::post('/create', 'CampaignController@store');
+            Route::post('/update/{campaign_id}', 'CampaignController@update');
+            Route::delete('/delete/{campaign_id}', 'CampaignController@destroy');
+
+            Route::post('/update-add/{campaign_id}', 'CampaignController@updateNew');
+            Route::post('/update-status/{campaign_id}', 'CampaignController@updateStatus');
+        });
+
+        /**
+         * Campaign User
+         */
+        Route::group([
+            'prefix' => 'campaign-user'
+        ], function ($router) {
+            Route::get('/', 'CampaignUserController@index');
+            Route::get('/select', 'CampaignUserController@select');
+            Route::get('/detail/{campaign_id}', 'CampaignUserController@detail');
+            Route::post('/create', 'CampaignUserController@store');
+            Route::post('/update/{campaign_user_id}', 'CampaignUserController@update');
+            Route::post('/update-status', 'CampaignUserController@updateStatus');
+            // Route::delete('/delete/{campaign_id}', 'CampaignController@destroy');
+        });
+
+        /**
+         * Campaign Question
+         */
+        Route::group([
+            'prefix' => 'campaign-question'
+        ], function ($router) {
+            Route::get('/select', 'CampaignQuestionController@select');
+            // Route::delete('/delete/{campaign_id}', 'CampaignController@destroy');
+        });
+
+        /**
+         * Kota
+         */
+        Route::group([
+            'prefix' => 'master-kota'
+        ], function ($router) {
+            Route::get('/province', 'MasterKotaController@province');
+            Route::get('/city/{province}', 'MasterKotaController@city');
+        });
+
+        /**
+         * Campaign Question
+         */
+        Route::group([
+            'prefix' => 'master-personal'
+        ], function ($router) {
+            Route::get('/', 'MasterPersonalController@index');
+            // Route::delete('/delete/{campaign_id}', 'CampaignController@destroy');
         });
 
     });

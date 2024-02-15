@@ -1,0 +1,710 @@
+<template>
+    <div>
+        <div v-if="isLoading">
+            <!--begin::Loading Content-->
+            <div class="main-wrapper">
+                <div class="page-wrapper full-page">
+                    <div class="container">
+                        <div class="row">
+                            <!--begin::Card-->
+                            <div class="text-center mb-3 mt-4 overlay overlay-block" style="background-color: none">
+                                <div class="overlay-layer card-rounded bg-opacity-5">
+                                    <div class="spinner-border text-primary" role="status">
+                                        <span class="visually-hidden">Loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <!--end::Card-->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--end::Loading Content-->
+        </div>
+        <div v-else>
+            <div class="App">
+                <div class="navbars-body section-campaign">
+                    <div class="header">
+                        <img @click="previousPage" src="/assets/images/icon_back.png" alt="Back Icon" />
+                    </div>
+                    
+                    <p class="title">{{ forms.name }}</p>
+
+                    <div v-if="check.status != '' && check.status != 'PENDING' && check.status != 'REJECT'" class="card">
+                        <div class="card-header">
+                            Selamat kamu lolos mengikuti campaign ini.
+                        </div>
+                    </div>
+                    <div class="divider-box"></div>
+
+                    <div class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table text-sm-start">
+                                    <tbody>
+                                        <tr v-if="check.status">
+                                            <th class="bg-info">Status Project</th>
+                                            <td>{{ check.status }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="bg-info">Tipe Project</th>
+                                            <td>{{ forms.tipe_project }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="bg-info">Timeline</th>
+                                            <td>{{ forms.start_reg }} {{ forms.end_reg }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="bg-info">Kuota</th>
+                                            <td>{{ forms.kuota }} Partisipan</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="bg-info">Platform</th>
+                                            <td>{{ forms.platform }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="bg-info">Category</th>
+                                            <td>{{ forms.category }}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="divider-box"></div>
+
+                    <div v-if="check.status != '' && check.status != 'PENDING' && check.status != 'REJECT'" class="card">
+                        <div class="card-body">
+                            <div class="table-responsive">
+                                <table class="table text-sm-start">
+                                    <tbody>
+                                        <tr>
+                                            <th class="bg-info">Submit Draft</th>
+                                            <td>{{ forms.submit_draft }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="bg-info">Preview Draft</th>
+                                            <td>{{ forms.preview_draft }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="bg-info">Upload Konten</th>
+                                            <td>{{ forms.upload_konten }}</td>
+                                        </tr>
+                                        <tr>
+                                            <th class="bg-info">Bukti Tayang</th>
+                                            <td>{{ forms.bukti_tayang }}</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="divider-box"></div>
+
+                    <div v-if="check.status != '' && check.status != 'PENDING' && check.status != 'REJECT'" class="card">
+                        <div class="card-header"><a :href="forms.whatsapp_group">Klik disini untuk bergabung pada Whatsapp
+                                Grup Campaign</a></div>
+                    </div>
+                    <div class="divider-box"><span></span></div>
+
+                    <div v-if="check.status != '' && check.status != 'PENDING' && check.status != 'REJECT'" class="header">
+                        <div>Brief & Product Knowledge</div>
+                        <a class="btn btn-info " :href="forms.product_knowledge">Download</a>
+                    </div>
+                    <div class="divider-box"><span></span></div>
+
+                    <div class="card" v-if="check.status == '' && check.status == 'PENDING'">
+                        <div class="card-header">Description</div>
+                        <div class="card-body">
+                            {{ forms.description }}
+                        </div>
+                    </div>
+                    <div class="divider-box"><span></span></div>
+
+                    <form v-if="check.status == 'APPROVED' && forms.is_storyline == 1" class="forms-register"
+                        @submit.prevent="submitStoryline" method="POST">
+                        <div class="card">
+                            <div class="card-header">
+                                Silahkan tulis storyline yang akan digunakan
+                            </div>
+                            <div class="card-body">
+                                <textarea class="form-control" v-model="storyline"></textarea>
+
+                            </div>
+                        </div>
+                        <div class="divider-box"><span></span></div>
+                        <div class="card">
+                            <div class="card-header">
+                                Silahkan tulis caption yang akan digunakan
+                            </div>
+                            <div class="card-body">
+                                <textarea class="form-control" v-model="caption"></textarea>
+
+                            </div>
+                            <div class="card-header">
+                                <label>Upload draft konten</label>
+                                <input type="file" @change="handleFileChangeKonten($event)" />
+
+                            </div>
+
+                        </div>
+
+                        <div class="divider-box"><span></span></div>
+
+                        <div class="header">
+                            <button class="btn btn-success w-100" type="submit">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+
+                    <form v-if="check.status == '' && check.status == 'PENDING'" class="forms-register"
+                        @submit.prevent="submitData" method="POST">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="row">
+                                    <div class="col-sm-6 d-grid gap-2">
+                                        <button class="btn btn-success btn-block" type="button"
+                                            @click.prevent="showDetail()">
+                                            Detail
+                                        </button>
+
+                                    </div>
+                                    <div class="col-sm-6 d-grid gap-2">
+                                        <button class="btn btn-info btn-block" type="button" @click.prevent="showForm()">
+                                            Form Data Diri
+                                        </button>
+                                    </div>
+
+                                </div>
+
+
+                            </div>
+
+
+                            <div class="card-body">
+                                <div v-if="detailShow">
+                                    <label>Kriteria</label>
+                                    <textarea disabled class="form-control" v-model="forms.kriteria"></textarea>
+                                    <br />
+
+
+                                    <div class="row">
+                                        <div class="col-sm-6">
+                                            <label>Benefit Point</label>
+                                            <input type="number" disabled class="form-control"
+                                                v-model="forms.benefit_point">
+                                        </div>
+                                        <div class="col-sm-6">
+                                            <label>Benefit Fee</label>
+                                            <input type="number" disabled class="form-control" v-model="forms.benefit_fee">
+                                        </div>
+                                    </div>
+                                    <br />
+
+                                    <label>SOW</label>
+                                    <textarea disabled class="form-control" v-model="forms.sow_campaign"></textarea>
+                                    <br />
+
+                                    <div class="header">
+                                        <label>Timeline</label>
+                                        {{ forms.start_reg }} - {{ forms.end_reg }}
+                                    </div>
+                                </div>
+
+                                <div v-if="formShow">
+                                    <div v-for="item in forms.question" :key="item">
+                                        <label>{{ item.question }}</label>
+                                        <div v-if="item.tipe === 'file'">
+                                            <input type="file"
+                                                @change="handleFileChange(item.campaign_question_id, $event)" />
+                                        </div>
+
+                                        <div v-else-if="item.tipe !== 'select' && item.tipe !== 'file'">
+                                            <input class="form-control" :type="item.tipe" name='question'
+                                                @change="updateDataForm(item.campaign_question_id, item.value)"
+                                                v-model="item.value" />
+                                        </div>
+                                        <div v-else>
+                                            <select name='select' @change="updateDataForm(item.campaign_question_id, items)"
+                                                v-model="item.value" class="form-control">
+                                                <option value="">Select an option</option>
+                                                <option v-for="items in item.answer.split(',')" :value="items" :key="items">
+                                                    {{
+                                                        items }}
+                                                </option>
+                                            </select>
+                                        </div>
+
+                                        <br />
+
+                                    </div>
+
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <div class="divider-box"><span></span></div>
+
+                        <div v-if="check.status == ''" class="header">
+                            <label for="agreeCheckbox">
+                                <input type="checkbox" id="agreeCheckbox" v-model="agreeTerms">
+                                <span style="font-size:12px !important"> Saya menyetujui syarat & ketentuan pendaftaran
+                                    campaign</span>
+                            </label>
+
+                            <button v-if="agreeTerms" class="btn btn-success" type="submit">
+                                Daftar
+                            </button>
+                            <button v-else disabled class="btn btn-success" type="button">
+                                Daftar
+                            </button>
+                        </div>
+                    </form>
+
+                    <div v-if="check.status == 'PENDING'" class="card">
+                        <div class="card-header">
+                            Profilmu sedang kami seleksi
+                        </div>
+                    </div>
+
+                    <div v-if="check.status == 'REJECT'" class="card">
+                        <div class="card-header">
+                            Mohon maaf kamu belum berhasil lolos pada campaign ini. Namun jangan sedih karena kamu masih
+                            bisa mendaftar pada campaign lainnya.
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="divider-box"><span></span></div>
+                <div class="divider-box"><span></span></div>
+                <div class="divider-box"><span></span></div>
+
+
+                <navbar-component page="campaign" />
+
+            </div>
+
+
+        </div>
+    </div>
+</template>
+  
+  
+<script>
+import navbarComponent from "@/components/_partials/navbars";
+// import Slick from 'vue-slick';
+// import 'slick-carousel/slick/slick.css';
+
+export default {
+    name: "CampaignDetail",
+    components: {
+        "navbar-component": navbarComponent,
+        // Slick
+    },
+    data() {
+        return {
+            fileDraft: '',
+            caption: '',
+            storyline: '',
+            check: { 'status': '' },
+            agreeTerms: false,
+            formShow: false,
+            detailShow: true,
+            points: [],
+            todayName: '',
+            setting: [],
+            code: "",
+            locale: "",
+            maxToasts: 100,
+            position: "up right",
+            closeBtn: true,
+            isLoading: false,
+            detailUser: [],
+            errors: [],
+            products: [],
+            show: false,
+            forms: [],
+            detailForm: []
+        };
+    },
+    watch: {},
+    methods: {
+        submitStoryline() {
+            this.isLoading = true
+            let formData = new FormData();
+            formData.append("storyline", this.storyline);
+            formData.append("caption", this.caption);
+            formData.append("file_draft", this.fileDraft);
+            const baseURI = this.$settings.endPoint + "campaign-user/update/"+ this.check.campaign_user_id;
+
+            this.$http
+                .post(baseURI, formData, { timeout: 10000 })
+                .then((response) => {
+                    this.isLoading = false
+                    if (response.data.status === 200) {
+                        //this.resetForm();
+                        this.errors = [];
+                        //console.log(response.data.datas.user_id);
+                        // var params = this.$onRandom(response.data.datas.id);
+                        // window.location.href = "/article/detail/" + params + "?status=200&msg=Successfully";
+                        this.success('Berhasil');
+                    } else {
+                        this.errors = response.data.errors;
+                        this.resultError(response.data.errors);
+                    }
+                }).catch(error => {
+                    this.isLoading = false;
+                    if (error.code == "ECONNABORTED") {
+                        this.error("Please Check Your Internet Connection");
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.error(error.response.data.errors.message);
+                            } else {
+                                this.$router.push("/page-not-found");
+                            }
+                        }
+
+                    }
+
+
+                });
+        },
+        handleFileChangeKonten(event) {
+            const file = event.target.files[0];
+            this.fileDraft = file;
+        },
+        handleFileChange(id, event) {
+            const indexToDelete = this.detailForm.findIndex(item => item.campaign_question_id === id);
+
+            if (indexToDelete !== -1) {
+                this.detailForm.splice(indexToDelete, 1);
+            }
+
+            const file = event.target.files[0];
+
+            this.detailForm.push({
+                campaign_question_id: id,
+                answer: file,
+            });
+        },
+
+        updateDataForm(id, newValue) {
+            // console.log(id);
+            // console.log(newValue);
+            // this.detailForm.id = newValue;
+            const indexToDelete = this.detailForm.findIndex(item => item.campaign_question_id === id);
+
+            if (indexToDelete !== -1) {
+                this.detailForm.splice(indexToDelete, 1);
+            }
+
+            this.detailForm.push({
+                campaign_question_id: id,
+                answer: newValue,
+            });
+        },
+
+        showDetail() {
+            this.formShow = false;
+            this.detailShow = true;
+        },
+        showForm() {
+            this.formShow = true;
+            this.detailShow = false;
+        },
+        loadData(id) {
+            this.isLoading = true
+            const baseURI = this.$settings.endPoint + "campaign/detail-user/" + id;
+            return this.$http.get(baseURI, { timeout: 10000 }).then((response) => {
+                this.isLoading = false
+                this.forms = response.data.datas;
+                this.detailAll = response.data.datas.question;
+
+                if (response.data.datas.user[0]) {
+                    this.check = response.data.datas.user[0];
+                }
+
+                if (response.data.datas.answer.length > 0) {
+                    this.detailAll.forEach((item1) => {
+                        let answerObj = response.data.datas.answer.find((item2) => item2.campaign_question_id === item1.campaign_question_id);
+                        item1.value = answerObj ? answerObj.answer : item1.answer;
+                    });
+                }
+
+                this.selectedCategories = response.data.datas.category.split(',');
+                this.selectedProject = response.data.datas.tipe_project.split(',');
+                this.selectedPlatform = response.data.datas.platform.split(',');
+
+
+            }).catch(error => {
+                this.isLoading = false;
+                if (error.code == "ECONNABORTED") {
+                    this.error("Please Check Your Internet Connection");
+                } else {
+
+                    if (error.response) {
+                        if (error.response.status === 422) {
+                            this.errors = error.response.data.errors;
+                            this.resultError(error.response.data.errors);
+                        } else if (error.response.status === 500) {
+                            this.error(error.response.data.errors.message);
+                        } else {
+                            this.$router.push("/page-not-found");
+                        }
+                    }
+
+                }
+
+
+            });
+        },
+
+        submitData() {
+            this.isLoading = true
+            let formData = new FormData();
+
+            formData.append("campaign_id", this.forms.campaign_id);
+            this.detailForm.forEach((item, index) => {
+                formData.append(`answer[${index}][campaign_question_id]`, item.campaign_question_id);
+                formData.append(`answer[${index}][answer]`, item.answer);
+            });
+            this.isLoading = true
+            const baseURI = this.$settings.endPoint + "campaign-user/create";
+
+            this.$http
+                .post(baseURI, formData, { timeout: 10000 })
+                .then((response) => {
+                    this.isLoading = false
+                    if (response.data.status === 200) {
+                        //this.resetForm();
+                        this.errors = [];
+                        //console.log(response.data.datas.user_id);
+                        // var params = this.$onRandom(response.data.datas.id);
+                        // window.location.href = "/article/detail/" + params + "?status=200&msg=Successfully";
+                        this.success('Berhasil');
+                    } else {
+                        this.errors = response.data.errors;
+                        this.resultError(response.data.errors);
+                    }
+                }).catch(error => {
+                    this.isLoading = false;
+                    if (error.code == "ECONNABORTED") {
+                        this.error("Please Check Your Internet Connection");
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.error(error.response.data.errors.message);
+                            } else {
+                                this.$router.push("/page-not-found");
+                            }
+                        }
+
+                    }
+
+
+                });
+        },
+
+        previousPage() {
+            this.$router.go(-1);
+            //window.history.back();
+        },
+        fetchIt() {
+            const userDatas = this.$getUserInfo();
+            this.detailUser = userDatas.sub;
+        },
+        resultError(data) {
+            var count = Object.keys(data).length;
+            for (var x = 0; x < count; x++) {
+                var nameOb = Object.keys(data)[x];
+                var objectData = data[nameOb];
+                for (var y = 0; y < objectData.length; y++) {
+                    this.error(objectData[y]);
+                }
+            }
+        },
+        refreshCaptchaCode() {
+            this.$refs.captcha.refreshCaptcha();
+        },
+        success(kata) {
+            const Toast = this.$swal.mixin({
+                toast: true,
+                position: "top-end",
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                didOpen: (toast) => {
+                    toast.addEventListener("mouseenter", this.$swal.stopTimer);
+                    toast.addEventListener("mouseleave", this.$swal.resumeTimer);
+                },
+            });
+            Toast.fire({
+                icon: "success",
+                title: kata,
+            });
+        },
+
+        error(kata) {
+            const Toast = this.$swal.mixin({
+                toast: true,
+                position: "top-end",
+                showConfirmButton: false,
+                timer: 3000,
+                timerProgressBar: true,
+                didOpen: (toast) => {
+                    toast.addEventListener("mouseenter", this.$swal.stopTimer);
+                    toast.addEventListener("mouseleave", this.$swal.resumeTimer);
+                },
+            });
+            Toast.fire({
+                icon: "error",
+                title: kata,
+            });
+        },
+
+        fade(sType) {
+            this.isLoading = sType;
+        },
+
+        loading() {
+            this.fade(true);
+            setTimeout(() => {
+                this.fade(false);
+            }, 1000); // hide the message after 3 seconds
+        },
+    },
+    events: {},
+    created: function () { },
+    mounted() {
+        this.loading();
+        var params = this.$onBehind(this.$route.params.id);
+        // this.cek_message(this.$route.query.status, this.$route.query.msg);
+        this.loadData(params[0]);
+        this.fetchIt();
+
+    },
+};
+</script>
+<style scoped>
+@import '../_partials/partial.css';
+
+.detail-info {
+    font-style: normal;
+    font-weight: 600;
+    font-size: 16px;
+    line-height: 33px;
+    color: #295985;
+}
+
+.detail-poin {
+    font-style: normal;
+    font-weight: 300;
+    font-size: 16px;
+    color: #092641;
+}
+
+.detail-available {
+    font-style: normal;
+    font-weight: 300;
+    font-size: 13px;
+    color: #0c862b;
+}
+
+.section-campaign {
+    padding: 16px 24px;
+}
+
+.section-campaign .title {
+    font-style: normal;
+    font-weight: 900;
+    font-size: 24px;
+    line-height: 33px;
+    text-align: center;
+    color: #295985;
+    margin: 0px;
+    padding: 0px 22px 0px 22px;
+}
+
+.section-campaign .header {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.section-campaign .header img {
+    width: 24px;
+    height: 24px;
+    cursor: pointer;
+}
+
+.product-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    max-width: 100%;
+    margin: 10px;
+
+}
+
+.product {
+    background-color: #fff;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    margin: 5px;
+    padding: 5px;
+    text-align: left;
+    width: 45%;
+    /* Adjust the width as needed */
+    font-size: 13pt;
+}
+
+.product p {
+    font-style: normal;
+    font-weight: 900;
+    font-size: 14px;
+    line-height: 20px;
+    color: #295985;
+    margin: 5px;
+    padding: 0px 22px 0px 22px;
+}
+
+.product img {
+    max-width: 100%;
+    height: 150px;
+}
+
+.product-name {
+    font-size: 15px;
+    color: #333;
+    margin: 5px;
+}
+
+.product-stock {
+    color: #2d2a43;
+    margin: 5px 2px;
+    font-size: 12px;
+    line-height: 10;
+}
+
+.product-description {
+    color: #666;
+    line-height: 1.4;
+}
+
+.divider-box {
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+</style>

@@ -54,7 +54,7 @@
                       <div class="col-lg-2">
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Logo Brand</label>
                       </div>
-                      <div class="col-lg-8">
+                      <div class="col-lg-10">
                         <div v-if="images_temporary" class="dropify-wrapper has-preview">
                           <div class="dropify-message">
                             <span class="file-icon" v-if="!images_temporary">
@@ -121,27 +121,10 @@
 
                     <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Kuota</label>
-                      </div>
-
-                      <div class="col-lg-8">
-                        <input type="number" class="form-control" id="kuota" placeholder="kuota" v-model="forms.kuota"
-                          required />
-                        <div v-if="errors.kuota">
-                          <div v-for="error in errors.kuota" :key="error" class="alert alert-primary" role="alert">
-                            <i data-feather="alert-circle"></i>
-                            {{ error }}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div class="row mb-3">
-                      <div class="col-lg-2">
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Name</label>
                       </div>
 
-                      <div class="col-lg-8">
+                      <div class="col-lg-10">
                         <input type="text" class="form-control" id="name" placeholder="name" v-model="forms.name"
                           required />
                         <div v-if="errors.name">
@@ -157,9 +140,11 @@
                       <div class="col-lg-2">
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Category</label>
                       </div>
-                      <div class="col-lg-8">
-                        <input type="text" class="form-control" id="category" placeholder="category"
-                          v-model="forms.category" />
+                      <div class="col-lg-10">
+                        <!-- <input type="text" class="form-control" id="category" placeholder="category"
+                          v-model="forms.category" /> -->
+                        <v-select v-model="selectedCategories" :options="categories" label="Select Categories" multiple
+                          taggable @input="handleInput"></v-select>
 
 
                         <div v-if="errors.category">
@@ -175,11 +160,9 @@
                       <div class="col-lg-2">
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Tipe Project</label>
                       </div>
-                      <div class="col-lg-8">
-                        <select class="form-control" name="tipe_project" id="tipe_project" v-model="forms.tipe_project">
-                          <option value=1>Show</option>
-                          <option value=0>Hide</option>
-                        </select>
+                      <div class="col-lg-10">
+                        <v-select v-model="selectedProject" :options="projects" label="Select Projects" multiple
+                          taggable @input="handleInput"></v-select>
                         <div v-if="errors.tipe_project">
                           <div v-for="error in errors.tipe_project" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
@@ -191,9 +174,59 @@
 
                     <div class="row mb-3">
                       <div class="col-lg-2">
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Platform</label>
+                      </div>
+                      <div class="col-lg-10">
+                        <v-select v-model="selectedPlatform" :options="platforms" label="Select Platforms" multiple
+                          taggable @input="handleInput"></v-select>
+                        <div v-if="errors.tipe_project">
+                          <div v-for="error in errors.tipe_project" :key="error" class="alert alert-primary" role="alert">
+                            <i data-feather="alert-circle"></i>
+                            {{ error }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <div class="col-lg-2">
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Whatsapp
+                          Group</label>
+                      </div>
+
+                      <div class="col-lg-10">
+                        <input type="text" class="form-control" id="whatsapp_group" placeholder="whatsapp_group"
+                          v-model="forms.whatsapp_group" required />
+                        <div v-if="errors.whatsapp_group">
+                          <div v-for="error in errors.whatsapp_group" :key="error" class="alert alert-primary"
+                            role="alert">
+                            <i data-feather="alert-circle"></i>
+                            {{ error }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <div class="col-lg-2">
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Kuota</label>
+                      </div>
+
+                      <div class="col-lg-4">
+                        <input type="number" class="form-control" id="kuota" placeholder="kuota" v-model="forms.kuota"
+                          required />
+                        <div v-if="errors.kuota">
+                          <div v-for="error in errors.kuota" :key="error" class="alert alert-primary" role="alert">
+                            <i data-feather="alert-circle"></i>
+                            {{ error }}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div class="col-lg-2">
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Storyline?</label>
                       </div>
-                      <div class="col-lg-8">
+                      <div class="col-lg-4">
                         <select class="form-control" name="is_storyline" id="is_storyline" v-model="forms.is_storyline">
                           <option value=1>Ya</option>
                           <option value=0>Tidak</option>
@@ -212,7 +245,7 @@
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Start
                           Registrasi</label>
                       </div>
-                      <div class="col-lg-8">
+                      <div class="col-lg-4">
                         <Datepicker v-model="forms.start_reg" :bootstrap-styling=true format="dd-MM-yyyy"
                           placeholder="Please Select Date..."></Datepicker>
 
@@ -223,14 +256,12 @@
                           </div>
                         </div>
                       </div>
-                    </div>
 
-                    <div class="row mb-3">
                       <div class="col-lg-2">
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">End
                           Registrasi</label>
                       </div>
-                      <div class="col-lg-8">
+                      <div class="col-lg-4">
                         <Datepicker v-model="forms.end_reg" :bootstrap-styling=true format="dd-MM-yyyy"
                           placeholder="Please Select Date..."></Datepicker>
 
@@ -243,18 +274,34 @@
                       </div>
                     </div>
 
+
+
+
                     <div class="row mb-3">
                       <div class="col-lg-2">
-                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Whatsapp
-                          Group</label>
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Benefit Point</label>
                       </div>
+                      <div class="col-lg-4">
+                        <input type="number" class="form-control" id="benefit_point" placeholder="benefit_point"
+                          v-model="forms.benefit_point" required />
 
-                      <div class="col-lg-8">
-                        <input type="text" class="form-control" id="whatsapp_group" placeholder="whatsapp_group"
-                          v-model="forms.whatsapp_group" required />
-                        <div v-if="errors.whatsapp_group">
-                          <div v-for="error in errors.whatsapp_group" :key="error" class="alert alert-primary"
+                        <div v-if="errors.benefit_point">
+                          <div v-for="error in errors.benefit_point" :key="error" class="alert alert-primary"
                             role="alert">
+                            <i data-feather="alert-circle"></i>
+                            {{ error }}
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-lg-2">
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Benefit Fee</label>
+                      </div>
+                      <div class="col-lg-4">
+                        <input type="number" class="form-control" id="benefit_fee" placeholder="benefit_fee"
+                          v-model="forms.benefit_fee" required />
+
+                        <div v-if="errors.benefit_fee">
+                          <div v-for="error in errors.benefit_fee" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
                             {{ error }}
                           </div>
@@ -266,7 +313,7 @@
                       <div class="col-lg-2">
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Deskripsi</label>
                       </div>
-                      <div class="col-lg-8">
+                      <div class="col-lg-10">
                         <!-- <vue2-tinymce-editor v-model="forms.description"></vue2-tinymce-editor> -->
                         <textarea class="form-control" id="description" rows="3" v-model="forms.description"></textarea>
 
@@ -283,7 +330,7 @@
                       <div class="col-lg-2">
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Kriteria</label>
                       </div>
-                      <div class="col-lg-8">
+                      <div class="col-lg-10">
                         <!-- <vue2-tinymce-editor v-model="forms.kriteria"></vue2-tinymce-editor> -->
                         <textarea class="form-control" id="kriteria" rows="3" v-model="forms.kriteria"></textarea>
                         <div v-if="errors.kriteria">
@@ -295,28 +342,13 @@
                       </div>
                     </div>
 
-                    <div class="row mb-3">
-                      <div class="col-lg-2">
-                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Benefit</label>
-                      </div>
-                      <div class="col-lg-8">
-                        <!-- <vue2-tinymce-editor v-model="forms.benefit"></vue2-tinymce-editor> -->
-                        <textarea class="form-control" id="benefit" rows="3" v-model="forms.benefit"></textarea>
 
-                        <div v-if="errors.benefit">
-                          <div v-for="error in errors.benefit" :key="error" class="alert alert-primary" role="alert">
-                            <i data-feather="alert-circle"></i>
-                            {{ error }}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
 
                     <div class="row mb-3">
                       <div class="col-lg-2">
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">SOW Campaign</label>
                       </div>
-                      <div class="col-lg-8">
+                      <div class="col-lg-10">
                         <!-- <vue2-tinymce-editor v-model="forms.sow_campaign"></vue2-tinymce-editor> -->
                         <textarea class="form-control" id="sow_campaign" rows="3" v-model="forms.sow_campaign"></textarea>
 
@@ -329,14 +361,15 @@
                       </div>
                     </div>
 
-                    <div class="row mb-3">
+                    <!-- <div class="row mb-3">
                       <div class="col-lg-2">
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Product
                           Knowledge</label>
                       </div>
-                      <div class="col-lg-8">
-                        <!-- <vue2-tinymce-editor v-model="forms.product_knowledge"></vue2-tinymce-editor> -->
-                        <textarea class="form-control" id="product_knowledge" rows="3" v-model="forms.product_knowledge"></textarea>
+                      <div class="col-lg-10">
+                        
+                        <textarea class="form-control" id="product_knowledge" rows="3"
+                          v-model="forms.product_knowledge"></textarea>
 
                         <div v-if="errors.product_knowledge">
                           <div v-for="error in errors.product_knowledge" :key="error" class="alert alert-primary"
@@ -346,12 +379,7 @@
                           </div>
                         </div>
                       </div>
-                    </div>
-
-
-
-
-
+                    </div> -->
 
                     <div class="row card">
                       <div class="card-header">
@@ -359,149 +387,59 @@
                           Pertanyaan <span class="wajib">*</span>
                         </h5>
 
-                        <button
-                          class="
+                        <button class="
                             btn btn-success btn-icon
                             text-white
                             fw-bolder
                             btn-icon-text
                             float-end
-                          "
-                          @click="addField()"
-                          type="button"
-                        >
+                          " @click="addField()" type="button">
                           <i class="link-icon" data-feather="plus"></i>
                         </button>
                       </div>
 
                       <div class="card-body">
                         <div class="table-responsive">
-                          <table
-                            class="table"
-                            style="height: 300px"
-                          >
+                          <table class="table" style="height: 100px">
                             <thead>
                               <tr>
                                 <th>#</th>
-                                <th style="width:500px">Pertanyaan</th>
-                                <th>Tipe</th>
-                                <th>Jawaban</th>
+                                <th style="width:60%">Pertanyaan</th>
+                                <th style="width:10%">Tipe</th>
+                                <th style="width:30%">Jawaban</th>
                                 <th></th>
                               </tr>
                             </thead>
                             <tbody>
-                              
-                              <tr
-                                v-for="(input, index) in this.detailAll"
-                                :key="`phoneInput-${index}`"
-                              >
+
+                              <tr v-for="(input, index) in this.detailAll" :key="`phoneInput-${index}`">
                                 <th>{{ index + 1 }}</th>
-                                <td style="width:500px">
-                                
-                                  <multiselect @search-change="asyncSearchPermission" v-model="input.permission" :options="fetchPermission" placeholede="Please Select Permission"  label="controller" track-by="controller"></multiselect>
-                                  
+                                <td>
+                                  <input type="text" class="form-control" id="question" placeholder="question"
+                                    v-model="input.question" required />
                                 </td>
 
-                                <td width="200px">
-                                  
-                                  <select class="form-control" v-model="input.method_create">
-                                      <option value="1" >Yes</option>
-                                      <option value="0" >No</option>
+                                <td>
+                                  <select class="form-control" v-model="input.tipe">
+                                    <option value="date">DATE</option>
+                                    <option value="file">FILE</option>
+                                    <option value="select">SELECT</option>
+                                    <option value="text">TEXT</option>                                    
                                   </select>
-                              </td>
+                                </td>
 
+                                <td>
+                                  <input type="text" class="form-control" id="answer" placeholder="answer"
+                                    v-model="input.answer" />
+                                </td>
 
-                              <td width="200px">
-                                  <select class="form-control" v-model="input.method_read">
-                                      <option value="1" >Yes</option>
-                                      <option value="0" >No</option>
-                                  </select>
-                                
-                              </td>
-
-
-                              <td width="200px">
-                                <select class="form-control" v-model="input.method_update">
-                                      <option value="1" >Yes</option>
-                                      <option value="0" >No</option>
-                                </select>
-                               
-                              </td>
-
-                               <td width="200px">
-                                <select class="form-control" v-model="input.method_delete">
-                                      <option value="1" >Yes</option>
-                                      <option value="0" >No</option>
-                                </select>
-                                
-                              </td>
-
-
-                              <td width="200px">
-                                <select class="form-control" v-model="input.method_upload">
-                                      <option value="1" >Yes</option>
-                                      <option value="0" >No</option>
-                                </select>
-                                
-                              </td>
-
-
-                              <td width="200px">
-                                <select class="form-control" v-model="input.method_custom1">
-                                      <option value="1" >Yes</option>
-                                      <option value="0" >No</option>
-                                </select>
-                               
-                              </td>
-
-                              <td width="200px">
-                                <select class="form-control" v-model="input.method_custom2">
-                                      <option value="1" >Yes</option>
-                                      <option value="0" >No</option>
-                                </select>
-                               
-                              </td>
-
-
-                              <td width="200px">
-                                <select class="form-control" v-model="input.method_custom3">
-                                      <option value="1" >Yes</option>
-                                      <option value="0" >No</option>
-                                </select>
-                               
-                              </td>
-
-                              <td width="200px">
-                                <select class="form-control" v-model="input.method_custom4">
-                                      <option value="1" >Yes</option>
-                                      <option value="0" >No</option>
-                                </select>
-                                
-                              </td>
-
-
-                              <td width="200px">
-                                <select class="form-control" v-model="input.method_custom5">
-                                      <option value="1" >Yes</option>
-                                      <option value="0" >No</option>
-                                </select>
-                                 
-                              </td>
                                 <td>
                                   <!--          Remove Svg Icon-->
-                                  <svg
-                                    @click="removeField(index, detailAll)"
-                                    xmlns="http://www.w3.org/2000/svg"
-                                    viewBox="0 0 24 24"
-                                    width="24"
-                                    height="24"
-                                    class="ml-2 cursor-pointer"
-                                  >
+                                  <svg @click="removeField(index, detailAll)" xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 24 24" width="24" height="24" class="ml-2 cursor-pointer">
                                     <path fill="none" d="M0 0h24v24H0z" />
-                                    <path
-                                      fill="red"
-                                      d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0-9.414l2.828-2.829 1.415 1.415L13.414 12l2.829 2.828-1.415 1.415L12 13.414l-2.828 2.829-1.415-1.415L10.586 12 7.757 9.172l1.415-1.415L12 10.586z"
-                                    />
+                                    <path fill="red"
+                                      d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 1 0 0-16 8 8 0 0 0 0 16zm0-9.414l2.828-2.829 1.415 1.415L13.414 12l2.829 2.828-1.415 1.415L12 13.414l-2.828 2.829-1.415-1.415L10.586 12 7.757 9.172l1.415-1.415L12 10.586z" />
                                   </svg>
                                 </td>
                               </tr>
@@ -575,6 +513,19 @@ export default {
   },
   data() {
     return {
+      // inputs: [
+      //   { label: 'Name', type: 'text', value: '' },
+      //   { label: 'Email', type: 'email', value: '' },
+      //   // Tambahkan input lain sesuai kebutuhan
+      // ],
+      selectedCategories: [],
+      categories: ['Entertainment', 'Music', 'Profession','Education', 'Comedy', 'Sport', 
+      'Health', 'Finance' , 'Cooking','Foodies' , 'Travel', 'Home & Decor', 'Fashion', 'Beauty', 'Family', 'Parenting', 'Mom & Kid'],
+      selectedProject: [],
+      projects: ['Product Review', 'RTP', 'Offline Visit', 'Webinar/Live Attendance'],
+      selectedPlatform: [],
+      platforms: ['Facebook', 'Instagram', 'Tik Tok', 'Shopee','Tokopedia','Youtube','Website/Artikel'],
+      tipes:["Date","Text","Select"],
       isLoading: false,
       maxToasts: 100,
       position: "up right",
@@ -585,10 +536,61 @@ export default {
       forms: { aktif: 1 },
       images: '',
       images_temporary: null,
+      detailAll: []
     };
   },
   watch: {},
   methods: {
+    loadDefaultQuestion() {
+      const baseURI = this.$settings.endPoint + "campaign-question/select";
+
+      //var columnFilters = this.serverParams.columnFilters;
+      this.isLoading = true;
+      return this.$http
+        .get(baseURI,{ timeout: 10000 }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          this.detailAll = response.data.datas;
+        }).catch(error => {
+
+          if (error.code == "ECONNABORTED") {
+            this.error(this.$t("check_internet_connection_txt"));
+
+          } else {
+
+            if (error.response) {
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push('/server-error');
+              } else if (error.response.status === 401) {
+                this.$router.push("/authorized-error");
+              } else {
+                this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
+    addField() {
+      //fieldType.push({ value: "" });
+      this.detailAll.push({
+        question: "",
+        tipe: [],
+        answer: "",
+      });
+    },
+    removeField(index, fieldType) {
+      fieldType.splice(index, 1);
+    },
+
+    handleInput(value) {
+      // Menangani input dari komponen Vue Select
+      console.log(value);
+    },
     removeImages() {
       this.$refs.images.value = "";
       this.images_temporary = null;
@@ -600,9 +602,7 @@ export default {
     },
 
     resetForm() {
-      this.forms.title = "";
-      this.forms.link = "";
-      this.forms.priority = "";
+      this.forms = [];
       this.removeImages();
     },
 
@@ -610,22 +610,34 @@ export default {
       window.title.href = "/article";
     },
 
-    removeField(index, fieldType) {
-      fieldType.splice(index, 1);
-    },
     submitData() {
       this.isLoading = true
       let formData = new FormData();
-
+      // logo_brand
       formData.append("image", this.images);
-      formData.append("title", this.forms.title);
-      formData.append("link", this.forms.link);
-      formData.append("priority", this.forms.priority);
+      formData.append("name", this.forms.name);
+      formData.append("category", this.selectedCategories.join(','));
+      formData.append("tipe_project", this.selectedProject.join(','));
+      formData.append("platform", this.selectedPlatform.join(','));
+      formData.append("kuota", this.forms.kuota);
       formData.append("start_reg", moment(String(this.forms.start_reg)).format('YYYY-MM-DD'));
       formData.append("end_reg", moment(String(this.forms.end_reg)).format('YYYY-MM-DD'));
+      formData.append("description", this.forms.description);
+      formData.append("kriteria", this.forms.kriteria);
+      formData.append("benefit_point", this.forms.benefit_point);
+      formData.append("benefit_fee", this.forms.benefit_fee);
+      formData.append("sow_campaign", this.forms.sow_campaign);
+      formData.append("whatsapp_group", this.forms.whatsapp_group);
+      formData.append("product_knowledge", this.forms.product_knowledge);
+      formData.append("is_storyline", this.forms.is_storyline); 
+      this.detailAll.forEach((question, index) => {
+        formData.append(`questions[${index}][question]`, question.question);
+        formData.append(`questions[${index}][tipe]`, question.tipe);
+        formData.append(`questions[${index}][answer]`, question.answer);
+      });
+      
 
-
-      const baseURI = this.$settings.endPoint + "master-article/create";
+      const baseURI = this.$settings.endPoint + "campaign/create";
       this.$http
         .post(baseURI, formData, { timeout: 10000 })
         .then((response) => {
@@ -634,8 +646,8 @@ export default {
             //this.resetForm();
             this.errors = [];
             //console.log(response.data.datas.user_id);
-            var params = this.$onRandom(response.data.datas.id);
-            window.location.href = "/article/detail/" + params + "?status=200&msg=Successfully";
+            var params = this.$onRandom(response.data.datas.campaign_id);
+            window.location.href = "/campaign/detail/" + params + "?status=200&msg=Successfully";
             // this.success('Berhasil');
           } else {
             this.errors = response.data.errors;
@@ -745,6 +757,7 @@ export default {
   created: function () { },
   mounted() {
     this.fetchIt();
+    this.loadDefaultQuestion();
   },
 };
 </script>

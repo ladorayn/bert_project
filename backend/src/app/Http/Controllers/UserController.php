@@ -13,6 +13,8 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use PhpOffice\PhpSpreadsheet\Writer\Xls;
 use PhpOffice\PhpSpreadsheet\IOFactory;
+use Google\Client;
+use Google\Service\Drive;
 
 use App\Http\Controllers\AdditionalController as Additional;
 use Illuminate\Support\Facades\File;
@@ -22,16 +24,19 @@ use App\Models\RedeemProduk;
 use App\Models\RedeemProdukBackup;
 use App\Models\EventForm;
 use App\Models\EventFormBackup;
+use App\Models\Community;
 
 use App\Models\Roles;
 
 class UserController extends Controller
 {
     protected $additional;
+    protected $credential;
 
     public function __construct()
     {
         $this->additional = new Additional;
+        $this->credential = env('credential');
     }
 
     public function index(Request $request)
@@ -68,7 +73,7 @@ class UserController extends Controller
 
             $query = User::with(["role"])
                 ->leftJoin("community", "community.id", "=", "users.community_id")
-                ->where("status","active")
+                ->where("status", "active")
                 ->orderBy($sort_field, $sort_type);
 
 
@@ -354,7 +359,29 @@ class UserController extends Controller
                         "password" => sha1($request->password),
                         "status" => $request->status ? $request->status : $userCheck->status,
                         "updated_by" => $auth->username,
-                        "updated_at" => date('Y-m-d H:i:s')
+                        "updated_at" => date('Y-m-d H:i:s'),
+
+                        "jenis_kelamin" => $request->jenis_kelamin,
+                        "hijab" => $request->hijab,
+                        "tanggal_lahir" => $request->tanggal_lahir,
+                        "tanggal_lahir_anak_pertama" => $request->tanggal_lahir_anak_pertama,
+                        "tanggal_lahir_anak_kedua" => $request->tanggal_lahir_anak_kedua,
+                        "tanggal_lahir_anak_ketiga" => $request->tanggal_lahir_anak_ketiga,
+                        "tanggal_lahir_anak_keempat" => $request->tanggal_lahir_anak_keempat,
+                        "area_domisili" => $request->area_domisili,
+                        "provinsi" => $request->provinsi,
+                        "kota" => $request->kota,
+                        "alamat" => $request->alamat,
+                        "personal" => $request->personal,
+                        "skintype" => $request->skintype,
+                        "username_instagram" => $request->username_instagram,
+                        "profile_instagram" => $request->profile_instagram,
+                        "followers_instagram" => $request->followers_instagram,
+                        "engagement_rate_instagram" => $request->engagement_rate_instagram,
+                        "username_tiktok" => $request->username_tiktok,
+                        "profile_tiktok" => $request->profile_tiktok,
+                        "followers_tiktok" => $request->followers_tiktok,
+                        "engagement_rate_tiktok" => $request->engagement_rate_tiktok
                     ]);
 
                 } else {
@@ -369,7 +396,29 @@ class UserController extends Controller
                         "community_id" => $request->community_id,
                         "status" => $request->status ? $request->status : $userCheck->status,
                         "updated_by" => $auth->username,
-                        "updated_at" => date('Y-m-d H:i:s')
+                        "updated_at" => date('Y-m-d H:i:s'),
+
+                        "jenis_kelamin" => $request->jenis_kelamin,
+                        "hijab" => $request->hijab,
+                        "tanggal_lahir" => $request->tanggal_lahir,
+                        "tanggal_lahir_anak_pertama" => $request->tanggal_lahir_anak_pertama,
+                        "tanggal_lahir_anak_kedua" => $request->tanggal_lahir_anak_kedua,
+                        "tanggal_lahir_anak_ketiga" => $request->tanggal_lahir_anak_ketiga,
+                        "tanggal_lahir_anak_keempat" => $request->tanggal_lahir_anak_keempat,
+                        "area_domisili" => $request->area_domisili,
+                        "provinsi" => $request->provinsi,
+                        "kota" => $request->kota,
+                        "alamat" => $request->alamat,
+                        "personal" => $request->personal,
+                        "skintype" => $request->skintype,
+                        "username_instagram" => $request->username_instagram,
+                        "profile_instagram" => $request->profile_instagram,
+                        "followers_instagram" => $request->followers_instagram,
+                        "engagement_rate_instagram" => $request->engagement_rate_instagram,
+                        "username_tiktok" => $request->username_tiktok,
+                        "profile_tiktok" => $request->profile_tiktok,
+                        "followers_tiktok" => $request->followers_tiktok,
+                        "engagement_rate_tiktok" => $request->engagement_rate_tiktok
                     ]);
                 }
 
@@ -429,12 +478,27 @@ class UserController extends Controller
     public function resetPoint(Request $request)
     {
         $auth = $request->auth;
+        $community = $request->community;
 
         $checkPermission = $this->additional->checkPermission($request, 'UserController', 'method_update');
 
         if ($checkPermission) {
+            $validator = Validator::make($request->all(), [
+                'community' => 'required',
+            ]);
 
-            $redeemProduk = RedeemProduk::where('status',"<>","pending")->get()->toArray();
+            if ($validator->fails()) {
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
+            $dataCommunity = Community::where('community', '=', $community)->first();
+            $community_id = $dataCommunity->id;
+
+            $redeemProduk = RedeemProduk::where('status', "<>", "pending")->where('community_id', $community_id)->get()->toArray();
             $backUpRedeem = array_map(function ($redeemProduk) {
                 return [
                     'id' => null,
@@ -458,9 +522,9 @@ class UserController extends Controller
             }, $redeemProduk);
 
             RedeemProdukBackup::insert($backUpRedeem);
-            RedeemProduk::where('status',"<>","pending")->delete();
+            RedeemProduk::where('status', "<>", "pending")->where('community_id', $community_id)->delete();
 
-            $eventForm = EventForm::where('status',"<>","pending")->get()->toArray();
+            $eventForm = EventForm::where('status', "<>", "pending")->where('community_id', $community_id)->get()->toArray();
             $backUpEvent = array_map(function ($eventForm) {
                 return [
                     'id' => null,
@@ -482,16 +546,16 @@ class UserController extends Controller
             }, $eventForm);
 
             EventFormBackup::insert($backUpEvent);
-            EventForm::where('status',"<>","pending")->delete();
+            EventForm::where('status', "<>", "pending")->where('community_id', $community_id)->delete();
 
-            User::query()->update([
+            User::where('community_id', $community_id)->update([
                 "point" => 0,
-                "status_redeem"=>null,
-                "last_redeem"=>null,
-                "updated_at"=>date('Y-m-d H:i:s'),
-                "updated_by"=> $auth->username,
-                "reset_by"=>$auth->username,
-                "reset_at"=>date('Y-m-d')
+                "status_redeem" => null,
+                "last_redeem" => null,
+                "updated_at" => date('Y-m-d H:i:s'),
+                "updated_by" => $auth->username,
+                "reset_by" => $auth->username,
+                "reset_at" => date('Y-m-d')
             ]);
 
             $message = trans("translate.successfullyUpdate");
@@ -575,7 +639,7 @@ class UserController extends Controller
         $checkPermission = $this->additional->checkPermission($request, 'UserController', 'method_update');
 
         if ($checkPermission) {
-            $userCheck = User::with(["role","community"])->where("user_id", $user_id)->first();
+            $userCheck = User::with(["role", "community"])->where("user_id", $user_id)->first();
             if ($userCheck) {
                 return response()
                     ->json(['status' => 200, 'datas' => $userCheck, 'errors' => null])
@@ -622,7 +686,8 @@ class UserController extends Controller
                 'min:10',
                 'regex:/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^\da-zA-Z])/s',
                 // Rule::unique('users')->ignore($user->id),
-            ]], [
+            ]
+        ], [
             'password.regex' => 'Password harus terdiri dari minimal 1 huruf besar, 1 huruf kecil, 1 angka, dan 1 karakter khusus.',
         ]);
 
@@ -846,4 +911,96 @@ class UserController extends Controller
 
     }
 
+
+    public function getToken(Request $request)
+    {
+        $client = new Client();
+        $client->setApplicationName('Google Drive API PHP Quickstart');
+        $client->setScopes('https://www.googleapis.com/auth/drive.metadata.readonly');
+        $client->setAuthConfig(storage_path($this->credential));
+        $client->setAccessType('offline');
+        $client->setPrompt('select_account consent');
+
+        // Load previously authorized token from a file, if it exists.
+        // The file token.json stores the user's access and refresh tokens, and is
+        // created automatically when the authorization flow completes for the first
+        // time.
+        $tokenPath = storage_path('ssh').'/token.json';
+        if (file_exists($tokenPath)) {
+            $accessToken = json_decode(file_get_contents($tokenPath), true);
+            $client->setAccessToken($accessToken);
+        }
+
+        // If there is no previous token or it's expired.
+        try{
+
+
+            if ($client->isAccessTokenExpired()) {
+                // Refresh the token if possible, else fetch a new one.
+                if ($client->getRefreshToken()) {
+                    $client->fetchAccessTokenWithRefreshToken($client->getRefreshToken());
+                } else {
+                    // Request authorization from the user.
+                    $authUrl = $client->createAuthUrl();
+                    printf("Open the following link in your browser:\n%s\n", $authUrl);
+                    print 'Enter verification code: ';
+                    $authCode = trim(fgets(STDIN));
+
+                    // Exchange authorization code for an access token.
+                    $accessToken = $client->fetchAccessTokenWithAuthCode($authCode);
+                    $client->setAccessToken($accessToken);
+
+                    // Check to see if there was an error.
+                    if (array_key_exists('error', $accessToken)) {
+                        throw new \Exception(join(', ', $accessToken));
+                    }
+                }
+                // Save the token to a file.
+                if (!file_exists(dirname($tokenPath))) {
+                    mkdir(dirname($tokenPath), 0700, true);
+                }
+                file_put_contents($tokenPath, json_encode($client->getAccessToken()));
+            }
+        }
+        catch(\Exception $e) {
+            // TODO(developer) - handle error appropriately
+            echo 'Some error occured: '.$e->getMessage();
+        }
+        return $client;
+
+
+
+        // $client = new Client();
+        // $client->setApplicationName('Google Drive API PHP Quickstart');
+        // $client->setScopes([Drive::DRIVE_METADATA_READONLY]);
+        // $client->setAuthConfig(storage_path($this->credential));
+        // $client->setAccessType('offline');
+
+        // $tokenPath = storage_path('ssh').'/token.json';
+        // if (file_exists($tokenPath)) {
+        //     $accessToken = json_decode(file_get_contents($tokenPath), true);
+        //     $client->setAccessToken($accessToken);
+        // }
+
+        // if ($client->isAccessTokenExpired()) {
+        //     if ($client->getRefreshToken()) {
+        //         $client->fetchAccessTokenWithRefreshToken($client->getRefreshToken());
+        //     } else {
+        //         $authUrl = $client->createAuthUrl();
+        //         printf("Open the following link in your browser:\n%s\n", $authUrl);
+        //         print 'Enter verification code: ';
+        //         $authCode = trim(fgets(STDIN));
+        //         $accessToken = $client->fetchAccessTokenWithAuthCode($authCode);
+        //         $client->setAccessToken($accessToken);
+
+        //         if (array_key_exists('error', $accessToken)) {
+        //             throw new \Exception(join(', ', $accessToken));
+        //         }
+        //     }
+        //     if (!file_exists(dirname($tokenPath))) {
+        //         mkdir(dirname($tokenPath), 0700, true);
+        //     }
+        //     file_put_contents($tokenPath, json_encode($client->getAccessToken()));
+        // }
+    }
 }
