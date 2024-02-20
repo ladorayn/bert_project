@@ -21,18 +21,33 @@
               flex-wrap
               grid-margin
             ">
+            <nav aria-label="breadcrumb">
+              <ol class="breadcrumb">
+                <li class="breadcrumb-item"><a href="/campaign">Campaign</a></li>
+                <li class="breadcrumb-item active" aria-current="page">Detail</li>
+              </ol>
+            </nav>
             <div class="col-lg-12 col-xl-12 col-sm-12 col-xs-12 col-md-12">
               <div class="card">
                 <div class="card-header">
                   <!-- <i class="link-icon float-start" data-feather="arrow-left"></i> -->
                   &nbsp;&nbsp;&nbsp;
                   <h6 class="card-title mb-0 float-start" style="padding-left: 25px">
-                    Tambah Campaign
+                   DetailCampaign
                   </h6>
-                  <button class="btn btn-default btn-sm float-end" @click="resetForm" type="button">
+                  <button class="btn btn-default btn-sm float-end ms-1" @click="resetForm" type="button">
                     <i class="link-icon" data-feather="repeat"></i>
                     {{ $t("resetFormTxt") }}
-                  </button>
+                  </button><span class="ms-1">&nbsp;</span>
+                  <button class="btn btn-warning btn-sm float-end ms-1" @click="participant(forms)" type="button">
+                    <i class="link-icon" data-feather="user"></i>
+                    Participant
+                  </button> <span class="ms-1">&nbsp;</span>
+                  <button class="btn btn-primary btn-sm float-end ms-1" @click.prevent="showModalData(forms)" type="button">
+                    <i class="link-icon" data-feather="plus"></i>
+                    Additional Form
+                  </button> 
+                  
                 </div>
                 <div class="card-body">
                   <!--begin::loading-data-->
@@ -93,7 +108,7 @@
                         <!-- <input type="text" class="form-control" id="category" placeholder="category"
                           v-model="forms.category" /> -->
                         <v-select v-model="selectedCategories" :options="categories" label="Select Categories" multiple
-                          taggable @input="handleInput"></v-select>
+                          taggable></v-select>
 
 
                         <div v-if="errors.category">
@@ -111,7 +126,7 @@
                       </div>
                       <div class="col-lg-10">
                         <v-select v-model="selectedProject" :options="projects" label="Select Projects" multiple
-                          taggable @input="handleInput"></v-select>
+                          taggable ></v-select>
                         <div v-if="errors.tipe_project">
                           <div v-for="error in errors.tipe_project" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
@@ -127,7 +142,7 @@
                       </div>
                       <div class="col-lg-10">
                         <v-select v-model="selectedPlatform" :options="platforms" label="Select Platforms" multiple
-                          taggable @input="handleInput"></v-select>
+                          taggable></v-select>
                         <div v-if="errors.tipe_project">
                           <div v-for="error in errors.tipe_project" :key="error" class="alert alert-primary" role="alert">
                             <i data-feather="alert-circle"></i>
@@ -459,6 +474,8 @@
           </div>
         </div>
         <!--end::content-->
+        <modal-campaign :showModal="showModal" :data="detailCampaign" @closeModal="closeMyModal"></modal-campaign>
+        
 
         <!--begin::footer-->
         <footer-component></footer-component>
@@ -473,6 +490,7 @@
 import sidebarComponent from "@/components/_partials/_sidebar";
 import navbarComponent from "@/components/_partials/_navbar";
 import footerComponent from "@/components/_partials/_footer";
+import modalCampaign from "@/components/modal/modalCampaign.vue";
 
 export default {
   name: "linkDetail",
@@ -481,9 +499,11 @@ export default {
     "sidebar-component": sidebarComponent,
     "navbar-component": navbarComponent,
     "footer-component": footerComponent,
+    "modal-campaign": modalCampaign,
   },
   data() {
     return {
+      showModal: false,
       selectedCategories: [],
       categories: ['Entertainment', 'Music', 'Profession','Education', 'Comedy', 'Sport', 
       'Health', 'Finance' , 'Cooking','Foodies' , 'Travel', 'Home & Decor', 'Fashion', 'Beauty', 'Family', 'Parenting', 'Mom & Kid'],
@@ -500,11 +520,25 @@ export default {
       errors: [],
       userData: "",
       forms: [],
-      detailAll: []
+      detailAll: [],
+      detailCampaign:[]
     };
   },
   watch: {},
   methods: {
+    participant(row) {
+      var params = this.$onRandom(row.campaign_id);
+      window.location.href = "/campaign-user/" + params;
+    },
+    showModalData(data) {
+      this.showModal = true;
+      this.detailCampaign = data;
+    },
+    closeMyModal() {
+      this.showModal = false;
+      let id = this.forms.campaign_id;
+      this.loadData(id);
+    },
     imagearticle(){
       return this.$settings.endPoint + 'article/' + this.forms.image; 
     },

@@ -51,6 +51,7 @@ class CampaignController extends Controller
             $status = $request->status;
             $category = $request->category;
             $tipe_project = $request->tipe_project;
+            $source = $request->source;
             $page = $request->page;
             $created_by = $request->created_by;
             $updated_by = $request->updated_by;
@@ -69,7 +70,11 @@ class CampaignController extends Controller
 
             $query = Campaign::orderBy($sort_field, $sort_type);
 
-
+            if($source){
+                if($source == "Running"){
+                    $query = $query->whereNotIn('status',["PROJECT TUTUP","PROJECT SELESAI"]);
+                }
+            }
 
             if ($name) {
                 $like = "%{$name}%";
@@ -189,7 +194,6 @@ class CampaignController extends Controller
 
     public function select(Request $request)
     {
-
         $sort_field = "campaign_id";
         $sort_type = "DESC";
         $search = $request->search;
@@ -197,14 +201,14 @@ class CampaignController extends Controller
         if ($search) {
             $like = "%{$search}%";
             $query = Campaign::with(["user", "question"])
-            ->where('status','PUBLISH')
+            ->whereIn('status',['OPEN RECRUITMENT','PROJECT BERJALAN'])
             ->where(function ($query) use ($like) {
                 $query->where('name', 'LIKE', $like)
                     ->orWhere('description', 'LIKE', $like);
             })->orderBy($sort_field, $sort_type);
 
         } else {
-            $query = Campaign::with(["user", "question"])->where('status','PUBLISH')->orderBy($sort_field, $sort_type);
+            $query = Campaign::with(["user", "question"])->whereIn('status',['OPEN RECRUITMENT','PROJECT BERJALAN'])->orderBy($sort_field, $sort_type);
         }
 
         $response = $query->get();
@@ -607,7 +611,7 @@ class CampaignController extends Controller
 
     }
 
-    public function updateStatus(Request $request, $campaign_id)
+    public function updateStatusOpen(Request $request, $campaign_id)
     {
         $checkPermission = $this->additional->checkPermission($request, 'CampaignController', 'method_update');
 
@@ -627,11 +631,102 @@ class CampaignController extends Controller
             }
 
             $model = Campaign::where("campaign_id", $campaign_id)->first();
-            if($model->status == 'NEW'){
-                $model->status = 'PUBLISH';
+
+            if($model){
+                if($model->status == 'OPEN RECRUITMENT'){
+                    $model->status = 'NEW';
+                    $model->save();
+                }else{
+                    $model->status = 'OPEN RECRUITMENT';
+                    $model->save();
+                }
+            }
+
+            $message = trans("translate.successfullyUpdate");
+            return response()
+                ->json(['status' => 200, 'datas' => ['messages' => $message], 'errors' => null])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(200);
+        } else {
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+        }
+    }
+
+    public function updateStatusClose(Request $request, $campaign_id)
+    {
+        $checkPermission = $this->additional->checkPermission($request, 'CampaignController', 'method_update');
+
+        if ($checkPermission) {
+
+            $validator = Validator::make($request->all(), [
+            ]);
+
+
+            if ($validator->fails()) {
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
+
+            $model = Campaign::where("campaign_id", $campaign_id)->first();
+
+            if($model){
+                $model->status = 'PROJECT TUTUP';
                 $model->save();
-            }else{
-                $model->status = 'NEW';
+            }
+
+            $message = trans("translate.successfullyUpdate");
+            return response()
+                ->json(['status' => 200, 'datas' => ['messages' => $message], 'errors' => null])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(200);
+        } else {
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+        }
+    }
+
+    public function updateStatusFinish(Request $request, $campaign_id)
+    {
+        $checkPermission = $this->additional->checkPermission($request, 'CampaignController', 'method_update');
+
+        if ($checkPermission) {
+
+            $validator = Validator::make($request->all(), [
+            ]);
+
+
+            if ($validator->fails()) {
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
+
+            $model = Campaign::where("campaign_id", $campaign_id)->first();
+
+            if($model){
+                $model->status = 'PROJECT SELESAI';
                 $model->save();
             }
 

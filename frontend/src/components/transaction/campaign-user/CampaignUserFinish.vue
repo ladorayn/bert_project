@@ -20,8 +20,7 @@
                     <i class="link-icon" data-feather="plus"></i>
                     {{ $t("createNew") }}
                   </button> -->
-              <button class="btn btn-success float-end btn-xs" style="margin-right: 5px"
-                @click.prevent="downloadData()">
+              <button class="btn btn-success float-end btn-xs" style="margin-right: 5px" @click.prevent="downloadData()">
                 <i class="link-icon" data-feather="download"></i>
                 {{ $t("downloadData") }} .xlsx
               </button>
@@ -68,6 +67,16 @@
                       ">
                       <i class="mdi mdi-account-multiple-outline" style="font-size:16px"></i>
                     </a>
+                  </span>
+                  <span v-else-if="props.column.field == 'bukti_insight'">
+                    <div v-if="props.row.bukti_insight !== null && props.row.bukti_insight !== undefined" href="#">
+                      <div v-for="(file, index) in props.row.bukti_insight.split(',')" :key="index">
+                        <a href="#" @click.prevent="downloadFile(file)">
+                          {{ `File ${index + 1}` }}</a>
+                      </div>
+                    </div>
+
+
                   </span>
                   <span v-else-if="props.column.field == 'link_upload'">
                     {{ slicedString(props.row.link_upload) }}...
@@ -138,6 +147,18 @@ export default {
         {
           label: "Status",//this.$t("stok_txt"),
           field: "status",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By Status", //+this.$t("stok_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [],  // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
+          label: "Bukti Insight",//this.$t("stok_txt"),
+          field: "bukti_insight",
           filterOptions: {
             enabled: true, // enable filter for this column
             placeholder: "Filter By Status", //+this.$t("stok_txt"), // placeholder for filter input
@@ -392,6 +413,52 @@ export default {
   },
   watch: {},
   methods: {
+    downloadFile(id) {
+      const baseURI = this.$settings.endPoint + "campaign-user/download-file/" + id;
+      this.isloading = true;
+      return this.$http
+        .get(baseURI, {
+          responseType: "blob",
+        })
+        .then((response) => {
+          const contentDisposition = response.headers['content-disposition'];
+
+          // Mendapatkan nama file dari header 'content-disposition'
+          const fileNameMatch = contentDisposition && contentDisposition.match(/filename="(.+)"/);
+          const fileName = fileNameMatch ? fileNameMatch[1] : `download_${Date.now()}`;
+
+          // Mendapatkan jenis konten (mime type) dari header 'content-type'
+          const contentType = response.headers['content-type'];
+
+          // Membuat objek Blob dengan tipe konten yang benar
+          const blob = new Blob([response.data], { type: contentType });
+
+          // Membuat URL objek Blob
+          const fileURL = window.URL.createObjectURL(blob);
+
+          // Membuat elemen anchor untuk men-download file
+          const fileLink = document.createElement("a");
+
+          fileLink.href = fileURL;
+          fileLink.setAttribute("download", fileName);
+
+          // Menambahkan elemen anchor ke body dokumen
+          document.body.appendChild(fileLink);
+
+          // Mengklik elemen anchor untuk memulai proses unduhan
+          fileLink.click();
+
+          // Membersihkan elemen anchor setelah selesai
+          document.body.removeChild(fileLink);
+
+          this.fade(false);
+          this.isloading = false;
+        })
+        .catch((error) => {
+          console.error("Error during file download:", error);
+          // Handle error
+        });
+    },
     validate() {
 
       this.$swal({
@@ -635,7 +702,7 @@ export default {
     // load items is what brings back the rows from server
     loadItems() {
       const baseURI = this.$settings.endPoint + "campaign-user";
-      
+
       // this.serverParams.columnFilters.campaign_id = this.dataApproved; 
       //var columnFilters = this.serverParams.columnFilters;
       this.isLoading = true;
@@ -681,7 +748,7 @@ export default {
         this.loadItems();
         // this.loadItems(); // Tetapkan nilai yang diharapkan setelah mendapatkan data
       }, 1000);
-      
+
     },
 
     onColumnFilter(params) {

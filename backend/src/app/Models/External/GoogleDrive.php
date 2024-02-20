@@ -116,17 +116,16 @@ class GoogleDrive
         //     }
         // }
     }
-    public function uploadFile($filePath, $nameFile, $nameFolder)
+    public function uploadFile($filePath, $nameFile, $nameFolder,$id)
     {
         $driveService = new Drive($this->client);
 
         $parentFolderId = '1gZYQ426_xoYS6Uhpc8nHQFyMhjfagLBP'; // Ganti dengan ID folder 'campan' Anda
 
-        $checkFolderId = FolderDrive::where('nama_folder',$nameFolder)->first();
+        $checkFolderId = FolderDrive::where('campaign_id',$id)->first();
 
         if($checkFolderId){
-            $folderId = $$checkFolderId->folder_id;
-
+            $folderId = $checkFolderId->folder_id;
         }else{
             $folderMetadata = new DriveFile([
                 'name' => $nameFolder,
@@ -171,10 +170,29 @@ class GoogleDrive
 
     public function downloadFile($fileId)
     {
-        $service = new Google_Service_Drive($this->client);
-        $response = $service->files->get($fileId, ['alt' => 'media']);
+        $service = new Drive($this->client);
 
-        return $response->getBody()->getContents();
+        $file = $service->files->get($fileId);
+        $mime = $file->getMimeType();
+        $name = $file->getName();
+        $filecontent = $service->files->get($fileId, array("alt" => "media"));
+        $content = $filecontent->getBody()->getContents();
+
+        // Menyimpan konten file ke folder lokal
+        // $localFilePath = public_path('download')."/" . $name ;
+
+        // echo $localFilePath;
+        // file_put_contents($localFilePath, $content);
+
+
+        $response = [];
+
+        $response['name'] = $name;
+        $response['content'] = $content;
+        $response['mime'] = $mime;
+
+        return $response;
+
     }
 
 }

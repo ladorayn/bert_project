@@ -42,6 +42,13 @@ Route::group([
         Route::post('change-password', 'AuthController@changePassword');
         // Route::post('refresh', 'AuthController@refresh');
 
+        Route::get('provinsi', 'DaerahController@getProvinsi');
+        Route::get('kota', 'DaerahController@getKota');
+        Route::get('kecamatan', 'DaerahController@getKecamatan');
+        Route::get('kelurahan', 'DaerahController@getKelurahan');
+        Route::get('tps', 'DaerahController@getTps');
+        Route::get('suara', 'DaerahController@getSuara');
+
     });
 
     Route::group([
@@ -296,7 +303,9 @@ Route::group([
             Route::delete('/delete/{campaign_id}', 'CampaignController@destroy');
 
             Route::post('/update-add/{campaign_id}', 'CampaignController@updateNew');
-            Route::post('/update-status/{campaign_id}', 'CampaignController@updateStatus');
+            Route::post('/update-status-open/{campaign_id}', 'CampaignController@updateStatusOpen');
+            Route::post('/update-status-close/{campaign_id}', 'CampaignController@updateStatusClose');
+            Route::post('/update-status-finish/{campaign_id}', 'CampaignController@updateStatusFinish');
         });
 
         /**
@@ -310,7 +319,12 @@ Route::group([
             Route::get('/detail/{campaign_id}', 'CampaignUserController@detail');
             Route::post('/create', 'CampaignUserController@store');
             Route::post('/update/{campaign_user_id}', 'CampaignUserController@update');
+            Route::post('/update-revisi/{campaign_user_id}', 'CampaignUserController@updateRevisi');
+            Route::post('/update-bukti-tayang/{campaign_user_id}', 'CampaignUserController@updateBuktiTayang');
+            Route::post('/update-insight/{campaign_user_id}', 'CampaignUserController@updateInsight');
             Route::post('/update-status', 'CampaignUserController@updateStatus');
+            Route::get('/download-file/{file_id}', 'CampaignUserController@downloadFile');
+
             // Route::delete('/delete/{campaign_id}', 'CampaignController@destroy');
         });
 
@@ -343,6 +357,8 @@ Route::group([
             Route::get('/', 'MasterPersonalController@index');
             // Route::delete('/delete/{campaign_id}', 'CampaignController@destroy');
         });
+
+
 
     });
 

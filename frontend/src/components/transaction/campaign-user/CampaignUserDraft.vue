@@ -20,8 +20,7 @@
                     <i class="link-icon" data-feather="plus"></i>
                     {{ $t("createNew") }}
                   </button> -->
-              <button class="btn btn-success float-end btn-xs" style="margin-right: 5px"
-                @click.prevent="downloadData()">
+              <button class="btn btn-success float-end btn-xs" style="margin-right: 5px" @click.prevent="downloadData()">
                 <i class="link-icon" data-feather="download"></i>
                 {{ $t("downloadData") }} .xlsx
               </button>
@@ -41,7 +40,12 @@
                   <button class="btn btn-success btn-xs" style="margin-right:20px;" @click="validate"> <i
                       class="mdi mdi-send-outline"></i>Approve</button>
 
-                  <button class="btn btn-danger btn-xs" @click="reject"><i class="mdi mdi-close"></i> Revisi</button>
+                  <button class="btn btn-danger btn-xs" @click="showModalData()"><i class="mdi mdi-close"></i> Revisi</button>
+                  <!-- <a href="#" v-if="permision_role.method_update" title="Edit"
+                          @click.prevent="showModalData(props.row)">
+                          <i class="mdi mdi-plus-box" style="font-size:16px"></i>
+
+                        </a> -->
                 </div>
                 <template slot="table-row" slot-scope="props">
                   <span v-if="props.column.field == 'actions'">
@@ -69,8 +73,11 @@
                       <i class="mdi mdi-account-multiple-outline" style="font-size:16px"></i>
                     </a>
                   </span>
-                  <span v-else-if="props.column.field == 'link_upload'">
-                    {{ slicedString(props.row.link_upload) }}...
+                  <span v-else-if="props.column.field == 'file_draft'">
+                    <a v-if="props.row.file_draft !== null && props.row.file_draft !== undefined" href="#" @click.prevent="downloadFile(props.row.file_draft)">Download</a>
+                  </span>
+                  <span v-else-if="props.column.field == 'revisi_draft'">
+                    <a v-if="props.row.revisi_draft !== null && props.row.revisi_draft !== undefined" href="#" @click.prevent="downloadFile(props.row.revisi_draft)">Download</a>
                   </span>
                   <span v-else-if="props.column.field == 'image'">
                     <img :src="props.row.image" class="img-fluid img-thumbnail" style="max-height:100px;">
@@ -80,6 +87,7 @@
                   </span>
                 </template>
               </vue-good-table>
+              <modal-revisi :showModal="showModal" :data="detailCampaign" @closeModal="closeMyModal"></modal-revisi>
             </div>
           </div>
         </div>
@@ -89,6 +97,7 @@
 </template>
 
 <script>
+import modalRevisi from "@/components/modal/modalRevisi.vue";
 export default {
   props: {
     dataApproved: {},
@@ -96,6 +105,7 @@ export default {
   },
   name: "CampaignUserApproved",
   components: {
+    "modal-revisi": modalRevisi,
   },
   data() {
     return {
@@ -143,6 +153,51 @@ export default {
             placeholder: "Filter By Status", //+this.$t("stok_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [],  // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
+          label: "File Draft",//this.$t("priority_txt"),
+          field: "file_draft",
+          filterOptions: {
+            enabled: false, // enable filter for this column
+            placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+        {
+          label: "Caption",//this.$t("priority_txt"),
+          field: "caption",
+          filterOptions: {
+            enabled: false, // enable filter for this column
+            placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+        {
+          label: "Revisi Draft",//this.$t("priority_txt"),
+          field: "revisi_draft",
+          filterOptions: {
+            enabled: false, // enable filter for this column
+            placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+        {
+          label: "Revisi Caption",//this.$t("priority_txt"),
+          field: "revisi_caption",
+          filterOptions: {
+            enabled: false, // enable filter for this column
+            placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
@@ -392,6 +447,52 @@ export default {
   },
   watch: {},
   methods: {
+    downloadFile(id) {
+      const baseURI = this.$settings.endPoint + "campaign-user/download-file/" + id;
+      this.isloading = true;
+      return this.$http
+        .get(baseURI, {
+          responseType: "blob",
+        })
+        .then((response) => {
+          const contentDisposition = response.headers['content-disposition'];
+
+          // Mendapatkan nama file dari header 'content-disposition'
+          const fileNameMatch = contentDisposition && contentDisposition.match(/filename="(.+)"/);
+          const fileName = fileNameMatch ? fileNameMatch[1] : `download_${Date.now()}`;
+
+          // Mendapatkan jenis konten (mime type) dari header 'content-type'
+          const contentType = response.headers['content-type'];
+
+          // Membuat objek Blob dengan tipe konten yang benar
+          const blob = new Blob([response.data], { type: contentType });
+
+          // Membuat URL objek Blob
+          const fileURL = window.URL.createObjectURL(blob);
+
+          // Membuat elemen anchor untuk men-download file
+          const fileLink = document.createElement("a");
+
+          fileLink.href = fileURL;
+          fileLink.setAttribute("download", fileName);
+
+          // Menambahkan elemen anchor ke body dokumen
+          document.body.appendChild(fileLink);
+
+          // Mengklik elemen anchor untuk memulai proses unduhan
+          fileLink.click();
+
+          // Membersihkan elemen anchor setelah selesai
+          document.body.removeChild(fileLink);
+
+          this.fade(false);
+          this.isloading = false;
+        })
+        .catch((error) => {
+          console.error("Error during file download:", error);
+          // Handle error
+        });
+    },
     validate() {
 
       this.$swal({
@@ -463,7 +564,7 @@ export default {
           this.fade(true);
           let data = {
             campaign_user_ids: this.ids,
-            status: 'REVISI DRAFT'
+            status: 'DRAFT PERLU REVISI'
           }
           const baseURI =
             this.$settings.endPoint + "campaign-user/update-status";
@@ -516,9 +617,9 @@ export default {
       });
 
     },
-    showModalData(data) {
+    showModalData() {
       this.showModal = true;
-      this.detailCampaign = data;
+      this.detailCampaign = this.ids;
     },
     closeMyModal() {
       this.showModal = false;
@@ -635,7 +736,6 @@ export default {
     // load items is what brings back the rows from server
     loadItems() {
       const baseURI = this.$settings.endPoint + "campaign-user";
-      
       // this.serverParams.columnFilters.campaign_id = this.dataApproved; 
       //var columnFilters = this.serverParams.columnFilters;
       this.isLoading = true;
@@ -643,13 +743,32 @@ export default {
         .get(
 
           baseURI +
-          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&campaign_id=${this.serverParams.columnFilters.campaign_id}&status=${this.serverParams.columnFilters.status}&reg=${this.serverParams.columnFilters.reg}&status_source=draft`, 
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&campaign_id=${this.serverParams.columnFilters.campaign_id}&status=${this.serverParams.columnFilters.status}&reg=${this.serverParams.columnFilters.reg}&status_source=draft`,
           { timeout: 100000 }
         )
         .then((response) => {
           this.isLoading = false;
           this.rows = response.data.datas.data;
-          // this.totalRecords = response.data.datas.total;
+
+          // const firstRow = this.rows[0];
+          // const column = [];
+          // for (const key in firstRow) {
+          //   if (Object.prototype.hasOwnProperty.call(firstRow, key)) {
+          //     column.push({
+          //       label: key,
+          //       field: key,
+          //       filterOptions: {
+          //         enabled: true,
+          //         placeholder: "Filter By " + key,
+          //         filterValue: "",
+          //         filterDropdownItems: [],
+          //         trigger: "enter",
+          //       },
+          //     });
+          //   }
+          // }
+          // this.columns = column;
+
         }).catch(error => {
 
           if (error.code == "ECONNABORTED") {
@@ -676,12 +795,12 @@ export default {
 
     updateParams(newProps) {
       this.serverParams = Object.assign({}, this.serverParams, newProps);
-      setTimeout(() => {
-        this.serverParams.columnFilters.campaign_id = this.dataApproved;
-        this.loadItems();
-        // this.loadItems(); // Tetapkan nilai yang diharapkan setelah mendapatkan data
-      }, 1000);
-      
+      // setTimeout(() => {
+      //   this.serverParams.columnFilters.campaign_id = this.dataApproved;
+      //   this.loadItems();
+      //   // this.loadItems(); // Tetapkan nilai yang diharapkan setelah mendapatkan data
+      // }, 1000);
+
     },
 
     onColumnFilter(params) {
@@ -777,7 +896,7 @@ export default {
     //this.fetchIt();
     setTimeout(() => {
       this.serverParams.columnFilters.campaign_id = this.dataApproved;
-      // this.loadItems(); // Tetapkan nilai yang diharapkan setelah mendapatkan data
+      this.loadItems(); // Tetapkan nilai yang diharapkan setelah mendapatkan data
     }, 2000);
 
   },

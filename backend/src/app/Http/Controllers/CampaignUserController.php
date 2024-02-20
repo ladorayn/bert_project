@@ -65,11 +65,11 @@ class CampaignUserController extends Controller
                 // new, approved, draft, content, bukti, finish
 
                 if ($status_source == 'new') {
-                    $query = $query->whereIn('status', ['NEW', 'PENDING' ,'REJECTED']);
+                    $query = $query->whereIn('status', ['NEW', 'PENDING', 'REJECTED']);
                 } else if ($status_source == 'approved') {
                     $query = $query->whereIn('status', ['APPROVED']);
                 } else if ($status_source == 'draft') {
-                    $query = $query->whereIn('status', ['FILE DRAFT','REVISI DRAFT']);
+                    $query = $query->whereIn('status', ['DRAFT SUBMITTED', 'DRAFT PERLU REVISI', 'REVISI SUBMITTED']);
                 } else if ($status_source == 'content') {
                     $query = $query->whereIn('status', ['CONTENT APPROVED']);
                 } else if ($status_source == 'bukti') {
@@ -82,6 +82,32 @@ class CampaignUserController extends Controller
 
             if ($campaign_id) {
                 $query = $query->where('campaign_id', $campaign_id);
+                DB::statement("SET SESSION group_concat_max_len = 1000000");
+                DB::statement("SET @SQL = NULL");
+                DB::select("
+                    SELECT GROUP_CONCAT(DISTINCT CONCAT(
+                        'MAX(CASE WHEN `question` = ''',
+                        question,
+                        ''' THEN `answer` END) AS ',
+                        REPLACE(
+                            REPLACE(question, ' ', '_'),
+                            '.', ''
+                        )
+                    )) INTO @SQL
+                    FROM (
+                        SELECT cu.campaign_user_id, cu.user_id, cq.question, ca.answer
+                        FROM campaign_user cu
+                        LEFT JOIN campaign_answer ca ON cu.campaign_id = ca.campaign_id AND cu.user_id = ca.user_id
+                        LEFT JOIN campaign_question cq ON cq.campaign_question_id = ca.campaign_question_id
+                        WHERE cu.campaign_id = $campaign_id
+                    ) AS subquery
+                ");
+                $sqlVariable = DB::select("SELECT @SQL as sql_variable")[0]->sql_variable;
+                $queryResults = "SELECT * FROM (SELECT campaign_user_id, `user_id`, $sqlVariable FROM (SELECT cu.campaign_user_id, cu.`user_id`, cq.`question`, ca.`answer` FROM campaign_user cu LEFT JOIN campaign_answer ca ON cu.campaign_id = ca.campaign_id AND cu.user_id = ca.user_id LEFT JOIN campaign_question cq ON cq.campaign_question_id = ca.campaign_question_id WHERE cu.campaign_id = $campaign_id) AS subquery GROUP BY `user_id`) AS final_query";
+                //return $results;
+
+
+                $query = $query->leftJoin(DB::raw("($queryResults) as result_data"), 'campaign_user.campaign_user_id', '=', 'result_data.campaign_user_id');
             }
 
             if ($created_by) {
@@ -97,6 +123,7 @@ class CampaignUserController extends Controller
             if ($perPage < 0) {
                 $perPage = $query->count();
             }
+
 
 
             if ($download == "download") {
@@ -188,7 +215,7 @@ class CampaignUserController extends Controller
             $sort_field = "campaign_user_id";
             $sort_type = "DESC";
 
-            $query = CampaignUser::with(["user", "campaign"])->where('user_id',$auth->user_id)->orderBy($sort_field, $sort_type);
+            $query = CampaignUser::with(["user", "campaign"])->where('user_id', $auth->user_id)->orderBy($sort_field, $sort_type);
 
             $response = $query->get();
 
@@ -199,7 +226,7 @@ class CampaignUserController extends Controller
                 ])
                 ->setStatusCode(200);
 
-        }else{
+        } else {
             $message = trans("translate.forbiddenAccess");
             return response()
                 ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
@@ -321,6 +348,77 @@ class CampaignUserController extends Controller
         }
     }
 
+    public function downloadFile(Request $request, $file_id)
+    {
+        $auth = $request->auth;
+
+        $checkPermission = $this->additional->checkPermission($request, 'CampaignUserController', 'method_update');
+
+        if ($checkPermission) {
+
+            $path = public_path('download');
+            $folderDrive = new GoogleDrive();
+            $file = $folderDrive->downloadFile($file_id);
+
+
+            $name = $file['name'];
+            $res = response($file['content'], 200)->withHeaders(['Content-Type' => $file['mime'], 'Content-Disposition' => 'attachment;filename="' . $name . '"']);
+            // register_shutdown_function('unlink', $url_path);
+            return $res;
+
+            // return $file;
+            // $fileContent = $file->getBody()->getContents();
+
+            // $fileName = $file->name;
+
+            // return 'File Name: ' . $fileName;
+
+            // file_put_contents($file['name'],$file['content']);
+
+            // return($file);
+            $url_path = $path . "/" . $file['name'];
+
+
+            // // $file_name = $file->getClientOriginalName();
+            // // $extension = explode('.', $file_name);
+            // // $name = $model->id . "." . end($extension);
+            // // $mediaUrl = $path . "/" . $name;
+            // // if (File::exists($mediaUrl)) {
+            // //     unlink($mediaUrl);
+            // // }
+            //$file['content']->move($path, $file['name']);
+
+            if (file_exists($url_path)) {
+                $file = file_get_contents($url_path);
+                $name = $file['name'];
+                $res = response($file, 200)->withHeaders(['Content-Type' => $file['mime'], 'Content-Disposition' => 'attachment;filename="' . $name . '"']);
+                register_shutdown_function('unlink', $url_path);
+                return $res;
+            } else {
+                return response()
+                    ->json(['status' => 500, 'datas' => null, 'errors' => ['id' => 'download file error']])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(500);
+            }
+
+
+
+
+
+        } else {
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+        }
+
+    }
+
 
     public function update(Request $request, $campaign_user_id)
     {
@@ -356,14 +454,9 @@ class CampaignUserController extends Controller
                 $model->caption = $request->caption;
                 $model->file_draft = $request->file_draft;
                 $model->feedback_draft = $request->feedback_draft;
-                $model->status = "";
-                if ($model->feedback_draft) {
-                    $model->status = "FEEDBACK DRAFT";
-                } else if ($model->file_draft) {
-                    $model->status = "FILE DRAFT";
-                }
-                $model->created_by = $auth->username;
+                $model->status = "DRAFT SUBMITTED";
                 $model->updated_by = $auth->username;
+                $model->updated_at = date('Y-m-d H:i:s');
                 $model->save();
 
                 if ($request->file('file_draft')) {
@@ -371,16 +464,15 @@ class CampaignUserController extends Controller
                     $path = public_path('download');
                     $file_name = $file->getClientOriginalName();
                     $extension = explode('.', $file_name);
-                    $name = $model->id . "." . end($extension);
+                    $name = $model->campaign_user_id . "." . end($extension);
                     $mediaUrl = $path . "/" . $name;
                     if (File::exists($mediaUrl)) {
                         unlink($mediaUrl);
                     }
                     $file->move($path, $name);
 
-
                     $folderDrive = new GoogleDrive();
-                    $file = $folderDrive->uploadFile($mediaUrl, $file_name, $model->campaign->name);
+                    $file = $folderDrive->uploadFile($mediaUrl, $file_name, $model->campaign->name, $model->campaign_id);
 
                     $model->file_draft = $file->getId();
                     // $model->link_upload = $mediaUrl;
@@ -435,6 +527,311 @@ class CampaignUserController extends Controller
 
     }
 
+    public function updateRevisi(Request $request, $campaign_user_id)
+    {
+        $auth = $request->auth;
+
+        $checkPermission = $this->additional->checkPermission($request, 'CampaignUserController', 'method_update');
+
+        if ($checkPermission) {
+
+            $validator = Validator::make($request->all(), [
+                // "campaign_user" => 'required|max:255',
+                // "type" => 'required|max:255',
+            ]);
+
+
+            if ($validator->fails()) {
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
+
+            $model = CampaignUser::with(["campaign"])->where("campaign_user_id", $campaign_user_id)->first();
+
+            if ($model) {
+                $model->revisi_caption = $request->revisi_caption;
+                $model->status = 'REVISI SUBMITTED';
+                $model->updated_by = $auth->username;
+                $model->updated_at = date('Y-m-d H:i:s');
+                $model->save();
+
+                if ($request->file('revisi_draft')) {
+                    $file = @$request->file('revisi_draft');
+                    $path = public_path('download');
+                    $file_name = $file->getClientOriginalName();
+                    $extension = explode('.', $file_name);
+                    $name = $model->campaign_user_id . "." . end($extension);
+                    $mediaUrl = $path . "/" . $name;
+                    if (File::exists($mediaUrl)) {
+                        unlink($mediaUrl);
+                    }
+                    $file->move($path, $name);
+
+                    $folderDrive = new GoogleDrive();
+                    $file = $folderDrive->uploadFile($mediaUrl, $file_name, $model->campaign->name, $model->campaign_id);
+
+                    $model->revisi_draft = $file->getId();
+                    $model->save();
+                }
+
+
+
+
+                /*
+                $answer = $request->answer;
+                CampaignAnswer::where("campaign_id",$model->campaign_id)->delete();
+
+                foreach($answer as $row){
+                    $modelAnswer = new CampaignAnswer();
+                    $modelAnswer->campaign_user_id  = $row['campaign_question_id'];
+                    $modelAnswer->user_id  = $auth->user_id;
+                    $modelAnswer->campaign_id  = $model->campaign_id;
+                    $modelAnswer->answer  = $row['answer'];
+                    $modelAnswer->created_by = $auth->username;
+                    $modelAnswer->updated_by = $auth->username;
+                    $modelAnswer->save();
+                }
+                */
+
+                $message = trans("translate.successfullyUpdate");
+                return response()
+                    ->json(['status' => 200, 'datas' => ['messages' => $message], 'errors' => null])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(200);
+            } else {
+
+                $message = trans("translate.dataNotFound");
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => ["id" => [$message]]])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
+        } else {
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+        }
+
+    }
+
+    public function updateBuktiTayang(Request $request, $campaign_user_id)
+    {
+        $auth = $request->auth;
+
+        $checkPermission = $this->additional->checkPermission($request, 'CampaignUserController', 'method_update');
+
+        if ($checkPermission) {
+
+            $validator = Validator::make($request->all(), [
+                // "campaign_user" => 'required|max:255',
+                // "type" => 'required|max:255',
+            ]);
+
+
+            if ($validator->fails()) {
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
+
+            $model = CampaignUser::with(["campaign"])->where("campaign_user_id", $campaign_user_id)->first();
+
+            if ($model) {
+                $model->link_konten = $request->link_konten;
+                $model->status = 'BUKTI TAYANG SUBMITTED';
+                $model->updated_by = $auth->username;
+                $model->updated_at = date('Y-m-d H:i:s');
+                $model->save();
+
+                if ($request->file('bukti_tayang')) {
+                    $file = @$request->file('bukti_tayang');
+                    $path = public_path('download');
+                    $file_name = $file->getClientOriginalName();
+                    $extension = explode('.', $file_name);
+                    $name = $model->campaign_user_id . "." . end($extension);
+                    $mediaUrl = $path . "/" . $name;
+                    if (File::exists($mediaUrl)) {
+                        unlink($mediaUrl);
+                    }
+                    $file->move($path, $name);
+
+                    $folderDrive = new GoogleDrive();
+                    $file = $folderDrive->uploadFile($mediaUrl, $file_name, $model->campaign->name, $model->campaign_id);
+
+                    $model->bukti_tayang = $file->getId();
+                    $model->save();
+                }
+
+
+
+
+                /*
+                $answer = $request->answer;
+                CampaignAnswer::where("campaign_id",$model->campaign_id)->delete();
+
+                foreach($answer as $row){
+                    $modelAnswer = new CampaignAnswer();
+                    $modelAnswer->campaign_user_id  = $row['campaign_question_id'];
+                    $modelAnswer->user_id  = $auth->user_id;
+                    $modelAnswer->campaign_id  = $model->campaign_id;
+                    $modelAnswer->answer  = $row['answer'];
+                    $modelAnswer->created_by = $auth->username;
+                    $modelAnswer->updated_by = $auth->username;
+                    $modelAnswer->save();
+                }
+                */
+
+                $message = trans("translate.successfullyUpdate");
+                return response()
+                    ->json(['status' => 200, 'datas' => ['messages' => $message], 'errors' => null])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(200);
+            } else {
+
+                $message = trans("translate.dataNotFound");
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => ["id" => [$message]]])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
+        } else {
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+        }
+
+    }
+
+    public function updateInsight(Request $request, $campaign_user_id)
+    {
+        set_time_limit(0);
+        error_reporting(0);
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', 0);
+
+        $auth = $request->auth;
+
+        $checkPermission = $this->additional->checkPermission($request, 'CampaignUserController', 'method_update');
+
+        if ($checkPermission) {
+
+            $validator = Validator::make($request->all(), [
+                // "campaign_user" => 'required|max:255',
+                // "type" => 'required|max:255',
+            ]);
+
+
+            if ($validator->fails()) {
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
+
+            $model = CampaignUser::with(["campaign"])->where("campaign_user_id", $campaign_user_id)->first();
+
+            if ($model) {
+                $model->status = 'BUKTI INSIGHT SUBMITTED';
+                $model->updated_by = $auth->username;
+                $model->updated_at = date('Y-m-d H:i:s');
+                $model->save();
+
+                $path = public_path('download');
+                if ($request->hasFile('files')) {
+                    $files = $request->file('files');
+
+                    $nama_insight = [];
+
+                    foreach ($files as $file) {
+                        $name = $file_name = $file->getClientOriginalName();
+                        $mediaUrl = $path . "/" . $name;
+                        if (File::exists($mediaUrl)) {
+                            unlink($mediaUrl);
+                        }
+                        $file->move($path, $name);
+
+                        $folderDrive = new GoogleDrive();
+                        $file = $folderDrive->uploadFile($mediaUrl, $file_name, $model->campaign->name, $model->campaign_id);
+
+                        $nama_insight[] = $file->getId();
+                    }
+
+                    $model->bukti_insight = implode(",", $nama_insight);
+                    $model->save();
+
+                    return response()->json(['message' => 'Upload berhasil']);
+                }
+
+                $answer = $request->answer;
+                CampaignAnswer::where('campaign_id', $model->campaign_id)
+                    ->where('user_id', $auth->user_id)
+                    ->delete();
+                foreach ($answer as $row) {
+                    $modelAnswer = new CampaignAnswer();
+                    $modelAnswer->campaign_question_id = $row['campaign_question_id'];
+                    $modelAnswer->user_id = $auth->user_id;
+                    $modelAnswer->campaign_id = $model->campaign_id;
+                    $modelAnswer->answer = $row['answer'];
+                    $modelAnswer->created_by = $auth->username;
+                    $modelAnswer->updated_by = $auth->username;
+                    $modelAnswer->save();
+                }
+
+
+                $message = trans("translate.successfullyUpdate");
+                return response()
+                    ->json(['status' => 200, 'datas' => ['messages' => $message], 'errors' => null])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(200);
+            } else {
+
+                $message = trans("translate.dataNotFound");
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => ["id" => [$message]]])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
+        } else {
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+        }
+
+    }
+
     public function updateStatus(Request $request)
     {
         $auth = $request->auth;
@@ -459,10 +856,11 @@ class CampaignUserController extends Controller
                     ])
                     ->setStatusCode(422);
             }
-
+            $feedback_draft = isset($request->feedback_draft) ? $request->feedback_draft : null;
             CampaignUser::whereIn("campaign_user_id", $campaign_user_ids)->update([
                 'status' => $request->status,
-                'updated_by' => $auth->username
+                'updated_by' => $auth->username,
+                'feedback_draft' => $feedback_draft
             ]);
 
             $message = trans("translate.successfullyUpdate");

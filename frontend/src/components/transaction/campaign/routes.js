@@ -1,4 +1,6 @@
 import Campaign from "@/components/transaction/campaign/Campaign.vue";
+import CampaignAll from "@/components/transaction/campaign/CampaignAll.vue";
+import CampaignUserAll from "@/components/transaction/campaign/CampaignUserAll.vue";
 import CampaignAdd from "@/components/transaction/campaign/CampaignAdd.vue";
 import CampaignDetail from "@/components/transaction/campaign/CampaignDetail.vue";
 import CampaignEdit from "@/components/transaction/campaign/CampaignEdit.vue";
@@ -12,6 +14,22 @@ let routesCampaign= [
         },
         name: "Campaign",
         component: Campaign
+      },
+      {
+        path: 'all',
+        meta: {
+          title: "BERT",
+        },
+        name: "CampaignAll",
+        component: CampaignAll
+      },
+      {
+        path: 'user/all',
+        meta: {
+          title: "BERT",
+        },
+        name: "CampaignUserAll",
+        component: CampaignUserAll
       },
       {
         path: 'add',

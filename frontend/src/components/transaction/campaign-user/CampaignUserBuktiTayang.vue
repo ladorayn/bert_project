@@ -69,11 +69,11 @@
                       <i class="mdi mdi-account-multiple-outline" style="font-size:16px"></i>
                     </a>
                   </span>
-                  <span v-else-if="props.column.field == 'link_upload'">
-                    {{ slicedString(props.row.link_upload) }}...
+                  <span v-else-if="props.column.field == 'bukti_tayang'">
+                    <a v-if="props.row.bukti_tayang !== null && props.row.bukti_tayang !== undefined" href="#" @click.prevent="downloadFile(props.row.bukti_tayang)">Download</a>
                   </span>
-                  <span v-else-if="props.column.field == 'image'">
-                    <img :src="props.row.image" class="img-fluid img-thumbnail" style="max-height:100px;">
+                  <span v-else-if="props.column.field == 'link_konten'">
+                    <a v-if="props.row.link_konten !== null && props.row.link_konten !== undefined" :href="props.row.link_konten" target="_blank">Go to Link</a>
                   </span>
                   <span v-else>
                     {{ props.formattedRow[props.column.field] }}
@@ -141,6 +141,30 @@ export default {
           filterOptions: {
             enabled: true, // enable filter for this column
             placeholder: "Filter By Status", //+this.$t("stok_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [],  // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
+          label: "Link Konten",//this.$t("stok_txt"),
+          field: "link_konten",
+          filterOptions: {
+            enabled: false, // enable filter for this column
+            placeholder: "Filter By Link Konten", //+this.$t("stok_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [],  // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
+          label: "Bukti Tayang",//this.$t("stok_txt"),
+          field: "bukti_tayang",
+          filterOptions: {
+            enabled: false, // enable filter for this column
+            placeholder: "Filter By Bukti Tayang", //+this.$t("stok_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [],  // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
@@ -392,6 +416,52 @@ export default {
   },
   watch: {},
   methods: {
+    downloadFile(id) {
+      const baseURI = this.$settings.endPoint + "campaign-user/download-file/" + id;
+      this.isloading = true;
+      return this.$http
+        .get(baseURI, {
+          responseType: "blob",
+        })
+        .then((response) => {
+          const contentDisposition = response.headers['content-disposition'];
+
+          // Mendapatkan nama file dari header 'content-disposition'
+          const fileNameMatch = contentDisposition && contentDisposition.match(/filename="(.+)"/);
+          const fileName = fileNameMatch ? fileNameMatch[1] : `download_${Date.now()}`;
+
+          // Mendapatkan jenis konten (mime type) dari header 'content-type'
+          const contentType = response.headers['content-type'];
+
+          // Membuat objek Blob dengan tipe konten yang benar
+          const blob = new Blob([response.data], { type: contentType });
+
+          // Membuat URL objek Blob
+          const fileURL = window.URL.createObjectURL(blob);
+
+          // Membuat elemen anchor untuk men-download file
+          const fileLink = document.createElement("a");
+
+          fileLink.href = fileURL;
+          fileLink.setAttribute("download", fileName);
+
+          // Menambahkan elemen anchor ke body dokumen
+          document.body.appendChild(fileLink);
+
+          // Mengklik elemen anchor untuk memulai proses unduhan
+          fileLink.click();
+
+          // Membersihkan elemen anchor setelah selesai
+          document.body.removeChild(fileLink);
+
+          this.fade(false);
+          this.isloading = false;
+        })
+        .catch((error) => {
+          console.error("Error during file download:", error);
+          // Handle error
+        });
+    },
     validate() {
 
       this.$swal({

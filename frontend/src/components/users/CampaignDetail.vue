@@ -27,10 +27,10 @@
                     <div class="header">
                         <img @click="previousPage" src="/assets/images/icon_back.png" alt="Back Icon" />
                     </div>
-                    
+
                     <p class="title">{{ forms.name }}</p>
 
-                    <div v-if="check.status != '' && check.status != 'PENDING' && check.status != 'REJECT'" class="card">
+                    <div v-if="check.status != '' && check.status != 'PENDING' && check.status != 'REJECTED'" class="card">
                         <div class="card-header">
                             Selamat kamu lolos mengikuti campaign ini.
                         </div>
@@ -73,10 +73,13 @@
                     </div>
                     <div class="divider-box"></div>
 
-                    <div v-if="check.status != '' && check.status != 'PENDING' && check.status != 'REJECT'" class="card">
+                    <div v-if="check.status != '' && check.status != 'PENDING' && check.status != 'REJECTED'" class="card">
+                        <div class="card-header text-center">Timeline Campaign</div>
                         <div class="card-body">
                             <div class="table-responsive">
+                                
                                 <table class="table text-sm-start">
+                                    
                                     <tbody>
                                         <tr>
                                             <th class="bg-info">Submit Draft</th>
@@ -101,19 +104,20 @@
                     </div>
                     <div class="divider-box"></div>
 
-                    <div v-if="check.status != '' && check.status != 'PENDING' && check.status != 'REJECT'" class="card">
+                    <div v-if="check.status == 'APPROVED'" class="card">
                         <div class="card-header"><a :href="forms.whatsapp_group">Klik disini untuk bergabung pada Whatsapp
                                 Grup Campaign</a></div>
                     </div>
                     <div class="divider-box"><span></span></div>
 
-                    <div v-if="check.status != '' && check.status != 'PENDING' && check.status != 'REJECT'" class="header">
+                    <div v-if="check.status == 'APPROVED'"
+                        class="header">
                         <div>Brief & Product Knowledge</div>
-                        <a class="btn btn-info " :href="forms.product_knowledge">Download</a>
+                        <a class="btn btn-info " @click.prevent="downloadKnowledge(forms.product_knowledge)">Download</a>
                     </div>
                     <div class="divider-box"><span></span></div>
 
-                    <div class="card" v-if="check.status == '' && check.status == 'PENDING'">
+                    <div class="card" v-if="!check.status || (check.status == '' && check.status == 'PENDING')">
                         <div class="card-header">Description</div>
                         <div class="card-body">
                             {{ forms.description }}
@@ -121,28 +125,71 @@
                     </div>
                     <div class="divider-box"><span></span></div>
 
-                    <form v-if="check.status == 'APPROVED' && forms.is_storyline == 1" class="forms-register"
-                        @submit.prevent="submitStoryline" method="POST">
-                        <div class="card">
-                            <div class="card-header">
+                    <form v-if="check.status == 'APPROVED'" class="forms-register" @submit.prevent="submitStoryline"
+                        method="POST">
+                        <div class="card" v-if="forms.is_storyline == 1">
+                            <!-- <div class="card-header">
                                 Silahkan tulis storyline yang akan digunakan
-                            </div>
+                            </div> -->
                             <div class="card-body">
+                                Silahkan tulis storyline yang akan digunakan
                                 <textarea class="form-control" v-model="storyline"></textarea>
 
                             </div>
                         </div>
                         <div class="divider-box"><span></span></div>
                         <div class="card">
-                            <div class="card-header">
+                            <!-- <div class="card-header">
                                 Silahkan tulis caption yang akan digunakan
-                            </div>
+                            </div> -->
                             <div class="card-body">
+                                Silahkan tulis caption yang akan digunakan
                                 <textarea class="form-control" v-model="caption"></textarea>
 
                             </div>
                             <div class="card-header">
                                 <label>Upload draft konten</label>
+                                <input type="file" @change="handleFileChangeKonten($event)" />
+
+                            </div>
+
+                        </div>
+
+                        <div class="divider-box"><span></span></div>
+
+                        <div class="header">
+                            <button :disabled="forms.product_knowledge === null || forms.product_knowledge === undefined" class="btn btn-success w-100" type="submit">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+
+                    <div class="card" v-if="check.status == 'DRAFT PERLU REVISI'">
+                        <!-- <div class="card-header">
+                            
+                        </div> -->
+                        <div class="card-body">
+                            Feedback untuk draft sebelumnya
+                            <textarea class="form-control" v-model="check.feedback_draft"></textarea>
+
+                        </div>
+                    </div>
+
+                    <form v-if="check.status == 'DRAFT PERLU REVISI'" class="forms-register" @submit.prevent="submitRevisi"
+                        method="POST">
+                        
+                        <div class="divider-box"><span></span></div>
+                        <div class="card">
+                            <!-- <div class="card-header">
+                                Silahkan tulis revisi caption 
+                            </div> -->
+                            <div class="card-body">
+                                Silahkan tulis revisi caption 
+                                <textarea class="form-control" v-model="caption"></textarea>
+
+                            </div>
+                            <div class="card-header">
+                                <label>Upload revisi konten</label>
                                 <input type="file" @change="handleFileChangeKonten($event)" />
 
                             </div>
@@ -158,7 +205,7 @@
                         </div>
                     </form>
 
-                    <form v-if="check.status == '' && check.status == 'PENDING'" class="forms-register"
+                    <form v-if="!check.status || (check.status == '' && check.status == 'PENDING')" class="forms-register"
                         @submit.prevent="submitData" method="POST">
                         <div class="card">
                             <div class="card-header">
@@ -226,7 +273,7 @@
                                                 v-model="item.value" />
                                         </div>
                                         <div v-else>
-                                            <select name='select' @change="updateDataForm(item.campaign_question_id, items)"
+                                            <select name='select' @change="updateDataForm(item.campaign_question_id, item.value)"
                                                 v-model="item.value" class="form-control">
                                                 <option value="">Select an option</option>
                                                 <option v-for="items in item.answer.split(',')" :value="items" :key="items">
@@ -269,10 +316,113 @@
                         </div>
                     </div>
 
-                    <div v-if="check.status == 'REJECT'" class="card">
+                    <div v-if="check.status == 'REJECTED'" class="card">
                         <div class="card-header">
                             Mohon maaf kamu belum berhasil lolos pada campaign ini. Namun jangan sedih karena kamu masih
                             bisa mendaftar pada campaign lainnya.
+                        </div>
+                    </div>
+
+                    <div v-if="check.status == 'DRAFT SUBMITTED' || check.status == 'REVISI SUBMITTED'" class="card">
+                        <div class="card-header">
+                            FIlE SEDANG DIREVIEW
+                        </div>
+                    </div>
+
+
+                    <div v-if="check.status == 'CONTENT APPROVED'" class="card">
+                        <div class="card-header">
+                            Selamat draft kamu sudah Approved! Jangan lupa upload sesuai timeline yang sudah ditentukan!
+                        </div>
+                    </div>
+                    <form v-if="check.status == 'CONTENT APPROVED'" class="forms-register" @submit.prevent="submitBuktiTayang"
+                        method="POST">
+                        
+                        <div class="divider-box"><span></span></div>
+                        <div class="card">
+                            <div class="card-body">
+                                Submit link konten disini
+                                <textarea class="form-control" v-model="caption"></textarea>
+
+                            </div>
+                            <div class="card-header">
+                                <label>Upload bukti tayang</label>
+                                <input type="file" @change="handleFileChangeKonten($event)" />
+
+                            </div>
+
+                        </div>
+
+                        <div class="divider-box"><span></span></div>
+
+                        <div class="header">
+                            <button class="btn btn-success w-100" type="submit">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+
+                    <form v-if="check.status == 'BUKTI TAYANG SUBMITTED'" class="forms-register" @submit.prevent="submitInsight"
+                        method="POST">
+                        
+                        <div class="divider-box"><span></span></div>
+                        <div class="card">
+                            <div class="card-body">
+                                <div v-for="item in forms.question" :key="item">
+                                    <label>{{ item.question }}</label>
+                                    <div v-if="item.tipe === 'file'">
+                                        <input type="file"
+                                            @change="handleFileChange(item.campaign_question_id, $event)" />
+                                    </div>
+
+                                    <div v-else-if="item.tipe !== 'select' && item.tipe !== 'file'">
+                                        <input class="form-control" :type="item.tipe" name='question'
+                                            @change="updateDataForm(item.campaign_question_id, item.value)"
+                                            v-model="item.value" />
+                                    </div>
+                                    <div v-else>
+                                        <select name='select' @change="updateDataForm(item.campaign_question_id,  item.value)"
+                                            v-model="item.value" class="form-control">
+                                            <option value="">Select an option</option>
+                                            <option v-for="items in item.answer.split(',')" :value="items" :key="items">
+                                                {{
+                                                    items }}
+                                            </option>
+                                        </select>
+                                    </div>
+
+                                    <br />
+
+                                </div>
+                            </div>
+                            <div class="card-header">
+                                <label>Upload Insight</label>
+                                <input type="file" @change="handleFileChangeKontenMultiple($event)" multiple />
+
+                            </div>
+
+                        </div>
+
+                        <div class="divider-box"><span></span></div>
+
+                        <div class="header">
+                            <button class="btn btn-success w-100" type="submit">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+
+                    <div v-if="check.status == 'BUKTI INSIGHT SUBMITTED'" class="card">
+                        <div class="card-header">
+                            <b>Terima Kasih!</b>
+                        </div>
+                        <div class="card-body">
+                            Campaign ini telah selesai, untuk mengikuti berbagai campaign lain. Silakan klik "Kembali ke Halaman Campaign"
+                        </div>
+                        <div class="card-footer">
+                            <a class="btn btn-success w-100" href="/user/campaign">
+                                Kembali ke Halaman Campaign 
+                            </a>
                         </div>
                     </div>
 
@@ -306,7 +456,9 @@ export default {
     },
     data() {
         return {
+            paramsid: 0,
             fileDraft: '',
+            fileMultiple:[],
             caption: '',
             storyline: '',
             check: { 'status': '' },
@@ -332,19 +484,53 @@ export default {
     },
     watch: {},
     methods: {
+        async downloadKnowledge(url) {
+            if (url) {
+                const response = await this.$http.get(url, { responseType: 'blob' });
+
+                const contentType = response.headers['content-type'];
+                const fileExtension = this.getFileExtension(contentType);
+
+                const filename = `downloaded_file.${fileExtension || 'dat'}`; // Ekstensi default 'dat' jika tidak dapat diprediksi
+
+                const link = document.createElement('a');
+                link.href = window.URL.createObjectURL(new Blob([response.data], { type: contentType }));
+                link.setAttribute('download', filename);
+
+                document.body.appendChild(link);
+                link.click();
+
+                document.body.removeChild(link);
+            }
+
+        },
+
+        getFileExtension(contentType) {
+            // Fungsi ini dapat diperluas untuk mendukung lebih banyak tipe file
+            if (contentType.includes('pdf')) {
+                return 'pdf';
+            } else if (contentType.includes('image/jpeg')) {
+                return 'jpg';
+            } else if (contentType.includes('doc') || contentType.includes('word')) {
+                return 'doc';
+            }
+            return null;
+        },
         submitStoryline() {
             this.isLoading = true
             let formData = new FormData();
             formData.append("storyline", this.storyline);
             formData.append("caption", this.caption);
             formData.append("file_draft", this.fileDraft);
-            const baseURI = this.$settings.endPoint + "campaign-user/update/"+ this.check.campaign_user_id;
+            const baseURI = this.$settings.endPoint + "campaign-user/update/" + this.check.campaign_user_id;
 
             this.$http
-                .post(baseURI, formData, { timeout: 10000 })
-                .then((response) => {
-                    this.isLoading = false
+                .post(baseURI, formData, { timeout: 20000 })
+                .then((response) => {                   
+                    
                     if (response.data.status === 200) {
+                        this.loadData(this.paramsid);
+                        this.isLoading = false
                         //this.resetForm();
                         this.errors = [];
                         //console.log(response.data.datas.user_id);
@@ -356,6 +542,7 @@ export default {
                         this.resultError(response.data.errors);
                     }
                 }).catch(error => {
+                    
                     this.isLoading = false;
                     if (error.code == "ECONNABORTED") {
                         this.error("Please Check Your Internet Connection");
@@ -377,6 +564,165 @@ export default {
 
                 });
         },
+
+        submitRevisi() {
+            this.isLoading = true
+            let formData = new FormData();
+            formData.append("revisi_caption", this.caption);
+            formData.append("revisi_draft", this.fileDraft);
+
+            const baseURI = this.$settings.endPoint + "campaign-user/update-revisi/" + this.check.campaign_user_id;
+
+            this.$http
+                .post(baseURI, formData, { timeout: 20000 })
+                .then((response) => {                   
+                    
+                    if (response.data.status === 200) {
+                        this.loadData(this.paramsid);
+                        this.isLoading = false
+                        //this.resetForm();
+                        this.errors = [];
+                        //console.log(response.data.datas.user_id);
+                        // var params = this.$onRandom(response.data.datas.id);
+                        // window.location.href = "/article/detail/" + params + "?status=200&msg=Successfully";
+                        this.success('Berhasil');
+                    } else {
+                        this.errors = response.data.errors;
+                        this.resultError(response.data.errors);
+                    }
+                }).catch(error => {
+                    
+                    this.isLoading = false;
+                    if (error.code == "ECONNABORTED") {
+                        this.error("Please Check Your Internet Connection");
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.error(error.response.data.errors.message);
+                            } else {
+                                this.$router.push("/page-not-found");
+                            }
+                        }
+
+                    }
+
+
+                });
+        },
+
+        submitBuktiTayang() {
+            this.isLoading = true
+            let formData = new FormData();
+            formData.append("link_konten", this.caption);
+            formData.append("bukti_tayang", this.fileDraft);
+            const baseURI = this.$settings.endPoint + "campaign-user/update-bukti-tayang/" + this.check.campaign_user_id;
+
+            this.$http
+                .post(baseURI, formData, { timeout: 20000 })
+                .then((response) => {                   
+                    
+                    if (response.data.status === 200) {
+                        this.loadData(this.paramsid);
+                        this.isLoading = false
+                        //this.resetForm();
+                        this.errors = [];
+                        //console.log(response.data.datas.user_id);
+                        // var params = this.$onRandom(response.data.datas.id);
+                        // window.location.href = "/article/detail/" + params + "?status=200&msg=Successfully";
+                        this.success('Berhasil');
+                    } else {
+                        this.errors = response.data.errors;
+                        this.resultError(response.data.errors);
+                    }
+                }).catch(error => {
+                    
+                    this.isLoading = false;
+                    if (error.code == "ECONNABORTED") {
+                        this.error("Please Check Your Internet Connection");
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.error(error.response.data.errors.message);
+                            } else {
+                                this.$router.push("/page-not-found");
+                            }
+                        }
+
+                    }
+
+
+                });
+        },
+
+        submitInsight() {
+            this.isLoading = true
+            let formData = new FormData();
+
+            formData.append("campaign_id", this.forms.campaign_id);
+            this.detailForm.forEach((item, index) => {
+                formData.append(`answer[${index}][campaign_question_id]`, item.campaign_question_id);
+                formData.append(`answer[${index}][answer]`, item.answer);
+            });
+
+            Array.from(this.fileMultiple).forEach((file, index) => {
+                formData.append(`files[${index}]`, file);
+            });
+
+            const baseURI = this.$settings.endPoint + "campaign-user/update-insight/" + this.check.campaign_user_id;
+
+            this.$http
+                .post(baseURI, formData, { timeout: 20000 })
+                .then((response) => {                   
+                    
+                    if (response.data.status === 200) {
+                        this.loadData(this.paramsid);
+                        this.isLoading = false
+                        //this.resetForm();
+                        this.errors = [];
+                        //console.log(response.data.datas.user_id);
+                        // var params = this.$onRandom(response.data.datas.id);
+                        // window.location.href = "/article/detail/" + params + "?status=200&msg=Successfully";
+                        this.success('Berhasil');
+                    } else {
+                        this.errors = response.data.errors;
+                        this.resultError(response.data.errors);
+                    }
+                }).catch(error => {
+                    
+                    this.isLoading = false;
+                    if (error.code == "ECONNABORTED") {
+                        this.error("Please Check Your Internet Connection");
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.error(error.response.data.errors.message);
+                            } else {
+                                this.$router.push("/page-not-found");
+                            }
+                        }
+
+                    }
+
+
+                });
+        },
+        handleFileChangeKontenMultiple(event) {
+            const file = event.target.files;
+            this.fileMultiple = file;
+        },
+
         handleFileChangeKonten(event) {
             const file = event.target.files[0];
             this.fileDraft = file;
@@ -437,6 +783,13 @@ export default {
                         let answerObj = response.data.datas.answer.find((item2) => item2.campaign_question_id === item1.campaign_question_id);
                         item1.value = answerObj ? answerObj.answer : item1.answer;
                     });
+                    response.data.datas.answer.forEach((item) => {
+                        this.detailForm.push({
+                            campaign_question_id: item.campaign_question_id,
+                            answer: item.answer,
+                        });
+                    });
+                    
                 }
 
                 this.selectedCategories = response.data.datas.category.split(',');
@@ -482,6 +835,7 @@ export default {
             this.$http
                 .post(baseURI, formData, { timeout: 10000 })
                 .then((response) => {
+                    this.loadData(this.paramsid);
                     this.isLoading = false
                     if (response.data.status === 200) {
                         //this.resetForm();
@@ -590,8 +944,9 @@ export default {
     mounted() {
         this.loading();
         var params = this.$onBehind(this.$route.params.id);
+        this.paramsid = params[0]
         // this.cek_message(this.$route.query.status, this.$route.query.msg);
-        this.loadData(params[0]);
+        this.loadData(this.paramsid);
         this.fetchIt();
 
     },

@@ -23,12 +23,27 @@
             ">
             <div>
               <h4 class="mb-12 mb-md-0"></h4>
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item" active aria-current="page"><a href="#">Campaign</a></li>                  
+                </ol>
+              </nav>
             </div>
 
             <div class="col-lg-12 col-xl-12 stretch-card">
               <div class="card">
                 <div class="card-header">
-                  <h4 style="margin-right: 5px" class="float-start">Campaign</h4>
+                  <h4 style="margin-right: 5px" class="float-start">Running Campaign</h4>
+                  <button v-if="permision_role.method_create" class="btn btn-info float-end btn-xs"
+                    style="margin-right: 5px" @click.prevent="campaignAll()">
+                    <i class="link-icon" data-feather="monitor"></i>
+                    All Campaign
+                  </button>
+                  <button v-if="permision_role.method_create" class="btn btn-warning float-end btn-xs"
+                    style="margin-right: 5px" @click.prevent="campaignUserAll()">
+                    <i class="link-icon" data-feather="user"></i>
+                    Database KOL
+                  </button>
                   <button v-if="permision_role.method_create" class="btn btn-primary float-end btn-xs"
                     style="margin-right: 5px" @click.prevent="createData()">
                     <i class="link-icon" data-feather="plus"></i>
@@ -78,7 +93,7 @@
                           <i class="mdi mdi-trash-can-outline" style="font-size:16px"></i>
                         </a>
 
-                        <a href="#" v-if="permision_role.method_update" title="User" @click.prevent="
+                        <a href="#" v-if="permision_role.method_update && props.row.participant > 0" title="User" @click.prevent="
                           participant(props.index, props.row)
                           ">
                           <i class="mdi mdi-account-multiple-outline" style="font-size:16px"></i>
@@ -99,13 +114,24 @@
                       <span v-else>
                         {{ props.formattedRow[props.column.field] }}
                       </span>
-
+                      <!-- Open recruitment, project berjalan, project selesai, project tutup  -->
                       <span v-if="props.column.field == 'publish'">                        
-                        <a href="#" v-if="permision_role.method_update" title="Edit" class="btn" :class="props.row.status == 'PUBLISH'?'btn-outline-warning':'btn-outline-success'"
+                        <a href="#" v-if="permision_role.method_update && (props.row.status=='OPEN RECRUITMENT' || props.row.status=='NEW')" title="Publish" class="btn btn-sm m-1" :class="props.row.status=='OPEN RECRUITMENT'?'btn-outline-warning':'btn-outline-success'"
                           @click.prevent="publish(props.row)">
                           <!-- <i class="mdi mdi-plus-box" style="font-size:16px"></i> -->
-                          {{props.row.status == 'PUBLISH'?'UNPUBLISH':'PUBLISH'}}
+                          {{props.row.status == 'OPEN RECRUITMENT'?'UNPUBLISH':'PUBLISH'}}
                         </a>
+                        <a href="#" v-if="permision_role.method_update" title="Finish" class="btn btn-sm btn-outline-info m-1" 
+                          @click.prevent="finish(props.row)">
+                          <!-- <i class="mdi mdi-plus-box" style="font-size:16px"></i> -->
+                          FINISH
+                        </a>
+                        <a href="#" v-if="permision_role.method_update && (props.row.status=='OPEN RECRUITMENT' || props.row.status=='NEW')" title="Close" class="btn btn-sm btn-outline-danger m-1"
+                          @click.prevent="close(props.row)">
+                          <!-- <i class="mdi mdi-plus-box" style="font-size:16px"></i> -->
+                          CLOSE
+                        </a>
+                        
                       </span>
 
                     </template>
@@ -236,6 +262,18 @@ export default {
         },
 
         {
+          label: "Participant",//this.$t("priority_txt"),
+          field: "participant",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By Participant", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
           label: "Action",
           field: "actions",
           sortable: false,
@@ -266,7 +304,109 @@ export default {
           // this.loadingSubmiting();
           this.fade(true);
           const baseURI =
-            this.$settings.endPoint + "campaign/update-status/" + row.campaign_id;
+            this.$settings.endPoint + "campaign/update-status-open/" + row.campaign_id;
+          this.$http
+            .post(baseURI, { timeout: 30000 })
+            .then((response) => {
+              if (response.data.status === 200) {
+                this.success(response.data.datas.messages);
+                this.loadItems();
+                this.isloading = false;
+              } else {
+                this.errors = response.data.errors;
+                this.resultError(response.data.errors);
+              }
+            }).catch(error => {
+              this.isLoading = false;
+              if (error.code == "ECONNABORTED") {
+                this.error(this.$t("check_internet_connection_txt"));
+              } else {
+
+                if (error.response) {
+                  if (error.response.status === 422) {
+                    this.errors = error.response.data.errors;
+                    this.resultError(error.response.data.errors);
+                  } else if (error.response.status === 500) {
+                    this.$router.push('/server-error');
+                  } else if (error.response.status === 401) {
+                    this.$router.push("/authorized-error");
+                  } else {
+                    this.$router.push('/page-not-found');
+                  }
+                }
+
+              }
+
+            });
+        }
+      });
+
+    },
+    close(row){
+      this.$swal({
+        title: this.$t("areYouSure"),
+        text: this.$t("yourDataSend"),
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes!",
+      }).then((result) => {
+        if (result.value) {
+          // this.loadingSubmiting();
+          this.fade(true);
+          const baseURI =
+            this.$settings.endPoint + "campaign/update-status-close/" + row.campaign_id;
+          this.$http
+            .post(baseURI, { timeout: 30000 })
+            .then((response) => {
+              if (response.data.status === 200) {
+                this.success(response.data.datas.messages);
+                this.loadItems();
+                this.isloading = false;
+              } else {
+                this.errors = response.data.errors;
+                this.resultError(response.data.errors);
+              }
+            }).catch(error => {
+              this.isLoading = false;
+              if (error.code == "ECONNABORTED") {
+                this.error(this.$t("check_internet_connection_txt"));
+              } else {
+
+                if (error.response) {
+                  if (error.response.status === 422) {
+                    this.errors = error.response.data.errors;
+                    this.resultError(error.response.data.errors);
+                  } else if (error.response.status === 500) {
+                    this.$router.push('/server-error');
+                  } else if (error.response.status === 401) {
+                    this.$router.push("/authorized-error");
+                  } else {
+                    this.$router.push('/page-not-found');
+                  }
+                }
+
+              }
+
+            });
+        }
+      });
+
+    },
+    finish(row){
+      this.$swal({
+        title: this.$t("areYouSure"),
+        text: this.$t("yourDataSend"),
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes!",
+      }).then((result) => {
+        if (result.value) {
+          // this.loadingSubmiting();
+          this.fade(true);
+          const baseURI =
+            this.$settings.endPoint + "campaign/update-status-finish/" + row.campaign_id;
           this.$http
             .post(baseURI, { timeout: 30000 })
             .then((response) => {
@@ -496,6 +636,14 @@ export default {
       window.location.href = "/campaign/add";
     },
 
+    campaignAll() {
+      window.location.href = "/campaign/all";
+    },
+
+    campaignUserAll() {
+      window.location.href = "/campaign/user/all";
+    },
+
     downloadData() {
       const baseURI = this.$settings.endPoint + "campaign";
       var CurrentDate = this.$moment().format("DD_MM_YYYY_HH_mm_ss");
@@ -507,7 +655,7 @@ export default {
       return this.$http
         .get(
           baseURI +
-          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&name=${this.serverParams.columnFilters.name}&status=${this.serverParams.columnFilters.status}&category=${this.serverParams.columnFilters.category}&tipe_project=${this.serverParams.columnFilters.tipe_project}&download=download`,
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&name=${this.serverParams.columnFilters.name}&status=${this.serverParams.columnFilters.status}&category=${this.serverParams.columnFilters.category}&tipe_project=${this.serverParams.columnFilters.tipe_project}&source=Running&download=download`,
           {
             responseType: "blob",
           }
@@ -598,7 +746,7 @@ export default {
         .get(
 
           baseURI +
-          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&name=${this.serverParams.columnFilters.name}&status=${this.serverParams.columnFilters.status}&category=${this.serverParams.columnFilters.category}&tipe_project=${this.serverParams.columnFilters.tipe_project}`,
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&name=${this.serverParams.columnFilters.name}&status=${this.serverParams.columnFilters.status}&category=${this.serverParams.columnFilters.category}&tipe_project=${this.serverParams.columnFilters.tipe_project}&source=Running`,
           { timeout: 10000 }
         )
         .then((response) => {

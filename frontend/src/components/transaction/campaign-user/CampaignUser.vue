@@ -23,6 +23,13 @@
             ">
             <div>
               <h4 class="mb-12 mb-md-0"></h4>
+              <nav aria-label="breadcrumb">
+                <ol class="breadcrumb">
+                  <li class="breadcrumb-item"><a href="/campaign">Campaign</a></li>
+                  <li class="breadcrumb-item"><a href="#" @click.prevent="detailData()">Detail</a></li>
+                  <li class="breadcrumb-item active" aria-current="page">Participant</li>
+                </ol>
+              </nav>
             </div>
 
             <div class="col-lg-12 col-xl-12 stretch-card">
@@ -706,8 +713,8 @@ export default {
       window.location.href = "/campaign/edit/" + params;
     },
 
-    detailData(index, row) {
-      var params = this.$onRandom(row.campaign_id);
+    detailData() {
+      var params = this.$onRandom(this.data);
       window.location.href = "/campaign/detail/" + params;
     },
 
