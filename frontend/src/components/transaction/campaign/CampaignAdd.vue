@@ -196,7 +196,7 @@
 
                       <div class="col-lg-10">
                         <input type="text" class="form-control" id="whatsapp_group" placeholder="whatsapp_group"
-                          v-model="forms.whatsapp_group" required />
+                          v-model="forms.whatsapp_group" />
                         <div v-if="errors.whatsapp_group">
                           <div v-for="error in errors.whatsapp_group" :key="error" class="alert alert-primary"
                             role="alert">

@@ -30,12 +30,12 @@
                     </div> -->
                     <div class="campaign-container">
                         <div class="input-group rounded">
-                            <input type="search" class="form-control rounded" placeholder="Search" aria-label="Search" v-model="search" @change="refreshData()"
-                                aria-describedby="search-addon" />
+                            <input type="search" class="form-control rounded" placeholder="Search" aria-label="Search"
+                                v-model="search" @change="refreshData()" aria-describedby="search-addon" />
                             <span class="input-group-text border-0" id="search-addon">
                                 <i class="mdi mdi-magnify"></i>
                             </span>
-                        </div>                        
+                        </div>
                     </div>
                     <div class="tag-container">
                         <a class="btn btn-warning" @click.prevent="riwayat" style="width:100%;"> Campaign Saya</a>
@@ -61,20 +61,24 @@
                         <div class="campaign" v-for="item in campaign" :key="item.campaign_id">
                             <img :src="item.logo_brand" :alt="item.nama">
                             <!-- <h5 class="campaign-name">{{ item.tipe_project.split(',') }}</h5> -->
-                            <br/>
-                            <a href="#" v-for="(tag, index) in item.tipe_project.split(',')" :key="index" class="btn btn-info btn-xs tipe-button">
+                            <br />
+                            <a href="#" v-for="(tag, index) in item.tipe_project.split(',')" :key="index"
+                                class="btn btn-info btn-xs tipe-button">
                                 {{ tag }}
                             </a>
-                            <p class="campaign-description title">{{ item.description }}</p>
-                            <p class="campaign-description information"><i class="mdi mdi-clock-time-three"></i> Registrasi dibuka hingga: <span class="bold">{{ item.end_reg }}</span></p>
-                            <p class="campaign-description information"><i class="mdi mdi-file-document"></i> Dibutuhkan <span class="bold">{{ item.kuota }} influencer </span></p>
-                            
+                            <p class="campaign-description title">{{ item.name }}</p>
+                            <p class="campaign-description information"><i class="mdi mdi-clock-time-three"></i> Registrasi
+                                dibuka hingga: <span class="bold">{{ item.end_reg }}</span></p>
+                            <p class="campaign-description information"><i class="mdi mdi-file-document"></i> Dibutuhkan
+                                <span class="bold">{{ item.kuota }} influencer </span></p>
+
                             <div class="tag-container">
-                                <a class="btn btn-success" @click.prevent="detailcampaign(item.campaign_id)" style="width:100%;">
+                                <a class="btn btn-success" @click.prevent="detailcampaign(item.campaign_id)"
+                                    style="width:100%;">
                                     <div v-if="item.statusDaftar == 1">Cek status anda</div>
                                     <div v-else>Register</div>
                                 </a>
-                                
+
                             </div>
                         </div>
                     </div>
@@ -131,11 +135,27 @@ export default {
     },
     watch: {},
     methods: {
-        detailcampaign(id){
-            let params = this.$onRandom(id);
+        detailcampaign(id) {
+            if (this.detailUser.jenis_kelamin === null || this.detailUser.jenis_kelamin === undefined) {
+                this.$swal({
+                    title: 'Warning',
+                    text: 'Mohon lengkapi terlebih dahulu profile anda',
+                    showCancelButton: false,
+                    confirmButtonColor: "#3085d6",
+                    cancelButtonColor: "#d33",
+                    confirmButtonText: "Yes!",
+                }).then(() => {
+                    window.location.href = "/user/profile/edit";
+
+                });
+            }else{
+                let params = this.$onRandom(id);
             window.location.href = "/user/campaign-detail/" + params;
+
+            }
+            
         },
-        refreshData(){
+        refreshData() {
             this.loadCampaign();
         },
         riwayat() {
@@ -259,7 +279,7 @@ export default {
             this.detailUser = userDatas.sub;
         },
         loadCampaign() {
-            const baseURI = this.$settings.endPoint + "campaign/select?search="+ this.search ;
+            const baseURI = this.$settings.endPoint + "campaign/select?search=" + this.search;
             // this.isLoading = true;
             return this.$http
                 .get(
@@ -271,9 +291,9 @@ export default {
                     this.campaign = response.data.datas;
                     let checkUser = 0
                     this.campaign.forEach((item) => {
-                        if(item.user.length > 0){
+                        if (item.user.length > 0) {
                             item.user.forEach((row) => {
-                                if(row.user_id == this.detailUser.user_id){
+                                if (row.user_id == this.detailUser.user_id) {
                                     checkUser = 1;
                                 }
                             });
@@ -281,7 +301,7 @@ export default {
                         item.statusDaftar = checkUser > 0 ? 1 : 0;
                         checkUser = 0;
                     });
-                
+
                 }).catch(error => {
 
                     if (error.code == "ECONNABORTED") {
@@ -305,7 +325,7 @@ export default {
                     }
                 });
         },
-        
+
         resultError(data) {
             var count = Object.keys(data).length;
             for (var x = 0; x < count; x++) {
@@ -442,6 +462,7 @@ export default {
     max-width: 100%;
     margin: 10px;
 }
+
 .tag-container {
     display: flex;
     flex-wrap: wrap;
@@ -465,23 +486,23 @@ export default {
     font-style: normal;
     /*font-weight: 900;*/
     font-size: 12px;
-    line-height: 15px;    
+    line-height: 15px;
     margin: 5px;
     /* padding: 16px 22px 0px 22px; */
 }
 
-.title{
+.title {
     font-weight: 300;
     color: #000000 !important;
 }
 
-.information{
+.information {
     color: #a1a0a0 !important;
 }
 
-.bold{
+.bold {
     font-size: 12px !important;
-    font-weight:bold !important;
+    font-weight: bold !important;
     color: #000000 !important;
 }
 
@@ -511,14 +532,14 @@ export default {
 .custom-button {
     margin: 2px;
     background-color: darkorchid;
-    padding:3px !important;
-    color:aliceblue;
+    padding: 3px !important;
+    color: aliceblue;
 }
+
 .tipe-button {
     margin: 2px;
     font-size: 9px !important;
-    padding:2px !important;
+    padding: 2px !important;
     background-color: rgb(39, 162, 45);
-    color:aliceblue;
-}
-</style>
+    color: aliceblue;
+}</style>

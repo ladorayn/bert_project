@@ -115,17 +115,17 @@
 
             <div class="overlay-container">
               <label>Tanggal Lahir Anak Pertama</label>
-              <input required type='date' name='tanggal_lahir_anak_pertama' v-model="forms.tanggal_lahir_anak_pertama" />
+              <input type='date' name='tanggal_lahir_anak_pertama' v-model="forms.tanggal_lahir_anak_pertama" />
             </div>
 
             <div class="overlay-container">
               <label>Tanggal Lahir Anak Kedua</label>
-              <input required type='date' name='tanggal_lahir_anak_kedua' v-model="forms.tanggal_lahir_anak_kedua" />
+              <input type='date' name='tanggal_lahir_anak_kedua' v-model="forms.tanggal_lahir_anak_kedua" />
             </div>
 
             <div class="overlay-container">
               <label>Tanggal Lahir Anak Kedua</label>
-              <input required type='date' name='tanggal_lahir_anak_kedua' v-model="forms.tanggal_lahir_anak_kedua" />
+              <input type='date' name='tanggal_lahir_anak_kedua' v-model="forms.tanggal_lahir_anak_kedua" />
             </div>
 
             <!-- tanggal_lahir_anak_ketiga,
