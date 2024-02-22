@@ -181,6 +181,29 @@ export default {
         },
 
         {
+          label: "Community",//this.$t("priority_txt"),
+          field: "user.community.community",
+          filterOptions: {
+            enabled: false, // enable filter for this column
+            placeholder: "Filter By Category", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+        {
+          label: "No Hp",//this.$t("priority_txt"),
+          field: "user.phone",
+          filterOptions: {
+            enabled: false, // enable filter for this column
+            placeholder: "Filter By Category", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
           label: "Jenis Kelamin",//this.$t("priority_txt"),
           field: "user.jenis_kelamin",
           filterOptions: {

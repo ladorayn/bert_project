@@ -169,14 +169,26 @@ export default {
           },
         },
 
+        // {
+        //   label: "Status",//this.$t("stok_txt"),
+        //   field: "status",
+        //   filterOptions: {
+        //     enabled: true, // enable filter for this column
+        //     placeholder: "Filter By Status", //+this.$t("stok_txt"), // placeholder for filter input
+        //     filterValue: "", // initial populated value for this filter
+        //     filterDropdownItems: [],  // dropdown (with selected values) instead of text input
+        //     trigger: "enter", //only trigger on enter not on keyup
+        //   },
+        // },
+
         {
-          label: "Status",//this.$t("stok_txt"),
-          field: "status",
+          label: "Riwayat Campaign",//this.$t("priority_txt"),
+          field: "campaign.name",
           filterOptions: {
-            enabled: true, // enable filter for this column
-            placeholder: "Filter By Status", //+this.$t("stok_txt"), // placeholder for filter input
+            enabled: false, // enable filter for this column
+            placeholder: "Filter By Campaign", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
-            filterDropdownItems: [],  // dropdown (with selected values) instead of text input
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },

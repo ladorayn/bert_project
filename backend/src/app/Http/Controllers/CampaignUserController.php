@@ -59,7 +59,7 @@ class CampaignUserController extends Controller
                 $sort_type = $request->sort_type;
             }
 
-            $query = CampaignUser::with(['user', 'campaign'])->orderBy($sort_field, $sort_type);
+            $query = CampaignUser::with(['user.community', 'campaign'])->orderBy($sort_field, $sort_type);
 
             if ($status_source) {
                 // new, approved, draft, content, bukti, finish
@@ -298,6 +298,18 @@ class CampaignUserController extends Controller
             if ($validator->fails()) {
                 return response()
                     ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
+            $checkDuplicate = CampaignUser::where('campaign_id',$request->campaign_id)
+            ->where('user_id',$auth->user_id)
+            ->first();
+
+            if($checkDuplicate){
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => ['messages'=>'Anda sudah terdaftar dalam campaign ini']])
                     ->withHeaders([
                         'Content-Type' => 'application/json',
                     ])

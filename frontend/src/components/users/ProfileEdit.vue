@@ -109,6 +109,19 @@
             </div>
 
             <div class="overlay-container">
+              <label>Skin Type</label>
+              <select name='skintype' v-model="forms.skintype">
+                <option value="">Select an option</option>
+                <option value="Normal Skin">Normal Skin</option>
+                <option value="Dry Skin">Dry Skin</option>
+                <option value="Oily Skin">Oily Skin</option>
+                <option value="Combination Skin">Combination Skin</option>
+                <option value="Acne Prone Skin">Acne Prone Skin</option>
+                <option value="Sensitive Skin">Sensitive Skin</option>
+              </select>
+            </div>
+
+            <div class="overlay-container">
               <label>Tanggal Lahir</label>
               <input required type='date' name='tanggal_lahir' v-model="forms.tanggal_lahir" />
             </div>
@@ -128,8 +141,15 @@
               <input type='date' name='tanggal_lahir_anak_kedua' v-model="forms.tanggal_lahir_anak_kedua" />
             </div>
 
-            <!-- tanggal_lahir_anak_ketiga,
-            tanggal_lahir_anak_keempat, -->
+            <div class="overlay-container">
+              <label>Tanggal Lahir Anak Ketiga</label>
+              <input type='date' name='tanggal_lahir_anak_ketiga' v-model="forms.tanggal_lahir_anak_ketiga" />
+            </div>
+
+            <div class="overlay-container">
+              <label>Tanggal Lahir Anak Keempat</label>
+              <input type='date' name='tanggal_lahir_anak_keempat' v-model="forms.tanggal_lahir_anak_keempat" />
+            </div>
 
             <div class="overlay-container">
               <label>Area Domisili</label>
@@ -184,7 +204,7 @@
 
             <div class="overlay-container">
               <label>Engagement Instagram</label>
-              <input type="number" name='engagement_rate_instagram' v-model="forms.engagement_rate_instagram" />
+              <input type="number" step="0.01" name='engagement_rate_instagram' v-model="forms.engagement_rate_instagram" />
             </div>
 
             <div class="overlay-container">
@@ -204,7 +224,7 @@
 
             <div class="overlay-container">
               <label>Engagement Tiktok</label>
-              <input type="number" name='engagement_rate_tiktok' v-model="forms.engagement_rate_tiktok" />
+              <input type="number" step="0.01" name='engagement_rate_tiktok' v-model="forms.engagement_rate_tiktok" />
             </div>
 
             <!-- { errorMessage && (<div class="error">{errorMessage}</div>) } -->

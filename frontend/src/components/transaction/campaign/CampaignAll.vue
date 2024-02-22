@@ -188,7 +188,7 @@ export default {
             filterDropdownItems: [],  // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
-        },
+        },        
 
         {
           label: "Category",//this.$t("priority_txt"),

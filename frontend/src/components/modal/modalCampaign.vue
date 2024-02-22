@@ -98,7 +98,7 @@
                   <div class="dropify-errors-container">
                     <ul></ul>
                   </div>
-                  <input type="file" ref="images" accept="image/*" class="form-control"
+                  <input type="file" ref="images" accept=".pdf, .doc, .docx, image/*" class="form-control"
                     @change="handleFileUpload($event)">
                   <button type="button" class="dropify-clear">Remove</button>
                   <div class="dropify-preview" style="display: none;">

@@ -354,6 +354,7 @@ class RedeemProdukController extends Controller
                         }
 
                         $user->point = $user->point - $request->point;
+                        $user->last_redeem_date = date('Y-m-d');
                         $user->status_redeem = "process";
                         $user->save();
                         // if ($request->point > (0.5 * $user->last_redeem)) {
@@ -381,18 +382,20 @@ class RedeemProdukController extends Controller
                         //     $user->status_redeem = "process";
                         //     $user->save();
                         // }
-                    } else if ($user->status_redeem == "second") {
-                        return response()
-                            ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf, anda telah mencapai batas maksimal Redeem"]]])
-                            ->withHeaders([
-                                'Content-Type' => 'application/json',
-                            ])
-                            ->setStatusCode(422);
+
+
+                    // } else if ($user->status_redeem == "second") {
+                    //     return response()
+                    //         ->json(['status' => 422, 'datas' => null, 'errors' => ["message" => ["Maaf, anda telah mencapai batas maksimal Redeem"]]])
+                    //         ->withHeaders([
+                    //             'Content-Type' => 'application/json',
+                    //         ])
+                    //         ->setStatusCode(422);
 
                     } else {
                         if ($user->last_redeem_date) {
                             $tanggalAwal = new \DateTime($user->last_redeem_date);
-                            $delay_redeem = Setting::first()->delay_redeem;
+                            $delay_redeem = 14; // Setting::first()->delay_redeem;
                             $tanggalAkhir = $tanggalAwal->modify("+$delay_redeem days");
                             $tanggalAkhirFormat = $tanggalAkhir->format('Y-m-d');
                             $today = date('Y-m-d');
