@@ -103,7 +103,13 @@ class CampaignUserController extends Controller
                     ) AS subquery
                 ");
                 $sqlVariable = DB::select("SELECT @SQL as sql_variable")[0]->sql_variable;
-                $queryResults = "SELECT * FROM (SELECT campaign_user_id, `user_id`, $sqlVariable FROM (SELECT cu.campaign_user_id, cu.`user_id`, cq.`question`, ca.`answer` FROM campaign_user cu LEFT JOIN campaign_answer ca ON cu.campaign_id = ca.campaign_id AND cu.user_id = ca.user_id LEFT JOIN campaign_question cq ON cq.campaign_question_id = ca.campaign_question_id WHERE cu.campaign_id = $campaign_id) AS subquery GROUP BY `user_id`) AS final_query";
+
+                if($sqlVariable){
+                    $queryResults = "SELECT * FROM (SELECT campaign_user_id, `user_id`, $sqlVariable FROM (SELECT cu.campaign_user_id, cu.`user_id`, cq.`question`, ca.`answer` FROM campaign_user cu LEFT JOIN campaign_answer ca ON cu.campaign_id = ca.campaign_id AND cu.user_id = ca.user_id LEFT JOIN campaign_question cq ON cq.campaign_question_id = ca.campaign_question_id WHERE cu.campaign_id = $campaign_id) AS subquery GROUP BY `user_id`) AS final_query";
+                }else{
+                    $queryResults = "SELECT * FROM (SELECT campaign_user_id, `user_id` FROM (SELECT cu.campaign_user_id, cu.`user_id`, cq.`question`, ca.`answer` FROM campaign_user cu LEFT JOIN campaign_answer ca ON cu.campaign_id = ca.campaign_id AND cu.user_id = ca.user_id LEFT JOIN campaign_question cq ON cq.campaign_question_id = ca.campaign_question_id WHERE cu.campaign_id = $campaign_id) AS subquery GROUP BY `user_id`) AS final_query";
+                }
+
                 //return $results;
 
 
@@ -127,9 +133,11 @@ class CampaignUserController extends Controller
 
 
             if ($download == "download") {
+
                 $response = $query->get();
                 return $this->downloadData($response);
             } else {
+
                 $response = $query->paginate($perPage);
 
                 return response()
