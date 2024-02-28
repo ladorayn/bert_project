@@ -3,8 +3,9 @@
     <div class="loader" v-if="this.isLoading"></div>
     <div class="loadertext" v-if="this.isLoading"> {{ $t('loadingTxt') }}...</div>
     <div class="main-wrapper" :class="{ 'blur-content': this.isLoading }">
+
       <!--begin::sidebar-->
-      <sidebar-component classMenu="CampaignIndex"></sidebar-component>
+      <sidebar-component classMenu="UsersIndex"></sidebar-component>
       <!--end::sidebar-->
 
       <div class="page-wrapper">
@@ -23,51 +24,31 @@
             ">
             <div>
               <h4 class="mb-12 mb-md-0"></h4>
-              <nav aria-label="breadcrumb">
-                <ol class="breadcrumb">
-                  <li class="breadcrumb-item"><a href="/campaign">Campaign</a></li>
-                  <li class="breadcrumb-item active" aria-current="page">Database KOL</li>
-                </ol>
-              </nav>
-
             </div>
 
             <div class="col-lg-12 col-xl-12 stretch-card">
               <div class="card">
                 <div class="card-header">
                   <h4 style="margin-right: 5px" class="float-start">Database KOL</h4>
-                  <!-- <button v-if="permision_role.method_create" class="btn btn-primary float-end btn-xs"
-                    style="margin-right: 5px" @click.prevent="createData()">
-                    <i class="link-icon" data-feather="plus"></i>
-                    {{ $t("createNew") }}
-                  </button> -->
-                  <button v-if="permision_role.method_read" class="btn btn-success float-end btn-xs"
+
+
+                  <button v-if="this.permision_role.method_read" class="btn btn-success float-end btn-xs"
                     style="margin-right: 5px" @click.prevent="downloadData()">
                     <i class="link-icon" data-feather="download"></i>
                     {{ $t("downloadData") }} .xlsx
                   </button>
                 </div>
-                <div class="card-body">
 
-                  <vue-good-table title="list-user" mode="remote" :select-options="{
-                    enabled: true,
-                    selectOnCheckboxOnly: true,
-                    selectionText: $t('data_selected'),
-                    clearSelectionText: $t('clear'),
-                  }" @on-selected-rows-change="selectionChanged" @on-page-change="onPageChange"
+                <div class="card-body">
+                  <vue-good-table title="list-user" mode="remote" @on-page-change="onPageChange"
                     @on-sort-change="onSortChange" @on-column-filter="onColumnFilter"
                     @on-per-page-change="onPerPageChange" :totalRows="totalRecords" :line-numbers="true"
                     :isLoading.sync="isLoading" :pagination-options="{
                       enabled: true,
                     }" :rows="rows" :columns="columns">
-                    <div slot="selected-row-actions">
-                      <button class="btn btn-success btn-xs" style="margin-right:20px;" @click="validate"> <i
-                          class="mdi mdi-send-outline"></i>Approve</button>
-
-                      <button class="btn btn-danger btn-xs" @click="reject"><i class="mdi mdi-close"></i> Reject</button>
-                    </div>
                     <template slot="table-row" slot-scope="props">
                       <span v-if="props.column.field == 'actions'">
+
                         <a href="#" v-if="permision_role.method_read" title="Detail" @click.prevent="
                           detailData(props.index, props.row)
                           ">
@@ -80,23 +61,29 @@
 
                         </a>
 
-                        <a href="#" v-if="permision_role.method_delete" title="Delete" @click.prevent="
-                          deleteData(props.index, props.row)
-                          ">
-                          <i class="mdi mdi-trash-can-outline" style="font-size:16px"></i>
+
+
+                        <a v-if="permision_role.method_update == true && props.row.status === 'deactived'" href="#"
+                          title="Click for Activated User" @click.prevent="
+                            deleteData(props.index, props.row, 'active')
+                            ">
+                          <i class="mdi mdi-account-off-outline" style="font-size:16px"></i>
+                        </a>
+                        <a href="#" v-if="permision_role.method_update == true && props.row.status === 'active'"
+                          title="Click for Deactived User" @click.prevent="
+                            deleteData(props.index, props.row, 'deactived')
+                            ">
+                          <i class="mdi mdi-account" style="font-size:16px"></i>
                         </a>
 
-                        <a href="#" v-if="permision_role.method_update" title="User" @click.prevent="
-                          participant(props.index, props.row)
+                        
+                      </span>
+                      <span v-else-if="props.column.field == 'campaign'">
+                        <a href="#" title="User" @click.prevent="
+                          participant(props.row)
                           ">
-                          <i class="mdi mdi-account-multiple-outline" style="font-size:16px"></i>
+                          Check Campaigns
                         </a>
-                      </span>
-                      <span v-else-if="props.column.field == 'link_upload'">
-                        {{ slicedString(props.row.link_upload) }}...
-                      </span>
-                      <span v-else-if="props.column.field == 'image'">
-                        <img :src="props.row.image" class="img-fluid img-thumbnail" style="max-height:100px;">
                       </span>
                       <span v-else>
                         {{ props.formattedRow[props.column.field] }}
@@ -108,8 +95,8 @@
             </div>
           </div>
         </div>
-        <!-- <modal-validation :showModal="showModal" :data="detailCampaign" @closeModal="closeMyModal"></modal-validation> -->
         <!--end::content-->
+        <modal-campaign :showModal="showModal" :data="detailCampaign" @closeModal="closeMyModal"></modal-campaign>
 
         <!--begin::footer-->
         <footer-component></footer-component>
@@ -123,29 +110,30 @@
 import sidebarComponent from "@/components/_partials/_sidebar";
 import navbarComponent from "@/components/_partials/_navbar";
 import footerComponent from "@/components/_partials/_footer";
+import modalCampaign from "@/components/modal/modalListCampaign.vue";
 
 export default {
-  name: "CampaignUserAll",
+  name: "UsersIndex",
   components: {
     "sidebar-component": sidebarComponent,
     "navbar-component": navbarComponent,
     "footer-component": footerComponent,
+    "modal-campaign": modalCampaign,
   },
   data() {
     return {
-      data:0,
       showModal: false,
       detailCampaign: [],
       maxToasts: 100,
       position: "up right",
       closeBtn: true,
       isLoading: false,
-      errors: [],
       permision_role: [],
+      errors: [],
       langs: ["id", "en"],
       detailUser: [],
+      detailDivisi: [],
       totalRecords: 0,
-      // endPoint: '',
       serverParams: {
         columnFilters: {},
         sort: {
@@ -156,34 +144,55 @@ export default {
         per_page: 10,
       },
       columns: [
-
+        // {
+        //   label: "Username",
+        //   field: "username",
+        //   filterOptions: {
+        //     enabled: true, // enable filter for this column
+        //     placeholder: "Filter By Username", // placeholder for filter input
+        //     filterValue: "", // initial populated value for this filter
+        //     filterDropdownItems: [], // dropdown (with selected values) instead of text input
+        //     trigger: "enter", //only trigger on enter not on keyup
+        //   },
+        // },
         {
-          label: "Name",//this.$t("priority_txt"),
-          field: "user.name",
+          label: "Name",
+          field: "name",
           filterOptions: {
-            enabled: false, // enable filter for this column
-            placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By Name", // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+        {
+          label: "Email",
+          field: "email",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By Email", // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
 
-        // {
-        //   label: "Status",//this.$t("stok_txt"),
-        //   field: "status",
-        //   filterOptions: {
-        //     enabled: true, // enable filter for this column
-        //     placeholder: "Filter By Status", //+this.$t("stok_txt"), // placeholder for filter input
-        //     filterValue: "", // initial populated value for this filter
-        //     filterDropdownItems: [],  // dropdown (with selected values) instead of text input
-        //     trigger: "enter", //only trigger on enter not on keyup
-        //   },
-        // },
+        {
+          label: "Community",
+          field: "community",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By Status", // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
 
         {
           label: "Riwayat Campaign",//this.$t("priority_txt"),
-          field: "campaign.name",
+          field: "campaign",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Campaign", //+this.$t("priority_txt"), // placeholder for filter input
@@ -194,20 +203,8 @@ export default {
         },
 
         {
-          label: "Registration Date",//this.$t("priority_txt"),
-          field: "reg",
-          filterOptions: {
-            enabled: true, // enable filter for this column
-            placeholder: "Filter By Category", //+this.$t("priority_txt"), // placeholder for filter input
-            filterValue: "", // initial populated value for this filter
-            filterDropdownItems: [], // dropdown (with selected values) instead of text input
-            trigger: "enter", //only trigger on enter not on keyup
-          },
-        },    
-
-        {
           label: "Jenis Kelamin",//this.$t("priority_txt"),
-          field: "user.jenis_kelamin",
+          field: "jenis_kelamin",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -219,7 +216,7 @@ export default {
 
         {
           label: "Profil Sosmed",//this.$t("priority_txt"),
-          field: "user.hijab",
+          field: "hijab",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -231,7 +228,7 @@ export default {
 
         {
           label: "Tanggal Lahir",//this.$t("priority_txt"),
-          field: "user.tanggal_lahir",
+          field: "tanggal_lahir",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -243,7 +240,7 @@ export default {
 
         {
           label: "Tanggal Lahir Anak 1",//this.$t("priority_txt"),
-          field: "user.tanggal_lahir_anak_pertama",
+          field: "tanggal_lahir_anak_pertama",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -252,14 +249,14 @@ export default {
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
-        
-// tanggal_lahir_anak_kedua,
-// tanggal_lahir_anak_ketiga,
-// tanggal_lahir_anak_keempat,
+
+        // tanggal_lahir_anak_kedua,
+        // tanggal_lahir_anak_ketiga,
+        // tanggal_lahir_anak_keempat,
 
         {
           label: "Area Domisili",//this.$t("priority_txt"),
-          field: "user.area_domisili",
+          field: "area_domisili",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -271,7 +268,7 @@ export default {
 
         {
           label: "Provinsi",//this.$t("priority_txt"),
-          field: "user.provinsi",
+          field: "provinsi",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -283,7 +280,7 @@ export default {
 
         {
           label: "Kota",//this.$t("priority_txt"),
-          field: "user.kota",
+          field: "kota",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -295,7 +292,7 @@ export default {
 
         {
           label: "Alamat",//this.$t("priority_txt"),
-          field: "user.alamat",
+          field: "alamat",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -307,7 +304,7 @@ export default {
 
         {
           label: "Personal",//this.$t("priority_txt"),
-          field: "user.personal",
+          field: "personal",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -319,7 +316,7 @@ export default {
 
         {
           label: "Skin Type",//this.$t("priority_txt"),
-          field: "user.skintype",
+          field: "skintype",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -331,7 +328,7 @@ export default {
 
         {
           label: "Username Instagram",//this.$t("priority_txt"),
-          field: "user.username_instagram",
+          field: "username_instagram",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -343,7 +340,7 @@ export default {
 
         {
           label: "Profile Instagram",//this.$t("priority_txt"),
-          field: "user.profile_instagram",
+          field: "profile_instagram",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -355,7 +352,7 @@ export default {
 
         {
           label: "Followers Instagram",//this.$t("priority_txt"),
-          field: "user.followers_instagram",
+          field: "followers_instagram",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -367,7 +364,7 @@ export default {
 
         {
           label: "Engagement Rate Instagram",//this.$t("priority_txt"),
-          field: "user.engagement_rate_instagram",
+          field: "engagement_rate_instagram",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -379,7 +376,7 @@ export default {
 
         {
           label: "Username Tiktok",//this.$t("priority_txt"),
-          field: "user.username_tiktok",
+          field: "username_tiktok",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -391,7 +388,7 @@ export default {
 
         {
           label: "Profile Tiktok",//this.$t("priority_txt"),
-          field: "user.profile_tiktok",
+          field: "profile_tiktok",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -403,7 +400,7 @@ export default {
 
         {
           label: "Followers Tiktok",//this.$t("priority_txt"),
-          field: "user.followers_tiktok",
+          field: "followers_tiktok",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -415,7 +412,7 @@ export default {
 
         {
           label: "Engagement Rate Tiktok",//this.$t("priority_txt"),
-          field: "user.engagement_rate_tiktok",
+          field: "engagement_rate_tiktok",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -425,146 +422,13 @@ export default {
           },
         },
 
-        
-
-        // {
-        //   label: "Action",
-        //   field: "actions",
-        //   sortable: false,
-        // },
       ],
       rows: [],
-      ids: [],
-      rowsSelection: [],
     };
   },
   watch: {},
   methods: {
-    validate() {
-
-      this.$swal({
-        title: this.$t("areYouSure"),
-        text: this.$t("yourDataSend"),
-        showCancelButton: true,
-        confirmButtonColor: "#3085d6",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "Yes!",
-      }).then((result) => {
-        if (result.value) {
-          // this.loadingSubmiting();
-          this.fade(true);
-          let data = {
-            campaign_user_ids: this.ids,
-            status: 'APPROVED'
-          }
-          const baseURI =
-            this.$settings.endPoint + "campaign-user/update-status";
-          this.$http
-            .post(baseURI, data, { timeout: 30000 })
-            .then((response) => {
-              if (response.data.status === 200) {
-                this.success(response.data.datas.messages);
-                this.loadItems();
-                this.isloading = false;
-              } else {
-                this.errors = response.data.errors;
-                this.resultError(response.data.errors);
-              }
-            }).catch(error => {
-              this.isLoading = false;
-              if (error.code == "ECONNABORTED") {
-                this.error(this.$t("check_internet_connection_txt"));
-              } else {
-
-                if (error.response) {
-                  if (error.response.status === 422) {
-                    this.errors = error.response.data.errors;
-                    this.resultError(error.response.data.errors);
-                  } else if (error.response.status === 500) {
-                    this.$router.push('/server-error');
-                  } else if (error.response.status === 401) {
-                    this.$router.push("/authorized-error");
-                  } else {
-                    this.$router.push('/page-not-found');
-                  }
-                }
-
-              }
-
-            });
-        }
-      });
-
-    },
-    reject() {
-
-      this.$swal({
-        title: this.$t("areYouSure"),
-        text: this.$t("yourDataSend"),
-        showCancelButton: true,
-        confirmButtonColor: "#3085d6",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "Yes!",
-      }).then((result) => {
-        if (result.value) {
-          // this.loadingSubmiting();
-          this.fade(true);
-          let data = {
-            campaign_user_ids: this.ids,
-            status: 'REJECT'
-          }
-          const baseURI =
-            this.$settings.endPoint + "campaign-user/update-status";
-          this.$http
-            .post(baseURI, data, { timeout: 30000 })
-            .then((response) => {
-              // this.loading();
-              if (response.data.status === 200) {
-                this.success(response.data.datas.messages);
-                this.loadItems();
-                this.isloading = false;
-              } else {
-                this.errors = response.data.errors;
-                this.resultError(response.data.errors);
-              }
-            }).catch(error => {
-              this.isLoading = false;
-              if (error.code == "ECONNABORTED") {
-                this.error(this.$t("check_internet_connection_txt"));
-              } else {
-
-                if (error.response) {
-                  if (error.response.status === 422) {
-                    this.errors = error.response.data.errors;
-                    this.resultError(error.response.data.errors);
-                  } else if (error.response.status === 500) {
-                    this.$router.push('/server-error');
-                  } else if (error.response.status === 401) {
-                    this.$router.push("/authorized-error");
-                  } else {
-                    this.$router.push('/page-not-found');
-                  }
-                }
-
-              }
-
-            });
-        }
-      });
-
-    },
-    selectionChanged(ev) {
-      this.rowsSelection = [];
-      this.ids = [];
-      this.rowsSelection = ev.selectedRows;
-
-      this.btnClearSelection = false;
-      this.rowsSelection.forEach((item) => {
-        this.ids.push(item.campaign_user_id);
-      });
-
-    },
-    showModalData(data) {
+    participant(data) {
       this.showModal = true;
       this.detailCampaign = data;
     },
@@ -572,133 +436,22 @@ export default {
       this.showModal = false;
       this.loadItems();
     },
-    loadCommunity() {
-      const baseURI = this.$settings.endPoint + "community";
-      this.isLoading = true;
-      return this.$http
-        .get(
-          baseURI, { timeout: 10000 }
-        )
-        .then((response) => {
-          this.isLoading = false;
-          var arrayCommunity = response.data.datas.data;
-          this.columns[7].filterOptions.filterDropdownItems = arrayCommunity.map(item => item.community);
-
-
-        }).catch(error => {
-
-          if (error.code == "ECONNABORTED") {
-            this.error(this.$t("check_internet_connection_txt"));
-
-          } else {
-
-            if (error.response) {
-              if (error.response.status === 422) {
-                this.errors = error.response.data.errors;
-                this.resultError(error.response.data.errors);
-              } else if (error.response.status === 500) {
-                this.$router.push('/server-error');
-              } else if (error.response.status === 401) {
-                this.$router.push("/authorized-error");
-              } else {
-                this.$router.push('/page-not-found');
-              }
-            }
-
-          }
-        });
-    },
-
-    slicedString(str) {
-      return str.substring(0, 15);
-    },
-
-    fetchIt() {
-      const userDatas = this.$getUserInfo();
-      this.detailUser = userDatas.sub;
-      let rolePermision = [];
-      userDatas.sub.permision_role.forEach(function (permision) {
-        if (permision.permission.controller == 'CampaignController') {
-          rolePermision = permision;
-        }
-      });
-
-      if (!rolePermision.method_read) {
-        this.$router.push("/authorized-error");
-      }
-      this.permision_role = rolePermision;
-
-    },
-
-    createData() {
-      window.location.href = "/campaign/add";
-    },
-
-    downloadData() {
-      const baseURI = this.$settings.endPoint + "campaign";
-      var CurrentDate = this.$moment().format("DD_MM_YYYY_HH_mm_ss");
-      var file_name = "download_" + CurrentDate + ".xlsx";
-
-      //var columnFilters = this.serverParams.columnFilters;
-
-
-      return this.$http
-        .get(
-          baseURI +
-          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&name=${this.serverParams.columnFilters.name}&status=${this.serverParams.columnFilters.status}&category=${this.serverParams.columnFilters.category}&tipe_project=${this.serverParams.columnFilters.tipe_project}&download=download`,
-          {
-            responseType: "blob",
-          }
-        )
-        .then((response) => {
-
-          var fileURL = window.URL.createObjectURL(new Blob([response.data]));
-          var fileLink = document.createElement("a");
-
-          fileLink.href = fileURL;
-          fileLink.setAttribute("download", file_name);
-          document.body.appendChild(fileLink);
-          fileLink.click();
-          this.fade(false);
-        });
-    },
-
-    imageCampaign(row) {
-      return this.$settings.endPoint + 'campaign/' + row.image;
-    },
-
-    editData(index, row) {
-      var params = this.$onRandom(row.campaign_id);
-      window.location.href = "/campaign/edit/" + params;
-    },
-
-    detailData(index, row) {
-      var params = this.$onRandom(row.campaign_id);
-      window.location.href = "/campaign/detail/" + params;
-    },
-
-    participant(index, row) {
-      var params = this.$onRandom(row.campaign_id);
-      window.location.href = "/campaign-user/" + params;
-    },
-
-    deleteData(index, row, status) {
+    resetPoint() {
+      let formData = new FormData();
+      formData.append("community", this.serverParams.columnFilters.community);
       this.$swal({
         title: this.$t("areYouSure"),
-        text: this.$t("yourDataDelete"),
+        text: status,
         showCancelButton: true,
         confirmButtonColor: "#3085d6",
         cancelButtonColor: "#d33",
         confirmButtonText: "Yes!",
       }).then((result) => {
         if (result.value) {
-          var formData = {
-            status: status,
-          };
           const baseURI =
-            this.$settings.endPoint + "campaign/delete/" + row.campaign_id;
+            this.$settings.endPoint + "pengguna/reset-point";
           this.$http
-            .delete(baseURI, formData)
+            .post(baseURI, formData)
             .then((response) => {
               this.loading();
               if (response.data.status === 200) {
@@ -715,6 +468,8 @@ export default {
                 if (error.response.status === 422) {
                   this.errors = error.response.data.errors;
                   this.resultError(error.response.data.errors);
+                } else if (error.response.status === 401) {
+                  this.$router.push("/authorized-error");
                 } else if (error.response.status === 500) {
                   this.$router.push("/server-error");
                 } else {
@@ -726,23 +481,109 @@ export default {
       });
     },
 
-    loadItems() {
-      const baseURI = this.$settings.endPoint + "campaign-user";
+    downloadData() {
+      const baseURI = this.$settings.endPoint + "pengguna";
+      var CurrentDate = this.$moment().format("DD_MM_YYYY_HH_mm_ss");
+      var file_name = "download_" + CurrentDate + ".xlsx";
 
-      //var columnFilters = this.serverParams.columnFilters;
+      var columnFilters = this.serverParams.columnFilters;
+
+      var role = columnFilters["role.name"];
+
+      return this.$http
+        .get(
+          baseURI +
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&name=${this.serverParams.columnFilters.name}&email=${this.serverParams.columnFilters.email}&role=${role}&community=${this.serverParams.columnFilters.community}&point=${this.serverParams.columnFilters.point}&download=download`,
+          {
+            responseType: "blob",
+          }
+        )
+        .then((response) => {
+          var fileURL = window.URL.createObjectURL(new Blob([response.data]));
+          var fileLink = document.createElement("a");
+
+          fileLink.href = fileURL;
+          fileLink.setAttribute("download", file_name);
+          document.body.appendChild(fileLink);
+          fileLink.click();
+          this.fade(false);
+        });
+    },
+
+    createData() {
+      window.location.href = "/users/add";
+    },
+
+    editData(index, row) {
+      var params = this.$onRandom(row.user_id);
+      window.location.href = "/users/edit/" + params;
+    },
+
+    detailData(index, row) {
+      var params = this.$onRandom(row.user_id);
+      window.location.href = "/users/detail/" + params;
+    },
+
+    deleteData(index, row, status) {
+      this.$swal({
+        title: this.$t("areYouSure"),
+        text: status,
+        showCancelButton: true,
+        confirmButtonColor: "#3085d6",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Yes!",
+      }).then((result) => {
+        if (result.value) {
+          var formData = {
+            status: status,
+          };
+          const baseURI =
+            this.$settings.endPoint + "pengguna/update-status/" + row.user_id;
+          this.$http
+            .patch(baseURI, formData)
+            .then((response) => {
+              this.loading();
+              if (response.data.status === 200) {
+                this.success(response.data.datas.messages);
+                this.loadItems();
+              } else {
+                this.errors = response.data.errors;
+                this.resultError(response.data.errors);
+              }
+            })
+            .catch((error) => {
+              this.loading();
+              if (error.response) {
+                if (error.response.status === 422) {
+                  this.errors = error.response.data.errors;
+                  this.resultError(error.response.data.errors);
+                } else if (error.response.status === 401) {
+                  this.$router.push("/authorized-error");
+                } else if (error.response.status === 500) {
+                  this.$router.push("/server-error");
+                } else {
+                  this.$router.push("/page-not-found");
+                }
+              }
+            });
+        }
+      });
+    },
+
+    loadCommunity() {
+      const baseURI = this.$settings.endPoint + "community";
       this.isLoading = true;
       return this.$http
         .get(
-
-          baseURI +
-          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&status=${this.serverParams.columnFilters.status}&reg=${this.serverParams.columnFilters.reg}`,
-          { timeout: 10000 }
+          baseURI, { timeout: 10000 }
         )
         .then((response) => {
           this.isLoading = false;
-          this.rows = response.data.datas.data;
-          this.dataNew = response.data.datas.data;
-          this.totalRecords = response.data.datas.total;
+          var arrayCommunity = response.data.datas.data;
+          console.log(arrayCommunity)
+          // this.columns[4].filterOptions.filterDropdownItems = arrayCommunity.map(item => item.community);
+          // this.community = arrayCommunity
+
         }).catch(error => {
 
           if (error.code == "ECONNABORTED") {
@@ -764,6 +605,45 @@ export default {
             }
 
           }
+        });
+    },
+
+    // load items is what brings back the rows from server
+    loadItems() {
+      const baseURI = this.$settings.endPoint + "pengguna/kol";
+      this.isLoading = true;
+      return this.$http
+        .get(
+          baseURI +
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&name=${this.serverParams.columnFilters.name}&email=${this.serverParams.columnFilters.email}&community=${this.serverParams.columnFilters.community}`,
+          { timeout: 10000 }
+        )
+        .then((response) => {
+          this.rows = response.data.datas.data;
+          this.totalRecords = response.data.datas.total;
+          this.isLoading = false;
+        }).catch(error => {
+          this.isLoading = false;
+
+          if (error.code == "ECONNABORTED") {
+            this.error(this.$t("check_internet_connection_txt"));
+          } else {
+
+            if (error.response) {
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push('/server-error');
+              } else if (error.response.status === 401) {
+                this.$router.push("/authorized-error");
+              } else {
+                this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+
         });
     },
 
@@ -851,23 +731,37 @@ export default {
       }, 1000); // hide the message after 3 seconds
     },
 
+    fetchIt() {
+      const userDatas = this.$getUserInfo();
+      this.detailUser = userDatas.sub;
+      // this.permision_role = userDatas.sub.permision_role;
+      let rolePermision = [];
+      userDatas.sub.permision_role.forEach(function (permision) {
+        if (permision.permission.controller == 'UserController') {
+          rolePermision = permision;
+        }
+      });
+
+      if (!rolePermision.method_read) {
+        this.$router.push("/authorized-error");
+      }
+      this.permision_role = rolePermision;
+
+    },
 
     logout() {
       this.$logoutUser();
       this.$router.push("/");
     },
+
+
   },
   events: {},
   created: function () { },
   mounted() {
     this.fetchIt();
-    // var params = this.$onBehind(this.$route.params.id);
-    // this.serverParams.columnFilters.campaign_id = params[0];  
-    // this.data = params[0];  
-    
-    // this.loadItems()
-    // this.loadCommunity();
-
+    this.loading();
+    this.loadCommunity();
   },
 };
 </script>

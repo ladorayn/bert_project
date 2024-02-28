@@ -48,7 +48,7 @@ class CampaignUserController extends Controller
             $updated_by = $request->updated_by;
             $sort_field = "campaign_id";
             $sort_type = "DESC";
-            $perPage = $request->limit;
+            $perPage = 100; // $request->limit;
 
             if (!$perPage) {
                 $perPage = 10;
@@ -317,7 +317,7 @@ class CampaignUserController extends Controller
 
             if($checkDuplicate){
                 return response()
-                    ->json(['status' => 422, 'datas' => null, 'errors' => ['messages'=>'Anda sudah terdaftar dalam campaign ini']])
+                    ->json(['status' => 422, 'datas' => null, 'errors' => ['message'=>['Anda sudah terdaftar dalam campaign ini']]])
                     ->withHeaders([
                         'Content-Type' => 'application/json',
                     ])
@@ -339,17 +339,19 @@ class CampaignUserController extends Controller
             $model->save();
 
             $answer = $request->answer;
-
-            foreach ($answer as $row) {
-                $modelAnswer = new CampaignAnswer();
-                $modelAnswer->campaign_question_id = $row['campaign_question_id'];
-                $modelAnswer->user_id = $auth->user_id;
-                $modelAnswer->campaign_id = $model->campaign_id;
-                $modelAnswer->answer = $row['answer'];
-                $modelAnswer->created_by = $auth->username;
-                $modelAnswer->updated_by = $auth->username;
-                $modelAnswer->save();
+            if(count($answer) > 0){
+                foreach ($answer as $row) {
+                    $modelAnswer = new CampaignAnswer();
+                    $modelAnswer->campaign_question_id = $row['campaign_question_id'];
+                    $modelAnswer->user_id = $auth->user_id;
+                    $modelAnswer->campaign_id = $model->campaign_id;
+                    $modelAnswer->answer = $row['answer'];
+                    $modelAnswer->created_by = $auth->username;
+                    $modelAnswer->updated_by = $auth->username;
+                    $modelAnswer->save();
+                }
             }
+
 
             return response()
                 ->json(['status' => 200, 'datas' => ["campaign_user_id" => $model->campaign_user_id], 'errors' => null])

@@ -225,6 +225,122 @@ class UserController extends Controller
     }
 
 
+    public function kol(Request $request)
+    {
+        $auth = $request->auth;
+
+        $checkPermission = $this->additional->checkPermission($request, 'UserController', 'method_read');
+
+        if ($checkPermission) {
+
+            $download = $request->download;
+            $name = $request->name;
+            $email = $request->email;
+            $community = $request->community;
+            $point = $request->point;
+            $username = $request->username;
+            $status = $request->status;
+            $role_code = $request->role_code;
+            $page = $request->page;
+            $created_by = $request->created_by;
+            $updated_by = $request->updated_by;
+            $sort_field = "point";
+            $sort_type = "DESC";
+
+            $perPage = $request->limit;
+            if (!$perPage) {
+                $perPage = 10;
+            }
+
+            if ($request->sort_type && $request->sort_type != 'none') {
+                $sort_field = $request->sort_field;
+                $sort_type = $request->sort_type;
+            }
+
+            $query = User::with(["role"])
+                ->has('campaign', '>=', 1)
+                ->leftJoin("community", "community.id", "=", "users.community_id")
+                ->where("status", "active")
+                ->orderBy($sort_field, $sort_type);
+
+
+            if ($role_code) {
+                $like = "%{$role_code}%";
+                $query->whereHas('role', function ($q) use ($like) {
+                    return $q->where('name', 'LIKE', $like);
+                });
+            }
+
+            if ($status) {
+                $query = $query->where('status', $status);
+            }
+
+            if ($community) {
+                $like = "%{$community}%";
+                $query = $query->where('community.community', 'LIKE', $like);
+            }
+
+            if ($name) {
+                $like = "%{$name}%";
+                $query = $query->where('name', 'LIKE', $like);
+            }
+
+            if ($point) {
+                $like = "%{$point}%";
+                $query = $query->where('point', 'LIKE', $like);
+            }
+
+            if ($email) {
+                $like = "%{$email}%";
+                $query = $query->where('email', 'LIKE', $like);
+            }
+
+            if ($username) {
+                $like = "%{$username}%";
+                $query = $query->where('username', 'LIKE', $like);
+            }
+
+            if ($created_by) {
+                $like = "%{$created_by}%";
+                $query = $query->where('created_by', 'LIKE', $like);
+            }
+
+            if ($updated_by) {
+                $like = "%{$updated_by}%";
+                $query = $query->where('updated_by', 'LIKE', $like);
+            }
+
+            if ($perPage < 0) {
+                $perPage = $query->count();
+            }
+
+            if ($download == "download") {
+                $response = $query->get();
+                return $this->downloadData($response);
+            } else {
+                $response = $query->paginate($perPage);
+
+                return response()
+                    ->json(['status' => 200, 'datas' => $response, 'errors' => null])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(200);
+
+            }
+
+        } else {
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+        }
+
+    }
 
     public function store(Request $request)
     {

@@ -126,6 +126,7 @@ Route::group([
 
         ], function ($router) {
             Route::get('/', 'UserController@index');
+            Route::get('/kol', 'UserController@kol');
             Route::post('/create', 'UserController@store');
             Route::get('/detail/{user_id}', 'UserController@detail');
             Route::post('/update/{user_id}', 'UserController@update');

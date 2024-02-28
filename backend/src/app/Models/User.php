@@ -105,5 +105,10 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
         return $this->hasMany('App\Models\PermissionRole', 'role_id','role_id');
     }
 
+    public function campaign()
+    {
+        return $this->hasMany('App\Models\CampaignUser', 'user_id','user_id');
+    }
+
 
 }
