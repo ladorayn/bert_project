@@ -51,6 +51,10 @@ class CampaignController extends Controller
             $status = $request->status;
             $category = $request->category;
             $tipe_project = $request->tipe_project;
+
+            $start_reg = $request->start_reg;
+            $end_reg = $request->end_reg;
+
             $source = $request->source;
             $page = $request->page;
             $created_by = $request->created_by;
@@ -86,9 +90,21 @@ class CampaignController extends Controller
                 $query = $query->where('status', 'LIKE', $like);
             }
 
+            if ($start_reg) {
+                $like = "%{$start_reg}%";
+                $query = $query->where('start_reg', 'LIKE', $like);
+            }
+
+            if ($end_reg) {
+                $like = "%{$end_reg}%";
+                $query = $query->where('end_reg', 'LIKE', $like);
+            }
+
             if ($category) {
-                $array = explode(",", $category);
-                $query = $query->whereIn('category', $array);
+                $like = "%{$category}%";
+                // $array = explode(",", $category);
+                // $query = $query->whereIn('category', $array);
+                $query = $query->where('category', 'LIKE', $like);
             }
 
             if ($tipe_project) {
@@ -149,27 +165,48 @@ class CampaignController extends Controller
         $file_path = storage_path('download') . '/' . $name;
         $spreadsheet = new Spreadsheet();
         $sheet = $spreadsheet->getActiveSheet();
-
-        $sheet->setCellValue('A1', 'ID');
-        $sheet->setCellValue('B1', 'Campaign');
-        $sheet->setCellValue('C1', 'Type');
-        $sheet->setCellValue('D1', 'Create By');
-        $sheet->setCellValue('E1', 'Update By');
-        $sheet->setCellValue('F1', 'Created At');
-        $sheet->setCellValue('G1', 'Updated At');
+        $sheet->setCellValue('A1', 'Campaign');
+        $sheet->setCellValue('B1', 'Status');
+        $sheet->setCellValue('C1', 'Category');
+        $sheet->setCellValue('D1', 'Tipe Project');
+        $sheet->setCellValue('E1', 'Platform');
+        $sheet->setCellValue('F1', 'Kuota');
+        $sheet->setCellValue('G1', 'Start Registration');
+        $sheet->setCellValue('H1', 'End Registration');
+        $sheet->setCellValue('I1', 'Description');
+        $sheet->setCellValue('J1', 'Kriteria');
+        $sheet->setCellValue('K1', 'Benefit Point');
+        $sheet->setCellValue('L1', 'Benefit Fee');
+        $sheet->setCellValue('M1', 'SOW Campaign');
+        $sheet->setCellValue('N1', 'Participant');
+        $sheet->setCellValue('O1', 'Create By');
+        $sheet->setCellValue('P1', 'Update By');
+        $sheet->setCellValue('Q1', 'Created At');
+        $sheet->setCellValue('R1', 'Updated At');
         $sheet->getStyle('A1:G1')->getFont()->setBold(true);
 
         $x = 2;
         if (count($datas) > 0) {
 
             foreach ($datas as $data) {
-                $sheet->setCellValue('A' . $x, @$data->id);
-                $sheet->setCellValue('B' . $x, @$data->campaign);
-                $sheet->setCellValue('C' . $x, @$data->type);
-                $sheet->setCellValue('D' . $x, @$data->created_by);
-                $sheet->setCellValue('E' . $x, @$data->updated_by);
-                $sheet->setCellValue('F' . $x, @$data->created_at);
-                $sheet->setCellValue('G' . $x, @$data->updated_at);
+                $sheet->setCellValue('A' . $x, @$data->name);
+                $sheet->setCellValue('B' . $x, @$data->status);
+                $sheet->setCellValue('C' . $x, @$data->category);
+                $sheet->setCellValue('D' . $x, @$data->tipe_project);
+                $sheet->setCellValue('E' . $x, @$data->platform);
+                $sheet->setCellValue('F' . $x, @$data->kuota);
+                $sheet->setCellValue('G' . $x, @$data->start_reg);
+                $sheet->setCellValue('H' . $x, @$data->end_reg);
+                $sheet->setCellValue('I' . $x, @$data->description);
+                $sheet->setCellValue('J' . $x, @$data->kriteria);
+                $sheet->setCellValue('K' . $x, @$data->benefit_point);
+                $sheet->setCellValue('L' . $x, @$data->benefit_fee);
+                $sheet->setCellValue('M' . $x, @$data->sow_campaign);
+                $sheet->setCellValue('N' . $x, @$data->participant);
+                $sheet->setCellValue('O' . $x, @$data->created_by);
+                $sheet->setCellValue('P' . $x, @$data->updated_by);
+                $sheet->setCellValue('Q' . $x, @$data->created_at);
+                $sheet->setCellValue('R' . $x, @$data->updated_at);
                 $x++;
             }
         }

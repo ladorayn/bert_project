@@ -125,9 +125,9 @@ export default {
 
         {
           label: "Name",//this.$t("priority_txt"),
-          field: "user.name",
+          field: "name",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -161,9 +161,9 @@ export default {
 
         {
           label: "Community",//this.$t("priority_txt"),
-          field: "user.community.community",
+          field: "community",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Category", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -172,9 +172,9 @@ export default {
         },
         {
           label: "No Hp",//this.$t("priority_txt"),
-          field: "user.phone",
+          field: "phone",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Category", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -184,33 +184,33 @@ export default {
 
         {
           label: "Jenis Kelamin",//this.$t("priority_txt"),
-          field: "user.jenis_kelamin",
+          field: "jenis_kelamin",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
-            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            filterDropdownItems: ["Laki-laki","Wanita"], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
 
         {
           label: "Profil Sosmed",//this.$t("priority_txt"),
-          field: "user.hijab",
+          field: "hijab",
           filterOptions: {
-            enabled: false, // enable filter for this column
-            placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
+            enabled: true, // enable filter for this column
+            placeholder: "Filter", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
-            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            filterDropdownItems: ["Non Hijab","Hijab"], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
 
         {
           label: "Tanggal Lahir",//this.$t("priority_txt"),
-          field: "user.tanggal_lahir",
+          field: "tanggal_lahir",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -220,9 +220,9 @@ export default {
 
         {
           label: "Tanggal Lahir Anak 1",//this.$t("priority_txt"),
-          field: "user.tanggal_lahir_anak_pertama",
+          field: "tanggal_lahir_anak_pertama",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -236,9 +236,9 @@ export default {
 
         {
           label: "Area Domisili",//this.$t("priority_txt"),
-          field: "user.area_domisili",
+          field: "area_domisili",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -248,9 +248,9 @@ export default {
 
         {
           label: "Provinsi",//this.$t("priority_txt"),
-          field: "user.provinsi",
+          field: "provinsi",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -260,9 +260,9 @@ export default {
 
         {
           label: "Kota",//this.$t("priority_txt"),
-          field: "user.kota",
+          field: "kota",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -272,9 +272,9 @@ export default {
 
         {
           label: "Alamat",//this.$t("priority_txt"),
-          field: "user.alamat",
+          field: "alamat",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -284,9 +284,9 @@ export default {
 
         {
           label: "Personal",//this.$t("priority_txt"),
-          field: "user.personal",
+          field: "personal",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -296,9 +296,9 @@ export default {
 
         {
           label: "Skin Type",//this.$t("priority_txt"),
-          field: "user.skintype",
+          field: "skintype",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -308,9 +308,9 @@ export default {
 
         {
           label: "Username Instagram",//this.$t("priority_txt"),
-          field: "user.username_instagram",
+          field: "username_instagram",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -320,9 +320,9 @@ export default {
 
         {
           label: "Profile Instagram",//this.$t("priority_txt"),
-          field: "user.profile_instagram",
+          field: "profile_instagram",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -332,7 +332,7 @@ export default {
 
         {
           label: "Followers Instagram",//this.$t("priority_txt"),
-          field: "user.followers_instagram",
+          field: "followers_instagram",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -344,7 +344,7 @@ export default {
 
         {
           label: "Engagement Rate Instagram",//this.$t("priority_txt"),
-          field: "user.engagement_rate_instagram",
+          field: "engagement_rate_instagram",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -356,9 +356,9 @@ export default {
 
         {
           label: "Username Tiktok",//this.$t("priority_txt"),
-          field: "user.username_tiktok",
+          field: "username_tiktok",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -368,9 +368,9 @@ export default {
 
         {
           label: "Profile Tiktok",//this.$t("priority_txt"),
-          field: "user.profile_tiktok",
+          field: "profile_tiktok",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -380,7 +380,7 @@ export default {
 
         {
           label: "Followers Tiktok",//this.$t("priority_txt"),
-          field: "user.followers_tiktok",
+          field: "followers_tiktok",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -392,7 +392,7 @@ export default {
 
         {
           label: "Engagement Rate Tiktok",//this.$t("priority_txt"),
-          field: "user.engagement_rate_tiktok",
+          field: "engagement_rate_tiktok",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -435,7 +435,7 @@ export default {
           const baseURI =
             this.$settings.endPoint + "campaign-user/update-status";
           this.$http
-            .post(baseURI, data, { timeout: 30000 })
+            .post(baseURI, data, { timeout: 20000 })
             .then((response) => {
               if (response.data.status === 200) {
                 this.success(response.data.datas.messages);
@@ -491,7 +491,7 @@ export default {
           const baseURI =
             this.$settings.endPoint + "campaign-user/update-status";
           this.$http
-            .post(baseURI, data, { timeout: 30000 })
+            .post(baseURI, data, { timeout: 20000 })
             .then((response) => {
               // this.loading();
               if (response.data.status === 200) {
@@ -567,14 +567,39 @@ export default {
 
 
     downloadData() {
-      const baseURI = this.$settings.endPoint + "campaign";
+      const baseURI = this.$settings.endPoint + "campaign-user";
       var CurrentDate = this.$moment().format("DD_MM_YYYY_HH_mm_ss");
       var file_name = "download_" + CurrentDate + ".xlsx";
 
       return this.$http
         .get(
           baseURI +
-          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&name=${this.serverParams.columnFilters.name}&status=${this.serverParams.columnFilters.status}&category=${this.serverParams.columnFilters.category}&tipe_project=${this.serverParams.columnFilters.tipe_project}&download=download`,
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}`+
+          `&sort_field=${this.serverParams.sort.field}`+
+          `&sort_type=${this.serverParams.sort.type}`+
+          `&campaign_id=${this.serverParams.columnFilters.campaign_id}`+       
+
+          `&name=${this.serverParams.columnFilters.name}`+
+          `&status=${this.serverParams.columnFilters.status}`+
+          `&reg=${this.serverParams.columnFilters.status}`+
+          `&community=${this.serverParams.columnFilters.community}`+
+          `&phone=${this.serverParams.columnFilters.phone}`+
+          `&jenis_kelamin=${this.serverParams.columnFilters.jenis_kelamin}`+
+          `&hijab=${this.serverParams.columnFilters.hijab}`+
+          `&tanggal_lahir=${this.serverParams.columnFilters.tanggal_lahir}`+
+          `&tanggal_lahir_anak_pertama=${this.serverParams.columnFilters.tanggal_lahir_anak_pertama}`+
+          `&area_domisili=${this.serverParams.columnFilters.area_domisili}`+
+          `&provinsi=${this.serverParams.columnFilters.provinsi}`+
+          `&kota=${this.serverParams.columnFilters.kota}`+
+          `&alamat=${this.serverParams.columnFilters.alamat}`+
+          `&personal=${this.serverParams.columnFilters.personal}`+
+          `&skintype=${this.serverParams.columnFilters.skintype}`+
+          `&username_instagram=${this.serverParams.columnFilters.username_instagram}`+
+          `&profile_instagram=${this.serverParams.columnFilters.profile_instagram}`+
+          `&username_tiktok=${this.serverParams.columnFilters.username_tiktok}`+
+          `&profile_tiktok=${this.serverParams.columnFilters.profile_tiktok}`+
+          `&status_source=content`+
+          `&download=download`,
           {
             responseType: "blob",
           }
@@ -666,8 +691,34 @@ export default {
         .get(
           
           baseURI +
-          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&campaign_id=${this.serverParams.columnFilters.campaign_id}&status=${this.serverParams.columnFilters.status}&reg=${this.serverParams.columnFilters.reg}&status_source=content`,
-          { timeout: 100000 }
+          `?limit=${this.serverParams.per_page}`+
+          `&page=${this.serverParams.page}`+
+          `&sort_field=${this.serverParams.sort.field}`+
+          `&sort_type=${this.serverParams.sort.type}`+
+          `&campaign_id=${this.serverParams.columnFilters.campaign_id}`+
+          
+          `&name=${this.serverParams.columnFilters.name}`+
+          `&status=${this.serverParams.columnFilters.status}`+
+          `&reg=${this.serverParams.columnFilters.status}`+
+          `&community=${this.serverParams.columnFilters.community}`+
+          `&phone=${this.serverParams.columnFilters.phone}`+
+          `&jenis_kelamin=${this.serverParams.columnFilters.jenis_kelamin}`+
+          `&hijab=${this.serverParams.columnFilters.hijab}`+
+          `&tanggal_lahir=${this.serverParams.columnFilters.tanggal_lahir}`+
+          `&tanggal_lahir_anak_pertama=${this.serverParams.columnFilters.tanggal_lahir_anak_pertama}`+
+          `&area_domisili=${this.serverParams.columnFilters.area_domisili}`+
+          `&provinsi=${this.serverParams.columnFilters.provinsi}`+
+          `&kota=${this.serverParams.columnFilters.kota}`+
+          `&alamat=${this.serverParams.columnFilters.alamat}`+
+          `&personal=${this.serverParams.columnFilters.personal}`+
+          `&skintype=${this.serverParams.columnFilters.skintype}`+
+          `&username_instagram=${this.serverParams.columnFilters.username_instagram}`+
+          `&profile_instagram=${this.serverParams.columnFilters.profile_instagram}`+
+          `&username_tiktok=${this.serverParams.columnFilters.username_tiktok}`+
+          `&profile_tiktok=${this.serverParams.columnFilters.profile_tiktok}`+
+
+          `&status_source=content`,
+          { timeout: 30000 }
         )
         .then((response) => {
           this.isLoading = false;

@@ -1,9 +1,9 @@
 <template>
-  <div>    
+  <div>
     <div class="loader" v-if="this.isLoading"></div>
     <div class="loadertext" v-if="this.isLoading"> {{ $t('loadingTxt') }}...</div>
-    <div :class="{ 'blur-content': this.isLoading }">    
-          <div class="
+    <div :class="{ 'blur-content': this.isLoading }">
+      <div class="
               d-flex
               justify-content-between
               align-items-center
@@ -11,80 +11,78 @@
               grid-margin
             ">
 
-            <div class="col-lg-12 col-xl-12 stretch-card">
-              <div class="card">
-                <div class="card-header">
-                  <!-- h4 style="margin-right: 5px" class="float-start">NEW</h4-->
-                  <!-- <button v-if="permision_role.method_create" class="btn btn-primary float-end btn-xs"
+        <div class="col-lg-12 col-xl-12 stretch-card">
+          <div class="card">
+            <div class="card-header">
+              <!-- h4 style="margin-right: 5px" class="float-start">NEW</h4-->
+              <!-- <button v-if="permision_role.method_create" class="btn btn-primary float-end btn-xs"
                     style="margin-right: 5px" @click.prevent="createData()">
                     <i class="link-icon" data-feather="plus"></i>
                     {{ $t("createNew") }}
                   </button> -->
-                  <button class="btn btn-success float-end btn-xs"
-                    style="margin-right: 5px" @click.prevent="downloadData()">
-                    <i class="link-icon" data-feather="download"></i>
-                    {{ $t("downloadData") }} .xlsx
-                  </button>
+              <button class="btn btn-success float-end btn-xs" style="margin-right: 5px" @click.prevent="downloadData()">
+                <i class="link-icon" data-feather="download"></i>
+                {{ $t("downloadData") }} .xlsx
+              </button>
+            </div>
+            <div class="card-body">
+              <vue-good-table title="list-user" mode="remote" :select-options="{
+                enabled: true,
+                selectOnCheckboxOnly: true,
+                selectionText: $t('data_selected'),
+                clearSelectionText: $t('clear'),
+              }" @on-selected-rows-change="selectionChanged" @on-page-change="onPageChange"
+                @on-sort-change="onSortChange" @on-column-filter="onColumnFilter" @on-per-page-change="onPerPageChange"
+                :totalRows="totalRecords" :line-numbers="true" :isLoading.sync="isLoading" :pagination-options="{
+                  enabled: true,
+                }" :rows="rows" :columns="columns">
+                <div slot="selected-row-actions">
+                  <button class="btn btn-success btn-xs" style="margin-right:20px;" @click="validate"> <i
+                      class="mdi mdi-send-outline"></i>Approve</button>
+
+                  <button class="btn btn-danger btn-xs" @click="reject"><i class="mdi mdi-close"></i> Reject</button>
                 </div>
-                <div class="card-body">
-                  <vue-good-table title="list-user" mode="remote" :select-options="{
-                    enabled: true,
-                    selectOnCheckboxOnly: true,
-                    selectionText: $t('data_selected'),
-                    clearSelectionText: $t('clear'),
-                  }" @on-selected-rows-change="selectionChanged" @on-page-change="onPageChange"
-                    @on-sort-change="onSortChange" @on-column-filter="onColumnFilter"
-                    @on-per-page-change="onPerPageChange" :totalRows="totalRecords" :line-numbers="true"
-                    :isLoading.sync="isLoading" :pagination-options="{
-                      enabled: true,
-                    }" :rows="rows" :columns="columns">
-                    <div slot="selected-row-actions">
-                      <button class="btn btn-success btn-xs" style="margin-right:20px;" @click="validate"> <i
-                          class="mdi mdi-send-outline"></i>Approve</button>
+                <template slot="table-row" slot-scope="props">
+                  <span v-if="props.column.field == 'actions'">
+                    <a href="#" v-if="permision_role.method_read" title="Detail" @click.prevent="
+                      detailData(props.index, props.row)
+                      ">
+                      <i class="mdi mdi-eye" style="font-size:16px"></i>
 
-                      <button class="btn btn-danger btn-xs" @click="reject"><i class="mdi mdi-close"></i> Reject</button>
-                    </div>
-                    <template slot="table-row" slot-scope="props">
-                      <span v-if="props.column.field == 'actions'">
-                        <a href="#" v-if="permision_role.method_read" title="Detail" @click.prevent="
-                          detailData(props.index, props.row)
-                          ">
-                          <i class="mdi mdi-eye" style="font-size:16px"></i>
+                    </a>
+                    <a href="#" v-if="permision_role.method_update" title="Edit"
+                      @click.prevent="editData(props.index, props.row)">
+                      <i class="mdi mdi-square-edit-outline" style="font-size:16px"></i>
 
-                        </a>
-                        <a href="#" v-if="permision_role.method_update" title="Edit"
-                          @click.prevent="editData(props.index, props.row)">
-                          <i class="mdi mdi-square-edit-outline" style="font-size:16px"></i>
+                    </a>
 
-                        </a>
+                    <a href="#" v-if="permision_role.method_delete" title="Delete" @click.prevent="
+                      deleteData(props.index, props.row)
+                      ">
+                      <i class="mdi mdi-trash-can-outline" style="font-size:16px"></i>
+                    </a>
 
-                        <a href="#" v-if="permision_role.method_delete" title="Delete" @click.prevent="
-                          deleteData(props.index, props.row)
-                          ">
-                          <i class="mdi mdi-trash-can-outline" style="font-size:16px"></i>
-                        </a>
-
-                        <a href="#" v-if="permision_role.method_update" title="User" @click.prevent="
-                          participant(props.index, props.row)
-                          ">
-                          <i class="mdi mdi-account-multiple-outline" style="font-size:16px"></i>
-                        </a>
-                      </span>
-                      <span v-else-if="props.column.field == 'link_upload'">
-                        {{ slicedString(props.row.link_upload) }}...
-                      </span>
-                      <span v-else-if="props.column.field == 'image'">
-                        <img :src="props.row.image" class="img-fluid img-thumbnail" style="max-height:100px;">
-                      </span>
-                      <span v-else>
-                        {{ props.formattedRow[props.column.field] }}
-                      </span>
-                    </template>
-                  </vue-good-table>
-                </div>
-              </div>
+                    <a href="#" v-if="permision_role.method_update" title="User" @click.prevent="
+                      participant(props.index, props.row)
+                      ">
+                      <i class="mdi mdi-account-multiple-outline" style="font-size:16px"></i>
+                    </a>
+                  </span>
+                  <span v-else-if="props.column.field == 'link_upload'">
+                    {{ slicedString(props.row.link_upload) }}...
+                  </span>
+                  <span v-else-if="props.column.field == 'image'">
+                    <img :src="props.row.image" class="img-fluid img-thumbnail" style="max-height:100px;">
+                  </span>
+                  <span v-else>
+                    {{ props.formattedRow[props.column.field] }}
+                  </span>
+                </template>
+              </vue-good-table>
             </div>
           </div>
+        </div>
+      </div>
     </div>
   </div>
 </template>
@@ -100,7 +98,7 @@ export default {
   },
   data() {
     return {
-      campaign_id : null,
+      campaign_id: null,
       showModal: false,
       detailCampaign: [],
       maxToasts: 100,
@@ -126,9 +124,9 @@ export default {
 
         {
           label: "Name",//this.$t("priority_txt"),
-          field: "user.name",
+          field: "name",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -158,13 +156,13 @@ export default {
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
-        },    
+        },
 
         {
           label: "Community",//this.$t("priority_txt"),
-          field: "user.community.community",
+          field: "community",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Category", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -173,9 +171,9 @@ export default {
         },
         {
           label: "No Hp",//this.$t("priority_txt"),
-          field: "user.phone",
+          field: "phone",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Category", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -185,33 +183,33 @@ export default {
 
         {
           label: "Jenis Kelamin",//this.$t("priority_txt"),
-          field: "user.jenis_kelamin",
+          field: "jenis_kelamin",
           filterOptions: {
-            enabled: false, // enable filter for this column
-            placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
+            enabled: true, // enable filter for this column
+            placeholder: "Filter", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
-            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            filterDropdownItems: ["Laki-laki","Wanita"], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
 
         {
           label: "Profil Sosmed",//this.$t("priority_txt"),
-          field: "user.hijab",
+          field: "hijab",
           filterOptions: {
-            enabled: false, // enable filter for this column
-            placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
+            enabled: true, // enable filter for this column
+            placeholder: "Filter", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
-            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            filterDropdownItems: ["Non Hijab","Hijab"], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
 
         {
           label: "Tanggal Lahir",//this.$t("priority_txt"),
-          field: "user.tanggal_lahir",
+          field: "tanggal_lahir",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -221,25 +219,25 @@ export default {
 
         {
           label: "Tanggal Lahir Anak 1",//this.$t("priority_txt"),
-          field: "user.tanggal_lahir_anak_pertama",
+          field: "tanggal_lahir_anak_pertama",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
-        
-// tanggal_lahir_anak_kedua,
-// tanggal_lahir_anak_ketiga,
-// tanggal_lahir_anak_keempat,
+
+        // tanggal_lahir_anak_kedua,
+        // tanggal_lahir_anak_ketiga,
+        // tanggal_lahir_anak_keempat,
 
         {
           label: "Area Domisili",//this.$t("priority_txt"),
-          field: "user.area_domisili",
+          field: "area_domisili",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -249,9 +247,9 @@ export default {
 
         {
           label: "Provinsi",//this.$t("priority_txt"),
-          field: "user.provinsi",
+          field: "provinsi",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -261,9 +259,9 @@ export default {
 
         {
           label: "Kota",//this.$t("priority_txt"),
-          field: "user.kota",
+          field: "kota",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -273,9 +271,9 @@ export default {
 
         {
           label: "Alamat",//this.$t("priority_txt"),
-          field: "user.alamat",
+          field: "alamat",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -285,9 +283,9 @@ export default {
 
         {
           label: "Personal",//this.$t("priority_txt"),
-          field: "user.personal",
+          field: "personal",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -297,9 +295,9 @@ export default {
 
         {
           label: "Skin Type",//this.$t("priority_txt"),
-          field: "user.skintype",
+          field: "skintype",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -309,9 +307,9 @@ export default {
 
         {
           label: "Username Instagram",//this.$t("priority_txt"),
-          field: "user.username_instagram",
+          field: "username_instagram",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -321,9 +319,9 @@ export default {
 
         {
           label: "Profile Instagram",//this.$t("priority_txt"),
-          field: "user.profile_instagram",
+          field: "profile_instagram",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -333,7 +331,7 @@ export default {
 
         {
           label: "Followers Instagram",//this.$t("priority_txt"),
-          field: "user.followers_instagram",
+          field: "followers_instagram",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -345,7 +343,7 @@ export default {
 
         {
           label: "Engagement Rate Instagram",//this.$t("priority_txt"),
-          field: "user.engagement_rate_instagram",
+          field: "engagement_rate_instagram",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -357,9 +355,9 @@ export default {
 
         {
           label: "Username Tiktok",//this.$t("priority_txt"),
-          field: "user.username_tiktok",
+          field: "username_tiktok",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -369,9 +367,9 @@ export default {
 
         {
           label: "Profile Tiktok",//this.$t("priority_txt"),
-          field: "user.profile_tiktok",
+          field: "profile_tiktok",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -381,7 +379,7 @@ export default {
 
         {
           label: "Followers Tiktok",//this.$t("priority_txt"),
-          field: "user.followers_tiktok",
+          field: "followers_tiktok",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -393,7 +391,7 @@ export default {
 
         {
           label: "Engagement Rate Tiktok",//this.$t("priority_txt"),
-          field: "user.engagement_rate_tiktok",
+          field: "engagement_rate_tiktok",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
@@ -401,7 +399,7 @@ export default {
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
-        },       
+        },
 
         // {
         //   label: "Action",
@@ -436,7 +434,7 @@ export default {
           const baseURI =
             this.$settings.endPoint + "campaign-user/update-status";
           this.$http
-            .post(baseURI, data, { timeout: 30000 })
+            .post(baseURI, data, { timeout: 20000 })
             .then((response) => {
               if (response.data.status === 200) {
                 this.success(response.data.datas.messages);
@@ -492,7 +490,7 @@ export default {
           const baseURI =
             this.$settings.endPoint + "campaign-user/update-status";
           this.$http
-            .post(baseURI, data, { timeout: 30000 })
+            .post(baseURI, data, { timeout: 20000 })
             .then((response) => {
               // this.loading();
               if (response.data.status === 200) {
@@ -566,16 +564,41 @@ export default {
 
     },
 
-    
+
     downloadData() {
-      const baseURI = this.$settings.endPoint + "campaign";
+      const baseURI = this.$settings.endPoint + "campaign-user";
       var CurrentDate = this.$moment().format("DD_MM_YYYY_HH_mm_ss");
       var file_name = "download_" + CurrentDate + ".xlsx";
 
       return this.$http
         .get(
           baseURI +
-          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&name=${this.serverParams.columnFilters.name}&status=${this.serverParams.columnFilters.status}&category=${this.serverParams.columnFilters.category}&tipe_project=${this.serverParams.columnFilters.tipe_project}&download=download`,
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}`+
+          `&sort_field=${this.serverParams.sort.field}`+
+          `&sort_type=${this.serverParams.sort.type}`+
+          `&campaign_id=${this.serverParams.columnFilters.campaign_id}`+       
+
+          `&name=${this.serverParams.columnFilters.name}`+
+          `&status=${this.serverParams.columnFilters.status}`+
+          `&reg=${this.serverParams.columnFilters.status}`+
+          `&community=${this.serverParams.columnFilters.community}`+
+          `&phone=${this.serverParams.columnFilters.phone}`+
+          `&jenis_kelamin=${this.serverParams.columnFilters.jenis_kelamin}`+
+          `&hijab=${this.serverParams.columnFilters.hijab}`+
+          `&tanggal_lahir=${this.serverParams.columnFilters.tanggal_lahir}`+
+          `&tanggal_lahir_anak_pertama=${this.serverParams.columnFilters.tanggal_lahir_anak_pertama}`+
+          `&area_domisili=${this.serverParams.columnFilters.area_domisili}`+
+          `&provinsi=${this.serverParams.columnFilters.provinsi}`+
+          `&kota=${this.serverParams.columnFilters.kota}`+
+          `&alamat=${this.serverParams.columnFilters.alamat}`+
+          `&personal=${this.serverParams.columnFilters.personal}`+
+          `&skintype=${this.serverParams.columnFilters.skintype}`+
+          `&username_instagram=${this.serverParams.columnFilters.username_instagram}`+
+          `&profile_instagram=${this.serverParams.columnFilters.profile_instagram}`+
+          `&username_tiktok=${this.serverParams.columnFilters.username_tiktok}`+
+          `&profile_tiktok=${this.serverParams.columnFilters.profile_tiktok}`+
+          `&status_source=new`+
+          `&download=download`,
           {
             responseType: "blob",
           }
@@ -665,13 +688,55 @@ export default {
         .get(
 
           baseURI +
-          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}&sort_field=${this.serverParams.sort.field}&sort_type=${this.serverParams.sort.type}&campaign_id=${this.serverParams.columnFilters.campaign_id}&status=${this.serverParams.columnFilters.status}&reg=${this.serverParams.columnFilters.reg}&status_source=new`,
-          { timeout: 100000 }
+          `?limit=${this.serverParams.per_page}`+
+          `&page=${this.serverParams.page}`+
+          `&sort_field=${this.serverParams.sort.field}`+
+          `&sort_type=${this.serverParams.sort.type}`+
+          `&campaign_id=${this.serverParams.columnFilters.campaign_id}`+
+          
+          `&name=${this.serverParams.columnFilters.name}`+
+          `&status=${this.serverParams.columnFilters.status}`+
+          `&reg=${this.serverParams.columnFilters.status}`+
+          `&community=${this.serverParams.columnFilters.community}`+
+          `&phone=${this.serverParams.columnFilters.phone}`+
+          `&jenis_kelamin=${this.serverParams.columnFilters.jenis_kelamin}`+
+          `&hijab=${this.serverParams.columnFilters.hijab}`+
+          `&tanggal_lahir=${this.serverParams.columnFilters.tanggal_lahir}`+
+          `&tanggal_lahir_anak_pertama=${this.serverParams.columnFilters.tanggal_lahir_anak_pertama}`+
+          `&area_domisili=${this.serverParams.columnFilters.area_domisili}`+
+          `&provinsi=${this.serverParams.columnFilters.provinsi}`+
+          `&kota=${this.serverParams.columnFilters.kota}`+
+          `&alamat=${this.serverParams.columnFilters.alamat}`+
+          `&personal=${this.serverParams.columnFilters.personal}`+
+          `&skintype=${this.serverParams.columnFilters.skintype}`+
+          `&username_instagram=${this.serverParams.columnFilters.username_instagram}`+
+          `&profile_instagram=${this.serverParams.columnFilters.profile_instagram}`+
+          `&username_tiktok=${this.serverParams.columnFilters.username_tiktok}`+
+          `&profile_tiktok=${this.serverParams.columnFilters.profile_tiktok}`+
+          `&status_source=new`,
+          { timeout: 20000 }
         )
         .then((response) => {
           this.isLoading = false;
           this.rows = response.data.datas.data;
-          // this.totalRecords = response.data.datas.total;
+          let dinamis = this.dinamisKolom(this.rows)
+
+          dinamis.forEach(item => {
+            Object.keys(item).forEach(properti => {
+              // Cek apakah kolom sudah ada di dalam columns
+              if (!this.columns.find(column => column.field === properti)) {
+                // Jika belum ada, tambahkan kolom baru
+                this.columns.push({
+                  label: properti,
+                  field: properti,
+                  filterOptions: {
+                    enabled: true,
+                  },
+                });
+              }
+            });
+          });
+
         }).catch(error => {
 
           if (error.code == "ECONNABORTED") {
@@ -696,11 +761,22 @@ export default {
         });
     },
 
+    dinamisKolom(data) {
+      return data.map(item => {
+        const propertis = Object.keys(item).slice(43);
+        const newObj = {};
+        propertis.forEach(properti => {
+          newObj[properti] = item[properti];
+        });
+        return newObj;
+      });
+    },
+
     updateParams(newProps) {
       this.serverParams = Object.assign({}, this.serverParams, newProps);
       setTimeout(() => {
         this.serverParams.columnFilters.campaign_id = this.dataNew;
-        this.loadItems();        
+        this.loadItems();
       }, 1000);
     },
 
@@ -790,15 +866,15 @@ export default {
     },
   },
   events: {},
-  created: function () {     
-    
+  created: function () {
+
   },
   mounted() {
     // this.fetchIt();
     setTimeout(() => {
       this.serverParams.columnFilters.campaign_id = this.dataNew;
       // this.loadItems(); // Tetapkan nilai yang diharapkan setelah mendapatkan data
-    }, 2000); 
+    }, 2000);
 
   },
 };

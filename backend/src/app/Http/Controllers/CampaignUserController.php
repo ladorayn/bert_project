@@ -13,6 +13,7 @@ use PhpOffice\PhpSpreadsheet\Spreadsheet;
 use PhpOffice\PhpSpreadsheet\Writer\Xlsx;
 use PhpOffice\PhpSpreadsheet\Writer\Xls;
 use PhpOffice\PhpSpreadsheet\IOFactory;
+use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 
 use Illuminate\Support\Facades\File;
 
@@ -44,9 +45,30 @@ class CampaignUserController extends Controller
 
             $page = $request->page;
             $status_source = $request->status_source;
+
+            $name = $request->name  ;
+            $status = $request->status  ;
+            $reg = $request->reg  ;
+            $community = $request->community  ;
+            $phone = $request->phone  ;
+            $jenis_kelamin = $request->jenis_kelamin  ;
+            $hijab = $request->hijab  ;
+            $tanggal_lahir = $request->tanggal_lahir  ;
+            $tanggal_lahir_anak_pertama = $request->tanggal_lahir_anak_pertama  ;
+            $area_domisili = $request->area_domisili  ;
+            $provinsi = $request->provinsi  ;
+            $kota = $request->kota  ;
+            $alamat = $request->alamat  ;
+            $personal = $request->personal  ;
+            $skintype = $request->skintype  ;
+            $username_instagram = $request->username_instagram  ;
+            $profile_instagram = $request->profile_instagram  ;
+            $username_tiktok = $request->username_tiktok  ;
+            $profile_tiktok = $request->username_tiktok  ;
+
             $created_by = $request->created_by;
             $updated_by = $request->updated_by;
-            $sort_field = "campaign_id";
+            $sort_field = "campaign_user.campaign_id";
             $sort_type = "DESC";
             $perPage = 100; // $request->limit;
 
@@ -59,29 +81,130 @@ class CampaignUserController extends Controller
                 $sort_type = $request->sort_type;
             }
 
-            $query = CampaignUser::with(['user.community', 'campaign'])->orderBy($sort_field, $sort_type);
+            // $query = CampaignUser::with(['user.community', 'campaign'])->orderBy($sort_field, $sort_type);
+            $query = CampaignUser::leftJoin('users', 'users.user_id', '=', 'campaign_user.user_id')
+                ->leftJoin('campaign', 'campaign.campaign_id', '=', 'campaign_user.campaign_id')
+                ->leftJoin('community', 'community.id', '=', 'users.community_id')
+
+
+                ->orderBy($sort_field, $sort_type);
+
+
+            if ($name) {
+                $like = "%{$name}%";
+                $query = $query->where('users.name', 'LIKE', $like);
+            }
+            if ($status) {
+                $like = "%{$status}%";
+                $query = $query->where('campaign_user.status', 'LIKE', $like);
+            }
+
+            if ($reg) {
+                $like = "%{$reg}%";
+                $query = $query->where('campaign_user.reg', 'LIKE', $like);
+            }
+
+            if ($community) {
+                $like = "%{$community}%";
+                $query = $query->where('community.community', 'LIKE', $like);
+            }
+
+            if ($phone) {
+                $like = "%{$phone}%";
+                $query = $query->where('users.phone', 'LIKE', $like);
+            }
+
+            if ($jenis_kelamin) {
+                $like = "%{$jenis_kelamin}%";
+                $query = $query->where('users.jenis_kelamin', 'LIKE', $like);
+            }
+
+            if ($hijab) {
+                $like = "%{$hijab}%";
+                $query = $query->where('users.hijab', 'LIKE', $like);
+            }
+
+            if ($tanggal_lahir) {
+                $like = "%{$tanggal_lahir}%";
+                $query = $query->where('users.tanggal_lahir', 'LIKE', $like);
+            }
+
+            if ($tanggal_lahir_anak_pertama) {
+                $like = "%{$tanggal_lahir_anak_pertama}%";
+                $query = $query->where('users.tanggal_lahir_anak_pertama', 'LIKE', $like);
+            }
+
+            if ($area_domisili) {
+                $like = "%{$area_domisili}%";
+                $query = $query->where('users.area_domisili', 'LIKE', $like);
+            }
+
+            if ($provinsi) {
+                $like = "%{$provinsi}%";
+                $query = $query->where('users.provinsi', 'LIKE', $like);
+            }
+
+            if ($kota) {
+                $like = "%{$kota}%";
+                $query = $query->where('users.kota', 'LIKE', $like);
+            }
+
+            if ($alamat) {
+                $like = "%{$alamat}%";
+                $query = $query->where('users.alamat', 'LIKE', $like);
+            }
+
+            if ($personal) {
+                $like = "%{$personal}%";
+                $query = $query->where('users.personal', 'LIKE', $like);
+            }
+
+            if ($skintype) {
+                $like = "%{$skintype}%";
+                $query = $query->where('users.skintype', 'LIKE', $like);
+            }
+
+            if ($username_instagram) {
+                $like = "%{$username_instagram}%";
+                $query = $query->where('users.username_instagram', 'LIKE', $like);
+            }
+
+            if ($profile_instagram) {
+                $like = "%{$profile_instagram}%";
+                $query = $query->where('users.profile_instagram', 'LIKE', $like);
+            }
+
+            if ($username_tiktok) {
+                $like = "%{$username_tiktok}%";
+                $query = $query->where('users.username_tiktok', 'LIKE', $like);
+            }
+
+            if ($username_tiktok) {
+                $like = "%{$username_tiktok}%";
+                $query = $query->where('users.username_tiktok', 'LIKE', $like);
+            }
 
             if ($status_source) {
                 // new, approved, draft, content, bukti, finish
 
                 if ($status_source == 'new') {
-                    $query = $query->whereIn('status', ['NEW', 'PENDING', 'REJECTED']);
+                    $query = $query->whereIn('campaign_user.status', ['NEW', 'PENDING', 'REJECTED']);
                 } else if ($status_source == 'approved') {
-                    $query = $query->whereIn('status', ['APPROVED']);
+                    $query = $query->whereIn('campaign_user.status', ['APPROVED']);
                 } else if ($status_source == 'draft') {
-                    $query = $query->whereIn('status', ['DRAFT SUBMITTED', 'DRAFT PERLU REVISI', 'REVISI SUBMITTED']);
+                    $query = $query->whereIn('campaign_user.status', ['DRAFT SUBMITTED', 'DRAFT PERLU REVISI', 'REVISI SUBMITTED']);
                 } else if ($status_source == 'content') {
-                    $query = $query->whereIn('status', ['CONTENT APPROVED']);
+                    $query = $query->whereIn('campaign_user.status', ['CONTENT APPROVED']);
                 } else if ($status_source == 'bukti') {
-                    $query = $query->whereIn('status', ['BUKTI TAYANG SUBMITTED']);
+                    $query = $query->whereIn('campaign_user.status', ['BUKTI TAYANG SUBMITTED']);
                 } else if ($status_source == 'finish') {
-                    $query = $query->whereIn('status', ['BUKTI INSIGHT SUBMITTED']);
+                    $query = $query->whereIn('campaign_user.status', ['BUKTI INSIGHT SUBMITTED']);
                 }
 
             }
 
             if ($campaign_id) {
-                $query = $query->where('campaign_id', $campaign_id);
+                $query = $query->where('campaign_user.campaign_id', $campaign_id);
                 DB::statement("SET SESSION group_concat_max_len = 1000000");
                 DB::statement("SET @SQL = NULL");
                 DB::select("
@@ -104,9 +227,9 @@ class CampaignUserController extends Controller
                 ");
                 $sqlVariable = DB::select("SELECT @SQL as sql_variable")[0]->sql_variable;
 
-                if($sqlVariable){
+                if ($sqlVariable) {
                     $queryResults = "SELECT * FROM (SELECT campaign_user_id, `user_id`, $sqlVariable FROM (SELECT cu.campaign_user_id, cu.`user_id`, cq.`question`, ca.`answer` FROM campaign_user cu LEFT JOIN campaign_answer ca ON cu.campaign_id = ca.campaign_id AND cu.user_id = ca.user_id LEFT JOIN campaign_question cq ON cq.campaign_question_id = ca.campaign_question_id WHERE cu.campaign_id = $campaign_id) AS subquery GROUP BY `user_id`) AS final_query";
-                }else{
+                } else {
                     $queryResults = "SELECT * FROM (SELECT campaign_user_id, `user_id` FROM (SELECT cu.campaign_user_id, cu.`user_id`, cq.`question`, ca.`answer` FROM campaign_user cu LEFT JOIN campaign_answer ca ON cu.campaign_id = ca.campaign_id AND cu.user_id = ca.user_id LEFT JOIN campaign_question cq ON cq.campaign_question_id = ca.campaign_question_id WHERE cu.campaign_id = $campaign_id) AS subquery GROUP BY `user_id`) AS final_query";
                 }
 
@@ -114,6 +237,50 @@ class CampaignUserController extends Controller
 
 
                 $query = $query->leftJoin(DB::raw("($queryResults) as result_data"), 'campaign_user.campaign_user_id', '=', 'result_data.campaign_user_id');
+                $query = $query->select(
+                    'users.name',
+                    'users.email',
+                    'campaign_user.status',
+                    'campaign_user.reg',
+                    'campaign_user.storyline',
+                    'campaign_user.caption',
+                    'campaign_user.file_draft',
+                    'campaign_user.feedback_draft',
+                    'campaign_user.bukti_tayang',
+                    'campaign_user.bukti_insight',
+                    'campaign_user.google_drive_id',
+                    'campaign_user.revisi_draft',
+                    'campaign_user.revisi_caption',
+                    'campaign_user.link_konten',
+                    'community.community',
+                    'campaign.name as campaign',
+                    'users.address',
+                    'users.wa_group',
+                    'users.image',
+                    'users.phone',
+                    'users.jenis_kelamin',
+                    'users.hijab',
+                    'users.tanggal_lahir',
+                    'users.tanggal_lahir_anak_pertama',
+                    'users.tanggal_lahir_anak_kedua',
+                    'users.tanggal_lahir_anak_ketiga',
+                    'users.tanggal_lahir_anak_keempat',
+                    'users.area_domisili',
+                    'users.provinsi',
+                    'users.kota',
+                    'users.alamat',
+                    'users.personal',
+                    'users.skintype',
+                    'users.username_instagram',
+                    'users.profile_instagram',
+                    'users.followers_instagram',
+                    'users.engagement_rate_instagram',
+                    'users.username_tiktok',
+                    'users.profile_tiktok',
+                    'users.followers_tiktok',
+                    'users.engagement_rate_tiktok',
+                    'result_data.*'
+                );
             }
 
             if ($created_by) {
@@ -135,6 +302,7 @@ class CampaignUserController extends Controller
             if ($download == "download") {
 
                 $response = $query->get();
+
                 return $this->downloadData($response);
             } else {
 
@@ -161,7 +329,7 @@ class CampaignUserController extends Controller
 
     }
 
-    private function downloadData($datas)
+    private function downloadDataOld($datas)
     {
         set_time_limit(0);
         error_reporting(0);
@@ -214,6 +382,91 @@ class CampaignUserController extends Controller
                 ->setStatusCode(500);
         }
     }
+
+    private function downloadData($datas)
+    {
+        set_time_limit(0);
+        error_reporting(0);
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', 0);
+
+
+
+        $name = uniqid() . ".xlsx";
+        $file_path = storage_path('download') . '/' . $name;
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+
+        // $sheet->setCellValue('A1', 'ID');
+        // $sheet->setCellValue('B1', 'Campaign');
+        // $sheet->setCellValue('C1', 'Type');
+        // $sheet->setCellValue('D1', 'Create By');
+        // $sheet->setCellValue('E1', 'Update By');
+        // $sheet->setCellValue('F1', 'Created At');
+        // $sheet->setCellValue('G1', 'Updated At');
+        // $sheet->getStyle('A1:G1')->getFont()->setBold(true);
+
+        // $x = 2;
+        // if (count($datas) > 0) {
+
+        //     foreach ($datas as $data) {
+        //         $sheet->setCellValue('A' . $x, @$data->id);
+        //         $sheet->setCellValue('B' . $x, @$data->campaign_user);
+        //         $sheet->setCellValue('C' . $x, @$data->type);
+        //         $sheet->setCellValue('D' . $x, @$data->created_by);
+        //         $sheet->setCellValue('E' . $x, @$data->updated_by);
+        //         $sheet->setCellValue('F' . $x, @$data->created_at);
+        //         $sheet->setCellValue('G' . $x, @$data->updated_at);
+        //         $x++;
+        //     }
+        // }
+
+        // Ambil header dari data pertama
+        $data = json_decode($datas, true);
+        $headers = empty($datas) ? [] : array_keys(reset($data));
+
+        // Buat spreadsheet
+        $spreadsheet = new Spreadsheet();
+        $sheet = $spreadsheet->getActiveSheet();
+
+        // Set header
+        $columnIndex = 1;
+        foreach ($headers as $header) {
+            $columnName = Coordinate::stringFromColumnIndex($columnIndex);
+            $sheet->setCellValue($columnName . '1', $header);
+            $columnIndex++;
+        }
+
+        // Set data
+        $rowIndex = 2;
+        foreach ($datas as $rowData) {
+            $columnIndex = 1;
+            foreach ($headers as $header) {
+                $columnName = Coordinate::stringFromColumnIndex($columnIndex);
+                $sheet->setCellValue($columnName . $rowIndex, $rowData[$header]);
+                $columnIndex++;
+            }
+            $rowIndex++;
+        }
+
+        $writer = new Xlsx($spreadsheet);
+        $writer->save($file_path);
+        $headers = ['Content-Type' => 'application/vnd.ms-excel', 'Content-Disposition' => 'attachment'];
+        if (file_exists($file_path)) {
+            $file = file_get_contents($file_path);
+            $res = response($file, 200)->withHeaders(['Content-Type' => 'application/vnd.ms-excel', 'Content-Disposition' => 'attachment;filename="' . $name . '"']);
+            register_shutdown_function('unlink', $file_path);
+            return $res;
+        } else {
+            return response()
+                ->json(['status' => 500, 'datas' => null, 'errors' => ['id' => 'download file error']])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(500);
+        }
+    }
+
 
     public function select(Request $request)
     {
@@ -311,13 +564,13 @@ class CampaignUserController extends Controller
                     ])
                     ->setStatusCode(422);
             }
-            $checkDuplicate = CampaignUser::where('campaign_id',$request->campaign_id)
-            ->where('user_id',$auth->user_id)
-            ->first();
+            $checkDuplicate = CampaignUser::where('campaign_id', $request->campaign_id)
+                ->where('user_id', $auth->user_id)
+                ->first();
 
-            if($checkDuplicate){
+            if ($checkDuplicate) {
                 return response()
-                    ->json(['status' => 422, 'datas' => null, 'errors' => ['message'=>['Anda sudah terdaftar dalam campaign ini']]])
+                    ->json(['status' => 422, 'datas' => null, 'errors' => ['message' => ['Anda sudah terdaftar dalam campaign ini']]])
                     ->withHeaders([
                         'Content-Type' => 'application/json',
                     ])
@@ -339,7 +592,7 @@ class CampaignUserController extends Controller
             $model->save();
 
             $answer = $request->answer;
-            if(count($answer) > 0){
+            if (count($answer) > 0) {
                 foreach ($answer as $row) {
                     $modelAnswer = new CampaignAnswer();
                     $modelAnswer->campaign_question_id = $row['campaign_question_id'];

@@ -70,7 +70,8 @@
                             <p class="campaign-description information"><i class="mdi mdi-clock-time-three"></i> Registrasi
                                 dibuka hingga: <span class="bold">{{ item.end_reg }}</span></p>
                             <p class="campaign-description information"><i class="mdi mdi-file-document"></i> Dibutuhkan
-                                <span class="bold">{{ item.kuota }} influencer </span></p>
+                                <span class="bold">{{ item.kuota }} influencer </span>
+                            </p>
 
                             <div class="tag-container">
                                 <a class="btn btn-success" @click.prevent="detailcampaign(item.campaign_id)"
@@ -137,23 +138,66 @@ export default {
     methods: {
         detailcampaign(id) {
             if (this.detailUser.jenis_kelamin === null || this.detailUser.jenis_kelamin === undefined) {
-                this.$swal({
-                    title: 'Warning',
-                    text: 'Mohon lengkapi terlebih dahulu profile anda',
-                    showCancelButton: false,
-                    confirmButtonColor: "#3085d6",
-                    cancelButtonColor: "#d33",
-                    confirmButtonText: "Yes!",
-                }).then(() => {
-                    window.location.href = "/user/profile/edit";
+                //  Route::get('/check-reg/{user_id}', 'UserController@checkReg');
+                const baseURI = this.$settings.endPoint + "pengguna/check-reg/" + this.detailUser.user_id;
+                // this.isLoading = true;
+                return this.$http
+                    .get(
+                        baseURI,
+                        { timeout: 10000 }
+                    )
+                    .then((response) => {
+                        this.isLoading = false;
+                        let cek = response.data.datas;
+                        console.log(cek)
+                        if (cek == 'ok') {
+                            let params = this.$onRandom(id);
+                            window.location.href = "/user/campaign-detail/" + params;
 
-                });
-            }else{
+                        } else {
+                            this.$swal({
+                                title: 'Warning',
+                                text: 'Mohon lengkapi terlebih dahulu profile anda',
+                                showCancelButton: false,
+                                confirmButtonColor: "#3085d6",
+                                cancelButtonColor: "#d33",
+                                confirmButtonText: "Yes!",
+                            }).then(() => {
+                                window.location.href = "/user/profile/edit";
+
+                            });
+
+                        }
+
+                    }).catch(error => {
+
+                        if (error.code == "ECONNABORTED") {
+                            this.eror(this.$t("check_internet_connection_txt"));
+
+                        } else {
+
+                            if (error.response) {
+                                if (error.response.status === 422) {
+                                    this.errors = error.response.data.errors;
+                                    this.resultError(error.response.data.errors);
+                                } else if (error.response.status === 500) {
+                                    this.$router.push('/server-error');
+                                } else if (error.response.status === 401) {
+                                    this.$router.push("/authorized-error");
+                                } else {
+                                    this.$router.push('/page-not-found');
+                                }
+                            }
+
+                        }
+                    });
+
+            } else {
                 let params = this.$onRandom(id);
-            window.location.href = "/user/campaign-detail/" + params;
+                window.location.href = "/user/campaign-detail/" + params;
 
             }
-            
+
         },
         refreshData() {
             this.loadCampaign();
@@ -542,4 +586,5 @@ export default {
     padding: 2px !important;
     background-color: rgb(39, 162, 45);
     color: aliceblue;
-}</style>
+}
+</style>

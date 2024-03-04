@@ -177,6 +177,17 @@ export default {
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
+        {
+          label: "HP",
+          field: "phone",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter By Email", // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
 
         {
           label: "Community",

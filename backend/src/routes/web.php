@@ -138,6 +138,7 @@ Route::group([
             Route::get('logout', 'AuthController@logout');
             Route::post('/reset-point', 'UserController@resetPoint');
             Route::get('/get-token', 'UserController@getToken');
+            Route::get('/check-reg/{user_id}', 'UserController@checkReg');
 
         });
 

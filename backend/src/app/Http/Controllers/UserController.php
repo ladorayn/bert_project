@@ -790,6 +790,45 @@ class UserController extends Controller
 
     }
 
+    public function checkReg(Request $request, $user_id)
+    {
+        $auth = $request->auth;
+
+        if ($auth) {
+            $userCheck = User::where("user_id", $user_id)->first();
+            if ($userCheck->hijab && $userCheck->personal && $userCheck->skintype && $userCheck->jenis_kelamin) {
+                return response()
+                    ->json(['status' => 200, 'datas' => 'ok', 'errors' => null])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(200);
+
+            } else {
+
+                return response()
+                    ->json(['status' => 200, 'datas' => 'not_completed', 'errors' => null])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(200);
+
+            }
+
+        } else {
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+
+        }
+
+    }
+
 
     public function changePassword(Request $request)
     {
