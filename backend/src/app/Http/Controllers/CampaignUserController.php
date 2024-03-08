@@ -66,6 +66,11 @@ class CampaignUserController extends Controller
             $username_tiktok = $request->username_tiktok  ;
             $profile_tiktok = $request->username_tiktok  ;
 
+            $followers_instagram = $request->followers_instagram;
+            $engagement_rate_instagram = $request->engagement_rate_instagram;
+            $followers_tiktok = $request->followers_tiktok;
+            $engagement_rate_tiktok = $request->engagement_rate_tiktok;
+
             $created_by = $request->created_by;
             $updated_by = $request->updated_by;
             $sort_field = "campaign_user.campaign_id";
@@ -120,8 +125,8 @@ class CampaignUserController extends Controller
             }
 
             if ($hijab) {
-                $like = "%{$hijab}%";
-                $query = $query->where('users.hijab', 'LIKE', $like);
+                // $like = "%{$hijab}%";
+                $query = $query->where('users.hijab', '=', $hijab);
             }
 
             if ($tanggal_lahir) {
@@ -135,8 +140,8 @@ class CampaignUserController extends Controller
             }
 
             if ($area_domisili) {
-                $like = "%{$area_domisili}%";
-                $query = $query->where('users.area_domisili', 'LIKE', $like);
+                // $like = "%{$area_domisili}%";
+                $query = $query->where('users.area_domisili', '=', $area_domisili);
             }
 
             if ($provinsi) {
@@ -179,9 +184,25 @@ class CampaignUserController extends Controller
                 $query = $query->where('users.username_tiktok', 'LIKE', $like);
             }
 
-            if ($username_tiktok) {
-                $like = "%{$username_tiktok}%";
-                $query = $query->where('users.username_tiktok', 'LIKE', $like);
+            if ($profile_tiktok) {
+                $like = "%{$profile_tiktok}%";
+                $query = $query->where('users.profile_tiktok', 'LIKE', $like);
+            }
+
+            if ($followers_instagram) {
+                $query = $query->where('users.followers_instagram', '=', $followers_instagram);
+            }
+
+            if ($engagement_rate_instagram) {
+                $query = $query->where('users.engagement_rate_instagram', '=', $engagement_rate_instagram);
+            }
+
+            if ($followers_tiktok) {
+                $query = $query->where('users.followers_tiktok', '=', $followers_tiktok);
+            }
+
+            if ($engagement_rate_tiktok) {
+                $query = $query->where('users.engagement_rate_tiktok', '=', $engagement_rate_tiktok);
             }
 
             if ($status_source) {
@@ -749,7 +770,9 @@ class CampaignUserController extends Controller
                     $folderDrive = new GoogleDrive();
                     $file = $folderDrive->uploadFile($mediaUrl, $file_name, $model->campaign->name, $model->campaign_id);
 
+
                     $model->file_draft = $file->getId();
+                    // $model->file_draft = $file;
                     // $model->link_upload = $mediaUrl;
                     $model->save();
                 }

@@ -262,7 +262,7 @@ export default {
             enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
-            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            filterDropdownItems: ["Luar Jabodetabek","Jabodetabek"], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
@@ -355,7 +355,7 @@ export default {
           label: "Followers Instagram",//this.$t("priority_txt"),
           field: "followers_instagram",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -367,7 +367,7 @@ export default {
           label: "Engagement Rate Instagram",//this.$t("priority_txt"),
           field: "engagement_rate_instagram",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -403,7 +403,7 @@ export default {
           label: "Followers Tiktok",//this.$t("priority_txt"),
           field: "followers_tiktok",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -415,7 +415,7 @@ export default {
           label: "Engagement Rate Tiktok",//this.$t("priority_txt"),
           field: "engagement_rate_tiktok",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -789,6 +789,23 @@ export default {
         .then((response) => {
           this.isLoading = false;
           this.rows = response.data.datas.data;
+          let dinamis = this.dinamisKolom(this.rows)
+
+          dinamis.forEach(item => {
+            Object.keys(item).forEach(properti => {
+              // Cek apakah kolom sudah ada di dalam columns
+              if (!this.columns.find(column => column.field === properti)) {
+                // Jika belum ada, tambahkan kolom baru
+                this.columns.push({
+                  label: properti.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase()),
+                  field: properti,
+                  filterOptions: {
+                    enabled: false,
+                  },
+                });
+              }
+            });
+          });
           // this.totalRecords = response.data.datas.total;
         }).catch(error => {
 
@@ -812,6 +829,17 @@ export default {
 
           }
         });
+    },
+
+    dinamisKolom(data) {
+      return data.map(item => {
+        const propertis = Object.keys(item).slice(43);
+        const newObj = {};
+        propertis.forEach(properti => {
+          newObj[properti] = item[properti];
+        });
+        return newObj;
+      });
     },
 
     updateParams(newProps) {

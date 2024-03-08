@@ -33,12 +33,13 @@
                     <div v-if="show == false" class="product-container">
                         <div class="product" v-for="product in products" :key="product.id">
                             <img :src="product.image" :alt="product.nama">
-                            <h5 class="product-name">{{ product.nama }}</h5>
+                            <div style="min-height: 55px;"><h5 class="product-name">{{ product.nama }}</h5></div>
+                            
                             <p class="product-stock">In Stock: {{ product.stok }} {{ product.satuan }}</p>
                             <p class="product-description">Point: {{ product.point }}</p>
                             <button v-if="setting.hari_redeem == todayName"
                                 @click="exchangePoints(product.id, product.nama, product.point)" class="btn btn-primary"
-                                style="width:100%">Exchange Points</button>
+                                style="width:100%;font-size:8pt">Exchange Points</button>
                         </div>
                     </div>
 
@@ -63,8 +64,8 @@
                         </slick>                       
 
                     </div>-->
-
-                    <div v-if="show" class="section-point" style="margin-top:0px !important;">
+                    
+                    <div v-if="show" class="section-point" style="margin-top:15px !important;">
                         <form @submit.prevent="submitData" class="section-edit-profile">
                             <a href="#" @click="changeShow">Cancel</a>
 

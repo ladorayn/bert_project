@@ -149,7 +149,6 @@ export default {
                     .then((response) => {
                         this.isLoading = false;
                         let cek = response.data.datas;
-                        console.log(cek)
                         if (cek == 'ok') {
                             let params = this.$onRandom(id);
                             window.location.href = "/user/campaign-detail/" + params;

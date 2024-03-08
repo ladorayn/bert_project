@@ -156,6 +156,27 @@ class GoogleDrive
             'mimeType' => 'image/jpeg',
             'uploadType' => 'multipart',
         ]);
+        $cek = $file->webContentLink;
+
+        $fileID = $driveService->files->get($file->getId());
+        $fileUrl = $fileID->getWebContentLink();
+        $fileUrl2 = $fileID->getWebContentLink();
+
+        echo $fileUrl."-".$fileUrl2."-".$cek;
+
+        // $fileID2 = $driveService->files->get('150kOruMLFAv54fdaGcSwgiX0w5AL0jbK');
+        // $fileUrl2 = $fileID2->getWebViewLink();
+
+        // // $fileID3 = $driveService->files->get('150kOruMLFAv54fdaGcSwgiX0w5AL0jbK');
+        // // $fileUrl3 = $fileID3->getAlternateLink();
+
+        // echo "satu: ".$file->getId()."<br/>";
+        // echo "dua: ".$file->id."<br/>";
+        // // echo "dua: ".$file->getWebContentLink()."<br/>";
+        // echo "tiga: ".$fileUrl."<br/>";
+        // echo "empat: ".$fileUrl2."<br/>";
+        // // echo "lima: ".$fileUrl3."<br/>";
+
 
         return $file;
     }

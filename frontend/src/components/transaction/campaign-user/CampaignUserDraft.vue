@@ -40,7 +40,8 @@
                   <button class="btn btn-success btn-xs" style="margin-right:20px;" @click="validate"> <i
                       class="mdi mdi-send-outline"></i>Approve</button>
 
-                  <button class="btn btn-danger btn-xs" @click="showModalData()"><i class="mdi mdi-close"></i> Revisi</button>
+                  <button class="btn btn-danger btn-xs" @click="showModalData()"><i class="mdi mdi-close"></i>
+                    Revisi</button>
                   <!-- <a href="#" v-if="permision_role.method_update" title="Edit"
                           @click.prevent="showModalData(props.row)">
                           <i class="mdi mdi-plus-box" style="font-size:16px"></i>
@@ -74,10 +75,12 @@
                     </a>
                   </span>
                   <span v-else-if="props.column.field == 'file_draft'">
-                    <a v-if="props.row.file_draft !== null && props.row.file_draft !== undefined" href="#" @click.prevent="downloadFile(props.row.file_draft)">Download</a>
+                    <a v-if="props.row.file_draft !== null && props.row.file_draft !== undefined" href="#"
+                      @click.prevent="downloadFile(props.row.file_draft)">Download</a>
                   </span>
                   <span v-else-if="props.column.field == 'revisi_draft'">
-                    <a v-if="props.row.revisi_draft !== null && props.row.revisi_draft !== undefined" href="#" @click.prevent="downloadFile(props.row.revisi_draft)">Download</a>
+                    <a v-if="props.row.revisi_draft !== null && props.row.revisi_draft !== undefined" href="#"
+                      @click.prevent="downloadFile(props.row.revisi_draft)">Download</a>
                   </span>
                   <span v-else-if="props.column.field == 'image'">
                     <img :src="props.row.image" class="img-fluid img-thumbnail" style="max-height:100px;">
@@ -171,8 +174,9 @@ export default {
         {
           label: "Caption",//this.$t("priority_txt"),
           field: "caption",
+          width: '300px',
           filterOptions: {
-            enabled: true, // enable filter for this column
+            enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -244,7 +248,7 @@ export default {
             enabled: true, // enable filter for this column
             placeholder: "Filter", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
-            filterDropdownItems: ["Laki-laki","Wanita"], // dropdown (with selected values) instead of text input
+            filterDropdownItems: ["Laki-laki", "Wanita"], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
@@ -256,7 +260,7 @@ export default {
             enabled: true, // enable filter for this column
             placeholder: "Filter", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
-            filterDropdownItems: ["Non Hijab","Hijab"], // dropdown (with selected values) instead of text input
+            filterDropdownItems: ["Non Hijab", "Hijab"], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
@@ -296,7 +300,7 @@ export default {
             enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
-            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            filterDropdownItems: ["Luar Jabodetabek","Jabodetabek"], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
@@ -389,7 +393,7 @@ export default {
           label: "Followers Instagram",//this.$t("priority_txt"),
           field: "followers_instagram",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -401,7 +405,7 @@ export default {
           label: "Engagement Rate Instagram",//this.$t("priority_txt"),
           field: "engagement_rate_instagram",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -437,7 +441,7 @@ export default {
           label: "Followers Tiktok",//this.$t("priority_txt"),
           field: "followers_tiktok",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -449,7 +453,7 @@ export default {
           label: "Engagement Rate Tiktok",//this.$t("priority_txt"),
           field: "engagement_rate_tiktok",
           filterOptions: {
-            enabled: false, // enable filter for this column
+            enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
             filterDropdownItems: [], // dropdown (with selected values) instead of text input
@@ -675,31 +679,31 @@ export default {
       return this.$http
         .get(
           baseURI +
-          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}`+
-          `&sort_field=${this.serverParams.sort.field}`+
-          `&sort_type=${this.serverParams.sort.type}`+
-          `&campaign_id=${this.serverParams.columnFilters.campaign_id}`+       
+          `?limit=${this.serverParams.per_page}&page=${this.serverParams.page}` +
+          `&sort_field=${this.serverParams.sort.field}` +
+          `&sort_type=${this.serverParams.sort.type}` +
+          `&campaign_id=${this.serverParams.columnFilters.campaign_id}` +
 
-          `&name=${this.serverParams.columnFilters.name}`+
-          `&status=${this.serverParams.columnFilters.status}`+
-          `&reg=${this.serverParams.columnFilters.status}`+
-          `&community=${this.serverParams.columnFilters.community}`+
-          `&phone=${this.serverParams.columnFilters.phone}`+
-          `&jenis_kelamin=${this.serverParams.columnFilters.jenis_kelamin}`+
-          `&hijab=${this.serverParams.columnFilters.hijab}`+
-          `&tanggal_lahir=${this.serverParams.columnFilters.tanggal_lahir}`+
-          `&tanggal_lahir_anak_pertama=${this.serverParams.columnFilters.tanggal_lahir_anak_pertama}`+
-          `&area_domisili=${this.serverParams.columnFilters.area_domisili}`+
-          `&provinsi=${this.serverParams.columnFilters.provinsi}`+
-          `&kota=${this.serverParams.columnFilters.kota}`+
-          `&alamat=${this.serverParams.columnFilters.alamat}`+
-          `&personal=${this.serverParams.columnFilters.personal}`+
-          `&skintype=${this.serverParams.columnFilters.skintype}`+
-          `&username_instagram=${this.serverParams.columnFilters.username_instagram}`+
-          `&profile_instagram=${this.serverParams.columnFilters.profile_instagram}`+
-          `&username_tiktok=${this.serverParams.columnFilters.username_tiktok}`+
-          `&profile_tiktok=${this.serverParams.columnFilters.profile_tiktok}`+
-          `&status_source=draft`+
+          `&name=${this.serverParams.columnFilters.name}` +
+          `&status=${this.serverParams.columnFilters.status}` +
+          `&reg=${this.serverParams.columnFilters.status}` +
+          `&community=${this.serverParams.columnFilters.community}` +
+          `&phone=${this.serverParams.columnFilters.phone}` +
+          `&jenis_kelamin=${this.serverParams.columnFilters.jenis_kelamin}` +
+          `&hijab=${this.serverParams.columnFilters.hijab}` +
+          `&tanggal_lahir=${this.serverParams.columnFilters.tanggal_lahir}` +
+          `&tanggal_lahir_anak_pertama=${this.serverParams.columnFilters.tanggal_lahir_anak_pertama}` +
+          `&area_domisili=${this.serverParams.columnFilters.area_domisili}` +
+          `&provinsi=${this.serverParams.columnFilters.provinsi}` +
+          `&kota=${this.serverParams.columnFilters.kota}` +
+          `&alamat=${this.serverParams.columnFilters.alamat}` +
+          `&personal=${this.serverParams.columnFilters.personal}` +
+          `&skintype=${this.serverParams.columnFilters.skintype}` +
+          `&username_instagram=${this.serverParams.columnFilters.username_instagram}` +
+          `&profile_instagram=${this.serverParams.columnFilters.profile_instagram}` +
+          `&username_tiktok=${this.serverParams.columnFilters.username_tiktok}` +
+          `&profile_tiktok=${this.serverParams.columnFilters.profile_tiktok}` +
+          `&status_source=draft` +
           `&download=download`,
           {
             responseType: "blob",
@@ -791,32 +795,32 @@ export default {
         .get(
 
           baseURI +
-          `?limit=${this.serverParams.per_page}`+
-          `&page=${this.serverParams.page}`+
-          `&sort_field=${this.serverParams.sort.field}`+
-          `&sort_type=${this.serverParams.sort.type}`+
-          `&campaign_id=${this.serverParams.columnFilters.campaign_id}`+
+          `?limit=${this.serverParams.per_page}` +
+          `&page=${this.serverParams.page}` +
+          `&sort_field=${this.serverParams.sort.field}` +
+          `&sort_type=${this.serverParams.sort.type}` +
+          `&campaign_id=${this.serverParams.columnFilters.campaign_id}` +
 
-          `&name=${this.serverParams.columnFilters.name}`+
-          `&status=${this.serverParams.columnFilters.status}`+
-          `&reg=${this.serverParams.columnFilters.status}`+
-          `&community=${this.serverParams.columnFilters.community}`+
-          `&phone=${this.serverParams.columnFilters.phone}`+
-          `&jenis_kelamin=${this.serverParams.columnFilters.jenis_kelamin}`+
-          `&hijab=${this.serverParams.columnFilters.hijab}`+
-          `&tanggal_lahir=${this.serverParams.columnFilters.tanggal_lahir}`+
-          `&tanggal_lahir_anak_pertama=${this.serverParams.columnFilters.tanggal_lahir_anak_pertama}`+
-          `&area_domisili=${this.serverParams.columnFilters.area_domisili}`+
-          `&provinsi=${this.serverParams.columnFilters.provinsi}`+
-          `&kota=${this.serverParams.columnFilters.kota}`+
-          `&alamat=${this.serverParams.columnFilters.alamat}`+
-          `&personal=${this.serverParams.columnFilters.personal}`+
-          `&skintype=${this.serverParams.columnFilters.skintype}`+
-          `&username_instagram=${this.serverParams.columnFilters.username_instagram}`+
-          `&profile_instagram=${this.serverParams.columnFilters.profile_instagram}`+
-          `&username_tiktok=${this.serverParams.columnFilters.username_tiktok}`+
-          `&profile_tiktok=${this.serverParams.columnFilters.profile_tiktok}`+
-          
+          `&name=${this.serverParams.columnFilters.name}` +
+          `&status=${this.serverParams.columnFilters.status}` +
+          `&reg=${this.serverParams.columnFilters.status}` +
+          `&community=${this.serverParams.columnFilters.community}` +
+          `&phone=${this.serverParams.columnFilters.phone}` +
+          `&jenis_kelamin=${this.serverParams.columnFilters.jenis_kelamin}` +
+          `&hijab=${this.serverParams.columnFilters.hijab}` +
+          `&tanggal_lahir=${this.serverParams.columnFilters.tanggal_lahir}` +
+          `&tanggal_lahir_anak_pertama=${this.serverParams.columnFilters.tanggal_lahir_anak_pertama}` +
+          `&area_domisili=${this.serverParams.columnFilters.area_domisili}` +
+          `&provinsi=${this.serverParams.columnFilters.provinsi}` +
+          `&kota=${this.serverParams.columnFilters.kota}` +
+          `&alamat=${this.serverParams.columnFilters.alamat}` +
+          `&personal=${this.serverParams.columnFilters.personal}` +
+          `&skintype=${this.serverParams.columnFilters.skintype}` +
+          `&username_instagram=${this.serverParams.columnFilters.username_instagram}` +
+          `&profile_instagram=${this.serverParams.columnFilters.profile_instagram}` +
+          `&username_tiktok=${this.serverParams.columnFilters.username_tiktok}` +
+          `&profile_tiktok=${this.serverParams.columnFilters.profile_tiktok}` +
+
           `&status_source=draft`,
           { timeout: 20000 }
         )
@@ -824,24 +828,39 @@ export default {
           this.isLoading = false;
           this.rows = response.data.datas.data;
 
-          // const firstRow = this.rows[0];
-          // const column = [];
-          // for (const key in firstRow) {
-          //   if (Object.prototype.hasOwnProperty.call(firstRow, key)) {
-          //     column.push({
-          //       label: key,
+          let dinamis = this.dinamisKolom(this.rows)
+
+          // console.log(dinamis[0])
+          // for (const key in dinamis[0]) {
+          //   if (Object.prototype.hasOwnProperty.call(dinamis[0], key)) {
+          //     this.columns.push({
+          //       label: key.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase()),
           //       field: key,
           //       filterOptions: {
-          //         enabled: true,
-          //         placeholder: "Filter By " + key,
-          //         filterValue: "",
-          //         filterDropdownItems: [],
-          //         trigger: "enter",
+          //         enabled: false,
           //       },
           //     });
           //   }
           // }
-          // this.columns = column;
+
+          // console.log(dinamis)
+
+          dinamis.forEach(item => {
+            Object.keys(item).forEach(properti => {
+              // Cek apakah kolom sudah ada di dalam columns
+              if (!this.columns.find(column => column.field === properti)) {
+                console.log(properti)
+                // Jika belum ada, tambahkan kolom baru
+                this.columns.push({
+                  label: properti.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase()),
+                  field: properti,
+                  filterOptions: {
+                    enabled: false,
+                  },
+                });
+              }
+            });
+          });
 
         }).catch(error => {
 
@@ -867,13 +886,24 @@ export default {
         });
     },
 
+    dinamisKolom(data) {
+      return data.map(item => {
+        const propertis = Object.keys(item).slice(43);
+        const newObj = {};
+        propertis.forEach(properti => {
+          newObj[properti] = item[properti];
+        });
+        return newObj;
+      });
+    },
+
     updateParams(newProps) {
       this.serverParams = Object.assign({}, this.serverParams, newProps);
-      // setTimeout(() => {
-      //   this.serverParams.columnFilters.campaign_id = this.dataApproved;
-      //   this.loadItems();
-      //   // this.loadItems(); // Tetapkan nilai yang diharapkan setelah mendapatkan data
-      // }, 1000);
+      setTimeout(() => {
+        this.serverParams.columnFilters.campaign_id = this.dataApproved;
+        this.loadItems();
+        // this.loadItems(); // Tetapkan nilai yang diharapkan setelah mendapatkan data
+      }, 1000);
 
     },
 
@@ -970,8 +1000,8 @@ export default {
     //this.fetchIt();
     setTimeout(() => {
       this.serverParams.columnFilters.campaign_id = this.dataApproved;
-      this.loadItems(); // Tetapkan nilai yang diharapkan setelah mendapatkan data
-    }, 2000);
+      // this.loadItems(); // Tetapkan nilai yang diharapkan setelah mendapatkan data
+    }, 1000);
 
   },
 };
@@ -985,5 +1015,4 @@ button.gm-ui-hover-effect {
   filter: blur(5px);
   pointer-events: none;
 
-}
-</style>
+}</style>
