@@ -320,6 +320,7 @@ Route::group([
             Route::get('/select', 'CampaignUserController@select');
             Route::get('/detail/{campaign_id}', 'CampaignUserController@detail');
             Route::post('/create', 'CampaignUserController@store');
+            Route::post('/update-storyline/{campaign_user_id}', 'CampaignUserController@updateStoryline');
             Route::post('/update/{campaign_user_id}', 'CampaignUserController@update');
             Route::post('/update-revisi/{campaign_user_id}', 'CampaignUserController@updateRevisi');
             Route::post('/update-bukti-tayang/{campaign_user_id}', 'CampaignUserController@updateBuktiTayang');

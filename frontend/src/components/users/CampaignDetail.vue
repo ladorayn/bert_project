@@ -127,8 +127,8 @@
 
                     <form v-if="check.status == 'APPROVED'" class="forms-register" @submit.prevent="submitStoryline"
                         method="POST">
-                        <div class="card" v-if="forms.is_storyline == 1">
-                            <!-- <div class="card-header">
+                        <div class="card"> 
+                            <!--  v-if="forms.is_storyline == 1"> <div class="card-header">
                                 Silahkan tulis storyline yang akan digunakan
                             </div> -->
                             <div class="card-body">
@@ -137,7 +137,18 @@
 
                             </div>
                         </div>
+
                         <div class="divider-box"><span></span></div>
+
+                        <div class="header">
+                            <button :disabled="forms.product_knowledge === null || forms.product_knowledge === undefined" class="btn btn-success w-100" type="submit">
+                                Submit
+                            </button>
+                        </div>
+                    </form>
+
+                    <form v-if="check.status == 'STORYLINE SUBMITTED'" class="forms-register" @submit.prevent="submitCaption"
+                        method="POST">
                         <div class="card">
                             <!-- <div class="card-header">
                                 Silahkan tulis caption yang akan digunakan
@@ -520,6 +531,51 @@ export default {
             this.isLoading = true
             let formData = new FormData();
             formData.append("storyline", this.storyline);
+            const baseURI = this.$settings.endPoint + "campaign-user/update-storyline/" + this.check.campaign_user_id;
+
+            this.$http
+                .post(baseURI, formData, { timeout: 20000 })
+                .then((response) => {                   
+                    
+                    if (response.data.status === 200) {
+                        this.loadData(this.paramsid);
+                        this.isLoading = false
+                        //this.resetForm();
+                        this.errors = [];
+                        //console.log(response.data.datas.user_id);
+                        // var params = this.$onRandom(response.data.datas.id);
+                        // window.location.href = "/article/detail/" + params + "?status=200&msg=Successfully";
+                        this.success('Berhasil');
+                    } else {
+                        this.errors = response.data.errors;
+                        this.resultError(response.data.errors);
+                    }
+                }).catch(error => {
+                    
+                    this.isLoading = false;
+                    if (error.code == "ECONNABORTED") {
+                        this.error("Please Check Your Internet Connection");
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.error(error.response.data.errors.message);
+                            } else {
+                                this.$router.push("/page-not-found");
+                            }
+                        }
+
+                    }
+
+
+                });
+        },
+        submitCaption() {
+            this.isLoading = true
+            let formData = new FormData();
             formData.append("caption", this.caption);
             formData.append("file_draft", this.fileDraft);
             const baseURI = this.$settings.endPoint + "campaign-user/update/" + this.check.campaign_user_id;

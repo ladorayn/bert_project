@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\File;
 use App\Http\Controllers\AdditionalController as Additional;
 
 use App\Models\CampaignUser;
+use App\Models\Campaign;
 use App\Models\CampaignAnswer;
 use App\Models\External\GoogleDrive;
 use Closure;
@@ -220,6 +221,8 @@ class CampaignUserController extends Controller
                     $query = $query->whereIn('campaign_user.status', ['BUKTI TAYANG SUBMITTED']);
                 } else if ($status_source == 'finish') {
                     $query = $query->whereIn('campaign_user.status', ['BUKTI INSIGHT SUBMITTED']);
+                } else if ($status_source == 'storyline') {
+                    $query = $query->whereIn('campaign_user.status', ['STORYLINE SUBMITTED']);
                 }
 
             }
@@ -716,6 +719,66 @@ class CampaignUserController extends Controller
     }
 
 
+    public function updateStoryline(Request $request, $campaign_user_id)
+    {
+        $auth = $request->auth;
+
+        $checkPermission = $this->additional->checkPermission($request, 'CampaignUserController', 'method_update');
+
+        if ($checkPermission) {
+
+            $validator = Validator::make($request->all(), [
+                // "campaign_user" => 'required|max:255',
+                // "type" => 'required|max:255',
+            ]);
+
+
+            if ($validator->fails()) {
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
+
+            $model = CampaignUser::where("campaign_user_id", $campaign_user_id)->first();
+
+            if ($model) {
+                $model->storyline = $request->storyline;
+                $model->status = "STORYLINE SUBMITTED";
+                $model->updated_by = $auth->username;
+                $model->updated_at = date('Y-m-d H:i:s');
+                $model->save();
+
+                $message = trans("translate.successfullyUpdate");
+                return response()
+                    ->json(['status' => 200, 'datas' => ['messages' => $message], 'errors' => null])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(200);
+            } else {
+
+                $message = trans("translate.dataNotFound");
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => ["id" => [$message]]])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
+        } else {
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+        }
+
+    }
     public function update(Request $request, $campaign_user_id)
     {
         $auth = $request->auth;
@@ -746,7 +809,7 @@ class CampaignUserController extends Controller
                 // $model->username = $request->username;
                 // $model->user_id = $request->user_id;
                 // $model->reg = $request->reg;
-                $model->storyline = $request->storyline;
+                // $model->storyline = $request->storyline;
                 $model->caption = $request->caption;
                 $model->file_draft = $request->file_draft;
                 $model->feedback_draft = $request->feedback_draft;
@@ -771,7 +834,8 @@ class CampaignUserController extends Controller
                     $file = $folderDrive->uploadFile($mediaUrl, $file_name, $model->campaign->name, $model->campaign_id);
 
 
-                    $model->file_draft = $file->getId();
+                    $model->file_draft = "https://drive.google.com/file/d/". $file->getId(). "/view" ;
+                    // $model->file_draft = $file->getId() ;
                     // $model->file_draft = $file;
                     // $model->link_upload = $mediaUrl;
                     $model->save();
@@ -872,7 +936,8 @@ class CampaignUserController extends Controller
                     $folderDrive = new GoogleDrive();
                     $file = $folderDrive->uploadFile($mediaUrl, $file_name, $model->campaign->name, $model->campaign_id);
 
-                    $model->revisi_draft = $file->getId();
+                    // $model->revisi_draft = $file->getId();
+                    $model->revisi_draft = "https://drive.google.com/file/d/". $file->getId(). "/view" ;
                     $model->save();
                 }
 
@@ -971,7 +1036,9 @@ class CampaignUserController extends Controller
                     $folderDrive = new GoogleDrive();
                     $file = $folderDrive->uploadFile($mediaUrl, $file_name, $model->campaign->name, $model->campaign_id);
 
-                    $model->bukti_tayang = $file->getId();
+                    // $model->bukti_tayang = $file->getId();
+                    $model->bukti_tayang = "https://drive.google.com/file/d/". $file->getId(). "/view" ;
+
                     $model->save();
                 }
 
@@ -1076,10 +1143,12 @@ class CampaignUserController extends Controller
                         $folderDrive = new GoogleDrive();
                         $file = $folderDrive->uploadFile($mediaUrl, $file_name, $model->campaign->name, $model->campaign_id);
 
-                        $nama_insight[] = $file->getId();
+                        // $nama_insight[] = $file->getId();
+                        $nama_insight[] = "https://drive.google.com/file/d/". $file->getId(). "/view";
                     }
 
                     $model->bukti_insight = implode(",", $nama_insight);
+
                     $model->save();
 
                     return response()->json(['message' => 'Upload berhasil']);
@@ -1155,6 +1224,20 @@ class CampaignUserController extends Controller
                     ->setStatusCode(422);
             }
             $feedback_draft = isset($request->feedback_draft) ? $request->feedback_draft : null;
+
+            for($x = 0;$x < count($campaign_user_ids);$x++){
+                $model = CampaignUser::where("campaign_user_id", $campaign_user_ids[$x])->first();
+                $model->status = $request->status;
+                if($request->status == 'APPROVED'){
+                    $check = Campaign::where('campaign_id',$model->campaign_id)->first();
+                    if($check->is_storyline == 0){
+                        $model->status = "STORYLINE SUBMITTED";
+                    }
+                }
+                $model->updated_by = $auth->username;
+                $model->feedback_draft = $feedback_draft;
+                $model->save();
+            }
             CampaignUser::whereIn("campaign_user_id", $campaign_user_ids)->update([
                 'status' => $request->status,
                 'updated_by' => $auth->username,

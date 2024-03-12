@@ -56,6 +56,9 @@
                       <a class="nav-link" id="approve-tab" data-bs-toggle="tab" href="#approve" role="tab" aria-controls="approve" aria-selected="false">Approve</a>
                     </li>
                     <li class="nav-item">
+                      <a class="nav-link" id="storyline-tab" data-bs-toggle="tab" href="#storyline" role="tab" aria-controls="storyline" aria-selected="false">Storyline</a>
+                    </li>                    
+                    <li class="nav-item">
                       <a class="nav-link" id="draft-tab" data-bs-toggle="tab" href="#draft" role="tab" aria-controls="draft" aria-selected="false">Draft Submitted</a>
                     </li>
                     <li class="nav-item">
@@ -74,6 +77,9 @@
                     </div>
                     <div class="tab-pane fade" id="approve" role="tabpanel" aria-labelledby="approve-tab">
                       <campaign-approved :dataApproved="data"></campaign-approved>
+                    </div>
+                    <div class="tab-pane fade" id="storyline" role="tabpanel" aria-labelledby="storyline-tab">
+                      <campaign-storyline :dataNew="data"></campaign-storyline>
                     </div>
                     <div class="tab-pane fade" id="draft" role="tabpanel" aria-labelledby="draft-tab">
                      <campaign-draft :dataApproved="data"></campaign-draft>       
@@ -169,6 +175,7 @@ import campaignUserBuktiTayang from "@/components/transaction/campaign-user/Camp
 import campaignUserKonten from "@/components/transaction/campaign-user/CampaignUserKonten.vue";
 import campaignUserDraft from "@/components/transaction/campaign-user/CampaignUserDraft.vue";
 import campaignUserFinish from "@/components/transaction/campaign-user/CampaignUserFinish.vue";
+import campaignUserStoryline from "@/components/transaction/campaign-user/CampaignUserStoryline.vue";
 
 export default {
   name: "CampaignIndex",
@@ -182,6 +189,7 @@ export default {
     "campaign-konten": campaignUserKonten,
     "campaign-draft": campaignUserDraft,
     "campaign-finish": campaignUserFinish,
+    "campaign-storyline": campaignUserStoryline,
   },
   data() {
     return {

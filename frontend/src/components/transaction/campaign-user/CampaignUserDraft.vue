@@ -474,7 +474,7 @@ export default {
   },
   watch: {},
   methods: {
-    downloadFile(id) {
+    downloadFileOld(id) {
       const baseURI = this.$settings.endPoint + "campaign-user/download-file/" + id;
       this.isloading = true;
       return this.$http
@@ -519,6 +519,10 @@ export default {
           console.error("Error during file download:", error);
           // Handle error
         });
+    },
+    downloadFile(id) {
+      const websiteUrl = id; 
+      window.open(websiteUrl, '_blank');      
     },
     validate() {
 
