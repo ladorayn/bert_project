@@ -603,7 +603,7 @@ class CampaignUserController extends Controller
             $answer = $request->answer;
             if (!isset($answer)) {
                 return response()
-                ->json(['status' => 422, 'datas' => null, 'errors' => ['message' => ['Mohon isi form terlebih dahulu']]])
+                ->json(['status' => 422, 'datas' => null, 'errors' => ['message' => ['Mohon isi form data diri terlebih dahulu']]])
                 ->withHeaders([
                     'Content-Type' => 'application/json',
                 ])
