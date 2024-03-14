@@ -601,7 +601,7 @@ class CampaignUserController extends Controller
                     ->setStatusCode(422);
             }
             $answer = $request->answer;
-            if (count($answer) == 0) {
+            if (!isset($answer)) {
                 return response()
                 ->json(['status' => 422, 'datas' => null, 'errors' => ['message' => ['Mohon isi form terlebih dahulu']]])
                 ->withHeaders([
