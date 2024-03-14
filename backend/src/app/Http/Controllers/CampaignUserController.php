@@ -600,6 +600,15 @@ class CampaignUserController extends Controller
                     ])
                     ->setStatusCode(422);
             }
+            $answer = $request->answer;
+            if (count($answer) == 0) {
+                return response()
+                ->json(['status' => 422, 'datas' => null, 'errors' => ['message' => ['Mohon isi form terlebih dahulu']]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(422);
+            }
 
             $model = new CampaignUser();
             $model->campaign_id = $request->campaign_id;
@@ -615,7 +624,7 @@ class CampaignUserController extends Controller
             $model->updated_by = $auth->username;
             $model->save();
 
-            $answer = $request->answer;
+
             if (count($answer) > 0) {
                 foreach ($answer as $row) {
                     $modelAnswer = new CampaignAnswer();
