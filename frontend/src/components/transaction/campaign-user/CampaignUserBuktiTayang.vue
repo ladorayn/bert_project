@@ -69,8 +69,16 @@
                       <i class="mdi mdi-account-multiple-outline" style="font-size:16px"></i>
                     </a>
                   </span>
+                  <span v-else-if="props.column.field == 'profile_instagram'">
+                    <a :href="!props.row.profile_instagram.startsWith('https://')?'https://' + props.row.profile_instagram:props.row.profile_instagram" target="_blank">{{ props.row.profile_instagram }}</a>
+                  </span>
+                  <span v-else-if="props.column.field == 'profile_tiktok'">
+                    <a :href="!props.row.profile_tiktok.startsWith('https://')?'https://' + props.row.profile_tiktok:props.row.profile_tiktok" target="_blank">{{ props.row.profile_tiktok }}</a>
+                  </span>
                   <span v-else-if="props.column.field == 'bukti_tayang'">
-                    <a v-if="props.row.bukti_tayang !== null && props.row.bukti_tayang !== undefined" href="#" @click.prevent="downloadFile(props.row.bukti_tayang)">Download</a>
+                    <a v-if="props.row.bukti_tayang !== null && props.row.bukti_tayang !== undefined" href="#" @click.prevent="downloadFile(props.row.bukti_tayang)">
+                      {{ props.row.bukti_tayang }}
+                    </a>
                   </span>
                   <span v-else-if="props.column.field == 'link_konten'">
                     <a v-if="props.row.link_konten !== null && props.row.link_konten !== undefined" :href="props.row.link_konten" target="_blank">Go to Link</a>

@@ -68,11 +68,19 @@
                       <i class="mdi mdi-account-multiple-outline" style="font-size:16px"></i>
                     </a>
                   </span>
+                  <span v-else-if="props.column.field == 'profile_instagram'">
+                    <a :href="!props.row.profile_instagram.startsWith('https://')?'https://' + props.row.profile_instagram:props.row.profile_instagram" target="_blank">{{ props.row.profile_instagram }}</a>
+                  </span>
+                  <span v-else-if="props.column.field == 'profile_tiktok'">
+                    <a :href="!props.row.profile_tiktok.startsWith('https://')?'https://' + props.row.profile_tiktok:props.row.profile_tiktok" target="_blank">{{ props.row.profile_tiktok }}</a>
+                  </span>
                   <span v-else-if="props.column.field == 'bukti_insight'">
                     <div v-if="props.row.bukti_insight !== null && props.row.bukti_insight !== undefined" href="#">
                       <div v-for="(file, index) in props.row.bukti_insight.split(',')" :key="index">
                         <a href="#" @click.prevent="downloadFile(file)">
-                          {{ `File ${index + 1}` }}</a>
+                          <!-- {{ `File ${index + 1}` }} -->
+                          {{ file }}
+                        </a>
                       </div>
                     </div>
 

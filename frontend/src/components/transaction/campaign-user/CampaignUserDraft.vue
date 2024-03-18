@@ -74,13 +74,19 @@
                       <i class="mdi mdi-account-multiple-outline" style="font-size:16px"></i>
                     </a>
                   </span>
+                  <span v-else-if="props.column.field == 'profile_instagram'">
+                    <a :href="!props.row.profile_instagram.startsWith('https://')?'https://' + props.row.profile_instagram:props.row.profile_instagram" target="_blank">{{ props.row.profile_instagram }}</a>
+                  </span>
+                  <span v-else-if="props.column.field == 'profile_tiktok'">
+                    <a :href="!props.row.profile_tiktok.startsWith('https://')?'https://' + props.row.profile_tiktok:props.row.profile_tiktok" target="_blank">{{ props.row.profile_tiktok }}</a>
+                  </span>
                   <span v-else-if="props.column.field == 'file_draft'">
                     <a v-if="props.row.file_draft !== null && props.row.file_draft !== undefined" href="#"
-                      @click.prevent="downloadFile(props.row.file_draft)">Download</a>
+                      @click.prevent="downloadFile(props.row.file_draft)">{{props.row.file_draft}}</a>
                   </span>
                   <span v-else-if="props.column.field == 'revisi_draft'">
                     <a v-if="props.row.revisi_draft !== null && props.row.revisi_draft !== undefined" href="#"
-                      @click.prevent="downloadFile(props.row.revisi_draft)">Download</a>
+                      @click.prevent="downloadFile(props.row.revisi_draft)">{{props.row.revisi_draft}}</a>
                   </span>
                   <span v-else-if="props.column.field == 'image'">
                     <img :src="props.row.image" class="img-fluid img-thumbnail" style="max-height:100px;">
@@ -163,6 +169,7 @@ export default {
         {
           label: "File Draft",//this.$t("priority_txt"),
           field: "file_draft",
+          width: '100px',
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
