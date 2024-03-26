@@ -181,8 +181,8 @@
             <div class="overlay-container">
               <label>Personal KOL</label> 
               <!-- personal -->
-              <select name='personal' v-model="modelPersonal">
-                <option value="">Select an option</option>
+              <select name='personal' v-model="modelPersonal" multiple @change="validateSelection" style="height: 200px;">
+                <option value="">Select multiple option. Max 5</option>
                 <option v-for="item in personal" :value="item.personal" :key="item">{{ item.personal }}</option>
               </select>
             </div>
@@ -226,6 +226,47 @@
               <label>Engagement Tiktok</label>
               <input type="number" step="0.01" name='engagement_rate_tiktok' v-model="forms.engagement_rate_tiktok" />
             </div>
+
+            <div class="overlay-container">
+              <label>Apakah pernah melakukan live shoping?</label>
+              <select name='live_shoping' v-model="forms.live_shoping">
+                <option value="">Select an option</option>
+                <option value="Ya">Ya</option>
+                <option value="Tidak">Tidak</option>
+              </select>
+            </div>
+
+            <div class="overlay-container">
+              <label for="video" style="color: #295985;cursor: pointer;">Silahkan Upload portofolio/roleplay saat menjelaskan produk! Dalam bentuk video 30 detik - 1 menit</label>
+              <input type="text" />
+              <input style="display:none" type="file" id="video" name="video" accept="video/*" ref="fileInputPortofolio" @change="handleFileChangePortofolio" />
+            </div>
+            
+            <div class="overlay-container">
+              <label>Device yang digunakan saat live shopping? *Contoh : iphone 11</label>
+              <input type="text" name='device' v-model="forms.device" />
+            </div>
+
+            <div class="overlay-container">
+              <label>Tuliskan histori kerjasama yang pernah dijalankan untuk live shopping dengan brand lain</label>
+              <input type="text" name='histori_kerjasama' v-model="forms.histori_kerjasama" />
+              <span style="position:absolute;left:15px;bottom:0px;font-size:8pt;color:brown;">Deskripsi:Sebutkan nama brandnya & update setiap 3 bulan sekali</span>
+            </div>
+            
+
+            <div class="overlay-container" style="margin-top:10px">
+              <label>Tuliskan GMV 1 bulan terakhir</label>
+              <input type="number" name='gmv' v-model="forms.gmv" />
+            </div>
+
+            <!-- Apakah pernah melakukan live shoping (jawaban Ya/Tidak)
+"Silahkan Upload portofolio/roleplay saat menjelaskan produk! 
+Deskripsi: Dalam bentuk video 30 detik - 1 menit "
+"Device yang digunakan saat live shopping?
+*Tulis secara detail merk beserta tipe, contoh : iphone 11"
+"Jika ada, tuliskan histori kerjasama yang pernah dijalankan untuk live shopping dengan brand lain
+Deksripsi:Sebutkan nama brandnya & update setiap 3 bulan sekali"
+Tuliskan GMV 1 bulan terakhir -->
 
             <!-- { errorMessage && (<div class="error">{errorMessage}</div>) } -->
 
@@ -275,6 +316,7 @@ export default {
   },
   data() {
     return {
+      filePortofolio: null,
       code: "",
       locale: "",
       maxToasts: 100,
@@ -297,11 +339,16 @@ export default {
       modelPassword: null,
       modelProvinsi: "",
       modelKota: "",
-      modelPersonal: "",
+      modelPersonal: [],
     };
   },
   watch: {},
   methods: {
+    validateSelection() {
+      if (this.modelPersonal.length > 5) {
+        this.modelPersonal = this.modelPersonal.slice(0, 5);
+      }
+    },
     
     resultError(data) {
             var count = Object.keys(data).length;
@@ -331,9 +378,10 @@ export default {
 
       formData.append("provinsi", this.modelProvinsi);
       formData.append("kota", this.modelKota);
-      formData.append("personal", this.modelPersonal);
+      formData.append("personal", this.modelPersonal.join(','));
 
       formData.append("image", this.file);
+      formData.append("portofolio", this.filePortofolio);
 
       const baseURI = this.$settings.endPoint + "pengguna/update/" + this.forms.user_id;
       this.$http
@@ -519,7 +567,9 @@ export default {
         .then((response) => {
           this.isLoading = false;
           this.personal = response.data.datas;
-          this.modelPersonal = this.detailUser.personal;
+          // this.modelPersonal = this.detailUser.personal;
+          this.modelPersonal = this.detailUser.personal.split(',');
+          
         }).catch(error => {
 
           console.log('Error:', error);
@@ -592,6 +642,9 @@ export default {
       this.$router.go(-1);
       //window.history.back();
     },
+    handleFileChangePortofolio(event) {
+            this.filePortofolio = event.target.files[0];
+        },
     handleFileChange(event) {
       this.file = event.target.files[0];
       this.previewImage();

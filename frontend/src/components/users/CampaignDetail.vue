@@ -248,12 +248,12 @@
 
 
                                     <div class="row">
-                                        <div class="col-sm-6">
+                                        <div class="col-sm-6" v-if="forms.benefit_point !== 0">
                                             <label>Benefit Point</label>
                                             <input type="number" disabled class="form-control"
                                                 v-model="forms.benefit_point">
                                         </div>
-                                        <div class="col-sm-6">
+                                        <div class="col-sm-6" v-if="forms.benefit_fee !== 0">
                                             <label>Benefit Fee</label>
                                             <input type="number" disabled class="form-control" v-model="forms.benefit_fee">
                                         </div>

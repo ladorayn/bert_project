@@ -497,7 +497,12 @@ class UserController extends Controller
                         "username_tiktok" => $request->username_tiktok,
                         "profile_tiktok" => $request->profile_tiktok,
                         "followers_tiktok" => $request->followers_tiktok,
-                        "engagement_rate_tiktok" => $request->engagement_rate_tiktok
+                        "engagement_rate_tiktok" => $request->engagement_rate_tiktok,
+
+                        "live_shoping" => $request->live_shoping,
+                        "device" => $request->device,
+                        "histori_kerjasama" => $request->histori_kerjasama,
+                        "gmv" => $request->gmv,
                     ]);
 
                 } else {
@@ -534,7 +539,12 @@ class UserController extends Controller
                         "username_tiktok" => $request->username_tiktok,
                         "profile_tiktok" => $request->profile_tiktok,
                         "followers_tiktok" => $request->followers_tiktok,
-                        "engagement_rate_tiktok" => $request->engagement_rate_tiktok
+                        "engagement_rate_tiktok" => $request->engagement_rate_tiktok,
+
+                        "live_shoping" => $request->live_shoping,
+                        "device" => $request->device,
+                        "histori_kerjasama" => $request->histori_kerjasama,
+                        "gmv" => $request->gmv,
                     ]);
                 }
 
@@ -552,6 +562,23 @@ class UserController extends Controller
 
                     User::where("user_id", $user_id)->update([
                         "image" => env("APP_URL") . "user/" . $name,
+                    ]);
+                }
+
+                if ($request->file('portofolio')) {
+                    $file = @$request->file('portofolio');
+                    $path = public_path('portofolio');
+                    $file_name = $file->getClientOriginalName();
+                    $extension = explode('.', $file_name);
+                    $name = $userCheck->user_id . "." . end($extension);
+                    $mediaUrl = $path . "/" . $name;
+                    if (File::exists($mediaUrl)) {
+                        unlink($mediaUrl);
+                    }
+                    $file->move($path, $name);
+
+                    User::where("user_id", $user_id)->update([
+                        "portofolio" => env("APP_URL") . "portofolio/" . $name,
                     ]);
                 }
 

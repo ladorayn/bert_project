@@ -72,6 +72,11 @@ class CampaignUserController extends Controller
             $followers_tiktok = $request->followers_tiktok;
             $engagement_rate_tiktok = $request->engagement_rate_tiktok;
 
+            $live_shoping = $request->live_shoping;
+            $device = $request->device;
+            $histori_kerjasama = $request->histori_kerjasama;
+            $gmv = $request->gmv;
+
             $created_by = $request->created_by;
             $updated_by = $request->updated_by;
             $sort_field = "campaign_user.campaign_id";
@@ -94,6 +99,24 @@ class CampaignUserController extends Controller
 
 
                 ->orderBy($sort_field, $sort_type);
+
+            if ($live_shoping) {
+                $query = $query->where('users.live_shoping', '=', $live_shoping);
+            }
+            if ($device) {
+                $like = "%{$device}%";
+                $query = $query->where('users.device', 'LIKE', $like);
+            }
+
+            if ($histori_kerjasama) {
+                $like = "%{$histori_kerjasama}%";
+                $query = $query->where('users.histori_kerjasama', 'LIKE', $like);
+            }
+
+            if ($gmv) {
+                $like = "%{$gmv}%";
+                $query = $query->where('users.gmv', 'LIKE', $like);
+            }
 
 
             if ($name) {
@@ -303,6 +326,13 @@ class CampaignUserController extends Controller
                     'users.profile_tiktok',
                     'users.followers_tiktok',
                     'users.engagement_rate_tiktok',
+
+                    'users.live_shoping',
+                    'users.portofolio',
+                    'users.device',
+                    'users.histori_kerjasama',
+                    'users.gmv',
+
                     'result_data.*'
                 );
             }

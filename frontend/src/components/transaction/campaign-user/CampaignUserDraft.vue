@@ -468,6 +468,66 @@ export default {
           },
         },
 
+        {
+          label: "Pernah Live shoping",//this.$t("priority_txt"),
+          field: "live_shoping",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: ["Ya","Tidak"], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
+          label: "Portofolio",//this.$t("priority_txt"),
+          field: "portofolio",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
+          label: "Device HP",//this.$t("priority_txt"),
+          field: "device",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
+          label: "Histori Kerjasama",//this.$t("priority_txt"),
+          field: "histori_kerjasama",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
+        {
+          label: "GMV",//this.$t("priority_txt"),
+          field: "gmv",
+          filterOptions: {
+            enabled: true, // enable filter for this column
+            placeholder: "Filter", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+
         // {
         //   label: "Action",
         //   field: "actions",
@@ -714,6 +774,10 @@ export default {
           `&profile_instagram=${this.serverParams.columnFilters.profile_instagram}` +
           `&username_tiktok=${this.serverParams.columnFilters.username_tiktok}` +
           `&profile_tiktok=${this.serverParams.columnFilters.profile_tiktok}` +
+          `&live_shoping=${this.serverParams.columnFilters.live_shoping}`+
+          `&device=${this.serverParams.columnFilters.device}`+
+          `&histori_kerjasama=${this.serverParams.columnFilters.histori_kerjasama}`+
+          `&gmv=${this.serverParams.columnFilters.gmv}`+    
           `&status_source=draft` +
           `&download=download`,
           {
@@ -831,7 +895,10 @@ export default {
           `&profile_instagram=${this.serverParams.columnFilters.profile_instagram}` +
           `&username_tiktok=${this.serverParams.columnFilters.username_tiktok}` +
           `&profile_tiktok=${this.serverParams.columnFilters.profile_tiktok}` +
-
+          `&live_shoping=${this.serverParams.columnFilters.live_shoping}`+
+          `&device=${this.serverParams.columnFilters.device}`+
+          `&histori_kerjasama=${this.serverParams.columnFilters.histori_kerjasama}`+
+          `&gmv=${this.serverParams.columnFilters.gmv}`+    
           `&status_source=draft`,
           { timeout: 20000 }
         )
@@ -899,7 +966,7 @@ export default {
 
     dinamisKolom(data) {
       return data.map(item => {
-        const propertis = Object.keys(item).slice(43);
+        const propertis = Object.keys(item).slice(48);
         const newObj = {};
         propertis.forEach(properti => {
           newObj[properti] = item[properti];

@@ -681,6 +681,10 @@ a {
   border: 1px solid #85296B;
 }
 
+.section-register input[type="file"] {
+  padding: 0px 24px;
+}
+
 .section-register input[type="text"] {
   padding: 0px 24px;
 }
