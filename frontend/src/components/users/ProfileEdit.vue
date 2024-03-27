@@ -237,9 +237,9 @@
             </div>
 
             <div class="overlay-container">
-              <label for="video" style="color: #295985;cursor: pointer;">Silahkan Upload portofolio/roleplay saat menjelaskan produk! Dalam bentuk video 30 detik - 1 menit</label>
-              <input type="text" />
-              <input style="display:none" type="file" id="video" name="video" accept="video/*" ref="fileInputPortofolio" @change="handleFileChangePortofolio" />
+              <label>Silahkan Upload portofolio/roleplay saat menjelaskan produk! Dalam bentuk video 30 detik - 1 menit</label>
+              <!-- input disabled type="text" /-->
+              <input style="visibility:visible;margin-top:40px;" type="file" id="video" name="video" accept="video/*" ref="fileInputPortofolio" @change="handleFileChangePortofolio" />
             </div>
             
             <div class="overlay-container">
@@ -248,9 +248,9 @@
             </div>
 
             <div class="overlay-container">
-              <label>Tuliskan histori kerjasama yang pernah dijalankan untuk live shopping dengan brand lain</label>
+              <label>Histori kerjasama yang pernah dijalankan live shopping dengan brand lain</label>
               <input type="text" name='histori_kerjasama' v-model="forms.histori_kerjasama" />
-              <span style="position:absolute;left:15px;bottom:0px;font-size:8pt;color:brown;">Deskripsi:Sebutkan nama brandnya & update setiap 3 bulan sekali</span>
+              <span class="additional">Deskripsi:Sebutkan nama brandnya & update setiap 3 bulan sekali</span>
             </div>
             
 
@@ -385,7 +385,7 @@ export default {
 
       const baseURI = this.$settings.endPoint + "pengguna/update/" + this.forms.user_id;
       this.$http
-        .post(baseURI, formData, { timeout: 10000 })
+        .post(baseURI, formData, { timeout: 100000 })
         .then((response) => {
           this.isLoading = false
           if (response.data.status === 200) {

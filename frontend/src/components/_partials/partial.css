@@ -1314,6 +1314,22 @@ select:focus {
   z-index: 1000;
 }
 
+.section-edit-profile .overlay-container .additional {  
+  position: absolute;
+  color:brown;
+  bottom: 0px;
+  left: 0;
+  width: 100%;
+  text-align: left;
+  padding-left: 16px;
+  font-family: 'Avenir';
+  font-style: normal;
+  font-weight: 400;
+  font-size: 10px;
+  line-height: 14px;
+  z-index: 900;
+}
+
 .section-edit-profile .error {
   width: 100%;
   text-align: left;
