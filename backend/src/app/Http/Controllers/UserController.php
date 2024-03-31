@@ -644,7 +644,7 @@ class UserController extends Controller
             $redeemProduk = RedeemProduk::where('status', "<>", "pending")->where('community_id', $community_id)->get()->toArray();
             $backUpRedeem = array_map(function ($redeemProduk) {
                 return [
-                    'id' => null,
+                    'id' => $redeemProduk['id'],
                     'user_id' => $redeemProduk['user_id'],
                     'username' => $redeemProduk['username'],
                     'produk_id' => $redeemProduk['produk_id'],
@@ -664,13 +664,20 @@ class UserController extends Controller
                 ];
             }, $redeemProduk);
 
-            RedeemProdukBackup::insert($backUpRedeem);
-            RedeemProduk::where('status', "<>", "pending")->where('community_id', $community_id)->delete();
+            $chunkSize = 100; // Ukuran setiap chunk
+            $backUpRedeemChunks = array_chunk($backUpRedeem, $chunkSize);
+
+            foreach ($backUpRedeemChunks as $chunk) {
+                RedeemProdukBackup::insert($chunk);
+            }
+
+            // RedeemProdukBackup::insert($backUpRedeem);
+
 
             $eventForm = EventForm::where('status', "<>", "pending")->where('community_id', $community_id)->get()->toArray();
             $backUpEvent = array_map(function ($eventForm) {
                 return [
-                    'id' => null,
+                    'id' => $eventForm['id'],
                     'id_event' => $eventForm['id_event'],
                     'id_user' => $eventForm['id_user'],
                     'date' => $eventForm['date'],
@@ -688,8 +695,14 @@ class UserController extends Controller
                 ];
             }, $eventForm);
 
-            EventFormBackup::insert($backUpEvent);
-            EventForm::where('status', "<>", "pending")->where('community_id', $community_id)->delete();
+            $backUpFormChunks = array_chunk($backUpEvent, $chunkSize);
+
+            foreach ($backUpFormChunks as $chunk) {
+                EventFormBackup::insert($chunk);
+            }
+
+            // EventFormBackup::insert($backUpEvent);
+
 
             User::where('community_id', $community_id)->update([
                 "point" => 0,
@@ -700,6 +713,9 @@ class UserController extends Controller
                 "reset_by" => $auth->username,
                 "reset_at" => date('Y-m-d')
             ]);
+
+            RedeemProduk::where('status', "<>", "pending")->where('community_id', $community_id)->delete();
+            EventForm::where('status', "<>", "pending")->where('community_id', $community_id)->delete();
 
             $message = trans("translate.successfullyUpdate");
             return response()

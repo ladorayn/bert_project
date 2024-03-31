@@ -248,8 +248,8 @@
             </div>
 
             <div class="overlay-container">
-              <label>Histori kerjasama yang pernah dijalankan live shopping dengan brand lain</label>
-              <input type="text" name='histori_kerjasama' v-model="forms.histori_kerjasama" />
+              <label>Tulislah histori kerjasama yang pernah dijalankan untuk live shopping dengan brand lain</label>
+              <input type="text" name='histori_kerjasama' style="margin-top:40px;padding: 0px 14px;" v-model="forms.histori_kerjasama" />
               <span class="additional">Deskripsi:Sebutkan nama brandnya & update setiap 3 bulan sekali</span>
             </div>
             

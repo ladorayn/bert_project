@@ -411,7 +411,7 @@ class RedeemProdukController extends Controller
                     } else {
                         if ($user->last_redeem_date) {
                             $tanggalAwal = new \DateTime($user->last_redeem_date);
-                            $delay_redeem = 1; // Setting::first()->delay_redeem;
+                            $delay_redeem = 5; // Setting::first()->delay_redeem;
                             $tanggalAkhir = $tanggalAwal->modify("+$delay_redeem days");
                             $tanggalAkhirFormat = $tanggalAkhir->format('Y-m-d');
                             $today = date('Y-m-d');
