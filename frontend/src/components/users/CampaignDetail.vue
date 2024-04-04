@@ -117,7 +117,7 @@
                     </div>
                     <div class="divider-box"><span></span></div>
 
-                    <div class="card" v-if="!check.status || (check.status == '' && check.status == 'PENDING')">
+                    <div class="card" style="white-space: pre-line;" v-if="!check.status || (check.status == '' && check.status == 'PENDING')">
                         <div class="card-header">Description</div>
                         <div class="card-body">
                             {{ forms.description }}
