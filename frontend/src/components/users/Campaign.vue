@@ -67,7 +67,8 @@
                                 {{ tag }}
                             </a>
                             <p class="campaign-description title">{{ item.name }}</p>
-                            <p class="campaign-description information"><i class="mdi mdi-clock-time-three"></i> Registrasi
+                            <p class="campaign-description information"><i class="mdi mdi-clock-time-three"></i>
+                                Registrasi
                                 dibuka hingga: <span class="bold">{{ item.end_reg }}</span></p>
                             <p class="campaign-description information"><i class="mdi mdi-file-document"></i> Dibutuhkan
                                 <span class="bold">{{ item.kuota }} influencer </span>
@@ -81,6 +82,9 @@
                                 </a>
 
                             </div>
+                            <div class="tag-container">
+                                <a class="btn btn-info" style="width:100%;" @click.prevent="shareToWhatsApp(item.campaign_id)">Bagikan ke WhatsApp</a>
+                            </div>
                         </div>
                     </div>
 
@@ -93,8 +97,8 @@
         </div>
     </div>
 </template>
-  
-  
+
+
 <script>
 import navbarComponent from "@/components/_partials/navbars";
 // import Slick from 'vue-slick';
@@ -136,6 +140,26 @@ export default {
     },
     watch: {},
     methods: {
+        async shareToWhatsApp(id) {
+            try {
+                let params = this.$onRandom(id);
+                // URL yang ingin di-shorten
+                const longUrl = "https://bertscommunity.com/user/campaign-detail/" + params;
+
+                // Panggil API is.gd untuk memperpendek URL secara otomatis
+                const response = await fetch(`https://is.gd/create.php?format=json&url=${encodeURIComponent(longUrl)}`);
+                const data = await response.json();
+                const shortUrl = data.shorturl;
+
+                // URL untuk membuka aplikasi WhatsApp dengan link yang telah di-shorten
+                const whatsappUrl = `whatsapp://send?text=${encodeURIComponent(shortUrl)}`;
+
+                // Buka WhatsApp dengan URL yang dibuat
+                window.location.href = whatsappUrl;
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        },
         detailcampaign(id) {
             if (this.detailUser.jenis_kelamin === null || this.detailUser.jenis_kelamin === undefined) {
                 //  Route::get('/check-reg/{user_id}', 'UserController@checkReg');
