@@ -83,7 +83,8 @@
 
                             </div>
                             <div class="tag-container">
-                                <a class="btn btn-info" style="width:100%;" @click.prevent="shareToWhatsApp(item.campaign_id)">Bagikan ke WhatsApp</a>
+                                <a class="btn btn-info" style="width:100%;"
+                                    @click.prevent="shareToWhatsApp(item.campaign_id)">Bagikan ke WhatsApp</a>
                             </div>
                         </div>
                     </div>
@@ -147,8 +148,19 @@ export default {
                 const longUrl = "https://bertscommunity.com/user/campaign-detail/" + params;
 
                 // Panggil API is.gd untuk memperpendek URL secara otomatis
-                const response = await fetch(`https://is.gd/create.php?format=json&url=${encodeURIComponent(longUrl)}`);
-                const data = await response.json();
+                // const response = await fetch(`https://is.gd/create.php?format=json&url=${encodeURIComponent(longUrl)}`);
+                let urlS = 'https://urlbae.com/api/url/add'
+                const response = await this.$http.post(urlS, {
+                    'url': longUrl
+                },
+                    {
+                        headers: {
+                            'Authorization': 'Bearer cb34f29d90a62c1b8062bdd9455e99f6',
+                            //'Content-Type': 'application/json'
+                        },
+                    });
+
+                const data = response.json();
                 const shortUrl = data.shorturl;
 
                 // URL untuk membuka aplikasi WhatsApp dengan link yang telah di-shorten
