@@ -149,19 +149,29 @@ export default {
 
                 // Panggil API is.gd untuk memperpendek URL secara otomatis
                 // const response = await fetch(`https://is.gd/create.php?format=json&url=${encodeURIComponent(longUrl)}`);
-                let urlS = 'https://urlbae.com/api/url/add'
-                const response = await this.$http.post(urlS, {
-                    'url': longUrl
+                // let urlS = 'https://urlbae.com/api/url/add'
+
+                let urlS = 'https://is.gd/create.php'
+                const response = this.$http.post(urlS, {
+                    'url': longUrl,
+                    'format':'json'
                 },
                     {
-                        headers: {
-                            'Authorization': 'Bearer cb34f29d90a62c1b8062bdd9455e99f6',
-                            //'Content-Type': 'application/json'
+                        'headers': {
+                            // 'Authorization': 'Bearer cb34f29d90a62c1b8062bdd9455e99f6',
+                            'Content-Type': 'application/json',
+                            "Access-Control-Allow-Origin":"*",
+                            "Access-Control-Allow-Headers" : "Origin, X-Requested-With, Content-Type, Accept"
                         },
-                    });
+                    }
+                );
+
+                console.log(response)
 
                 const data = response.json();
                 const shortUrl = data.shorturl;
+
+                // const shortUrl = 'test';
 
                 // URL untuk membuka aplikasi WhatsApp dengan link yang telah di-shorten
                 const whatsappUrl = `whatsapp://send?text=${encodeURIComponent(shortUrl)}`;
