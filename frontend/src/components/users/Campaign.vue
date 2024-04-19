@@ -147,40 +147,62 @@ export default {
                 // URL yang ingin di-shorten
                 const longUrl = "https://bertscommunity.com/user/campaign-detail/" + params;
 
-                // Panggil API is.gd untuk memperpendek URL secara otomatis
-                // const response = await fetch(`https://is.gd/create.php?format=json&url=${encodeURIComponent(longUrl)}`);
-                // let urlS = 'https://urlbae.com/api/url/add'
-
-                let urlS = 'https://is.gd/create.php'
-                const response = this.$http.post(urlS, {
-                    'url': longUrl,
-                    'format':'json'
-                },
-                    {
-                        'headers': {
-                            // 'Authorization': 'Bearer cb34f29d90a62c1b8062bdd9455e99f6',
-                            'Content-Type': 'application/json',
-                            "Access-Control-Allow-Origin":"*",
-                            "Access-Control-Allow-Headers" : "Origin, X-Requested-With, Content-Type, Accept"
-                        },
-                    }
-                );
-
+                const response = await fetch(`https://is.gd/create.php?format=json&url=${encodeURIComponent(longUrl)}`,{ mode: 'no-cors' });
+                if (!response.ok) {
+                    throw new Error('Gagal mendapatkan data');
+                }
                 console.log(response)
+                const jsonData = await response.json();
+                const shortUrl = jsonData.shorturl;
 
-                const data = response.json();
-                const shortUrl = data.shorturl;
-
-                // const shortUrl = 'test';
-
-                // URL untuk membuka aplikasi WhatsApp dengan link yang telah di-shorten
                 const whatsappUrl = `whatsapp://send?text=${encodeURIComponent(shortUrl)}`;
 
                 // Buka WhatsApp dengan URL yang dibuat
                 window.location.href = whatsappUrl;
+
+            //     const shortUrl = data.shorturl;
             } catch (error) {
                 console.error('Error:', error);
             }
+            // try {
+            //     let params = this.$onRandom(id);
+            //     // URL yang ingin di-shorten
+            //     const longUrl = "https://bertscommunity.com/user/campaign-detail/" + params;
+
+            //     // Panggil API is.gd untuk memperpendek URL secara otomatis
+            //     // const response = await fetch(`https://is.gd/create.php?format=json&url=${encodeURIComponent(longUrl)}`);
+            //     // let urlS = 'https://urlbae.com/api/url/add'
+
+            //     let urlS = 'https://is.gd/create.php'
+            //     const response = this.$http.post(urlS, {
+            //         'url': longUrl,
+            //         'format':'json'
+            //     },
+            //         {
+            //             'headers': {
+            //                 // 'Authorization': 'Bearer cb34f29d90a62c1b8062bdd9455e99f6',
+            //                 'Content-Type': 'application/json',
+            //                 "Access-Control-Allow-Origin":"*",
+            //                 "Access-Control-Allow-Headers" : "Origin, X-Requested-With, Content-Type, Accept"
+            //             },
+            //         }
+            //     );
+
+            //     console.log(response)
+
+            //     const data = response.json();
+            //     const shortUrl = data.shorturl;
+
+            //     // const shortUrl = 'test';
+
+            //     // URL untuk membuka aplikasi WhatsApp dengan link yang telah di-shorten
+            //     const whatsappUrl = `whatsapp://send?text=${encodeURIComponent(shortUrl)}`;
+
+            //     // Buka WhatsApp dengan URL yang dibuat
+            //     window.location.href = whatsappUrl;
+            // } catch (error) {
+            //     console.error('Error:', error);
+            // }
         },
         detailcampaign(id) {
             if (this.detailUser.jenis_kelamin === null || this.detailUser.jenis_kelamin === undefined) {
