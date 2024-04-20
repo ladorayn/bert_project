@@ -999,8 +999,12 @@ export default {
     created: function () { },
     mounted() {
         this.loading();
-        var params = this.$onBehind(this.$route.params.id);
-        this.paramsid = params[0]
+
+        // hidden
+        // var params = this.$onBehind(this.$route.params.id);
+        // this.paramsid = params[0]
+        this.paramsid = this.$route.params.id;
+
         // this.cek_message(this.$route.query.status, this.$route.query.msg);
         this.loadData(this.paramsid);
         this.fetchIt();

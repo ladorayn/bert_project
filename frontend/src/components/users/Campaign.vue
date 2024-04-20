@@ -142,7 +142,7 @@ export default {
     watch: {},
     methods: {
         async shareToWhatsApp(id) {
-            // try {
+             try {
             //     let params = this.$onRandom(id);
             //     // URL yang ingin di-shorten
             //     const longUrl = "https://bertscommunity.com/user/campaign-detail/" + params;
@@ -165,42 +165,61 @@ export default {
             //     console.error('Error:', error);
             // }
 
-            let params = this.$onRandom(id);
+            // let params = this.$onRandom(id);
             // URL yang ingin di-shorten
-            const longUrl = "https://bertscommunity.com/user/campaign-detail/" + params;
+            const longUrl = "https://bertscommunity.com/user/campaign-detail/" + id;
 
-            const url = 'https://urlbae.com/api/url/add';
-            const apiKey = '7d5a1d858a81d1a77e1285f35e970bac';
-            const payload = {
-                url: longUrl
-            };
-            try {
+            const whatsappUrl = `whatsapp://send?text=${encodeURIComponent(longUrl)}`;
 
-                const response = await fetch(url, {
-                    // credentials: 'include',
-                    method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${apiKey}`,
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify(payload),
-                    // mode: 'no-cors'
-                });
+            // Buka WhatsApp dengan URL yang dibuat
+            window.location.href = whatsappUrl;
+            // const url = 'https://urlbae.com/api/url/add';
+            // const apiKey = 'a3bd22f31dbb39f29cbeed820948e2ce2e28d959';
+            // const payload = {
+            //     url: longUrl
+            // };
 
-                if (!response.ok) {
-                    throw new Error('Failed to add URL');
-                }
+            // try {
 
-                const data = await response.json();
-                console.log(data);
+            //     return this.$http
+            //         .post(
+            //             url, payload,
+            //             {
+            //                 timeout: 10000,
+            //                 'headers': {
+            //                     'Authorization': `Bearer ${apiKey}`,
+            //                     'Content-Type': 'application/json',
+            //                 }
+            //             }
+            //         )
+            //         .then((response) => {
+            //             console.log(response)
+            //         }).catch(error => {
 
+            //             console.log('Error:', error);
 
+            //             if (error.code == "ECONNABORTED") {
+            //                 this.error(this.$t("check_internet_connection_txt"));
 
-                // URL untuk membuka aplikasi WhatsApp dengan link yang telah di-shorten
-                // const whatsappUrl = `whatsapp://send?text=${encodeURIComponent(shortUrl)}`;
+            //             } else {
 
-                // Buka WhatsApp dengan URL yang dibuat
-                // window.location.href = whatsappUrl;
+            //                 if (error.response) {
+            //                     if (error.response.status === 422) {
+            //                         this.errors = error.response.data.errors;
+            //                         this.resultError(error.response.data.errors);
+            //                     } else if (error.response.status === 500) {
+            //                         this.$router.push('/server-error');
+            //                     } else if (error.response.status === 401) {
+            //                         this.$router.push("/authorized-error");
+            //                     } else {
+            //                         this.$router.push('/page-not-found');
+            //                     }
+            //                 }
+
+            //             }
+            //         });
+
+                
             } catch (error) {
                 console.error('Error:', error);
             }
@@ -219,9 +238,9 @@ export default {
                         this.isLoading = false;
                         let cek = response.data.datas;
                         if (cek == 'ok') {
-                            let params = this.$onRandom(id);
-                            window.location.href = "/user/campaign-detail/" + params;
-
+                            // let params = this.$onRandom(id);
+                            // window.location.href = "/user/campaign-detail/" + params;
+                            window.location.href = "/user/campaign-detail/" + id;
                         } else {
                             this.$swal({
                                 title: 'Warning',
@@ -261,8 +280,10 @@ export default {
                     });
 
             } else {
-                let params = this.$onRandom(id);
-                window.location.href = "/user/campaign-detail/" + params;
+                // let params = this.$onRandom(id);
+                // window.location.href = "/user/campaign-detail/" + params;
+
+                window.location.href = "/user/campaign-detail/" + id;
 
             }
 

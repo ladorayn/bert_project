@@ -137,8 +137,10 @@ export default {
     watch: {},
     methods: {
         detail(id){
-            let params = this.$onRandom(id);
-            window.location.href = "/user/campaign-detail/" + params;
+            // let params = this.$onRandom(id);
+            // window.location.href = "/user/campaign-detail/" + params;
+            window.location.href = "/user/campaign-detail/" + id;
+
         },
         resultError(data) {
             var count = Object.keys(data).length;
