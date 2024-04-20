@@ -75,6 +75,11 @@
                     </div>
                     <template slot="table-row" slot-scope="props">
                       <span v-if="props.column.field == 'actions'">
+                        <a id="copyButton" @click.prevent="copyLink(props.row.campaign_id)" href="#" v-if="permision_role.method_read" title="Copy Link">
+                          
+                          <i class="mdi mdi-content-copy" style="font-size:16px"></i>
+                        </a>
+
                         <a href="#" v-if="permision_role.method_read" title="Detail" @click.prevent="
                           detailData(props.index, props.row)
                           ">
@@ -291,6 +296,17 @@ export default {
   },
   watch: {},
   methods: {
+    copyLink(id){
+      const link = "https://bertscommunity.com/user/campaign-detail/"+id;
+      const tempInput = document.createElement("input");
+      tempInput.value = link;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      alert("Teks telah disalin!");
+
+    },
     publish(row){
       this.$swal({
         title: this.$t("areYouSure"),
