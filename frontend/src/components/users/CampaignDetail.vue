@@ -406,9 +406,28 @@
 
                                 </div>
                             </div>
-                            <div class="card-header">
+                            <div class="card-body">
+
+                                <label>Total Engagement</label>
+                                <input required class="form-control" type="number" name='total_engagement' v-model="forms.total_engagement" />
+                                <br />
+                                <label>Total Impression</label>
+                                <input required class="form-control" type="number" name='total_impression' v-model="forms.total_impression" />
+                                <br />                                 
+                                <label>Likes</label>
+                                <input required class="form-control" type="number" name='likes' v-model="forms.likes" />
+                                <br />
+                                <label>Comment</label>
+                                <input required class="form-control" type="number" name='comment' v-model="forms.comment" />
+                                <br />
+                                <label>Share</label>
+                                <input required class="form-control" type="number" name='share' v-model="forms.share" />
+                                <br />
+                                <label>Save</label>
+                                <input required class="form-control" type="number" name='save' v-model="forms.save" />
+                                <br />
                                 <label>Upload Insight</label>
-                                <input type="file" @change="handleFileChangeKontenMultiple($event)" multiple />
+                                <input required type="file" @change="handleFileChangeKontenMultiple($event)" multiple />
 
                             </div>
 
@@ -722,7 +741,13 @@ export default {
             this.isLoading = true
             let formData = new FormData();
 
-            formData.append("campaign_id", this.forms.campaign_id);
+            formData.append("campaign_id", this.forms.campaign_id);           
+            formData.append("total_engagement", this.forms.total_engagement);
+            formData.append("total_impression", this.forms.total_impression);
+            formData.append("likes", this.forms.likes);
+            formData.append("comment", this.forms.comment);
+            formData.append("share", this.forms.share);
+            formData.append("save", this.forms.save);
             this.detailForm.forEach((item, index) => {
                 formData.append(`answer[${index}][campaign_question_id]`, item.campaign_question_id);
                 formData.append(`answer[${index}][answer]`, item.answer);
@@ -823,6 +848,58 @@ export default {
             this.detailShow = false;
         },
         loadData(id) {
+            console.log(this.detailUser)
+            if (this.detailUser.jenis_kelamin === null || this.detailUser.jenis_kelamin === undefined) {
+                //  Route::get('/check-reg/{user_id}', 'UserController@checkReg');
+                const baseURI = this.$settings.endPoint + "pengguna/check-reg/" + this.detailUser.user_id;
+                // this.isLoading = true;
+                return this.$http
+                    .get(
+                        baseURI,
+                        { timeout: 10000 }
+                    )
+                    .then((response) => {
+                        this.isLoading = false;
+                        let cek = response.data.datas;
+                        if (cek != 'ok') {
+                            this.$swal({
+                                title: 'Warning',
+                                text: 'Mohon lengkapi terlebih dahulu profile anda',
+                                showCancelButton: false,
+                                confirmButtonColor: "#3085d6",
+                                cancelButtonColor: "#d33",
+                                confirmButtonText: "Yes!",
+                            }).then(() => {
+                                window.location.href = "/user/profile/edit";
+                            });
+
+                        }
+
+                    }).catch(error => {
+
+                        if (error.code == "ECONNABORTED") {
+                            this.eror(this.$t("check_internet_connection_txt"));
+
+                        } else {
+
+                            if (error.response) {
+                                if (error.response.status === 422) {
+                                    this.errors = error.response.data.errors;
+                                    this.resultError(error.response.data.errors);
+                                } else if (error.response.status === 500) {
+                                    this.$router.push('/server-error');
+                                } else if (error.response.status === 401) {
+                                    this.$router.push("/authorized-error");
+                                } else {
+                                    this.$router.push('/page-not-found');
+                                }
+                            }
+
+                        }
+                    });
+
+            }
+
             this.isLoading = true
             const baseURI = this.$settings.endPoint + "campaign/detail-user/" + id;
             return this.$http.get(baseURI, { timeout: 10000 }).then((response) => {
@@ -1004,10 +1081,11 @@ export default {
         // var params = this.$onBehind(this.$route.params.id);
         // this.paramsid = params[0]
         this.paramsid = this.$route.params.id;
+        this.fetchIt();
 
         // this.cek_message(this.$route.query.status, this.$route.query.msg);
         this.loadData(this.paramsid);
-        this.fetchIt();
+        
 
     },
 };

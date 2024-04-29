@@ -332,7 +332,12 @@ class CampaignUserController extends Controller
                     'users.device',
                     'users.histori_kerjasama',
                     'users.gmv',
-
+                    'campaign_user.total_engagement',
+                    'campaign_user.total_impression',
+                    'campaign_user.likes',
+                    'campaign_user.comment',
+                    'campaign_user.share',
+                    'campaign_user.save',
                     'result_data.*'
                 );
             }
@@ -1161,6 +1166,12 @@ class CampaignUserController extends Controller
 
             if ($model) {
                 $model->status = 'BUKTI INSIGHT SUBMITTED';
+                $model->total_engagement = $request->total_engagement;
+                $model->total_impression = $request->total_impression;
+                $model->likes = $request->likes;
+                $model->comment = $request->comment;
+                $model->share = $request->share;
+                $model->save = $request->save;
                 $model->updated_by = $auth->username;
                 $model->updated_at = date('Y-m-d H:i:s');
                 $model->save();

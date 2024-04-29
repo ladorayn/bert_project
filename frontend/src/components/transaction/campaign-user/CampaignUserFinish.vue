@@ -490,6 +490,51 @@ export default {
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
+        {
+          label: "Engagement",//this.$t("priority_txt"),
+          field: "total_engagement",
+          filterOptions: {
+            enabled: false, // enable filter for this column           
+          },
+        },
+
+        {
+          label: "Impression",//this.$t("priority_txt"),
+          field: "total_impression",
+          filterOptions: {
+            enabled: false, // enable filter for this column           
+          },
+        },
+
+        {
+          label: "Likes",//this.$t("priority_txt"),
+          field: "likes",
+          filterOptions: {
+            enabled: false, // enable filter for this column           
+          },
+        },
+
+        {
+          label: "Comment",//this.$t("priority_txt"),
+          field: "comment",
+          filterOptions: {
+            enabled: false, // enable filter for this column           
+          },
+        },
+        {
+          label: "Share",//this.$t("priority_txt"),
+          field: "share",
+          filterOptions: {
+            enabled: false, // enable filter for this column           
+          },
+        },
+        {
+          label: "Save",//this.$t("priority_txt"),
+          field: "save",
+          filterOptions: {
+            enabled: false, // enable filter for this column           
+          },
+        },
 
         // {
         //   label: "Action",
@@ -914,7 +959,7 @@ export default {
 
     dinamisKolom(data) {
       return data.map(item => {
-        const propertis = Object.keys(item).slice(48);
+        const propertis = Object.keys(item).slice(54);
         const newObj = {};
         propertis.forEach(properti => {
           newObj[properti] = item[properti];

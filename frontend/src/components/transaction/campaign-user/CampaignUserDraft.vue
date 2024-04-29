@@ -966,7 +966,7 @@ export default {
 
     dinamisKolom(data) {
       return data.map(item => {
-        const propertis = Object.keys(item).slice(48);
+        const propertis = Object.keys(item).slice(54);
         const newObj = {};
         propertis.forEach(properti => {
           newObj[properti] = item[properti];
