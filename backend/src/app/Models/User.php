@@ -40,6 +40,8 @@ class User extends Model implements AuthenticatableContract, AuthorizableContrac
         "area_domisili",
         "provinsi",
         "kota",
+        "kecamatan",
+        "kode_pos",
         "alamat",
         "personal",
         "skintype",

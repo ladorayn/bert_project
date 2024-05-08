@@ -57,6 +57,8 @@ Route::group([
         Route::get('/get-article', 'ArticleController@select');
         Route::get('/get-banner', 'BannerController@select');
         Route::get('/get-community', 'CommunityController@select');
+        Route::get('/get-user/detail/{user_id}', 'UserController@detailUser');
+
 
     });
 
@@ -349,6 +351,7 @@ Route::group([
         ], function ($router) {
             Route::get('/province', 'MasterKotaController@province');
             Route::get('/city/{province}', 'MasterKotaController@city');
+            Route::get('/kecamatan/{city}', 'MasterKotaController@kecamatan');
         });
 
         /**

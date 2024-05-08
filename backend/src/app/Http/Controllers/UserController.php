@@ -487,6 +487,8 @@ class UserController extends Controller
                         "area_domisili" => $request->area_domisili,
                         "provinsi" => $request->provinsi,
                         "kota" => $request->kota,
+                        "kecamatan" => $request->kecamatan,
+                        "kode_pos" => $request->kode_pos,
                         "alamat" => $request->alamat,
                         "personal" => $request->personal,
                         "skintype" => $request->skintype,
@@ -529,6 +531,8 @@ class UserController extends Controller
                         "area_domisili" => $request->area_domisili,
                         "provinsi" => $request->provinsi,
                         "kota" => $request->kota,
+                        "kecamatan" => $request->kecamatan,
+                        "kode_pos" => $request->kode_pos,
                         "alamat" => $request->alamat,
                         "personal" => $request->personal,
                         "skintype" => $request->skintype,
@@ -833,6 +837,31 @@ class UserController extends Controller
 
     }
 
+    public function detailUser(Request $request, $user_id)
+    {
+        $userCheck = User::with(["role", "community"])->where("user_id", $user_id)->first();
+        if ($userCheck) {
+            return response()
+                ->json(['status' => 200, 'datas' => $userCheck, 'errors' => null])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(200);
+
+        } else {
+
+            $message = trans("translate.dataNotFound");
+            return response()
+                ->json(['status' => 422, 'datas' => null, 'errors' => ["user_id" => [$message]]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(422);
+
+        }
+
+    }
+
     public function checkReg(Request $request, $user_id)
     {
         $auth = $request->auth;
@@ -1123,14 +1152,14 @@ class UserController extends Controller
         // The file token.json stores the user's access and refresh tokens, and is
         // created automatically when the authorization flow completes for the first
         // time.
-        $tokenPath = storage_path('ssh').'/token.json';
+        $tokenPath = storage_path('ssh') . '/token.json';
         if (file_exists($tokenPath)) {
             $accessToken = json_decode(file_get_contents($tokenPath), true);
             $client->setAccessToken($accessToken);
         }
 
         // If there is no previous token or it's expired.
-        try{
+        try {
 
 
             if ($client->isAccessTokenExpired()) {
@@ -1159,10 +1188,9 @@ class UserController extends Controller
                 }
                 file_put_contents($tokenPath, json_encode($client->getAccessToken()));
             }
-        }
-        catch(\Exception $e) {
+        } catch (\Exception $e) {
             // TODO(developer) - handle error appropriately
-            echo 'Some error occured: '.$e->getMessage();
+            echo 'Some error occured: ' . $e->getMessage();
         }
         return $client;
 

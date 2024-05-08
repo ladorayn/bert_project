@@ -170,12 +170,27 @@
             </div>
 
             <div class="overlay-container">
+              
               <label>Kota</label> 
               <!-- kota -->
-              <select name='kota' v-model="modelKota">
+              <select name='kota' v-model="modelKota" @change="loadKecamatan()">
                 <option value="">Select an option</option>
                 <option v-for="item in kota" :value="item.city" :key="item">{{ item.city }}</option>
               </select>
+            </div>
+
+            <div class="overlay-container">
+              <label>Kecamatan</label> 
+              <!-- kota -->
+              <select name='kecamatan' v-model="modelKecamatan">
+                <option value="">Select an option</option>
+                <option v-for="item in kecamatan" :value="item.district" :key="item">{{ item.district }}</option>
+              </select>
+            </div>
+
+            <div class="overlay-container">
+              <label>Kode POS</label>
+              <input type='text' name='kode_pos' v-model="forms.kode_pos" />
             </div>
             
             <div class="overlay-container">
@@ -334,11 +349,13 @@ export default {
       wagroup: [],
       provinsi: [],
       kota: [],
+      kecamatan: [],
       personal: [],
       modelWagroup: "",
       modelPassword: null,
       modelProvinsi: "",
       modelKota: "",
+      modelKecamatan: "",
       modelPersonal: [],
     };
   },
@@ -378,6 +395,7 @@ export default {
 
       formData.append("provinsi", this.modelProvinsi);
       formData.append("kota", this.modelKota);
+      formData.append("kecamatan", this.modelKecamatan);
       formData.append("personal", this.modelPersonal.join(','));
 
       formData.append("image", this.file);
@@ -514,7 +532,7 @@ export default {
         .get(
           baseURI,
           {
-            timeout: 10000,
+            timeout: 100000,
             'headers': {
               'AppToken': this.$settings.jwtSecret,
             }
@@ -523,8 +541,6 @@ export default {
         .then((response) => {
           this.isLoading = false;
           this.provinsi = response.data.datas;
-          this.modelProvinsi = this.detailUser.provinsi;
-          this.loadKota();
         }).catch(error => {
 
           console.log('Error:', error);
@@ -603,7 +619,7 @@ export default {
         .get(
           baseURI,
           {
-            timeout: 10000,
+            timeout: 100000,
             'headers': {
               'AppToken': this.$settings.jwtSecret,
             }
@@ -611,7 +627,49 @@ export default {
         )
         .then((response) => {
           this.kota = response.data.datas;
-          this.modelKota = this.detailUser.kota;
+          // this.modelKota = this.detailUser.kota;
+        }).catch(error => {
+
+          console.log('Error:', error);
+
+          if (error.code == "ECONNABORTED") {
+            this.error(this.$t("check_internet_connection_txt"));
+
+          } else {
+
+            if (error.response) {
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push('/server-error');
+              } else if (error.response.status === 401) {
+                this.$router.push("/authorized-error");
+              } else {
+                this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+    },
+
+    loadKecamatan() {      
+      const baseURI = this.$settings.endPoint + "master-kota/kecamatan/"+ this.modelKota;
+      
+      return this.$http
+        .get(
+          baseURI,
+          {
+            timeout: 100000,
+            'headers': {
+              'AppToken': this.$settings.jwtSecret,
+            }
+          }
+        )
+        .then((response) => {
+          this.kecamatan = response.data.datas;
+          // this.modelKecamatan = this.detailUser.kecamatan;
         }).catch(error => {
 
           console.log('Error:', error);
@@ -673,15 +731,65 @@ export default {
     fetchIt() {
       const userDatas = this.$getUserInfo();
       this.detailUser = userDatas.sub;
-      // this.forms.user_id = userDatas.sub.user_id;
-      // this.forms.name = userDatas.sub.name;
-      // this.forms.phone = userDatas.sub.phone;
-      // this.forms.email = userDatas.sub.email;
-      // this.forms.address = userDatas.sub.address;
-      // this.forms.wa_group = userDatas.sub.wa_group;
-      this.forms = userDatas.sub;
 
-      this.imageUrl = userDatas.sub.image?userDatas.sub.image:this.imageUrl
+      const baseURI = this.$settings.endPoint + "get-user/detail/"+ this.detailUser.user_id;
+      
+      return this.$http
+        .get(
+          baseURI,
+          {
+            timeout: 100000,
+            'headers': {
+              'AppToken': this.$settings.jwtSecret,
+            }
+          }
+        )
+        .then((response) => {
+          this.forms = response.data.datas;
+          this.imageUrl = this.forms.image?this.forms.image:this.imageUrl;
+
+          if(this.forms.provinsi !== null){
+            this.loadProvinsi();
+            this.modelProvinsi = this.forms.provinsi;
+          }
+
+          if(this.forms.kota !== null){
+            this.loadKota();
+            this.modelKota = this.forms.kota;
+          }
+
+          if(this.forms.kecamatan !== null){
+            this.loadKecamatan();
+            this.modelKecamatan = this.forms.kecamatan;
+          }
+          
+          
+          
+        }).catch(error => {
+
+          console.log('Error:', error);
+
+          if (error.code == "ECONNABORTED") {
+            this.error(this.$t("check_internet_connection_txt"));
+
+          } else {
+
+            if (error.response) {
+              if (error.response.status === 422) {
+                this.errors = error.response.data.errors;
+                this.resultError(error.response.data.errors);
+              } else if (error.response.status === 500) {
+                this.$router.push('/server-error');
+              } else if (error.response.status === 401) {
+                this.$router.push("/authorized-error");
+              } else {
+                this.$router.push('/page-not-found');
+              }
+            }
+
+          }
+        });
+      
       // let rolePermision = [];
       // userDatas.sub.permision_role.forEach(function(permision){
       //   if(permision.permission.controller == 'EventController'){
@@ -760,8 +868,9 @@ export default {
     this.fetchIt();
     this.loadCommunity();
     this.loadWagroup();
-    this.loadProvinsi();
+    // this.loadProvinsi();
     this.loadPersonal();
+    
   },
 };
 </script>
