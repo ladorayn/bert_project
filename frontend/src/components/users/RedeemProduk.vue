@@ -26,15 +26,17 @@
                 <div class="navbars-body section-home">
                     <div class="header">
                         <img @click="previousPage" src="/assets/images/icon_back.png" alt="Back Icon" />
-                        Poin Anda : {{points.point}}
+                        Poin Anda : {{ points.point }}
                     </div>
                     <button class="redeem" @click.prevent="riwayat"> Riwayat Redeem >> </button>
-                    
+
                     <div v-if="show == false" class="product-container">
                         <div class="product" v-for="product in products" :key="product.id">
                             <img :src="product.image" :alt="product.nama">
-                            <div style="min-height: 55px;"><h5 class="product-name">{{ product.nama }}</h5></div>
-                            
+                            <div style="min-height: 55px;">
+                                <h5 class="product-name">{{ product.nama }}</h5>
+                            </div>
+
                             <p class="product-stock">In Stock: {{ product.stok }} {{ product.satuan }}</p>
                             <p class="product-description">Point: {{ product.point }}</p>
                             <button v-if="setting.hari_redeem == todayName"
@@ -64,7 +66,7 @@
                         </slick>                       
 
                     </div>-->
-                    
+
                     <div v-if="show" class="section-point" style="margin-top:15px !important;">
                         <form @submit.prevent="submitData" class="section-edit-profile">
                             <a href="#" @click="changeShow">Cancel</a>
@@ -88,6 +90,40 @@
                                 <textarea required type="text" name='address' v-model="forms.alamat_lengkap" />
                             </div>
 
+                            <div class="overlay-container">
+                                <label>Provinsi</label> 
+                                <!-- provinsi -->
+                                <select name='provinsi' v-model="modelProvinsi" @change="loadKota()">
+                                  <option value="">Select an option</option>
+                                  <option v-for="item in provinsi" :value="item.province" :key="item">{{ item.province }}</option>
+                                </select>
+                              </div>
+
+                            <div class="overlay-container">
+                                <label>Kota</label>
+                                <!-- kota -->
+                                <select name='kota' v-model="modelKota" @change="loadKecamatan()">
+                                    <option value="">Select an option</option>
+                                    <option v-for="item in kota" :value="item.city" :key="item">{{ item.city }}</option>
+                                </select>
+                            </div>
+
+                            <div class="overlay-container">
+                                <label>Kecamatan</label>
+                                <!-- kota -->
+                                <select name='kecamatan' v-model="modelKecamatan">
+                                    <option value="">Select an option</option>
+                                    <option v-for="item in kecamatan" :value="item.district" :key="item">{{
+            item.district }}</option>
+                                </select>
+                            </div>
+
+                            <div class="overlay-container">
+                                <label>Kode POS</label>
+                                <input type='text' name='kode_pos' v-model="forms.kode_pos" />
+
+                            </div>
+
                             <button class="btn btn-primary btn-sm" type="submit">
                                 <i class="link-icon" data-feather="save"></i>
                                 Submit
@@ -106,8 +142,8 @@
         </div>
     </div>
 </template>
-  
-  
+
+
 <script>
 import navbarComponent from "@/components/_partials/navbars";
 // import Slick from 'vue-slick';
@@ -121,7 +157,13 @@ export default {
     },
     data() {
         return {
-            points:[],
+            provinsi: [],
+            kota: [],
+            kecamatan: [],
+            modelProvinsi: "",
+            modelKota: "",
+            modelKecamatan: "",
+            points: [],
             todayName: '',
             setting: [],
             code: "",
@@ -148,7 +190,131 @@ export default {
     },
     watch: {},
     methods: {
-        riwayat(){
+        loadProvinsi() {
+            const baseURI = this.$settings.endPoint + "master-kota/province";
+            this.isLoading = true;
+            return this.$http
+                .get(
+                    baseURI,
+                    {
+                        timeout: 100000,
+                        'headers': {
+                            'AppToken': this.$settings.jwtSecret,
+                        }
+                    }
+                )
+                .then((response) => {
+                    this.isLoading = false;
+                    this.provinsi = response.data.datas;
+                }).catch(error => {
+
+                    console.log('Error:', error);
+
+                    if (error.code == "ECONNABORTED") {
+                        this.error(this.$t("check_internet_connection_txt"));
+
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.$router.push('/server-error');
+                            } else if (error.response.status === 401) {
+                                this.$router.push("/authorized-error");
+                            } else {
+                                this.$router.push('/page-not-found');
+                            }
+                        }
+
+                    }
+                });
+        },
+        loadKota() {
+            const baseURI = this.$settings.endPoint + "master-kota/city/" + this.modelProvinsi;
+
+            return this.$http
+                .get(
+                    baseURI,
+                    {
+                        timeout: 100000,
+                        'headers': {
+                            'AppToken': this.$settings.jwtSecret,
+                        }
+                    }
+                )
+                .then((response) => {
+                    this.kota = response.data.datas;
+                    // this.modelKota = this.detailUser.kota;
+                }).catch(error => {
+
+                    console.log('Error:', error);
+
+                    if (error.code == "ECONNABORTED") {
+                        this.error(this.$t("check_internet_connection_txt"));
+
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.$router.push('/server-error');
+                            } else if (error.response.status === 401) {
+                                this.$router.push("/authorized-error");
+                            } else {
+                                this.$router.push('/page-not-found');
+                            }
+                        }
+
+                    }
+                });
+        },
+
+        loadKecamatan() {
+            const baseURI = this.$settings.endPoint + "master-kota/kecamatan/" + this.modelKota;
+
+            return this.$http
+                .get(
+                    baseURI,
+                    {
+                        timeout: 100000,
+                        'headers': {
+                            'AppToken': this.$settings.jwtSecret,
+                        }
+                    }
+                )
+                .then((response) => {
+                    this.kecamatan = response.data.datas;
+                    // this.modelKecamatan = this.detailUser.kecamatan;
+                }).catch(error => {
+
+                    console.log('Error:', error);
+
+                    if (error.code == "ECONNABORTED") {
+                        this.error(this.$t("check_internet_connection_txt"));
+
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.$router.push('/server-error');
+                            } else if (error.response.status === 401) {
+                                this.$router.push("/authorized-error");
+                            } else {
+                                this.$router.push('/page-not-found');
+                            }
+                        }
+
+                    }
+                });
+        },
+        riwayat() {
             this.$router.push("/user/redeem-history");
         },
         getPoint() {
@@ -206,6 +372,9 @@ export default {
             formData.append("nama_lengkap", this.forms.nama_lengkap);
             formData.append("wa", this.forms.wa);
             formData.append("alamat_lengkap", this.forms.alamat_lengkap);
+            formData.append("kota", this.modelKota);
+            formData.append("kecamatan", this.modelKecamatan);
+            formData.append("kode_pos", this.forms.kode_pos);
 
             const baseURI = this.$settings.endPoint + "redeem-produk/create";
             this.$http
@@ -418,6 +587,7 @@ export default {
         this.loadProduct();
         this.loadSetting();
         this.getPoint();
+        this.loadProvinsi();
     },
 };
 </script>

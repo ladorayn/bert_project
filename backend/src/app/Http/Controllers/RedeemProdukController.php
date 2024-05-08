@@ -177,12 +177,15 @@ class RedeemProdukController extends Controller
         $sheet->setCellValue('G1', 'Nama Lengkap');
         $sheet->setCellValue('H1', 'No WA');
         $sheet->setCellValue('I1', 'Alamat Lengkap');
-        $sheet->setCellValue('J1', 'Community');
-        $sheet->setCellValue('K1', 'Create By');
-        $sheet->setCellValue('L1', 'Update By');
-        $sheet->setCellValue('M1', 'Created At');
-        $sheet->setCellValue('N1', 'Updated At');
-        $sheet->getStyle('A1:N1')->getFont()->setBold(true);
+        $sheet->setCellValue('J1', 'Kota');
+        $sheet->setCellValue('K1', 'Kecamatan');
+        $sheet->setCellValue('L1', 'Kode Pos');
+        $sheet->setCellValue('M1', 'Community');
+        $sheet->setCellValue('N1', 'Create By');
+        $sheet->setCellValue('O1', 'Update By');
+        $sheet->setCellValue('P1', 'Created At');
+        $sheet->setCellValue('Q1', 'Updated At');
+        $sheet->getStyle('A1:Q1')->getFont()->setBold(true);
 
         $x = 2;
         if (count($datas) > 0) {
@@ -196,11 +199,14 @@ class RedeemProdukController extends Controller
                 $sheet->setCellValue('G' . $x, @$data->nama_lengkap);
                 $sheet->setCellValue('H' . $x, @$data->wa);
                 $sheet->setCellValue('I' . $x, @$data->alamat_lengkap);
-                $sheet->setCellValue('J' . $x, @$data->community);
-                $sheet->setCellValue('K' . $x, @$data->created_by);
-                $sheet->setCellValue('L' . $x, @$data->updated_by);
-                $sheet->setCellValue('M' . $x, @$data->created_at);
-                $sheet->setCellValue('N' . $x, @$data->updated_at);
+                $sheet->setCellValue('J' . $x, @$data->kota);
+                $sheet->setCellValue('K' . $x, @$data->kecamatan);
+                $sheet->setCellValue('L' . $x, @$data->kode_pos);
+                $sheet->setCellValue('M' . $x, @$data->community);
+                $sheet->setCellValue('N' . $x, @$data->created_by);
+                $sheet->setCellValue('O' . $x, @$data->updated_by);
+                $sheet->setCellValue('P' . $x, @$data->created_at);
+                $sheet->setCellValue('Q' . $x, @$data->updated_at);
                 $x++;
             }
         }
@@ -486,6 +492,9 @@ class RedeemProdukController extends Controller
             $model->nama_lengkap = $request->nama_lengkap;
             $model->wa = $request->wa;
             $model->alamat_lengkap = $request->alamat_lengkap;
+            $model->kota = $request->kota;
+            $model->kecamatan = $request->kecamatan;
+            $model->kode_pos = $request->kode_pos;
             $model->created_by = $auth->username;
             $model->updated_by = $auth->username;
             $model->save();
