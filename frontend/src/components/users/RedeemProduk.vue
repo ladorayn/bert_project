@@ -102,7 +102,7 @@
                             <div class="overlay-container">
                                 <label>Kota</label>
                                 <!-- kota -->
-                                <select name='kota' v-model="modelKota" @change="loadKecamatan()">
+                                <select required name='kota' v-model="modelKota" @change="loadKecamatan()">
                                     <option value="">Select an option</option>
                                     <option v-for="item in kota" :value="item.city" :key="item">{{ item.city }}</option>
                                 </select>
@@ -111,7 +111,7 @@
                             <div class="overlay-container">
                                 <label>Kecamatan</label>
                                 <!-- kota -->
-                                <select name='kecamatan' v-model="modelKecamatan">
+                                <select required name='kecamatan' v-model="modelKecamatan">
                                     <option value="">Select an option</option>
                                     <option v-for="item in kecamatan" :value="item.district" :key="item">{{
             item.district }}</option>
@@ -120,7 +120,7 @@
 
                             <div class="overlay-container">
                                 <label>Kode POS</label>
-                                <input type='text' name='kode_pos' v-model="forms.kode_pos" />
+                                <input required type='text' name='kode_pos' v-model="forms.kode_pos" />
 
                             </div>
 
