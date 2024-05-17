@@ -1288,11 +1288,11 @@ class CampaignUserController extends Controller
                 $model->feedback_draft = $feedback_draft;
                 $model->save();
             }
-            CampaignUser::whereIn("campaign_user_id", $campaign_user_ids)->update([
-                'status' => $request->status,
-                'updated_by' => $auth->username,
-                'feedback_draft' => $feedback_draft
-            ]);
+            // CampaignUser::whereIn("campaign_user_id", $campaign_user_ids)->update([
+            //     'status' => $request->status,
+            //     'updated_by' => $auth->username,
+            //     'feedback_draft' => $feedback_draft
+            // ]);
 
             $message = trans("translate.successfullyUpdate");
             return response()
