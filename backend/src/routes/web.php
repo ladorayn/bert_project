@@ -59,6 +59,9 @@ Route::group([
         Route::get('/get-community', 'CommunityController@select');
         Route::get('/get-user/detail/{user_id}', 'UserController@detailUser');
 
+        Route::get('/get-campaign-user', 'CampaignUserController@indexApi');
+        Route::get('/get-user', 'UserController@indexApi');
+
 
     });
 

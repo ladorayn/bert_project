@@ -413,7 +413,10 @@
                                 <br />
                                 <label>Total Impression</label>
                                 <input required class="form-control" type="number" name='total_impression' v-model="forms.total_impression" />
-                                <br />                                 
+                                <br />     
+                                <label>Total Reach</label>
+                                <input required class="form-control" type="number" name='reach' v-model="forms.reach" />
+                                <br />                            
                                 <label>Likes</label>
                                 <input required class="form-control" type="number" name='likes' v-model="forms.likes" />
                                 <br />
@@ -745,6 +748,7 @@ export default {
             formData.append("total_engagement", this.forms.total_engagement);
             formData.append("total_impression", this.forms.total_impression);
             formData.append("likes", this.forms.likes);
+            formData.append("reach", this.forms.reach);
             formData.append("comment", this.forms.comment);
             formData.append("share", this.forms.share);
             formData.append("save", this.forms.save);

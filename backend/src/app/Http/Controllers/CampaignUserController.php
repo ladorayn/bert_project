@@ -47,25 +47,25 @@ class CampaignUserController extends Controller
             $page = $request->page;
             $status_source = $request->status_source;
 
-            $name = $request->name  ;
-            $status = $request->status  ;
-            $reg = $request->reg  ;
-            $community = $request->community  ;
-            $phone = $request->phone  ;
-            $jenis_kelamin = $request->jenis_kelamin  ;
-            $hijab = $request->hijab  ;
-            $tanggal_lahir = $request->tanggal_lahir  ;
-            $tanggal_lahir_anak_pertama = $request->tanggal_lahir_anak_pertama  ;
-            $area_domisili = $request->area_domisili  ;
-            $provinsi = $request->provinsi  ;
-            $kota = $request->kota  ;
-            $alamat = $request->alamat  ;
-            $personal = $request->personal  ;
-            $skintype = $request->skintype  ;
-            $username_instagram = $request->username_instagram  ;
-            $profile_instagram = $request->profile_instagram  ;
-            $username_tiktok = $request->username_tiktok  ;
-            $profile_tiktok = $request->username_tiktok  ;
+            $name = $request->name;
+            $status = $request->status;
+            $reg = $request->reg;
+            $community = $request->community;
+            $phone = $request->phone;
+            $jenis_kelamin = $request->jenis_kelamin;
+            $hijab = $request->hijab;
+            $tanggal_lahir = $request->tanggal_lahir;
+            $tanggal_lahir_anak_pertama = $request->tanggal_lahir_anak_pertama;
+            $area_domisili = $request->area_domisili;
+            $provinsi = $request->provinsi;
+            $kota = $request->kota;
+            $alamat = $request->alamat;
+            $personal = $request->personal;
+            $skintype = $request->skintype;
+            $username_instagram = $request->username_instagram;
+            $profile_instagram = $request->profile_instagram;
+            $username_tiktok = $request->username_tiktok;
+            $profile_tiktok = $request->username_tiktok;
 
             $followers_instagram = $request->followers_instagram;
             $engagement_rate_instagram = $request->engagement_rate_instagram;
@@ -638,11 +638,11 @@ class CampaignUserController extends Controller
             $answer = $request->answer;
             if (!isset($answer)) {
                 return response()
-                ->json(['status' => 422, 'datas' => null, 'errors' => ['message' => ['Mohon isi form data diri terlebih dahulu']]])
-                ->withHeaders([
-                    'Content-Type' => 'application/json',
-                ])
-                ->setStatusCode(422);
+                    ->json(['status' => 422, 'datas' => null, 'errors' => ['message' => ['Mohon isi form data diri terlebih dahulu']]])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
             }
 
             $model = new CampaignUser();
@@ -878,7 +878,7 @@ class CampaignUserController extends Controller
                     $file = $folderDrive->uploadFile($mediaUrl, $file_name, $model->campaign->name, $model->campaign_id);
 
 
-                    $model->file_draft = "https://drive.google.com/file/d/". $file->getId(). "/view" ;
+                    $model->file_draft = "https://drive.google.com/file/d/" . $file->getId() . "/view";
                     // $model->file_draft = $file->getId() ;
                     // $model->file_draft = $file;
                     // $model->link_upload = $mediaUrl;
@@ -981,7 +981,7 @@ class CampaignUserController extends Controller
                     $file = $folderDrive->uploadFile($mediaUrl, $file_name, $model->campaign->name, $model->campaign_id);
 
                     // $model->revisi_draft = $file->getId();
-                    $model->revisi_draft = "https://drive.google.com/file/d/". $file->getId(). "/view" ;
+                    $model->revisi_draft = "https://drive.google.com/file/d/" . $file->getId() . "/view";
                     $model->save();
                 }
 
@@ -1081,7 +1081,7 @@ class CampaignUserController extends Controller
                     $file = $folderDrive->uploadFile($mediaUrl, $file_name, $model->campaign->name, $model->campaign_id);
 
                     // $model->bukti_tayang = $file->getId();
-                    $model->bukti_tayang = "https://drive.google.com/file/d/". $file->getId(). "/view" ;
+                    $model->bukti_tayang = "https://drive.google.com/file/d/" . $file->getId() . "/view";
 
                     $model->save();
                 }
@@ -1169,6 +1169,7 @@ class CampaignUserController extends Controller
                 $model->total_engagement = $request->total_engagement;
                 $model->total_impression = $request->total_impression;
                 $model->likes = $request->likes;
+                $model->reach = $request->reach;
                 $model->comment = $request->comment;
                 $model->share = $request->share;
                 $model->save = $request->save;
@@ -1194,7 +1195,7 @@ class CampaignUserController extends Controller
                         $file = $folderDrive->uploadFile($mediaUrl, $file_name, $model->campaign->name, $model->campaign_id);
 
                         // $nama_insight[] = $file->getId();
-                        $nama_insight[] = "https://drive.google.com/file/d/". $file->getId(). "/view";
+                        $nama_insight[] = "https://drive.google.com/file/d/" . $file->getId() . "/view";
                     }
 
                     $model->bukti_insight = implode(",", $nama_insight);
@@ -1275,12 +1276,12 @@ class CampaignUserController extends Controller
             }
             $feedback_draft = isset($request->feedback_draft) ? $request->feedback_draft : null;
 
-            for($x = 0;$x < count($campaign_user_ids);$x++){
+            for ($x = 0; $x < count($campaign_user_ids); $x++) {
                 $model = CampaignUser::where("campaign_user_id", $campaign_user_ids[$x])->first();
                 $model->status = $request->status;
-                if($request->status == 'APPROVED'){
-                    $check = Campaign::where('campaign_id',$model->campaign_id)->first();
-                    if($check->is_storyline == 0){
+                if ($request->status == 'APPROVED') {
+                    $check = Campaign::where('campaign_id', $model->campaign_id)->first();
+                    if ($check->is_storyline == 0) {
                         $model->status = "STORYLINE SUBMITTED";
                     }
                 }
@@ -1310,6 +1311,82 @@ class CampaignUserController extends Controller
                 ])
                 ->setStatusCode(403);
         }
+    }
+
+
+
+    public function indexApi(Request $request)
+    {
+
+        $username = $request->username;
+        $name = $request->name;
+        $status = $request->status;
+        $reg = $request->reg;
+        $community = $request->community;
+        $phone = $request->phone;
+
+
+        $created_by = $request->created_by;
+        $updated_by = $request->updated_by;
+        $sort_field = "campaign_user.campaign_id";
+        $sort_type = "DESC";
+
+
+        $query = CampaignUser::with(['user.community', 'campaign'])->orderBy($sort_field, $sort_type);
+        // $query = CampaignUser::leftJoin('users', 'users.user_id', '=', 'campaign_user.user_id')
+        //     ->leftJoin('campaign', 'campaign.campaign_id', '=', 'campaign_user.campaign_id')
+        //     ->leftJoin('community', 'community.id', '=', 'users.community_id')
+        //     ->orderBy($sort_field, $sort_type);
+
+        if ($name) {
+            $like = "%{$name}%";
+            $query = $query->where('users.name', 'LIKE', $like);
+        }
+
+        if ($username) {
+            $like = "%{$username}%";
+            $query = $query->where('username', 'LIKE', $like);
+        }
+        if ($status) {
+            $like = "%{$status}%";
+            $query = $query->where('campaign_user.status', 'LIKE', $like);
+        }
+
+        if ($reg) {
+            $like = "%{$reg}%";
+            $query = $query->where('campaign_user.reg', 'LIKE', $like);
+        }
+
+        if ($community) {
+            $like = "%{$community}%";
+            $query = $query->where('community.community', 'LIKE', $like);
+        }
+
+        if ($phone) {
+            $like = "%{$phone}%";
+            $query = $query->where('users.phone', 'LIKE', $like);
+        }
+
+
+        if ($created_by) {
+            $like = "%{$created_by}%";
+            $query = $query->where('created_by', 'LIKE', $like);
+        }
+
+        if ($updated_by) {
+            $like = "%{$updated_by}%";
+            $query = $query->where('updated_by', 'LIKE', $like);
+        }
+
+        $response = $query->get();
+
+        return response()
+            ->json(['status' => 200, 'datas' => $response, 'errors' => null])
+            ->withHeaders([
+                'Content-Type' => 'application/json',
+            ])
+            ->setStatusCode(200);
+
     }
 
     // public function destroy(Request $request, $campaign_user_id)
