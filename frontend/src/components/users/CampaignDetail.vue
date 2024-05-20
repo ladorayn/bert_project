@@ -110,7 +110,7 @@
                     </div>
                     <div class="divider-box"><span></span></div>
 
-                    <div v-if="check.status == 'APPROVED'"
+                    <div v-if="check.status == 'APPROVED' || check.status == 'STORYLINE SUBMITTED'"
                         class="header">
                         <div>Brief & Product Knowledge</div>
                         <a class="btn btn-info " @click.prevent="downloadKnowledge(forms.product_knowledge)">Download</a>
