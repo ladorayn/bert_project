@@ -7,8 +7,8 @@
     "require": {
         "php": "^7.3|^8.0",
         "avadim/fast-excel-reader": "^2.3",
-        "google/apiclient": "^2.1",
         "firebase/php-jwt": "^5.2",
+        "google/apiclient": "^2.1",
         "guzzlehttp/guzzle": "^7.3",
         "illuminate/mail": "^8.34",
         "itelmenko/laravel-mysql-logger": "^0.1.15",
@@ -16,6 +16,7 @@
         "league/flysystem": "^3.15",
         "league/flysystem-sftp-v3": "^3.15",
         "maatwebsite/excel": "^3.1",
+        "minishlink/web-push": "8.0",
         "ramsey/uuid": "^4.1",
         "tymon/jwt-auth": "^1.0"
     },

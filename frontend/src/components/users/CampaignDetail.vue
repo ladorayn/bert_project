@@ -556,7 +556,7 @@ export default {
             const baseURI = this.$settings.endPoint + "campaign-user/update-storyline/" + this.check.campaign_user_id;
 
             this.$http
-                .post(baseURI, formData, { timeout: 20000 })
+                .post(baseURI, formData, { timeout: 200000 })
                 .then((response) => {                   
                     
                     if (response.data.status === 200) {
@@ -603,7 +603,7 @@ export default {
             const baseURI = this.$settings.endPoint + "campaign-user/update/" + this.check.campaign_user_id;
 
             this.$http
-                .post(baseURI, formData, { timeout: 20000 })
+                .post(baseURI, formData, { timeout: 200000 })
                 .then((response) => {                   
                     
                     if (response.data.status === 200) {
@@ -652,7 +652,7 @@ export default {
             const baseURI = this.$settings.endPoint + "campaign-user/update-revisi/" + this.check.campaign_user_id;
 
             this.$http
-                .post(baseURI, formData, { timeout: 20000 })
+                .post(baseURI, formData, { timeout: 200000 })
                 .then((response) => {                   
                     
                     if (response.data.status === 200) {
@@ -700,7 +700,7 @@ export default {
             const baseURI = this.$settings.endPoint + "campaign-user/update-bukti-tayang/" + this.check.campaign_user_id;
 
             this.$http
-                .post(baseURI, formData, { timeout: 20000 })
+                .post(baseURI, formData, { timeout: 200000 })
                 .then((response) => {                   
                     
                     if (response.data.status === 200) {
@@ -764,7 +764,7 @@ export default {
             const baseURI = this.$settings.endPoint + "campaign-user/update-insight/" + this.check.campaign_user_id;
 
             this.$http
-                .post(baseURI, formData, { timeout: 20000 })
+                .post(baseURI, formData, { timeout: 200000 })
                 .then((response) => {                   
                     
                     if (response.data.status === 200) {
@@ -860,7 +860,7 @@ export default {
                 return this.$http
                     .get(
                         baseURI,
-                        { timeout: 10000 }
+                        { timeout: 100000 }
                     )
                     .then((response) => {
                         this.isLoading = false;
@@ -906,7 +906,7 @@ export default {
 
             this.isLoading = true
             const baseURI = this.$settings.endPoint + "campaign/detail-user/" + id;
-            return this.$http.get(baseURI, { timeout: 10000 }).then((response) => {
+            return this.$http.get(baseURI, { timeout: 100000 }).then((response) => {
                 this.isLoading = false
                 this.forms = response.data.datas;
                 this.detailAll = response.data.datas.question;
@@ -970,7 +970,7 @@ export default {
             const baseURI = this.$settings.endPoint + "campaign-user/create";
 
             this.$http
-                .post(baseURI, formData, { timeout: 10000 })
+                .post(baseURI, formData, { timeout: 100000 })
                 .then((response) => {
                     this.loadData(this.paramsid);
                     this.isLoading = false

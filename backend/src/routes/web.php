@@ -368,6 +368,22 @@ Route::group([
         });
 
 
+        /**
+         * Daerah
+         */
+        Route::group([
+            'prefix' => 'daerah'
+        ], function ($router) {
+            // Route::get('/', 'MasterPersonalController@index');
+            Route::get('/select-provinsi', 'DaerahController@selectProvinsi');
+            Route::get('/select-kota/{kode_provinsi}', 'DaerahController@selectKota');
+            Route::get('/select-kecamatan/{kode_kota}', 'DaerahController@selectKecamatan');
+        });
+
+
+
+
+
 
     });
 

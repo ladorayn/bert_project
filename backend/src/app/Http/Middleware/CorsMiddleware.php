@@ -23,7 +23,7 @@ class CorsMiddleware
     {
         $APP_ENV 	= env('APP_ENV');
         if($APP_ENV == "development"){
-            $allowedOrigins = ['*','https://bertscommunity.com','http://localhost:8080','http://localhost:8082','http://192.168.46.58:8080'];
+            $allowedOrigins = ['*','https://bertscommunity.com','http://localhost:8080','http://localhost:8081','http://192.168.46.58:8080'];
         }else{
             $allowedOrigins = ['*','https://bertscommunity.com','http://localhost:8080'];
         }

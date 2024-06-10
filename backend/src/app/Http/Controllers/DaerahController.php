@@ -46,57 +46,59 @@ class DaerahController extends Controller
     public function __construct()
     {
         $this->additional = new Additional;
-        $this->client          = new Client();
+        $this->client = new Client();
     }
 
-    public function getProvinsi(){
-        $url    = 'https://sirekap-obj-data.kpu.go.id/wilayah/pemilu/ppwp/0.json';
+    public function getProvinsi()
+    {
+        $url = 'https://sirekap-obj-data.kpu.go.id/wilayah/pemilu/ppwp/0.json';
 
-            $response = $this->client->request('GET', $url, [
-                'headers' => [
-                    'Content-Type'      => 'application/json',
-                    //'AppToken'          => $this->token
-                ]
-            ]);
+        $response = $this->client->request('GET', $url, [
+            'headers' => [
+                'Content-Type' => 'application/json',
+                //'AppToken'          => $this->token
+            ]
+        ]);
 
-            $decode = json_decode($response->getBody(),TRUE);
+        $decode = json_decode($response->getBody(), TRUE);
 
-            foreach($decode as $raw){
-                $model = new DaerahProvinsi();
-                $model->nama = $raw['nama'];
-                $model->kode = $raw['kode'];
-                $model->save();
-            }
+        foreach ($decode as $raw) {
+            $model = new DaerahProvinsi();
+            $model->nama = $raw['nama'];
+            $model->kode = $raw['kode'];
+            $model->save();
+        }
 
     }
 
-    public function getKota(){
+    public function getKota()
+    {
         $data = DaerahProvinsi::whereNull('bawah')->get();
 
-        foreach($data as $raw){
+        foreach ($data as $raw) {
 
             $provinsi = $raw->kode;
-            $url    = 'https://sirekap-obj-data.kpu.go.id/wilayah/pemilu/ppwp/'.$provinsi.'.json';
+            $url = 'https://sirekap-obj-data.kpu.go.id/wilayah/pemilu/ppwp/' . $provinsi . '.json';
             $response = $this->client->request('GET', $url, [
                 'headers' => [
-                    'Content-Type'      => 'application/json',
+                    'Content-Type' => 'application/json',
                 ]
             ]);
 
-            $decode = json_decode($response->getBody(),TRUE);
+            $decode = json_decode($response->getBody(), TRUE);
 
-            foreach($decode as $rows){
+            foreach ($decode as $rows) {
                 $massData[] = [
                     "parent" => $provinsi,
-                    "nama"   => $rows['nama'],
-                    "kode"   => $rows['kode'],
+                    "nama" => $rows['nama'],
+                    "kode" => $rows['kode'],
 
                 ];
             }
 
-            DaerahKota::where('parent',$provinsi)->delete();
-            $chuck  = array_chunk($massData, 500);
-            for($x=0;$x<count($chuck);$x++){
+            DaerahKota::where('parent', $provinsi)->delete();
+            $chuck = array_chunk($massData, 500);
+            for ($x = 0; $x < count($chuck); $x++) {
                 DaerahKota::insert($chuck[$x]);
                 usleep(1000);
             }
@@ -104,41 +106,42 @@ class DaerahController extends Controller
             $massData = [];
 
             $jumlah = count($decode);
-            DaerahProvinsi::where('id',$raw->id)->update([
-                "bawah" =>  $jumlah
+            DaerahProvinsi::where('id', $raw->id)->update([
+                "bawah" => $jumlah
             ]);
 
         }
 
     }
 
-    public function getKecamatan(){
+    public function getKecamatan()
+    {
         $data = DaerahKota::whereNull('bawah')->get();
 
-        foreach($data as $raw){
+        foreach ($data as $raw) {
 
             $provinsi = $raw->parent;
             $kota = $raw->kode;
-            $url    = 'https://sirekap-obj-data.kpu.go.id/wilayah/pemilu/ppwp/'.$provinsi.'/'.$kota.'.json';
+            $url = 'https://sirekap-obj-data.kpu.go.id/wilayah/pemilu/ppwp/' . $provinsi . '/' . $kota . '.json';
             $response = $this->client->request('GET', $url, [
                 'headers' => [
-                    'Content-Type'      => 'application/json',
+                    'Content-Type' => 'application/json',
                 ]
             ]);
 
-            $decode = json_decode($response->getBody(),TRUE);
+            $decode = json_decode($response->getBody(), TRUE);
 
-            foreach($decode as $rows){
+            foreach ($decode as $rows) {
                 $massData[] = [
                     "parent" => $kota,
-                    "nama"   => $rows['nama'],
-                    "kode"   => $rows['kode'],
+                    "nama" => $rows['nama'],
+                    "kode" => $rows['kode'],
                 ];
             }
 
-            DaerahKecamatan::where('parent',$kota)->delete();
-            $chuck  = array_chunk($massData, 500);
-            for($x=0;$x<count($chuck);$x++){
+            DaerahKecamatan::where('parent', $kota)->delete();
+            $chuck = array_chunk($massData, 500);
+            for ($x = 0; $x < count($chuck); $x++) {
                 DaerahKecamatan::insert($chuck[$x]);
                 usleep(1000);
             }
@@ -146,43 +149,44 @@ class DaerahController extends Controller
             $massData = [];
 
             $jumlah = count($decode);
-            DaerahKota::where('id',$raw->id)->update([
-                "bawah" =>  $jumlah
+            DaerahKota::where('id', $raw->id)->update([
+                "bawah" => $jumlah
             ]);
 
         }
 
     }
 
-    public function getKelurahan(){
+    public function getKelurahan()
+    {
         $data = DaerahKecamatan::whereNull('bawah')->get();
 
-        foreach($data as $raw){
+        foreach ($data as $raw) {
 
-            $provinsi = substr($raw->parent,0,2);
+            $provinsi = substr($raw->parent, 0, 2);
             $kota = $raw->parent;
             $kecamatan = $raw->kode;
-            $url    = 'https://sirekap-obj-data.kpu.go.id/wilayah/pemilu/ppwp/'.$provinsi.'/'.$kota.'/'.$kecamatan.'.json';
+            $url = 'https://sirekap-obj-data.kpu.go.id/wilayah/pemilu/ppwp/' . $provinsi . '/' . $kota . '/' . $kecamatan . '.json';
             // dd($url);
             $response = $this->client->request('GET', $url, [
                 'headers' => [
-                    'Content-Type'      => 'application/json',
+                    'Content-Type' => 'application/json',
                 ]
             ]);
 
-            $decode = json_decode($response->getBody(),TRUE);
+            $decode = json_decode($response->getBody(), TRUE);
 
-            foreach($decode as $rows){
+            foreach ($decode as $rows) {
                 $massData[] = [
                     "parent" => $kecamatan,
-                    "nama"   => $rows['nama'],
-                    "kode"   => $rows['kode'],
+                    "nama" => $rows['nama'],
+                    "kode" => $rows['kode'],
                 ];
             }
 
-            DaerahKelurahan::where('parent',$kecamatan)->delete();
-            $chuck  = array_chunk($massData, 500);
-            for($x=0;$x<count($chuck);$x++){
+            DaerahKelurahan::where('parent', $kecamatan)->delete();
+            $chuck = array_chunk($massData, 500);
+            for ($x = 0; $x < count($chuck); $x++) {
                 DaerahKelurahan::insert($chuck[$x]);
                 usleep(1000);
             }
@@ -190,45 +194,46 @@ class DaerahController extends Controller
             $massData = [];
 
             $jumlah = count($decode);
-            DaerahKecamatan::where('id',$raw->id)->update([
-                "bawah" =>  $jumlah
+            DaerahKecamatan::where('id', $raw->id)->update([
+                "bawah" => $jumlah
             ]);
 
         }
 
     }
 
-    public function getTps(){
+    public function getTps()
+    {
 
         $data = DaerahKelurahan::whereNull('bawah')->limit(2000)->get();
 
-        foreach($data as $raw){
+        foreach ($data as $raw) {
 
-            $provinsi = substr($raw->parent,0,2);
-            $kota = substr($raw->parent,0,4);
+            $provinsi = substr($raw->parent, 0, 2);
+            $kota = substr($raw->parent, 0, 4);
             $kecamatan = $raw->parent;
             $kelurahan = $raw->kode;
-            $url    = 'https://sirekap-obj-data.kpu.go.id/wilayah/pemilu/ppwp/'.$provinsi.'/'.$kota.'/'.$kecamatan.'/'.$kelurahan.'.json';
+            $url = 'https://sirekap-obj-data.kpu.go.id/wilayah/pemilu/ppwp/' . $provinsi . '/' . $kota . '/' . $kecamatan . '/' . $kelurahan . '.json';
             // dd($url);
             $response = $this->client->request('GET', $url, [
                 'headers' => [
-                    'Content-Type'      => 'application/json',
+                    'Content-Type' => 'application/json',
                 ]
             ]);
 
-            $decode = json_decode($response->getBody(),TRUE);
+            $decode = json_decode($response->getBody(), TRUE);
 
-            foreach($decode as $rows){
+            foreach ($decode as $rows) {
                 $massData[] = [
                     "parent" => $kelurahan,
-                    "nama"   => $rows['nama'],
-                    "kode"   => $rows['kode'],
+                    "nama" => $rows['nama'],
+                    "kode" => $rows['kode'],
                 ];
             }
 
-            DaerahTps::where('parent',$kelurahan)->delete();
-            $chuck  = array_chunk($massData, 500);
-            for($x=0;$x<count($chuck);$x++){
+            DaerahTps::where('parent', $kelurahan)->delete();
+            $chuck = array_chunk($massData, 500);
+            for ($x = 0; $x < count($chuck); $x++) {
                 DaerahTps::insert($chuck[$x]);
                 usleep(1000);
             }
@@ -236,39 +241,40 @@ class DaerahController extends Controller
             $massData = [];
 
             $jumlah = count($decode);
-            DaerahKelurahan::where('id',$raw->id)->update([
-                "bawah" =>  $jumlah
+            DaerahKelurahan::where('id', $raw->id)->update([
+                "bawah" => $jumlah
             ]);
 
         }
 
     }
 
-    public function getSuara(){
+    public function getSuara()
+    {
         set_time_limit(0);
         error_reporting(0);
         ini_set('memory_limit', '-1');
         ini_set('max_execution_time', 0);
 
-        $data = DaerahTps::whereNull('bawah')->where('run',0)->limit(1000)->get();
+        $data = DaerahTps::whereNull('bawah')->where('run', 0)->limit(1000)->get();
         // return $data;
-        foreach($data as $raw){
+        foreach ($data as $raw) {
 
-            $provinsi = substr($raw->parent,0,2);
-            $kota = substr($raw->parent,0,4);
-            $kecamatan = substr($raw->parent,0,6);
+            $provinsi = substr($raw->parent, 0, 2);
+            $kota = substr($raw->parent, 0, 4);
+            $kecamatan = substr($raw->parent, 0, 6);
             $kelurahan = $raw->parent;
             $tps = $raw->kode;
-            $url    = 'https://sirekap-obj-data.kpu.go.id/pemilu/hhcw/ppwp/'.$provinsi.'/'.$kota.'/'.$kecamatan.'/'.$kelurahan.'/'.$tps.'.json';
+            $url = 'https://sirekap-obj-data.kpu.go.id/pemilu/hhcw/ppwp/' . $provinsi . '/' . $kota . '/' . $kecamatan . '/' . $kelurahan . '/' . $tps . '.json';
             // $url    = 'https://sirekap-obj-data.kpu.go.id/wilayah/pemilu/ppwp/'.$provinsi.'/'.$kota.'/'.$kecamatan.'/'.$kelurahan.'.json';
 
             $response = $this->client->request('GET', $url, [
                 'headers' => [
-                    'Content-Type'      => 'application/json',
+                    'Content-Type' => 'application/json',
                 ]
             ]);
 
-            $decode = json_decode($response->getBody(),TRUE);
+            $decode = json_decode($response->getBody(), TRUE);
 
             // {
             //     "chart": {
@@ -322,20 +328,20 @@ class DaerahController extends Controller
             //     "status_adm": false
             // }
 
-            if($decode['chart']){
-                DaerahTps::where('id',$raw->id)->update([
-                    "bawah" =>  1,
+            if ($decode['chart']) {
+                DaerahTps::where('id', $raw->id)->update([
+                    "bawah" => 1,
                     "paslon1" => $decode['chart']["100025"],
                     "paslon2" => $decode['chart']["100026"],
                     "paslon3" => $decode['chart']["100027"],
                     "suara_sah" => $decode['administrasi']["suara_sah"],
                     "suara_total" => $decode['administrasi']["suara_total"],
                     "tanggal" => $decode['ts'],
-                    "run" =>  1,
+                    "run" => 1,
                 ]);
-            }else{
-                DaerahTps::where('id',$raw->id)->update([
-                    "run" =>  1,
+            } else {
+                DaerahTps::where('id', $raw->id)->update([
+                    "run" => 1,
                 ]);
 
             }
@@ -347,7 +353,8 @@ class DaerahController extends Controller
 
     }
 
-    public function getPembetulan(){
+    public function getPembetulan()
+    {
         set_time_limit(0);
         error_reporting(0);
         ini_set('memory_limit', '-1');
@@ -450,25 +457,25 @@ class DaerahController extends Controller
                         }
                         */
 
-        $data = DaerahTps::whereNull('bawah')->where('run',0)->limit(1000)->get();
+        $data = DaerahTps::whereNull('bawah')->where('run', 0)->limit(1000)->get();
         // return $data;
-        foreach($data as $raw){
+        foreach ($data as $raw) {
 
-            $provinsi = substr($raw->parent,0,2);
-            $kota = substr($raw->parent,0,4);
-            $kecamatan = substr($raw->parent,0,6);
+            $provinsi = substr($raw->parent, 0, 2);
+            $kota = substr($raw->parent, 0, 4);
+            $kecamatan = substr($raw->parent, 0, 6);
             $kelurahan = $raw->parent;
             $tps = $raw->kode;
-            $url    = 'https://sirekap-obj-data.kpu.go.id/pemilu/hhcw/ppwp/'.$provinsi.'/'.$kota.'/'.$kecamatan.'/'.$kelurahan.'/'.$tps.'.json';
+            $url = 'https://sirekap-obj-data.kpu.go.id/pemilu/hhcw/ppwp/' . $provinsi . '/' . $kota . '/' . $kecamatan . '/' . $kelurahan . '/' . $tps . '.json';
             // $url    = 'https://sirekap-obj-data.kpu.go.id/wilayah/pemilu/ppwp/'.$provinsi.'/'.$kota.'/'.$kecamatan.'/'.$kelurahan.'.json';
 
             $response = $this->client->request('GET', $url, [
                 'headers' => [
-                    'Content-Type'      => 'application/json',
+                    'Content-Type' => 'application/json',
                 ]
             ]);
 
-            $decode = json_decode($response->getBody(),TRUE);
+            $decode = json_decode($response->getBody(), TRUE);
 
             // {
             //     "chart": {
@@ -522,20 +529,20 @@ class DaerahController extends Controller
             //     "status_adm": false
             // }
 
-            if($decode['chart']){
-                DaerahTps::where('id',$raw->id)->update([
-                    "bawah" =>  1,
+            if ($decode['chart']) {
+                DaerahTps::where('id', $raw->id)->update([
+                    "bawah" => 1,
                     "paslon1" => $decode['chart']["100025"],
                     "paslon2" => $decode['chart']["100026"],
                     "paslon3" => $decode['chart']["100027"],
                     "suara_sah" => $decode['administrasi']["suara_sah"],
                     "suara_total" => $decode['administrasi']["suara_total"],
                     "tanggal" => $decode['ts'],
-                    "run" =>  1,
+                    "run" => 1,
                 ]);
-            }else{
-                DaerahTps::where('id',$raw->id)->update([
-                    "run" =>  1,
+            } else {
+                DaerahTps::where('id', $raw->id)->update([
+                    "run" => 1,
                 ]);
 
             }
@@ -543,6 +550,164 @@ class DaerahController extends Controller
 
 
 
+        }
+
+    }
+
+    public function selectProvinsi(Request $request)
+    {
+        $auth = $request->auth;
+
+        $checkPermission = $this->additional->checkPermission($request, 'DaerahController', 'method_read');
+
+        if ($checkPermission) {
+
+            $provinsi = $request->provinsi;
+
+            $sort_field = "nama";
+            $sort_type = "ASC";
+
+            $perPage = $request->limit;
+            if (!$perPage) {
+                $perPage = 10;
+            }
+
+            if ($request->sort_type && $request->sort_type != 'none') {
+                $sort_field = $request->sort_field;
+                $sort_type = $request->sort_type;
+            }
+
+            $query = DaerahProvinsi::where('nama', 'like', '%' . $provinsi . '%')
+                ->orderBy($sort_field, $sort_type);
+
+
+            if ($perPage < 0) {
+                $perPage = $query->count();
+            }
+            $response = $query->get();
+
+
+            return response()
+                ->json(['status' => 200, 'datas' => $response, 'errors' => null])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(200);
+        } else {
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+        }
+
+    }
+
+    public function selectKota(Request $request, $kode_provinsi)
+    {
+        $auth = $request->auth;
+
+        $checkPermission = $this->additional->checkPermission($request, 'DaerahController', 'method_read');
+
+        if ($checkPermission) {
+
+            $kota = $request->kota;
+
+            $sort_field = "nama";
+            $sort_type = "ASC";
+
+            $perPage = $request->limit;
+            if (!$perPage) {
+                $perPage = 10;
+            }
+
+            if ($request->sort_type && $request->sort_type != 'none') {
+                $sort_field = $request->sort_field;
+                $sort_type = $request->sort_type;
+            }
+
+            $query = DaerahKota::where('nama', 'like', '%' . $kota . '%')
+                ->where('parent', $kode_provinsi)
+                ->orderBy($sort_field, $sort_type);
+
+
+            if ($perPage < 0) {
+                $perPage = $query->count();
+            }
+            $response = $query->get();
+
+
+            return response()
+                ->json(['status' => 200, 'datas' => $response, 'errors' => null])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(200);
+        } else {
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+        }
+
+    }
+
+    public function selectKecamatan(Request $request, $kode_kota)
+    {
+        $auth = $request->auth;
+
+        $checkPermission = $this->additional->checkPermission($request, 'DaerahController', 'method_read');
+
+        if ($checkPermission) {
+
+            $kecamatan = $request->kecamatan;
+
+            $sort_field = "nama";
+            $sort_type = "ASC";
+
+            $perPage = $request->limit;
+            if (!$perPage) {
+                $perPage = 10;
+            }
+
+            if ($request->sort_type && $request->sort_type != 'none') {
+                $sort_field = $request->sort_field;
+                $sort_type = $request->sort_type;
+            }
+
+            $query = DaerahKEcamatan::where('nama', 'like', '%' . $kecamatan . '%')
+                ->where('parent', $kode_kota)
+                ->orderBy($sort_field, $sort_type);
+
+
+            if ($perPage < 0) {
+                $perPage = $query->count();
+            }
+            $response = $query->get();
+
+
+            return response()
+                ->json(['status' => 200, 'datas' => $response, 'errors' => null])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(200);
+        } else {
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
         }
 
     }

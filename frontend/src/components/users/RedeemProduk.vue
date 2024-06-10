@@ -39,6 +39,7 @@
 
                             <p class="product-stock">In Stock: {{ product.stok }} {{ product.satuan }}</p>
                             <p class="product-description">Point: {{ product.point }}</p>
+                            
                             <button v-if="setting.hari_redeem == todayName"
                                 @click="exchangePoints(product.id, product.nama, product.point)" class="btn btn-primary"
                                 style="width:100%;font-size:8pt">Exchange Points</button>
@@ -91,20 +92,21 @@
                             </div>
 
                             <div class="overlay-container">
-                                <label>Provinsi</label> 
+                                <label>Provinsi</label>
                                 <!-- provinsi -->
-                                <select name='provinsi' v-model="modelProvinsi" @change="loadKota()">
-                                  <option value="">Select an option</option>
-                                  <option v-for="item in provinsi" :value="item.province" :key="item">{{ item.province }}</option>
+                                <select name='provinsi' v-model="modelProvinsi" @change="loadKota(modelProvinsi.kode)">
+                                    <option value="">Select an option</option>
+                                    <option v-for="item in provinsi" :value="item" :key="item">{{ item.nama
+                                        }}</option>
                                 </select>
-                              </div>
+                            </div>
 
                             <div class="overlay-container">
                                 <label>Kota</label>
                                 <!-- kota -->
-                                <select required name='kota' v-model="modelKota" @change="loadKecamatan()">
+                                <select required name='kota' v-model="modelKota" @change="loadKecamatan(modelKota.kode)">
                                     <option value="">Select an option</option>
-                                    <option v-for="item in kota" :value="item.city" :key="item">{{ item.city }}</option>
+                                    <option v-for="item in kota" :value="item" :key="item">{{ item.nama }}</option>
                                 </select>
                             </div>
 
@@ -113,8 +115,8 @@
                                 <!-- kota -->
                                 <select required name='kecamatan' v-model="modelKecamatan">
                                     <option value="">Select an option</option>
-                                    <option v-for="item in kecamatan" :value="item.district" :key="item">{{
-            item.district }}</option>
+                                    <option v-for="item in kecamatan" :value="item.nama" :key="item">{{
+                                        item.nama }}</option>
                                 </select>
                             </div>
 
@@ -160,8 +162,8 @@ export default {
             provinsi: [],
             kota: [],
             kecamatan: [],
-            modelProvinsi: "",
-            modelKota: "",
+            modelProvinsi: [],
+            modelKota: [],
             modelKecamatan: "",
             points: [],
             todayName: '',
@@ -190,7 +192,7 @@ export default {
     },
     watch: {},
     methods: {
-        loadProvinsi() {
+        /*loadProvinsi() {
             const baseURI = this.$settings.endPoint + "master-kota/province";
             this.isLoading = true;
             return this.$http
@@ -230,8 +232,47 @@ export default {
 
                     }
                 });
+        },*/
+        loadProvinsi() {
+            const baseURI = this.$settings.endPoint + "daerah/select-provinsi";
+            this.isLoading = true;
+            return this.$http
+                .get(
+                    baseURI,
+                    {
+                        timeout: 100000,
+                    }
+                )
+                .then((response) => {
+                    this.isLoading = false;
+                    console.log(response.data.datas)
+                    this.provinsi = response.data.datas;
+                }).catch(error => {
+
+                    console.log('Error:', error);
+
+                    if (error.code == "ECONNABORTED") {
+                        this.error(this.$t("check_internet_connection_txt"));
+
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.$router.push('/server-error');
+                            } else if (error.response.status === 401) {
+                                this.$router.push("/authorized-error");
+                            } else {
+                                this.$router.push('/page-not-found');
+                            }
+                        }
+
+                    }
+                });
         },
-        loadKota() {
+        /*loadKota() {
             const baseURI = this.$settings.endPoint + "master-kota/city/" + this.modelProvinsi;
 
             return this.$http
@@ -271,9 +312,47 @@ export default {
 
                     }
                 });
-        },
+        },*/
 
-        loadKecamatan() {
+        loadKota(kode_provinsi) {
+            const baseURI = this.$settings.endPoint + "daerah/select-kota/" + kode_provinsi;
+
+            return this.$http
+                .get(
+                    baseURI,
+                    {
+                        timeout: 100000,
+                    }
+                )
+                .then((response) => {
+                    this.kota = response.data.datas;
+                    // this.modelKota = this.detailUser.kota;
+                }).catch(error => {
+
+                    console.log('Error:', error);
+
+                    if (error.code == "ECONNABORTED") {
+                        this.error(this.$t("check_internet_connection_txt"));
+
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.$router.push('/server-error');
+                            } else if (error.response.status === 401) {
+                                this.$router.push("/authorized-error");
+                            } else {
+                                this.$router.push('/page-not-found');
+                            }
+                        }
+
+                    }
+                });
+        },
+        /*loadKecamatan() {
             const baseURI = this.$settings.endPoint + "master-kota/kecamatan/" + this.modelKota;
 
             return this.$http
@@ -284,6 +363,45 @@ export default {
                         'headers': {
                             'AppToken': this.$settings.jwtSecret,
                         }
+                    }
+                )
+                .then((response) => {
+                    this.kecamatan = response.data.datas;
+                    // this.modelKecamatan = this.detailUser.kecamatan;
+                }).catch(error => {
+
+                    console.log('Error:', error);
+
+                    if (error.code == "ECONNABORTED") {
+                        this.error(this.$t("check_internet_connection_txt"));
+
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.$router.push('/server-error');
+                            } else if (error.response.status === 401) {
+                                this.$router.push("/authorized-error");
+                            } else {
+                                this.$router.push('/page-not-found');
+                            }
+                        }
+
+                    }
+                });
+        },*/
+
+        loadKecamatan(kode_kota) {
+            const baseURI = this.$settings.endPoint + "daerah/select-kecamatan/" + kode_kota;
+
+            return this.$http
+                .get(
+                    baseURI,
+                    {
+                        timeout: 100000,
                     }
                 )
                 .then((response) => {
@@ -372,7 +490,7 @@ export default {
             formData.append("nama_lengkap", this.forms.nama_lengkap);
             formData.append("wa", this.forms.wa);
             formData.append("alamat_lengkap", this.forms.alamat_lengkap);
-            formData.append("kota", this.modelKota);
+            formData.append("kota", this.modelKota.nama);
             formData.append("kecamatan", this.modelKecamatan);
             formData.append("kode_pos", this.forms.kode_pos);
 

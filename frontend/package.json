@@ -29,6 +29,7 @@
     "jquery": "^3.7.1",
     "jwt-decode": "^3.1.2",
     "moment": "^2.29.2",
+    "register-service-worker": "^1.7.2",
     "simplemde-theme-base": "^0.2.1",
     "sweet-modal-vue": "^2.0.0",
     "travel-marker": "^0.13.0",
