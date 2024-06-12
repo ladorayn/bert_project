@@ -163,10 +163,13 @@
             <div class="overlay-container">
               <label>Provinsi</label> 
               <!-- provinsi -->
-              
+             
               <select name='provinsi' v-model="modelProvinsi" @change="loadKota(modelProvinsi.kode)">
                 <option value="">Select an option</option>
-                <option v-for="item in provinsi" :value="item" :key="item">{{ item.nama }}</option>
+                <option v-for="item in provinsi" :value="item" :key="item">
+                  {{ item.nama }}
+
+                </option>
               </select>
             </div>
 
@@ -174,7 +177,7 @@
               
               <label>Kota</label> 
               <!-- kota -->
-              <select name='kota' v-model="modelKota" @change="loadKecamatan(modelKota.kode)">
+              <select name='kota' v-model="modelKota"  @change="loadKecamatan(modelKota.kode)">
                 <option value="">Select an option</option>
                 <option v-for="item in kota" :value="item" :key="item">{{ item.nama }}</option>
               </select>
@@ -354,8 +357,8 @@ export default {
       personal: [],
       modelWagroup: "",
       modelPassword: null,
-      modelProvinsi: [],
-      modelKota: [],
+      modelProvinsi: {},
+      modelKota: {},
       modelKecamatan: "",
       modelPersonal: [],
     };
@@ -869,17 +872,19 @@ export default {
 
           if(this.forms.provinsi !== null){
             this.loadProvinsi();
-            this.modelProvinsi = this.forms.provinsi;
+            // this.modelProvinsi.push({"nama" : this.forms.provinsi });
+            this.modelProvinsi.nama = this.forms.provinsi;
+            this.modelProvinsi.kode = 32;
           }
 
           if(this.forms.kota !== null){
             this.loadKota();
-            this.modelKota = this.forms.kota;
+            this.modelKota.nama = this.forms.kota;
           }
 
           if(this.forms.kecamatan !== null){
             this.loadKecamatan();
-            this.modelKecamatan = this.forms.kecamatan;
+            this.modelKecamatan.nama = this.forms.kecamatan;
           }
           
           

@@ -132,6 +132,17 @@
                             </button>
 
                         </form>
+
+                        <div class="attention-box">
+                            <h2>Terms and Conditions:</h2>
+                            <ol>
+                                <li>Product akan dikirim H+7 Setelah Berhasil Redeem & dihubungi oleh Admin.</li>
+                                <li>Bersedia membuat konten sekreatif mungkin sesuai yang diinfokan Admin.</li>
+                                <li>Deadline konten H+10 setelah barang sampai & Jika konten sudah melewati deadline maka redeem selanjutnya tidak tervalidasi.</li>
+                            </ol>
+                        </div>
+
+
                     </div>
 
 
@@ -813,5 +824,39 @@ export default {
 .product-description {
     color: #666;
     line-height: 1.4;
+}
+.attention-box {
+    background-color: #fff7e6;
+    border: 2px solid #ffc107;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    max-width: 100%;
+    padding: 20px;
+    margin: 20px;
+    text-align: justify;
+}
+
+.attention-box h2 {
+    color: #ff9800;
+    margin-top: 0;
+    font-size: 18px;
+    text-align: center;
+}
+
+.attention-box ol {
+    padding-left: 5px;
+    padding-right: 5px;
+    margin: 5px 0;
+    color: #333;
+}
+
+.attention-box li {
+    font-size: 10pt;
+    margin-bottom: 10px;
+    line-height: 1.2;
+}
+
+.attention-box li:last-child {
+    margin-bottom: 0;
 }
 </style>
