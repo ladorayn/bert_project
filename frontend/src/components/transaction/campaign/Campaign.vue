@@ -297,7 +297,7 @@ export default {
   watch: {},
   methods: {
     copyLink(id){
-      const link = "https://bertscommunity.com/user/campaign-detail/"+id;
+      const link = "https://bertpoints.com/user/campaign-detail/"+id;
       const tempInput = document.createElement("input");
       tempInput.value = link;
       document.body.appendChild(tempInput);

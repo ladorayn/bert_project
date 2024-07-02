@@ -167,7 +167,7 @@ export default {
 
             // let params = this.$onRandom(id);
             // URL yang ingin di-shorten
-            const longUrl = "https://bertscommunity.com/user/campaign-detail/" + id;
+            const longUrl = "https://bertpoints.com/user/campaign-detail/" + id;
 
             const whatsappUrl = `whatsapp://send?text=${encodeURIComponent(longUrl)}`;
 
