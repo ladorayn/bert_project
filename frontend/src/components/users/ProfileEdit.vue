@@ -28,7 +28,8 @@
             <div class="header">
               <img @click="previousPage" src="/assets/images/icon_back.png" alt="Back Icon" />
               <p>Edit Profil</p>
-              <input type="image" src="/assets/images/icon_save.png" alt="Save" />
+              <p></p>
+              <!--input type="hidden"  src="/assets/images/icon_save.png" alt="Save" /-->
             </div>
 
             <img class="profile-picture" :src="imageUrl" alt="Profile" />
@@ -277,6 +278,11 @@
               <label>Tuliskan GMV 1 bulan terakhir</label>
               <input type="number" name='gmv' v-model="forms.gmv" />
             </div>
+
+            <div class="overlay-container">
+              <button style="width:100%" @click="submitData" type="button" class="btn btn-outline-success btn-lock">Save</button>
+            </div>
+            
 
             <!-- Apakah pernah melakukan live shoping (jawaban Ya/Tidak)
 "Silahkan Upload portofolio/roleplay saat menjelaskan produk! 
