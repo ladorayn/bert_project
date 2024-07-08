@@ -37,6 +37,12 @@
                     </div>
                     <div class="divider-box"></div>
 
+                    <div v-if="check.status == 'APPROVED' || check.status == 'STORYLINE SUBMITTED'" class="card">
+                        <div class="card-header"><a :href="forms.whatsapp_group"><b>Klik disini untuk bergabung pada Whatsapp
+                                Grup Campaign</b></a></div>
+                    </div>
+                    <div class="divider-box"><span></span></div>
+
                     <div class="card">
                         <div class="card-body">
                             <div class="table-responsive">
@@ -104,11 +110,7 @@
                     </div>
                     <div class="divider-box"></div>
 
-                    <div v-if="check.status == 'APPROVED' || check.status == 'STORYLINE SUBMITTED'" class="card">
-                        <div class="card-header"><a :href="forms.whatsapp_group">Klik disini untuk bergabung pada Whatsapp
-                                Grup Campaign</a></div>
-                    </div>
-                    <div class="divider-box"><span></span></div>
+                    
 
                     <div v-if="check.status == 'APPROVED' || check.status == 'STORYLINE SUBMITTED'"
                         class="header">
