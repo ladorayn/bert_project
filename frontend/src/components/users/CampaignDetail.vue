@@ -104,7 +104,7 @@
                     </div>
                     <div class="divider-box"></div>
 
-                    <div v-if="check.status == 'APPROVED'" class="card">
+                    <div v-if="check.status == 'APPROVED' || check.status == 'STORYLINE SUBMITTED'" class="card">
                         <div class="card-header"><a :href="forms.whatsapp_group">Klik disini untuk bergabung pada Whatsapp
                                 Grup Campaign</a></div>
                     </div>
