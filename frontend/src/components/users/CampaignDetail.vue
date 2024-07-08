@@ -31,14 +31,14 @@
                     <p class="title">{{ forms.name }}</p>
 
                     <div v-if="check.status != '' && check.status != 'PENDING' && check.status != 'REJECTED'" class="card">
-                        <div class="card-header">
+                        <div class="card-header" style="color:green;font-size:13pt;text-align:center !important;">
                             Selamat kamu lolos mengikuti campaign ini.
                         </div>
                     </div>
                     <div class="divider-box"></div>
 
                     <div v-if="check.status == 'APPROVED' || check.status == 'STORYLINE SUBMITTED'" class="card">
-                        <div class="card-header"><a :href="forms.whatsapp_group"><b>Klik disini untuk bergabung pada Whatsapp
+                        <div class="card-header" style="color:green;font-size:13pt;text-align:center !important;"><a :href="forms.whatsapp_group"><b>Klik disini untuk bergabung pada Whatsapp
                                 Grup Campaign</b></a></div>
                     </div>
                     <div class="divider-box"><span></span></div>
