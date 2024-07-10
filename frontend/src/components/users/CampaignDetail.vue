@@ -770,13 +770,11 @@ export default {
                 .then((response) => {                   
                     
                     if (response.data.status === 200) {
-                        this.loadData(this.paramsid);
-                        this.isLoading = false
-                        //this.resetForm();
-                        this.errors = [];
-                        //console.log(response.data.datas.user_id);
-                        // var params = this.$onRandom(response.data.datas.id);
-                        // window.location.href = "/article/detail/" + params + "?status=200&msg=Successfully";
+                        // this.loadData(this.paramsid);
+                        window.location.href = "/user/campaign-detail/" + this.paramsid+ "?status=200&msg=Successfully";
+                        // this.isLoading = false
+                        
+                        // this.errors = [];
                         this.success('Berhasil');
                     } else {
                         this.errors = response.data.errors;

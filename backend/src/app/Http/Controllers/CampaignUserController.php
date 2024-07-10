@@ -1202,7 +1202,7 @@ class CampaignUserController extends Controller
 
                     $model->save();
 
-                    return response()->json(['message' => 'Upload berhasil']);
+                    // return response()->json(['message' => 'Upload berhasil']);
                 }
 
                 $answer = $request->answer;
