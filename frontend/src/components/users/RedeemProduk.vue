@@ -136,7 +136,7 @@
                         <div class="attention-box">
                             <h2>Terms and Conditions:</h2>
                             <ol>
-                                <li>Product akan dikirim H+7 Setelah Berhasil Redeem & dihubungi oleh Admin.</li>
+                                <li>Product akan dikirim setiap 2 minggu sekali menyesuaikan tim pengiriman barang & dihubungi oleh Admin.</li>
                                 <li>Bersedia membuat konten sekreatif mungkin sesuai yang diinfokan Admin.</li>
                                 <li>Deadline konten H+10 setelah barang sampai & Jika konten sudah melewati deadline maka redeem selanjutnya tidak tervalidasi.</li>
                             </ol>
