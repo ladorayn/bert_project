@@ -298,7 +298,7 @@ class AuthController extends Controller
       $check  = User::where([["email",$request->email],["status","active"]])->first();
       if($check){
 
-        $subject    = 'Bert Community - Reset Password';
+        $subject    = 'Bert Points - Reset Password';
             $emails     = [
                 array(
                     'email' => $check->email,

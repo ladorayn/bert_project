@@ -138,6 +138,39 @@
                           for="defaultconfig"
                           class="col-form-label"
                           style="padding-left: 25px"
+                          >Redeem Day 2</label
+                        >
+                      </div>
+                      <div class="col-lg-8">
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="hari_redeem2"
+                          placeholder="hari_redeem2"
+                          v-model="forms.hari_redeem2"
+                          readonly
+                          required
+                        />
+                        <div v-if="errors.hari_redeem2">
+                          <div
+                            v-for="error in errors.hari_redeem2"
+                            :key="error"
+                            class="alert alert-primary"
+                            role="alert"
+                          >
+                            <i data-feather="alert-circle"></i>
+                            {{ error }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <div class="col-lg-2">
+                        <label
+                          for="defaultconfig"
+                          class="col-form-label"
+                          style="padding-left: 25px"
                           >Delay Redeem</label
                         >
                       </div>

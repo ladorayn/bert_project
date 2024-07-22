@@ -74,6 +74,28 @@
 
                     <div class="row mb-3">
                       <div class="col-lg-2">
+                        <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Redeem Day 2</label>
+                      </div>
+                      <div class="col-lg-8">
+                        <v-select
+                            :options="hari_redeem"
+                            v-model="forms.hari_redeem2"
+                            label="type"
+                            return-object
+                          ></v-select>
+
+                        
+                        <div v-if="errors.hari_redeem2">
+                          <div v-for="error in errors.hari_redeem2" :key="error" class="alert alert-primary" role="alert">
+                            <i data-feather="alert-circle"></i>
+                            {{ error }}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="row mb-3">
+                      <div class="col-lg-2">
                         <label for="defaultconfig" class="col-form-label" style="padding-left: 25px">Delay Redeem</label>
                       </div>
                       <div class="col-lg-8">

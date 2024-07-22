@@ -40,7 +40,7 @@
                             <p class="product-stock">In Stock: {{ product.stok }} {{ product.satuan }}</p>
                             <p class="product-description">Point: {{ product.point }}</p>
                             
-                            <button v-if="setting.hari_redeem == todayName"
+                            <button v-if="setting.hari_redeem == todayName || setting.hari_redeem2 == todayName"
                                 @click="exchangePoints(product.id, product.nama, product.point)" class="btn btn-primary"
                                 style="width:100%;font-size:8pt">Exchange Points</button>
                         </div>

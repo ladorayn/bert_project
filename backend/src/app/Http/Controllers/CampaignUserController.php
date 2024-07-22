@@ -214,7 +214,26 @@ class CampaignUserController extends Controller
             }
 
             if ($followers_instagram) {
-                $query = $query->where('users.followers_instagram', '=', $followers_instagram);
+                $check = explode(" ",urldecode($followers_instagram));
+                if($check[0] == "No"){
+                    $query = $query->where('users.followers_instagram', '>=', 0)
+                                   ->where('users.followers_instagram', '<=', 999);
+                }else if($check[0] == "Nano"){
+                    $query = $query->where('users.followers_instagram', '>=', 1000)
+                                   ->where('users.followers_instagram', '<=', 10000);
+                }else if($check[0] == "Micro"){
+                    $query = $query->where('users.followers_instagram', '>=', 10001)
+                                   ->where('users.followers_instagram', '<=', 50000);
+                }else if($check[0] == "Mid-Tier"){
+                    $query = $query->where('users.followers_instagram', '>=', 50001)
+                                   ->where('users.followers_instagram', '<=', 500000);
+                }else if($check[0] == "Macro"){
+                    $query = $query->where('users.followers_instagram', '>=', 500001)
+                                   ->where('users.followers_instagram', '<=', 1000000);
+                }else if($check[0] == "Mega"){
+                    $query = $query->where('users.followers_instagram', '>=', 1000001)
+                                   ->where('users.followers_instagram', '<=', 10000000);
+                }
             }
 
             if ($engagement_rate_instagram) {
@@ -222,7 +241,26 @@ class CampaignUserController extends Controller
             }
 
             if ($followers_tiktok) {
-                $query = $query->where('users.followers_tiktok', '=', $followers_tiktok);
+                $check = explode(" ",urldecode($followers_tiktok));
+                if($check[0] == "No"){
+                    $query = $query->where('users.followers_tiktok', '>=', 0)
+                                   ->where('users.followers_tiktok', '<=', 999);
+                }else if($check[0] == "Nano"){
+                    $query = $query->where('users.followers_tiktok', '>=', 1000)
+                                   ->where('users.followers_tiktok', '<=', 10000);
+                }else if($check[0] == "Micro"){
+                    $query = $query->where('users.followers_tiktok', '>=', 10001)
+                                   ->where('users.followers_tiktok', '<=', 50000);
+                }else if($check[0] == "Mid-Tier"){
+                    $query = $query->where('users.followers_tiktok', '>=', 50001)
+                                   ->where('users.followers_tiktok', '<=', 500000);
+                }else if($check[0] == "Macro"){
+                    $query = $query->where('users.followers_tiktok', '>=', 500001)
+                                   ->where('users.followers_tiktok', '<=', 1000000);
+                }else if($check[0] == "Mega"){
+                    $query = $query->where('users.followers_tiktok', '>=', 1000001)
+                                   ->where('users.followers_tiktok', '<=', 10000000);
+                }
             }
 
             if ($engagement_rate_tiktok) {

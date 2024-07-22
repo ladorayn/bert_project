@@ -403,7 +403,14 @@ export default {
             enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
-            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            filterDropdownItems: [
+              "No Min Fol 0 - 999",
+              "Nano 1.000 - 10.000",
+              "Micro 10.001 - 50.000",
+              "Mid-Tier 50.001 - 500.000",
+              "Macro 500.001 - 1.000.000",
+              "Mega 1.000.001 - 10.000.000",
+            ], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },
@@ -451,7 +458,14 @@ export default {
             enabled: true, // enable filter for this column
             placeholder: "Filter By Name", //+this.$t("priority_txt"), // placeholder for filter input
             filterValue: "", // initial populated value for this filter
-            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            filterDropdownItems: [
+              "No Min Fol 0 - 999",
+              "Nano 1.000 - 10.000",
+              "Micro 10.001 - 50.000",
+              "Mid-Tier 50.001 - 500.000",
+              "Macro 500.001 - 1.000.000",
+              "Mega 1.000.001 - 10.000.000",
+            ], // dropdown (with selected values) instead of text input
             trigger: "enter", //only trigger on enter not on keyup
           },
         },

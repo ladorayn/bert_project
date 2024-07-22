@@ -180,6 +180,7 @@ class SettingController extends Controller
 
             $validator = Validator::make($request->all(), [
                 "hari_redeem" => 'required|max:10',
+                "hari_redeem2" => 'required|max:10',
                 "delay_redeem" => 'required|integer',
             ]);
 
@@ -197,6 +198,7 @@ class SettingController extends Controller
 
             if ($model) {
                 $model->hari_redeem = $request->hari_redeem;
+                $model->hari_redeem2 = $request->hari_redeem2;
                 $model->delay_redeem = $request->delay_redeem;
                 $model->updated_by = $auth->username;
                 $model->updated_at = date('Y-m-d H:i:s');
