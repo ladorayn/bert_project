@@ -885,7 +885,10 @@ export default {
           `&live_shoping=${this.serverParams.columnFilters.live_shoping}`+
           `&device=${this.serverParams.columnFilters.device}`+
           `&histori_kerjasama=${this.serverParams.columnFilters.histori_kerjasama}`+
-          `&gmv=${this.serverParams.columnFilters.gmv}`+    
+          `&gmv=${this.serverParams.columnFilters.gmv}`+   
+          
+          `&followers_instagram=${this.serverParams.columnFilters.followers_instagram}`+
+          `&followers_tiktok=${this.serverParams.columnFilters.followers_tiktok}`+
 
           `&status_source=bukti`,
           { timeout: 50000 }

@@ -801,6 +801,9 @@ export default {
           `&device=${this.serverParams.columnFilters.device}`+
           `&histori_kerjasama=${this.serverParams.columnFilters.histori_kerjasama}`+
           `&gmv=${this.serverParams.columnFilters.gmv}`+    
+          `&followers_instagram=${this.serverParams.columnFilters.followers_instagram}`+
+          `&followers_tiktok=${this.serverParams.columnFilters.followers_tiktok}`+
+          
           `&status_source=new`,
           { timeout: 30000 }
         )
