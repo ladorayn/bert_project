@@ -85,9 +85,9 @@
                                             :class="form.status == 'valid' ? 'status-valid' : (form.status == 'invalid' ? 'status-invalid' : 'status-pending')">
 
                                             <!-- {`status status-${form.status}`}> -->
-                                            <img :src="form.status == 'APPROVE' ? '/assets/images/done_icon.png' : (form.status == 'REJECT' ? '/assets/images/close_icon.png' : '/assets/images/pending.png')"
+                                            <img :src="form.status == 'BUKTI INSIGHT SUBMITTED' ? '/assets/images/done_icon.png' : (form.status == 'REJECT' ? '/assets/images/close_icon.png' : '/assets/images/pending.png')"
                                                 alt='Status Icon' />
-                                            <div>{{ form.status }}</div>
+                                            <div>{{ form.status== 'BUKTI INSIGHT SUBMITTED'?'CAMPAIGN COMPLETED':form.status }}</div>
                                         </div>
                                     </div>
 

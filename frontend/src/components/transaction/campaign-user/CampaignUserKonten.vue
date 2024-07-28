@@ -41,7 +41,7 @@
                   <button class="btn btn-success btn-xs" style="margin-right:20px;" @click="validate"> <i
                       class="mdi mdi-send-outline"></i>Approve</button>
 
-                  <button class="btn btn-danger btn-xs" @click="reject"><i class="mdi mdi-close"></i> Reject</button>
+                  <button class="btn btn-danger btn-xs" @click="reject"><i class="mdi mdi-close"></i> Revisi</button>
                 </div>
                 <template slot="table-row" slot-scope="props">
                   <span v-if="props.column.field == 'actions'">
@@ -566,7 +566,7 @@ export default {
           this.fade(true);
           let data = {
             campaign_user_ids: this.ids,
-            status: 'REJECT'
+            status: 'REVISI'
           }
           const baseURI =
             this.$settings.endPoint + "campaign-user/update-status";

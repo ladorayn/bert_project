@@ -1323,6 +1323,28 @@ class CampaignUserController extends Controller
                         $model->status = "STORYLINE SUBMITTED";
                     }
                 }
+                if ($request->status == 'REVISI') {
+                    if($model->status = "APPROVED"){
+                        $model->status = "NEW";
+                    }else if($model->status = "STORYLINE SUBMITTED"){
+                        $check = Campaign::where('campaign_id', $model->campaign_id)->first();
+                        if ($check->is_storyline == 0) {
+                            $model->status = "APPROVED";
+                        }
+
+                    }else if($model->status = "CONTENT APPROVED"){
+                        $model->status = "DRAFT PERLU REVISI";
+                    }else if($model->status = "BUKTI TAYANG SUBMITTED"){
+                        $model->status = "CONTENT APPROVED";
+                    }else if($model->status = "BUKTI INSIGHT SUBMITTED"){
+                        $model->status = "BUKTI TAYANG SUBMITTED";
+                    }
+
+
+
+                }
+
+
                 $model->updated_by = $auth->username;
                 $model->feedback_draft = $feedback_draft;
                 $model->save();

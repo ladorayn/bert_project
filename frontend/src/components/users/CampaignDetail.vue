@@ -103,6 +103,10 @@
                                             <th class="bg-info">Bukti Tayang</th>
                                             <td>{{ forms.bukti_tayang }}</td>
                                         </tr>
+                                        <tr>
+                                            <th class="bg-info">Bukti Insight</th>
+                                            <td>{{ forms.bukti_insight }}</td>
+                                        </tr>
                                     </tbody>
                                 </table>
                             </div>
