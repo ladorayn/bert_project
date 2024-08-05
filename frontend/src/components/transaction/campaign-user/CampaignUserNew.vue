@@ -984,6 +984,20 @@ export default {
 };
 </script>
 <style scoped>
+.vgt-table th.sortable button {
+  -webkit-appearance: none;
+  -moz-appearance: none;
+  appearance: none;
+  background: 0 0;
+  border: none;
+  position: relative;
+  /* top: 0; */
+  /* left: 0; */
+  /* width: 100%; */
+  height: 100%;
+  margin-left: 3px;
+  padding-top: 10px;
+}
 button.gm-ui-hover-effect {
   visibility: hidden;
 }

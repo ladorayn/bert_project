@@ -29,8 +29,8 @@
                     </div>
 
                     <p class="title">{{ forms.name }}</p>
-
-                    <div v-if="check.status != '' && check.status != 'PENDING' && check.status != 'REJECTED'" class="card">
+                   
+                    <div v-if="check.status != '' && check.status != 'PENDING' && check.status != 'REJECTED' && check.status != 'BUKTI INSIGHT SUBMITTED'" class="card">
                         <div class="card-header" style="color:green;font-size:13pt;text-align:center !important;">
                             Selamat kamu lolos mengikuti campaign ini.
                         </div>
@@ -452,8 +452,9 @@
                     </form>
 
                     <div v-if="check.status == 'BUKTI INSIGHT SUBMITTED'" class="card">
-                        <div class="card-header">
-                            <b>Terima Kasih!</b>
+                        <div class="card-header" style="font-size:18px !important;color:green;text-align:center">
+                            <b>Terima Kasih!</b><br/>
+                            <b>Campaign Selesai</b>
                         </div>
                         <div class="card-body">
                             Campaign ini telah selesai, untuk mengikuti berbagai campaign lain. Silakan klik "Kembali ke Halaman Campaign"
