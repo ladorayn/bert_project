@@ -26,7 +26,7 @@
                 {{ $t("downloadData") }} .xlsx
               </button>
             </div>
-            <div class="card-body">
+            <div class="card-body vgt-container">
               <vue-good-table title="list-user" mode="remote" :select-options="{
                 enabled: true,
                 selectOnCheckboxOnly: true,
@@ -1059,19 +1059,19 @@ export default {
 };
 </script>
 <style scoped>
-.vgt-table th.sortable button {
+.vgt-container /deep/ .vgt-table th.sortable button {
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
   background: 0 0;
   border: none;
-  position: relative;
+  position: relative !important;
   /* top: 0; */
   /* left: 0; */
   /* width: 100%; */
   height: 100%;
-  margin-left: 3px;
-  padding-top: 10px;
+  margin-left: 3px !important;
+  padding-top: 10px !important;
 }
 button.gm-ui-hover-effect {
   visibility: hidden;
