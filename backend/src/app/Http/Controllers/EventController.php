@@ -56,7 +56,7 @@ class EventController extends Controller
             $dateNow = date('Y-m-d');
 
             if (!$perPage) {
-                $perPage = 10;
+                $perPage = 30;
             }
 
             if ($request->sort_type && $request->sort_type != 'none') {
