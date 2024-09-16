@@ -51,9 +51,11 @@ import PermissionRoleDetail from "@/components/administration/permission_role/Pe
 
 import routesCommunity from "@/components/master/community/routes";
 import routesEvent from "@/components/master/event/routes";
+import routesEventEmployee from "@/components/master/event-employee/routes";
 import routesEventType from "@/components/master/event-type/routes";
 import routesSetting from "@/components/master/setting/routes";
 import routesEventForm from "@/components/transaction/event-form/routes";
+import routesEventEmployeeForm from "@/components/transaction/event-employee-form/routes";
 import routesRedeemProduk from "@/components/transaction/redeem-produk/routes";
 import routesCampaign from "@/components/transaction/campaign/routes";
 import routesCampaignUser from "@/components/transaction/campaign-user/routes";
@@ -63,9 +65,11 @@ import routesArticle from "@/components/master/article/routes";
 import routesWaGroup from "@/components/master/wa-group/routes";
 
 import Event from "@/components/master/event/Index";
+import EventEmployee from "@/components/master/event-employee/Index";
 import EventType from "@/components/master/event-type/Index";
 import Setting from "@/components/master/setting/Index";
 import EventForm from "@/components/transaction/event-form/Index";
+import EventEmployeeForm from "@/components/transaction/event-employee-form/Index";
 import RedeemProduk from "@/components/transaction/redeem-produk/Index";
 import Campaign from "@/components/transaction/campaign/Index";
 import CampaignUser from "@/components/transaction/campaign-user/Index";
@@ -511,6 +515,15 @@ const routes = [
   },
 
   {
+    path: '/event-employee',
+    meta: {
+      title: "BERT",
+    },
+    children:routesEventEmployee,
+    component: EventEmployee
+  },
+
+  {
     path: '/event-type',
     meta: {
       title: "BERT",
@@ -535,6 +548,14 @@ const routes = [
     },
     children:routesEventForm,
     component: EventForm
+  },
+  {
+    path: '/event-employee-form',
+    meta: {
+      title: "BERT",
+    },
+    children:routesEventEmployeeForm,
+    component: EventEmployeeForm
   },
 
   {

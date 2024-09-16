@@ -32,6 +32,15 @@
               </li>
             </span>
 
+            <span v-if="permision.permission.controller == 'EventEmployeeFormController'">
+              <li class="nav-item">
+                <a href="/event-employee-form" class="nav-link">
+                  <i class="link-icon" data-feather="box"></i>
+                  <span class="link-title">Event Employee Form</span>
+                </a>
+              </li>
+            </span>
+
             <span v-if="permision.permission.controller == 'RedeemProdukController'">
               <li class="nav-item">
                 <a href="/redeem-produk" class="nav-link">
@@ -97,6 +106,15 @@
                   <a href="/event" class="nav-link">
                     <i class="link-icon" data-feather="box"></i>
                     <span class="link-title">Master Event</span>
+                  </a>
+                </li>
+              </span>
+
+              <span v-if="permision.permission.controller == 'EventEmployeeController'">
+                <li class="nav-item">
+                  <a href="/event-employee" class="nav-link">
+                    <i class="link-icon" data-feather="box"></i>
+                    <span class="link-title">Master Event Employee</span>
                   </a>
                 </li>
               </span>

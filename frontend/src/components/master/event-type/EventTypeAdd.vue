@@ -289,7 +289,7 @@ export default {
       this.detailUser = userDatas.sub;
       let rolePermision = [];
       userDatas.sub.permision_role.forEach(function (permision) {
-        if (permision.permission.controller == "EventController") {
+        if (permision.permission.controller == "EventTypeController") {
           rolePermision = permision;
         }
       });

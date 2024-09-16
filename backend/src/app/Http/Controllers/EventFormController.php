@@ -38,7 +38,8 @@ class EventFormController extends Controller
     public function index(Request $request)
     {
         $checkPermission = $this->additional->checkPermission($request, 'EventFormController', 'method_read');
-        if ($checkPermission) {
+        $checkPermission2 = $this->additional->checkPermission($request, 'EventEmployeeFormController', 'method_read');
+        if ($checkPermission || $checkPermission2) {
             $download = $request->download;
             $event = $request->event;
             $id_user = $request->id_user;
@@ -132,6 +133,11 @@ class EventFormController extends Controller
                 $perPage = $query->count();
             }
 
+            if($checkPermission2){
+                $query = $query->where('event_form.is_employee', 1);
+            }else{
+                $query = $query->where('event_form.is_employee', 0);
+            }
 
             if ($download == "download") {
                 $response = $query->get();
@@ -255,8 +261,8 @@ class EventFormController extends Controller
     public function detail(Request $request, $event_form_id)
     {
         $checkPermission = $this->additional->checkPermission($request, 'EventFormController', 'method_read');
-
-        if ($checkPermission) {
+        $checkPermission2 = $this->additional->checkPermission($request, 'EventEmployeeFormController', 'method_read');
+        if ($checkPermission || $checkPermission2) {
 
             $roleCheck = EventForm::with(["community", "user", "event"])->where("id", $event_form_id)->first();
 
@@ -299,8 +305,8 @@ class EventFormController extends Controller
     {
         $auth = $request->auth;
         $checkPermission = $this->additional->checkPermission($request, 'EventFormController', 'method_create');
-
-        if ($checkPermission) {
+        $checkPermission2 = $this->additional->checkPermission($request, 'EventEmployeeFormController', 'method_create');
+        if ($checkPermission || $checkPermission2) {
 
             $rules = [
                 "id_event" => 'required|integer',
@@ -343,6 +349,7 @@ class EventFormController extends Controller
             $model->status = "pending";
             $model->point = $event->point;
             $model->link_upload = $request->link_upload;
+            $model->is_employee = $checkPermission2?1:0;
             $model->created_by = $auth->username;
             $model->updated_by = $auth->username;
             $model->save();
@@ -390,8 +397,8 @@ class EventFormController extends Controller
         $auth = $request->auth;
 
         $checkPermission = $this->additional->checkPermission($request, 'EventFormController', 'method_update');
-
-        if ($checkPermission) {
+        $checkPermission2 = $this->additional->checkPermission($request, 'EventEmployeeFormController', 'method_update');
+        if ($checkPermission || $checkPermission2) {
 
             $validator = Validator::make($request->all(), [
                 "status" => "in:valid,invalid"
@@ -453,8 +460,8 @@ class EventFormController extends Controller
         $auth = $request->auth;
 
         $checkPermission = $this->additional->checkPermission($request, 'EventFormController', 'method_update');
-
-        if ($checkPermission) {
+        $checkPermission2 = $this->additional->checkPermission($request, 'EventEmployeeFormController', 'method_update');
+        if ($checkPermission || $checkPermission2) {
             $ids = $request->ids;
 
             // $validator = Validator::make($request->all(), [
@@ -510,8 +517,8 @@ class EventFormController extends Controller
         $auth = $request->auth;
 
         $checkPermission = $this->additional->checkPermission($request, 'EventFormController', 'method_update');
-
-        if ($checkPermission) {
+        $checkPermission2 = $this->additional->checkPermission($request, 'EventEmployeeFormController', 'method_update');
+        if ($checkPermission || $checkPermission2) {
             $ids = $request->ids;
 
             // $validator = Validator::make($request->all(), [
@@ -570,8 +577,8 @@ class EventFormController extends Controller
         $auth = $request->auth;
 
         $checkPermission = $this->additional->checkPermission($request, 'EventFormController', 'method_delete');
-
-        if ($checkPermission) {
+        $checkPermission2 = $this->additional->checkPermission($request, 'EventEmployeeFormController', 'method_delete');
+        if ($checkPermission || $checkPermission2) {
 
             $roleCheck = EventForm::where("id", $event_form_id)->first();
 

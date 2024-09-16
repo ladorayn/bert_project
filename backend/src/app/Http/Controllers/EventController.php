@@ -36,7 +36,8 @@ class EventController extends Controller
     {
         $auth = $request->auth;
         $checkPermission = $this->additional->checkPermission($request, 'EventController', 'method_read');
-        if ($checkPermission) {
+        $checkPermission2 = $this->additional->checkPermission($request, 'EventEmployeeController', 'method_read');
+        if ($checkPermission || $checkPermission2) {
             $download = $request->download;
             $source = $request->source;
             $date = $request->date?$request->date:'null';
@@ -121,6 +122,12 @@ class EventController extends Controller
 
             if ($perPage < 0) {
                 $perPage = $query->count();
+            }
+
+            if($checkPermission2){
+                $query = $query->where('is_employee', 1);
+            }else{
+                $query = $query->where('is_employee', 0);
             }
 
 
@@ -219,8 +226,8 @@ class EventController extends Controller
     public function detail(Request $request, $event_id)
     {
         $checkPermission = $this->additional->checkPermission($request, 'EventController', 'method_read');
-
-        if ($checkPermission) {
+        $checkPermission2 = $this->additional->checkPermission($request, 'EventEmployeeController', 'method_read');
+        if ($checkPermission || $checkPermission2) {
 
             $roleCheck = Event::with(["community", "type"])->where("id", $event_id)->first();
 
@@ -262,10 +269,15 @@ class EventController extends Controller
     public function select(Request $request)
     {
         $checkPermission = $this->additional->checkPermission($request, 'EventController', 'method_read');
+        $checkPermission2 = $this->additional->checkPermission($request, 'EventEmployeeController', 'method_read');
+        if ($checkPermission || $checkPermission2) {
 
-        if ($checkPermission) {
+            if($checkPermission2){
+                $response = Event::select('name')->where('is_employee', 1)->get();
+            }else{
+                $response = Event::select('name')->where('is_employee', 0)->get();
+            }
 
-            $response = Event::select('name')->get();
 
             if ($response) {
 
@@ -306,8 +318,8 @@ class EventController extends Controller
     {
         $auth = $request->auth;
         $checkPermission = $this->additional->checkPermission($request, 'EventController', 'method_create');
-
-        if ($checkPermission) {
+        $checkPermission2 = $this->additional->checkPermission($request, 'EventEmployeeController', 'method_create');
+        if ($checkPermission || $checkPermission2) {
             $validator = Validator::make($request->all(), [
                 "name" => 'required|max:255',
                 "point" => 'required|integer',
@@ -335,6 +347,7 @@ class EventController extends Controller
             $model->id_type = $request->id_type;
             $model->community_id = $request->community_id;
             $model->deskripsi = $request->deskripsi;
+            $model->is_employee = $checkPermission2?1:0;
             $model->created_by = $auth->username;
             $model->updated_by = $auth->username;
             $model->save();
@@ -366,8 +379,8 @@ class EventController extends Controller
         $auth = $request->auth;
 
         $checkPermission = $this->additional->checkPermission($request, 'EventController', 'method_update');
-
-        if ($checkPermission) {
+        $checkPermission2 = $this->additional->checkPermission($request, 'EventEmployeeController', 'method_update');
+        if ($checkPermission || $checkPermission2) {
 
             $validator = Validator::make($request->all(), [
                 "name" => 'required|max:255',
@@ -442,8 +455,9 @@ class EventController extends Controller
         $auth = $request->auth;
 
         $checkPermission = $this->additional->checkPermission($request, 'EventController', 'method_delete');
+        $checkPermission2 = $this->additional->checkPermission($request, 'EventEmployeeController', 'method_delete');
 
-        if ($checkPermission) {
+        if ($checkPermission || $checkPermission2) {
 
             $roleCheck = Event::where("id", $event_id)->first();
 
