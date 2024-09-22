@@ -37,6 +37,8 @@ class RedeemProdukController extends Controller
 
     public function index(Request $request)
     {
+        $auth = $request->auth;
+        $communityUser = $auth->community_id;
         $checkPermission = $this->additional->checkPermission($request, 'RedeemProdukController', 'method_read');
         if ($checkPermission) {
             $download = $request->download;
@@ -75,10 +77,14 @@ class RedeemProdukController extends Controller
                 $query = $query->where('username', 'LIKE', $like);
             }
 
-            if ($community) {
+            if($communityUser == 5){
+                $query = $query->where('community.community_id', 5);
+            }else if ($community) {
                 $like = "%{$community}%";
                 $query = $query->where('community.community', 'LIKE', $like);
             }
+
+
 
             if ($produk) {
                 $like = "%{$produk}%";
