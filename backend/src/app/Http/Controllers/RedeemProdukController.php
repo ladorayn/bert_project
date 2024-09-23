@@ -77,7 +77,7 @@ class RedeemProdukController extends Controller
                 $query = $query->where('username', 'LIKE', $like);
             }
 
-            if($communityUser == 5){
+            if($communityUser == 12){
                 $query = $query->where('community.community_id', 12);
             }else if ($community) {
                 $like = "%{$community}%";
