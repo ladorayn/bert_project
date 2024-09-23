@@ -45,7 +45,10 @@
             <a href='/user/reward'>
               <button class="detail">Detail Poin</button>
             </a>
-            <a v-if="detailUser.community.community !== 'Bert Influencer'" href='/user/redeem'>
+            <!--a v-if="detailUser.community.community !== 'Bert Influencer'" href='/user/redeem'>
+              <button class="redeem">Redeem Poin</button>
+            </a-->
+            <a href='/user/redeem'>
               <button class="redeem">Redeem Poin</button>
             </a>
           </div>
