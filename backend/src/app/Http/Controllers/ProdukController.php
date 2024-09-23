@@ -141,7 +141,13 @@ class ProdukController extends Controller
         $checkPermission = $this->additional->checkPermission($request, 'ProdukController', 'method_read');
         if ($checkPermission) {
 
-            $query = Produk::where("community_id",$auth->community_id)
+            $community_id = $auth->community_id;
+
+            if($auth->community_id == 12){
+                $community_id = 9;
+            }
+
+            $query = Produk::where("community_id",$community_id)
                             ->where("aktif",1)
                             ->orderBy("id", "DESC");
 
