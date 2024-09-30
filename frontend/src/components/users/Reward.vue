@@ -62,12 +62,12 @@
                                     <b v-if="!forms">0</b>
 
                                     <b v-else>{{ typeof forms[0].user.point !== 'undefined' ?
-                                        forms[0].user.point : detailUser.point }}</b>
-                                </p>                                
+            forms[0].user.point : detailUser.point }}</b>
+                                </p>
                             </div>
                         </div>
 
-                       
+
                         <div v-if="!forms" class='item'>
                             No Data
                         </div>
@@ -81,17 +81,31 @@
                                             <div class='title'>{{ form.event.type.type }}</div>
                                             <div><b>{{ form.event.name }}</b></div>
                                         </div>
-                                        <div class="status" :class="form.status == 'valid' ? 'status-valid' : (form.status == 'invalid' ? 'status-invalid':'status-pending')">
+                                        <div class="status"
+                                            :class="form.status == 'valid' ? 'status-valid' : (form.status == 'invalid' ? 'status-invalid' : 'status-pending')">
 
                                             <!-- {`status status-${form.status}`}> -->
-                                            <img :src="form.status == 'valid' ? '/assets/images/done_icon.png' : (form.status == 'invalid' ? '/assets/images/close_icon.png':'/assets/images/pending.png')"
-                                                alt='Status Icon' />
+                                            <!-- <img :src="form.status == 'valid' ? '/assets/images/done_icon.png' : (form.status == 'invalid' ? '/assets/images/close_icon.png':'/assets/images/pending.png')"
+                                                alt='Status Icon' /> -->
+                                            <img :src="form.status == 'valid' ? '/assets/images/done_icon.png' :
+            form.status == 'invalid' ? '/assets/images/close_icon.png' :
+                form.status == 'expired' ? '/assets/images/expired_icon.png' :
+                    '/assets/images/pending.png'" alt='Status Icon' />
                                             <div>{{ form.status }}</div>
+
                                         </div>
+                                        <span style="color:darkgrey">Expiry On </span><span>{{ getExpiryDate(form.date)
+                                            }}</span>
                                     </div>
 
-                                    <div v-if="form.status !== 'invalid'" class='point'
-                                        :class="form.status == 'valid' ? 'point-valid' : 'point-pending'">{{ form.point }}</div>
+                                    <!-- <div v-if="form.status !== 'invalid'" class='point'
+                                        :class="form.status == 'valid' ? 'point-valid' : 'point-pending'"> -->
+                                    <div v-if="form.status !== 'invalid'" class='point' :class="{
+            'point-valid': form.status == 'valid',
+            'point-pending': form.status == 'pending',
+            'point-expired': form.status == 'expired'
+        }"> {{ form.point }}</div>
+
 
                                 </div>
                                 <div v-if="index < (forms.length - 1)" class='divider' />
@@ -110,8 +124,8 @@
         </div>
     </div>
 </template>
-  
-  
+
+
 <script>
 import navbarComponent from "@/components/_partials/navbars";
 
@@ -135,7 +149,25 @@ export default {
     },
     watch: {},
     methods: {
-        
+        getExpiryDate(date) {
+            if (!date) return '';
+
+            const inputDate = new Date(date);
+
+            // Check if form.date is less than or equal to 30 September 2024
+            const cutoffDate = new Date('2024-08-31');
+            if (inputDate <= cutoffDate) {
+                return '01 November 2024';
+            }
+
+            // Add 2 months to the date
+            inputDate.setMonth(inputDate.getMonth() + 2);
+
+            // Format as 'DD Month YYYY'
+            const options = { day: '2-digit', month: 'long', year: 'numeric' };
+            return inputDate.toLocaleDateString('id-ID', options); // Outputs as 'DD Month YYYY'
+        },
+
         resultError(data) {
             var count = Object.keys(data).length;
             for (var x = 0; x < count; x++) {

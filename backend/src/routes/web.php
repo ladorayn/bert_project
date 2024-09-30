@@ -61,6 +61,7 @@ Route::group([
 
         Route::get('/get-campaign-user', 'CampaignUserController@indexApi');
         Route::get('/get-user', 'UserController@indexApi');
+        Route::get('/expired', 'UserController@expPoint');
 
 
     });

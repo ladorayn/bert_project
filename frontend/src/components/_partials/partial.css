@@ -1544,6 +1544,11 @@ select:focus {
   ;
 }
 
+.section-reward .item .detail .content .point-expired {
+  color: #E52828;
+  ;
+}
+
 .section-reward .item .detail .content .point-pending {
   color: #7A7A7A;
 }

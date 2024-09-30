@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Str;
@@ -742,6 +743,50 @@ class UserController extends Controller
                 ->setStatusCode(403);
 
         }
+
+    }
+
+    public function expPoint(Request $request)
+    {
+
+        $validator = Validator::make($request->all(), [
+            // 'community' => 'required',
+        ]);
+
+        if ($validator->fails()) {
+            return response()
+                ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(422);
+        }
+
+        $user = User::select("user_id", "point")->whereIn("community_id", [1, 8, 9])->get();
+
+        $twoMonthAgo = Carbon::now()->subMonth(2)->format('Y-m-d');;
+return $twoMonthAgo;
+        foreach ($user as $row) {
+            $user_id = $row->user_id;
+            $eventPoint = EventForm::where('status', 'valid')
+                ->where('date', '>=', $twoMonthAgo)
+                ->where('id_user', $user_id)
+                ->sum('points');
+            if ($row->point > $eventPoint) {
+                User::where('user_id', $user_id)->update([
+                    "point" => $eventPoint
+                ]);
+            }
+            EventForm::where('status', 'valid')
+                ->where('date', '<', $twoMonthAgo)
+                ->where('id_user', $user_id)
+                ->update([
+                    'status' => 'expired',
+                    'updated_at' => date('Y-m-d H:i:s')
+                ]);
+        }
+
+        return "sukses";
 
     }
 
