@@ -149,23 +149,44 @@ export default {
     },
     watch: {},
     methods: {
+        // getExpiryDate(date) {
+        //     if (!date) return '';
+
+        //     const inputDate = new Date(date);
+
+        //     // Check if form.date is less than or equal to 30 September 2024
+        //     const cutoffDate = new Date('2024-08-31');
+        //     if (inputDate <= cutoffDate) {
+        //         return '01 November 2024';
+        //     }
+
+        //     // Add 2 months to the date
+        //     inputDate.setMonth(inputDate.getMonth() + 2);
+
+        //     // Format as 'DD Month YYYY'
+        //     const options = { day: '2-digit', month: 'long', year: 'numeric' };
+        //     return inputDate.toLocaleDateString('id-ID', options); // Outputs as 'DD Month YYYY'
+        // },
         getExpiryDate(date) {
             if (!date) return '';
 
             const inputDate = new Date(date);
 
             // Check if form.date is less than or equal to 30 September 2024
-            const cutoffDate = new Date('2024-08-31');
+            const cutoffDate = new Date('2024-09-31');
             if (inputDate <= cutoffDate) {
                 return '01 November 2024';
             }
 
-            // Add 2 months to the date
+            // Tambahkan 2 bulan ke tanggal input
             inputDate.setMonth(inputDate.getMonth() + 2);
 
-            // Format as 'DD Month YYYY'
+            // Set hari ke tanggal 1 di bulan tersebut
+            inputDate.setDate(1);
+
+            // Format hasil sebagai 'DD Month YYYY'
             const options = { day: '2-digit', month: 'long', year: 'numeric' };
-            return inputDate.toLocaleDateString('id-ID', options); // Outputs as 'DD Month YYYY'
+            return inputDate.toLocaleDateString('id-ID', options); // Output dalam format 'DD Month YYYY'
         },
 
         resultError(data) {
