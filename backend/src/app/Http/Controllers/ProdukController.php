@@ -143,9 +143,9 @@ class ProdukController extends Controller
 
             $community_id = $auth->community_id;
 
-            if($auth->community_id == 12){
-                $community_id = 9;
-            }
+            // if($auth->community_id == 12){
+            //     $community_id = 9;
+            // }
 
             $query = Produk::where("community_id",$community_id)
                             ->where("aktif",1)
