@@ -594,7 +594,7 @@ class RedeemProdukController extends Controller
     {
         $auth = $request->auth;
 
-        $checkPermission = $this->additional->checkPermission($request, 'EventFormController', 'method_update');
+        $checkPermission = $this->additional->checkPermission($request, 'RedeemProdukController', 'method_update');
 
         if ($checkPermission) {
             $ids = $request->ids;
@@ -652,7 +652,7 @@ class RedeemProdukController extends Controller
     {
         $auth = $request->auth;
 
-        $checkPermission = $this->additional->checkPermission($request, 'EventFormController', 'method_update');
+        $checkPermission = $this->additional->checkPermission($request, 'RedeemProdukController', 'method_update');
 
         if ($checkPermission) {
             $ids = $request->ids;
