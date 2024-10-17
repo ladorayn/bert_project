@@ -356,6 +356,7 @@ class UserController extends Controller
                 'username' => 'required|without_spaces|max:255|unique:users,username',
                 'email' => 'required|without_spaces|max:255|email|unique:users,email',
                 'name' => 'required|max:255',
+                'community_id' => 'required',
                 // 'password' => [
                 //     'required',
                 //     'string',

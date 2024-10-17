@@ -41,7 +41,7 @@ class EventFormController extends Controller
         $checkPermission2 = $this->additional->checkPermission($request, 'EventEmployeeFormController', 'method_read');
         if ($checkPermission || $checkPermission2) {
             $download = $request->download;
-            $event = $request->event;
+            $event = urldecode($request->event);
             $id_user = $request->id_user;
             $date = $request->date;
             $status = $request->status;
@@ -72,6 +72,8 @@ class EventFormController extends Controller
                 ->leftJoin("community as b", "b.id", "=", "event_form.community_base")
                 ->where("event_form.status","pending")
                 ->orderBy($sort_field, $sort_type);
+
+
 
             if ($event) {
                 $data = urldecode($event);
@@ -138,6 +140,17 @@ class EventFormController extends Controller
             }else{
                 $query = $query->where('event_form.is_employee', 0);
             }
+
+            // $sql = $query->toSql();
+
+            // // Ambil parameter yang akan di-bind
+            // $bindings = $query->getBindings();
+
+            // // Debug SQL lengkap dengan nilai bind-nya
+            // $fullSql = vsprintf(str_replace('?', '%s', $sql), $bindings);
+
+            // dd($fullSql);
+
 
             if ($download == "download") {
                 $response = $query->get();
