@@ -43,5 +43,10 @@ class RedeemProduk extends Model
 		  return $this->belongsTo('App\Models\User','user_id','user_id');
     }
 
+    public function relproduk()
+    {
+		  return $this->belongsTo('App\Models\Produk','id','produk_id');
+    }
+
 
 }

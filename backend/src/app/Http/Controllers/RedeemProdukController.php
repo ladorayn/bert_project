@@ -198,7 +198,7 @@ class RedeemProdukController extends Controller
             foreach ($datas as $data) {
                 $sheet->setCellValue('A' . $x, @$data->id);
                 $sheet->setCellValue('B' . $x, @$data->username);
-                $sheet->setCellValue('C' . $x, @$data->produk);
+                $sheet->setCellValue('C' . $x, @$data->relproduk->nama);
                 $sheet->setCellValue('D' . $x, @$data->point);
                 $sheet->setCellValue('E' . $x, @$data->tanggal);
                 $sheet->setCellValue('F' . $x, @$data->status);
