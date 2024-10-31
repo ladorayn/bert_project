@@ -113,9 +113,19 @@
                             <div class="overlay-container">
                                 <label>Kecamatan</label>
                                 <!-- kota -->
-                                <select required name='kecamatan' v-model="modelKecamatan">
+                                <select required name='kecamatan' v-model="modelKecamatan" @change="loadKelurahan(modelKecamatan.kode)">
                                     <option value="">Select an option</option>
-                                    <option v-for="item in kecamatan" :value="item.nama" :key="item">{{
+                                    <option v-for="item in kecamatan" :value="item" :key="item">{{
+                                        item.nama }}</option>
+                                </select>
+                            </div>
+
+                            <div class="overlay-container">
+                                <label>Kelurahan</label>
+                                <!-- kota -->
+                                <select required name='kelurahan' v-model="modelKelurahan">
+                                    <option value="">Select an option</option>
+                                    <option v-for="item in kelurahan" :value="item" :key="item">{{
                                         item.nama }}</option>
                                 </select>
                             </div>
@@ -173,9 +183,11 @@ export default {
             provinsi: [],
             kota: [],
             kecamatan: [],
+            kelurahan: [],
             modelProvinsi: [],
             modelKota: [],
-            modelKecamatan: "",
+            modelKecamatan: [],
+            modelKelurahan: [],
             points: [],
             todayName: '',
             setting: [],
@@ -443,6 +455,45 @@ export default {
                     }
                 });
         },
+
+        loadKelurahan(kode_kecamatan) {
+            const baseURI = this.$settings.endPoint + "daerah/select-kelurahan/" + kode_kecamatan;
+
+            return this.$http
+                .get(
+                    baseURI,
+                    {
+                        timeout: 100000,
+                    }
+                )
+                .then((response) => {
+                    this.kelurahan = response.data.datas;
+                    // this.modelKecamatan = this.detailUser.kecamatan;
+                }).catch(error => {
+
+                    console.log('Error:', error);
+
+                    if (error.code == "ECONNABORTED") {
+                        this.error(this.$t("check_internet_connection_txt"));
+
+                    } else {
+
+                        if (error.response) {
+                            if (error.response.status === 422) {
+                                this.errors = error.response.data.errors;
+                                this.resultError(error.response.data.errors);
+                            } else if (error.response.status === 500) {
+                                this.$router.push('/server-error');
+                            } else if (error.response.status === 401) {
+                                this.$router.push("/authorized-error");
+                            } else {
+                                this.$router.push('/page-not-found');
+                            }
+                        }
+
+                    }
+                });
+        },
         riwayat() {
             this.$router.push("/user/redeem-history");
         },
@@ -501,8 +552,10 @@ export default {
             formData.append("nama_lengkap", this.forms.nama_lengkap);
             formData.append("wa", this.forms.wa);
             formData.append("alamat_lengkap", this.forms.alamat_lengkap);
+            formData.append("provinsi", this.modelProvinsi.nama);
             formData.append("kota", this.modelKota.nama);
-            formData.append("kecamatan", this.modelKecamatan);
+            formData.append("kecamatan", this.modelKecamatan.nama);
+            formData.append("kelurahan", this.modelKelurahan.nama);
             formData.append("kode_pos", this.forms.kode_pos);
 
             const baseURI = this.$settings.endPoint + "redeem-produk/create";

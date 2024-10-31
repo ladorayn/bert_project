@@ -222,6 +222,17 @@ export default {
           },
         },
         {
+          label: "Provinsi",//this.$t("priority_txt"),
+          field: "provinsi",
+          filterOptions: {
+            enabled: false, // enable filter for this column
+            placeholder: "Filter By Alamat", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+        {
           label: "Kota",//this.$t("priority_txt"),
           field: "kota",
           filterOptions: {
@@ -235,6 +246,17 @@ export default {
         {
           label: "Kecamatan",//this.$t("priority_txt"),
           field: "kecamatan",
+          filterOptions: {
+            enabled: false, // enable filter for this column
+            placeholder: "Filter By Alamat", //+this.$t("priority_txt"), // placeholder for filter input
+            filterValue: "", // initial populated value for this filter
+            filterDropdownItems: [], // dropdown (with selected values) instead of text input
+            trigger: "enter", //only trigger on enter not on keyup
+          },
+        },
+        {
+          label: "Kelurahan",//this.$t("priority_txt"),
+          field: "kelurahan",
           filterOptions: {
             enabled: false, // enable filter for this column
             placeholder: "Filter By Alamat", //+this.$t("priority_txt"), // placeholder for filter input

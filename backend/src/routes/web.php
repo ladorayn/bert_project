@@ -379,6 +379,7 @@ Route::group([
             Route::get('/select-provinsi', 'DaerahController@selectProvinsi');
             Route::get('/select-kota/{kode_provinsi}', 'DaerahController@selectKota');
             Route::get('/select-kecamatan/{kode_kota}', 'DaerahController@selectKecamatan');
+            Route::get('/select-kelurahan/{kode_kecamatan}', 'DaerahController@selectKelurahan');
         });
 
 

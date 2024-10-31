@@ -682,8 +682,61 @@ class DaerahController extends Controller
                 $sort_type = $request->sort_type;
             }
 
-            $query = DaerahKEcamatan::where('nama', 'like', '%' . $kecamatan . '%')
+            $query = DaerahKecamatan::where('nama', 'like', '%' . $kecamatan . '%')
                 ->where('parent', $kode_kota)
+                ->orderBy($sort_field, $sort_type);
+
+
+            if ($perPage < 0) {
+                $perPage = $query->count();
+            }
+            $response = $query->get();
+
+
+            return response()
+                ->json(['status' => 200, 'datas' => $response, 'errors' => null])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(200);
+        } else {
+
+            $message = trans("translate.forbiddenAccess");
+            return response()
+                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
+                ->withHeaders([
+                    'Content-Type' => 'application/json',
+                ])
+                ->setStatusCode(403);
+        }
+
+    }
+
+    public function selectKelurahan(Request $request, $kode_kecamatan)
+    {
+        $auth = $request->auth;
+
+        $checkPermission = $this->additional->checkPermission($request, 'DaerahController', 'method_read');
+
+        if ($checkPermission) {
+
+            $kelurahan = $request->kelurahan;
+
+            $sort_field = "nama";
+            $sort_type = "ASC";
+
+            $perPage = $request->limit;
+            if (!$perPage) {
+                $perPage = 10;
+            }
+
+            if ($request->sort_type && $request->sort_type != 'none') {
+                $sort_field = $request->sort_field;
+                $sort_type = $request->sort_type;
+            }
+
+            $query = DaerahKelurahan::where('nama', 'like', '%' . $kelurahan . '%')
+                ->where('parent', $kode_kecamatan)
                 ->orderBy($sort_field, $sort_type);
 
 
