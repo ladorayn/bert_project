@@ -143,7 +143,7 @@
 
                         </form>
 
-                        <div class="attention-box">
+                        <div v-if="detailUser.community_id !== 12 && detailUser.community_id !== 13" class="attention-box">
                             <h2>Terms and Conditions:</h2>
                             <ol>
                                 <li>Product akan dikirim setiap 2 minggu sekali menyesuaikan tim pengiriman barang & dihubungi oleh Admin.</li>

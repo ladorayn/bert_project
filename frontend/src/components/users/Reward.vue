@@ -170,6 +170,14 @@ export default {
         getExpiryDate(date) {
             if (!date) return '';
 
+            if (this.detailUser.community_id == 12 || this.detailUser.community_id ==13){
+                const givenDate = new Date(date);
+                const nextYear = givenDate.getFullYear() + 1;
+                
+                // Mengatur tanggal menjadi 1 Januari di tahun berikutnya
+                return new Date(nextYear, 0, 1);
+            }
+
             const inputDate = new Date(date);
 
             // Check if form.date is less than or equal to 30 September 2024

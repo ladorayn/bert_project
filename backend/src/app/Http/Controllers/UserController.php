@@ -749,6 +749,12 @@ class UserController extends Controller
 
     public function expPoint(Request $request)
     {
+        set_time_limit(0);
+        error_reporting(0);
+        ini_set('memory_limit', '-1');
+        ini_set('max_execution_time', 0);
+
+
 
         $validator = Validator::make($request->all(), [
             // 'community' => 'required',
@@ -765,14 +771,16 @@ class UserController extends Controller
 
         $user = User::select("user_id", "point")->whereIn("community_id", [1, 8, 9])->get();
 
+
+        // return count($user);
         $twoMonthAgo = Carbon::now()->subMonth(2)->format('Y-m-d');;
-return $twoMonthAgo;
+// return $twoMonthAgo;
         foreach ($user as $row) {
             $user_id = $row->user_id;
             $eventPoint = EventForm::where('status', 'valid')
                 ->where('date', '>=', $twoMonthAgo)
                 ->where('id_user', $user_id)
-                ->sum('points');
+                ->sum('point');
             if ($row->point > $eventPoint) {
                 User::where('user_id', $user_id)->update([
                     "point" => $eventPoint
