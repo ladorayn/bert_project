@@ -78,8 +78,10 @@
                                 <div class='content'>
                                     <div>
                                         <div class='text'>
-                                            <div class='title'>{{ form.event.type.type }}</div>
-                                            <div><b>{{ form.event.name }}</b></div>
+                                            <!--div class='title'>{{ form.event.type.type}}</div>
+                                            <div><b>{{ form.event.name }}</b></div-->
+                                            <div class='title'>{{ form.event?.type?.type || 'No Type Available' }}</div>
+                                            <div><b>{{ form.event?.name || 'No Name Available' }}</b></div>
                                         </div>
                                         <div class="status"
                                             :class="form.status == 'valid' ? 'status-valid' : (form.status == 'invalid' ? 'status-invalid' : 'status-pending')">
@@ -168,6 +170,7 @@ export default {
         //     return inputDate.toLocaleDateString('id-ID', options); // Outputs as 'DD Month YYYY'
         // },
         getExpiryDate(date) {
+        
             if (!date) return '';
 
             if (this.detailUser.community_id == 12 || this.detailUser.community_id ==13){
@@ -175,7 +178,12 @@ export default {
                 const nextYear = givenDate.getFullYear() + 1;
                 
                 // Mengatur tanggal menjadi 1 Januari di tahun berikutnya
-                return new Date(nextYear, 0, 1);
+                // return new Date(nextYear, 0, 31);
+                const formattedDate = new Date(nextYear, 0, 31);
+
+                // Format hasil sebagai '31 January 2025'
+                const options = { day: '2-digit', month: 'long', year: 'numeric' };
+                return formattedDate.toLocaleDateString('en-GB', options); // Output: '31 January 2025'
             }
 
             const inputDate = new Date(date);
@@ -195,6 +203,7 @@ export default {
             // Format hasil sebagai 'DD Month YYYY'
             const options = { day: '2-digit', month: 'long', year: 'numeric' };
             return inputDate.toLocaleDateString('id-ID', options); // Output dalam format 'DD Month YYYY'
+        
         },
 
         resultError(data) {

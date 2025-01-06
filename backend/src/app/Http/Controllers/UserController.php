@@ -774,7 +774,7 @@ class UserController extends Controller
 
         // return count($user);
         $twoMonthAgo = Carbon::now()->subMonth(2)->format('Y-m-d');;
-// return $twoMonthAgo;
+ //return $twoMonthAgo;
         foreach ($user as $row) {
             $user_id = $row->user_id;
             $eventPoint = EventForm::where('status', 'valid')

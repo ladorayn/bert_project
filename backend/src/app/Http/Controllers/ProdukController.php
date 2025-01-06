@@ -401,7 +401,7 @@ class ProdukController extends Controller
                     $file = @$request->file('image');
                     $path = public_path('produk');
                     $file_name = $file->getClientOriginalName();
-                    $file_name = $file->getClientOriginalName();
+                    // $file_name = $file->getClientOriginalName();
                     // $extension = explode('.', $file_name);
                     // $name = $model->id . "." . end($extension);
                     $name = $model->id."_" . $file_name;
