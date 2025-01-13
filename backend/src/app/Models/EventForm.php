@@ -21,6 +21,8 @@ class EventForm extends Model
         "updated_by",
         "community_id",
         "community_base",
+        "event",
+        "type",
     );
     public $timestamps = true;
 

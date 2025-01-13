@@ -20,6 +20,7 @@ use App\Http\Controllers\AdditionalController as Additional;
 
 use App\Models\EventForm;
 use App\Models\Event;
+use App\Models\EventType;
 use App\Models\User;
 use App\Models\Community;
 use Closure;
@@ -365,6 +366,10 @@ class EventFormController extends Controller
             $model->is_employee = $checkPermission2?1:0;
             $model->created_by = $auth->username;
             $model->updated_by = $auth->username;
+
+            $model->event = $event->name;
+            $EventType = EventType::where("id", $event->id_type)->first();
+            $model->type = $EventType->type;
             $model->save();
 
             if ($request->file('image')) {
