@@ -3,6 +3,7 @@ return [
 
     'default' => 'mysql',
     'fetch' => PDO::FETCH_CLASS,
+    'migrations' => 'migrations',
     'connections' => [
          'mysql' => [
              'driver'    => 'mysql',
