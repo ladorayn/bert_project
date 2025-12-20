@@ -379,7 +379,7 @@ export default {
     },
 
     loadRole() {
-      const baseURI = this.$settings.endPoint + "/role?limit=10";
+      const baseURI = this.$settings.endPoint + "role?limit=10";
       this.isLoading = true;
       return this.$http
         .get(
