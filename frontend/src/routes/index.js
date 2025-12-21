@@ -3,6 +3,10 @@ import VueRouter from "vue-router";
 import { isLoggedIn } from '@/middleware/auth'
 
 import LandingPage from "@/components/LandingPage.vue";
+import NewLandingPage from "@/components/NewLandingPage.vue";
+import KomunitasKami from "@/components/KomunitasKami.vue";
+import BenefitBertPoints from "@/components/BenefitBertPoints.vue";
+import ComponentShowcase from "@/components/ComponentShowcase.vue";
 import UserLogin from "@/components/UserLogin.vue";
 import UserRegistrasi from "@/components/UserRegistrasi.vue";
 import ForgotPassword from "@/components/ForgotPassword.vue";
@@ -95,6 +99,46 @@ const routes = [
     },
     name: "LandingPage",
     component: LandingPage
+  },
+
+  {
+    path: "/new",
+    meta: {
+      title: "BERT - Beranda",
+      allowAnonymous: true
+    },
+    name: "NewLandingPage",
+    component: NewLandingPage
+  },
+
+  {
+    path: "/komunitas",
+    meta: {
+      title: "BERT - Komunitas Kami",
+      allowAnonymous: true
+    },
+    name: "KomunitasKami",
+    component: KomunitasKami
+  },
+
+  {
+    path: "/benefit",
+    meta: {
+      title: "BERT - Benefit BERT Points",
+      allowAnonymous: true
+    },
+    name: "BenefitBertPoints",
+    component: BenefitBertPoints
+  },
+
+  {
+    path: "/components",
+    meta: {
+      title: "BERT - Component Showcase",
+      allowAnonymous: true
+    },
+    name: "ComponentShowcase",
+    component: ComponentShowcase
   },
 
   {
