@@ -31,44 +31,7 @@
             </bert-button>
           </div>
           <div class="hero-phones">
-            <div class="phone-mockup phone-left">
-              <div class="phone-screen">
-                <div class="phone-content">
-                  <div class="phone-header">Reward Points</div>
-                  <div class="phone-text">dan Award Points</div>
-                  <div class="phone-desc">Dapatkan Reward Points dari berbagai aktivitas di BERT Points</div>
-                  <div class="phone-icon">⭐</div>
-                </div>
-              </div>
-            </div>
-            <div class="phone-mockup phone-center">
-              <div class="phone-screen">
-                <div class="phone-content orange-theme">
-                  <div class="phone-header">Points</div>
-                  <div class="phone-points">
-                    <span class="point-item">💧 1.000</span>
-                    <span class="point-item">🏆 1.000</span>
-                  </div>
-                  <div class="phone-buttons">
-                    <button class="phone-btn">Tukar Poin</button>
-                    <button class="phone-btn">Riwayat Poin</button>
-                  </div>
-                </div>
-              </div>
-            </div>
-            <div class="phone-mockup phone-right">
-              <div class="phone-screen">
-                <div class="phone-content">
-                  <div class="phone-header">Misi Harian</div>
-                  <div class="phone-mission">
-                    <div class="mission-item">
-                      <div class="mission-avatar"></div>
-                      <div class="mission-text">Misi Harian Profil</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <img src="@/assets/phones-dashboard.png" alt="BERT Points" class="logo-img" />
           </div>
         </div>
       </section>
@@ -79,20 +42,14 @@
           <div class="about-content">
             <div class="about-icon">
               <div class="bert-icon">
-                <svg width="120" height="120" viewBox="0 0 120 120" fill="none">
-                  <circle cx="60" cy="60" r="60" fill="#F59E0B"/>
-                  <path d="M40 45C40 40 45 35 60 35C75 35 80 40 80 45C80 50 75 55 60 55C45 55 40 50 40 45Z" fill="white"/>
-                  <circle cx="50" cy="70" r="8" fill="white"/>
-                  <circle cx="70" cy="70" r="8" fill="white"/>
-                  <path d="M45 85C45 85 52.5 90 60 90C67.5 90 75 85 75 85" stroke="white" stroke-width="3" stroke-linecap="round"/>
-                </svg>
+                <img src="@/assets/berts-logo.png" alt="BERT Points" class="logo-img" />
               </div>
             </div>
             <div class="about-text">
               <h2 class="about-title">Apa Itu Bert Points?</h2>
               <p class="about-description">
                 Bert Points adalah Program Rewards dari BERT's Community untuk 
-                mengapresiasi keaktifan member dalam kegiatan komunitas.<br><br>
+                mengapresiasi keaktifan member dalam kegiatan komunitas.
                 Di sini, para anggota komunitas dapat membangun network, 
                 mengikuti beragam event brand, dan mendapatkan produk gratis!
               </p>
@@ -103,25 +60,21 @@
 
       <!-- Communities Section -->
       <section id="komunitas" class="communities-section">
-        <div class="section-container">
-          <div class="section-header">
-            <h2 class="section-title">Komunitas Kami</h2>
-          </div>
-          
-          <div class="communities-grid">
-            <div class="community-item">
-              <div class="community-logo ibu2canggih">
-                <img src="/assets/images/ibu2canggih-logo.png" alt="Ibu2Canggih" class="community-img" />
-              </div>
+        <div class="communities-container">
+          <div class="communities-content">
+            <div class="communities-title-section">
+              <h2 class="section-title">Komunitas Kami</h2>
             </div>
-            <div class="community-item">
-              <div class="community-logo geng-glowing">
-                <img src="/assets/images/geng-glowing-logo.png" alt="Geng Glowing" class="community-img" />
+            
+            <div class="communities-logos">
+              <div class="community-logo-item">
+                <img src="@/assets/ibu-canggih.png" alt="Ibu2Canggih" class="community-logo-img" />
               </div>
-            </div>
-            <div class="community-item">
-              <div class="community-logo ikan-galau">
-                <img src="/assets/images/ikan-galau-logo.png" alt="Ikan Galau" class="community-img" />
+              <div class="community-logo-item">
+                <img src="@/assets/geng-glowing.png" alt="Geng Glowing" class="community-logo-img" />
+              </div>
+              <div class="community-logo-item">
+                <img src="@/assets/ikan-galau.png" alt="Ikan Galau" class="community-logo-img" />
               </div>
             </div>
           </div>
@@ -624,7 +577,7 @@ export default {
   margin: 0 auto;
   padding: 0 var(--space-6);
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: 1fr;
   gap: var(--space-16);
   align-items: center;
 }
@@ -745,7 +698,7 @@ export default {
 
 /* About Section */
 .about-section {
-  padding: var(--space-20) 0;
+  padding-bottom: var(--space-20);
   background: white;
 }
 
@@ -760,9 +713,9 @@ export default {
 }
 
 .about-title {
-  font-size: var(--text-3xl);
-  font-weight: var(--font-bold);
-  color: var(--neutral-800);
+  font-size: 48px;
+  font-weight: 700;
+  color: #292D32;
   margin: 0 0 var(--space-6) 0;
 }
 
@@ -776,34 +729,64 @@ export default {
 /* Communities Section */
 .communities-section {
   padding: var(--space-16) 0;
-  background: #F5F5F5;
+  background: #F1F9FF;
 }
 
-.communities-grid {
+.communities-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 var(--space-6);
+}
+
+.communities-content {
   display: flex;
-  justify-content: center;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: var(--space-12);
+}
+
+.communities-title-section {
+  flex-shrink: 0;
+}
+
+.communities-title-section .section-title {
+  font-size: var(--text-5xl);
+  font-weight: var(--font-bold);
+  color: var(--text-dark);
+  margin: 0;
+  text-align: left;
+}
+
+.communities-logos {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
   gap: var(--space-8);
-  margin-top: var(--space-8);
+  flex-direction: row;
 }
 
-.community-item {
-  text-align: center;
-}
-
-.community-logo {
-  width: 200px;
-  height: 100px;
+.community-logo-item {
   display: flex;
   align-items: center;
   justify-content: center;
   background: white;
+  padding: var(--space-4) var(--space-6);
   border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+  min-width: 140px;
+  min-height: 80px;
+}
+
+.community-logo-item:hover {
+  transform: translateY(-2px);
   box-shadow: var(--shadow-md);
 }
 
-.community-img {
+.community-logo-img {
+  height: 60px;
+  width: auto;
   max-width: 150px;
-  max-height: 60px;
   object-fit: contain;
 }
 
@@ -1357,7 +1340,7 @@ export default {
 }
 
 .section-title {
-  font-size: var(--text-3xl);
+  font-size: var(--text-5xl);
   font-weight: var(--font-bold);
   color: var(--neutral-800);
   margin: 0 0 var(--space-4) 0;
@@ -1409,9 +1392,16 @@ export default {
     gap: var(--space-8);
   }
   
-  .communities-grid {
+  .communities-content {
     flex-direction: column;
-    align-items: center;
+    gap: var(--space-6);
+    text-align: center;
+  }
+  
+  .communities-logos {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: var(--space-4);
   }
   
   .benefits-grid {
