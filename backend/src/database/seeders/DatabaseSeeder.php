@@ -13,7 +13,30 @@ class DatabaseSeeder extends Seeder
      */
     public function run()
     {
-        $this->call(RoleSeeder::class);
-        $this->call(UserSeeder::class);
+        $this->call([
+            RolesTableSeeder::class,
+            CommunityTableSeeder::class,
+            PermissionsTableSeeder::class,
+            PermissionRoleTableSeeder::class,
+            EventTypeTableSeeder::class,
+            CampaignCategoryTableSeeder::class,
+            CampaignTypeProjectTableSeeder::class,
+            MasterPersonalTableSeeder::class,
+            WaGroupTableSeeder::class,
+            SettingTableSeeder::class,
+            
+            // Seeder untuk data geografis
+            DaerahProvinsiTableSeeder::class,
+            MasterKotaTableSeeder::class,
+            
+            // Seeder untuk data utama
+            UsersTableSeeder::class,
+            ProdukTableSeeder::class,
+            ArticleTableSeeder::class,
+            BannerTableSeeder::class,
+            EventTableSeeder::class,
+            CampaignTableSeeder::class,
+            CampaignQuestionTableSeeder::class,
+        ]);
     }
 }
