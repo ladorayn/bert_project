@@ -1,14 +1,16 @@
 const { defineConfig } = require('@vue/cli-service')
 
 module.exports = defineConfig({
-  transpileDependencies: true,
-  devServer: {
-    historyApiFallback: true,
-  },
+  transpileDependencies: true
+})
+
+
+module.exports = {
   chainWebpack: config => {
     config.module.rules.delete('eslint');
-  },
-})
+  },  
+
+}
 
 // module.exports = {
 //   transpileDependencies: true,
