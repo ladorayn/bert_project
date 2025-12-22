@@ -73,11 +73,13 @@
             </p>
           </div>
           
-          <div class="pointers-showcase">
+          <div class="pointers-bg">
+            <div class="pointers-showcase">
             <div class="pointer-card">
-              <div class="pointer-image">
-                <img src="@/assets/testi1.svg" alt="Salma Nadiya" class="pointer-photo" />
+              <div class="pointer-image-header">
+                <img src="@/assets/pointers-1.svg" alt="Salma Nadiya" class="pointer-photo" />
               </div>
+              
               <div class="pointer-info">
                 <h3 class="pointer-name">Salma Nadiya</h3>
                 <p class="pointer-community">Komunitas Ibu2Canggih</p>
@@ -86,15 +88,19 @@
             </div>
             
             <div class="pointer-card">
-              <div class="pointer-image">
-                <img src="@/assets/testi2.svg" alt="Aprilia" class="pointer-photo" />
+              <div class="pointer-image-header">
+                <img src="@/assets/pointers-2.svg" alt="Aprilia" class="pointer-photo" />
               </div>
+              
               <div class="pointer-info">
                 <h3 class="pointer-name">Aprilia</h3>
                 <p class="pointer-community">Komunitas Geng Glowing</p>
-                <p class="pointer-points">Total BERT's Point: 1.100</p>
+                <div class="pointer-points">
+                  Total BERT's Point: 1.100
+                </div>
               </div>
             </div>
+          </div>
           </div>
         </div>
       </section>
@@ -113,10 +119,7 @@
               </div>
               <div class="benefit-content">
                 <div class="benefit-icon">
-                  <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                    <circle cx="20" cy="20" r="20" fill="var(--blue-medium)"/>
-                    <path d="M15 20L18 23L25 16" stroke="white" stroke-width="2" fill="none"/>
-                  </svg>
+                  <img src="@/assets/benefit-logo-1.svg" alt="Benefit 1" class="benefit-photo" />
                 </div>
                 <p class="benefit-text">
                   Dapat kesempatan 
@@ -132,10 +135,7 @@
               </div>
               <div class="benefit-content">
                 <div class="benefit-icon">
-                  <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                    <circle cx="20" cy="20" r="20" fill="var(--blue-medium)"/>
-                    <path d="M12 18L20 22L28 18M12 14L20 18L28 14L20 10L12 14Z" stroke="white" stroke-width="2" fill="none"/>
-                  </svg>
+                  <img src="@/assets/benefit-logo-3.svg" alt="Benefit 1" class="benefit-photo" />
                 </div>
                 <p class="benefit-text">
                   Membangun koneksi dan bisa 
@@ -151,10 +151,7 @@
               </div>
               <div class="benefit-content">
                 <div class="benefit-icon">
-                  <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
-                    <circle cx="20" cy="20" r="20" fill="var(--blue-medium)"/>
-                    <path d="M20 12L22 18H28L23 22L25 28L20 25L15 28L17 22L12 18H18L20 12Z" fill="white"/>
-                  </svg>
+                  <img src="@/assets/benefit-logo-4.svg" alt="Benefit 1" class="benefit-photo" />
                 </div>
                 <p class="benefit-text">
                   Mendapatkan beragam hadiah 
@@ -181,7 +178,7 @@
               </bert-button>
             </div>
             <div class="rewards-visual">
-              <img src="@/assets/phones-dashboard.png" alt="Rewards Dashboard" class="rewards-image" />
+              <img src="@/assets/claim-reward.svg" alt="Rewards Dashboard" class="rewards-image" />
             </div>
           </div>
         </div>
@@ -191,8 +188,8 @@
       <section class="campaign-section">
         <div class="section-container">
           <div class="campaign-content">
-            <div class="campaign-image">
-              <img src="@/assets/community-photo.png" alt="Campaign" class="campaign-photo" />
+            <div class="rewards-visual">
+              <img src="@/assets/register-now.svg" alt="Rewards Dashboard" class="rewards-image" />
             </div>
             <div class="campaign-text">
               <h2 class="campaign-title">
@@ -214,11 +211,15 @@
         <div class="cta-container">
           <div class="cta-content">
             <h2 class="cta-title">Tertarik Untuk Bekerja Sama?</h2>
-            <bert-button variant="white" size="lg" class="cta-button">
+            <bert-button variant="outline" size="lg" class="cta-button">
               Klik Disini!
             </bert-button>
           </div>
         </div>
+      </section>
+
+      <section class="empty-section">
+
       </section>
 
       <!-- Footer -->
@@ -408,58 +409,144 @@ export default {
 }
 
 .pointers-showcase {
-  background: linear-gradient(135deg, var(--yellow-main) 0%, var(--yellow-soft) 100%);
-  border-radius: var(--radius-2xl);
-  padding: var(--space-12);
+  position: relative;
+  z-index: 1;
   display: flex;
   justify-content: center;
   gap: var(--space-12);
+  transform: translateY(-60px);
 }
 
 .pointer-card {
   background: white;
-  border-radius: var(--radius-xl);
-  padding: var(--space-6);
+  border-radius: 24px;
+  padding: 0; 
   text-align: center;
-  box-shadow: var(--shadow-lg);
-  max-width: 300px;
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0,0,0,0.02);
+  max-width: 320px;
+  width: 100%;
+  transition: all 0.4s ease;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
 }
 
-.pointer-image {
-  margin-bottom: var(--space-4);
+.pointer-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.12);
+}
+
+.pointer-image-header {
+  width: 100%;
+  height: 220px;
+  background-color: #f0f0f0;
+  position: relative;
 }
 
 .pointer-photo {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+  object-position: center top;
+  border-radius: 0;
+  border: none;
+  display: block;
+}
+
+/* Content Container */
+.pointer-info {
+  padding: 24px; /* Padding moves here */
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  flex-grow: 1;
 }
 
 .pointer-name {
-  font-size: var(--text-xl);
-  font-weight: var(--font-bold);
+  font-size: var(--text-2xl);
+  font-weight: 800;
   color: var(--text-dark);
-  margin: 0 0 var(--space-2) 0;
+  margin: 0;
 }
 
 .pointer-community {
-  font-size: var(--text-sm);
+  font-size: var(--text-base);
   color: var(--text-dark-grey);
-  margin: 0 0 var(--space-2) 0;
+  margin-bottom: var(--space-4);
+}
+
+.pointer-badge {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--text-dark);
+  background: var(--yellow-main);
+  padding: 8px 16px;
+  border-radius: 20px;
+  align-self: center; /* Centers the badge */
+  display: inline-block;
+  margin-top: auto; /* Pushes badge to bottom if cards have uneven text */
 }
 
 .pointer-points {
-  font-size: var(--text-base);
   font-weight: var(--font-semibold);
-  color: var(--text-dark);
-  margin: 0;
+}
+
+.pointers-bg {
+  position: relative;
+  margin-top: var(--space-20);
+  padding-bottom: var(--space-20);
+}
+
+.pointers-bg::before {
+  content: "";
+  position: absolute;
+  top: 80px;               /* ← pushes yellow down */
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: var(--yellow-main);
+  border-radius: var(--radius-3xl);
+  z-index: 0;
+}
+
+
+@media (max-width: 768px) {
+  .pointers-bg::before {
+    top: 120px;
+    border-radius: var(--radius-2xl);
+  }
+
+  .pointers-showcase {
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-8);
+    transform: translateY(-40px);
+  }
+
+  .pointer-card {
+    width: 100%;
+    max-width: 340px;
+  }
+
+  .pointer-photo {
+    height: 180px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pointers-bg::before {
+    top: 140px;
+  }
+
+  .pointer-photo {
+    height: 160px;
+  }
 }
 
 /* Benefits Section */
 .benefits-section {
   padding: var(--space-20) 0;
-  background: white;
+  background: var(--blue-soft);
 }
 
 .benefits-grid {
@@ -470,24 +557,23 @@ export default {
 
 .benefit-item {
   text-align: center;
+  background-color: white;
+  padding: 8px 0px 36px 0px;
+  border-radius: 12px;
+  box-shadow: var(--shadow-md);
 }
 
 .benefit-image {
   margin-bottom: var(--space-6);
   border-radius: var(--radius-xl);
   overflow: hidden;
-  box-shadow: var(--shadow-md);
-}
-
-.benefit-photo {
-  width: 100%;
-  height: 200px;
-  object-fit: cover;
 }
 
 .benefit-content {
+  padding-left: 8px;
+  padding-right: 8px;
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
   gap: var(--space-4);
 }
@@ -501,13 +587,13 @@ export default {
   color: var(--text-dark-grey);
   line-height: 1.6;
   margin: 0;
-  text-align: center;
+  text-align: start;
 }
 
 /* Rewards Claim Section */
 .rewards-claim-section {
   padding: var(--space-20) 0;
-  background: var(--text-ultrasoft);
+  background: white;
 }
 
 .rewards-content {
@@ -518,7 +604,7 @@ export default {
 }
 
 .rewards-title {
-  font-size: var(--text-3xl);
+  font-size: var(--text-4xl);
   font-weight: var(--font-bold);
   color: var(--text-dark);
   margin: 0 0 var(--space-8) 0;
@@ -583,22 +669,12 @@ export default {
 /* CTA Section */
 .cta-section {
   background-image: url('@/assets/cta-background.png');
-  background-size: cover;
+  background-size: contain;
   background-position: center;
   background-repeat: no-repeat;
+  background-color: white;
   padding: var(--space-20) 0;
   position: relative;
-}
-
-.cta-section::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, var(--yellow-main) 0%, var(--yellow-soft) 100%);
-  opacity: 0.9;
 }
 
 .cta-container {
@@ -631,6 +707,12 @@ export default {
   padding: var(--space-4) var(--space-8);
   font-weight: var(--font-semibold);
 }
+
+.empty-section {
+  height: 120px;
+  background-color: white;
+}
+
 
 /* Responsive Design */
 @media (max-width: 768px) {
