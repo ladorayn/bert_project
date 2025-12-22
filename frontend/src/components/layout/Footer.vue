@@ -18,8 +18,8 @@
               <router-link to="/new" class="footer-link">Beranda</router-link>
               <router-link to="/komunitas" class="footer-link">Komunitas Kami</router-link>
               <router-link to="/benefit" class="footer-link">Benefit Bert Points</router-link>
-              <a href="#faq" class="footer-link">FAQ</a>
-              <a href="#privacy" class="footer-link">Kebijakan Privasi</a>
+              <a href="/faq" class="footer-link">FAQ</a>
+              <router-link to="/kebijakan-privasi" class="footer-link">Kebijakan Privasi</router-link>
             </div>
             
             <div class="footer-column">

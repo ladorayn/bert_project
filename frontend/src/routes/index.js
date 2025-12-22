@@ -2,10 +2,12 @@ import Vue from "vue";
 import VueRouter from "vue-router";
 import { isLoggedIn } from '@/middleware/auth'
 
-import LandingPage from "@/components/LandingPage.vue";
+// import LandingPage from "@/components/LandingPage.vue";
 import NewLandingPage from "@/components/NewLandingPage.vue";
 import KomunitasKami from "@/components/KomunitasKami.vue";
 import BenefitBertPoints from "@/components/BenefitBertPoints.vue";
+import FAQ from "@/components/FAQ.vue";
+import KebijakanPrivasi from "@/components/KebijakanPrivasi.vue";
 import ComponentShowcase from "@/components/ComponentShowcase.vue";
 import UserLogin from "@/components/UserLogin.vue";
 import UserRegistrasi from "@/components/UserRegistrasi.vue";
@@ -91,18 +93,17 @@ const routes = [
   /**
    * Testing
    */
+  // {
+  //   path: "/",
+  //   meta: {
+  //     title: "BERT",
+  //     allowAnonymous: true
+  //   },
+  //   name: "LandingPage",
+  //   component: LandingPage
+  // },
   {
     path: "/",
-    meta: {
-      title: "BERT",
-      allowAnonymous: true
-    },
-    name: "LandingPage",
-    component: LandingPage
-  },
-
-  {
-    path: "/new",
     meta: {
       title: "BERT - Beranda",
       allowAnonymous: true
@@ -129,6 +130,26 @@ const routes = [
     },
     name: "BenefitBertPoints",
     component: BenefitBertPoints
+  },
+
+  {
+    path: "/faq",
+    meta: {
+      title: "BERT - FAQ",
+      allowAnonymous: true
+    },
+    name: "FAQ",
+    component: FAQ
+  },
+
+  {
+    path: "/kebijakan-privasi",
+    meta: {
+      title: "BERT - Kebijakan Privasi",
+      allowAnonymous: true
+    },
+    name: "KebijakanPrivasi",
+    component: KebijakanPrivasi
   },
 
   {
