@@ -626,6 +626,14 @@ export default {
   align-items: center;
   gap: var(--space-4);
   position: relative;
+  max-width: 100%;
+  overflow: hidden;
+}
+
+.hero-phones .logo-img {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
 }
 
 .phone-mockup {
@@ -1430,42 +1438,49 @@ export default {
 
 /* Responsive Design */
 @media (max-width: 768px) {
-  .nav-container {
-    flex-direction: column;
-    height: auto;
-    padding: var(--space-4) var(--space-6);
-    gap: var(--space-4);
-  }
-  
-  .nav-menu {
-    gap: var(--space-4);
-  }
-  
   .hero-container {
     grid-template-columns: 1fr;
     text-align: center;
-    gap: var(--space-8);
+    gap: var(--space-6);
+    padding: 0 var(--space-4);
+    max-width: 100vw;
+    overflow: hidden;
   }
   
   .hero-title {
-    font-size: var(--text-3xl);
+    font-size: var(--text-2xl);
+    line-height: 1.3;
   }
   
   .hero-phones {
-    flex-direction: column;
-    gap: var(--space-4);
+    justify-content: center;
+    max-width: 100%;
+    overflow: hidden;
+    padding: 0 var(--space-2);
+  }
+  
+  .hero-phones .logo-img {
+    max-width: 90vw;
+    width: 100%;
+    height: auto;
+    max-height: 250px;
+    object-fit: contain;
   }
   
   .phone-mockup {
-    width: 160px;
-    height: 320px;
+    width: 140px;
+    height: 280px;
   }
   
-  .about-content,
-  .benefits-content,
-  .how-to-content {
+  .about-content {
     grid-template-columns: 1fr;
-    gap: var(--space-8);
+    gap: var(--space-6);
+    text-align: center;
+    padding: 0 var(--space-4);
+  }
+  
+  .about-title {
+    font-size: var(--text-2xl);
   }
   
   .communities-content {
@@ -1480,13 +1495,76 @@ export default {
     gap: var(--space-4);
   }
   
-  .benefits-grid {
-    grid-template-columns: 1fr;
+  .community-logo-item {
+    min-width: 120px;
+    min-height: 70px;
   }
   
-  .testimonials-grid,
-  .social-grid {
+  .benefits-content {
     grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+  
+  .benefits-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-6);
+  }
+  
+  .benefit-item {
+    flex-direction: row;
+    text-align: left;
+    gap: var(--space-3);
+  }
+  
+  .how-to-content {
+    grid-template-columns: 1fr;
+    gap: var(--space-8);
+  }
+  
+  .phone-mockup-large {
+    width: 250px;
+    height: 500px;
+    margin: 0 auto;
+  }
+  
+  .how-to-title {
+    font-size: var(--text-2xl);
+    text-align: center;
+  }
+  
+  .steps-list {
+    gap: var(--space-4);
+  }
+  
+  .step-item {
+    flex-direction: row;
+    text-align: left;
+    gap: var(--space-3);
+  }
+  
+  .sponsors-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+  
+  .sponsor-logo {
+    width: 100px;
+    height: 50px;
+  }
+  
+  .cta-container {
+    flex-direction: column;
+    gap: var(--space-4);
+    text-align: center;
+  }
+  
+  .cta-title {
+    font-size: var(--text-xl);
+  }
+  
+  .testimonials-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
   }
   
   .testimonials-header {
@@ -1495,19 +1573,40 @@ export default {
     text-align: center;
   }
   
-  .footer-content {
-    grid-template-columns: 1fr;
-    gap: var(--space-8);
+  .testimonials-title {
+    font-size: var(--text-2xl);
   }
   
-  .footer-links {
+  .social-grid {
     grid-template-columns: 1fr;
+    gap: var(--space-4);
   }
   
-  .cta-container {
+  .social-title {
+    font-size: var(--text-2xl);
+  }
+  
+  .merchandise-carousel {
     flex-direction: column;
     gap: var(--space-4);
-    text-align: center;
+  }
+  
+  .merchandise-grid {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .merchandise-item {
+    width: 100%;
+    max-width: 250px;
+  }
+  
+  .section-container {
+    padding: 0 var(--space-4);
+  }
+  
+  .section-title {
+    font-size: var(--text-2xl);
   }
 }
 </style>

@@ -716,15 +716,45 @@ export default {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+  .section-container {
+    padding: 0 var(--space-4);
+  }
+  
+  .intro-title,
+  .section-title {
+    font-size: var(--text-2xl);
+    text-align: center;
+  }
+  
+  .intro-description,
+  .section-subtitle {
+    font-size: var(--text-base);
+    text-align: center;
+  }
+  
   .points-grid {
     grid-template-columns: 1fr;
     gap: var(--space-8);
+  }
+  
+  .point-type {
+    padding: var(--space-6);
+  }
+  
+  .point-title {
+    font-size: var(--text-xl);
   }
   
   .pointers-showcase {
     flex-direction: column;
     align-items: center;
     gap: var(--space-6);
+    padding: var(--space-8);
+  }
+  
+  .pointer-card {
+    max-width: 280px;
+    width: 100%;
   }
   
   .benefits-grid {
@@ -732,10 +762,20 @@ export default {
     gap: var(--space-6);
   }
   
+  .benefit-photo {
+    height: 150px;
+  }
+  
   .rewards-content,
   .campaign-content {
     grid-template-columns: 1fr;
     gap: var(--space-8);
+  }
+  
+  .rewards-title,
+  .campaign-title {
+    font-size: var(--text-2xl);
+    text-align: center;
   }
   
   .campaign-content {
@@ -746,11 +786,16 @@ export default {
     order: -1;
   }
   
-  .intro-title,
-  .rewards-title,
-  .campaign-title,
+  .campaign-photo {
+    height: 250px;
+  }
+  
   .cta-title {
     font-size: var(--text-2xl);
+  }
+  
+  .cta-container {
+    padding: 0 var(--space-4);
   }
 }
 </style>

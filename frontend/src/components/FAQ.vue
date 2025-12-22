@@ -287,22 +287,34 @@ export default {
 @media (max-width: 768px) {
   .section-container {
     padding: 0 var(--space-4);
+    max-width: 100%;
   }
   
   .faq-header {
     margin-bottom: var(--space-8);
+    gap: var(--space-3);
   }
   
   .faq-title {
-    font-size: var(--text-3xl);
+    font-size: var(--text-2xl);
+  }
+  
+  .faq-list {
+    gap: var(--space-3);
+  }
+  
+  .faq-item {
+    border-radius: var(--radius-md);
   }
   
   .faq-question {
     padding: var(--space-4);
+    gap: var(--space-3);
   }
   
   .faq-question h3 {
     font-size: var(--text-base);
+    line-height: 1.4;
   }
   
   .faq-answer-content {
@@ -311,6 +323,11 @@ export default {
   
   .faq-answer.open .faq-answer-content {
     padding: 0 var(--space-4) var(--space-4) var(--space-4);
+  }
+  
+  .faq-answer p {
+    font-size: var(--text-sm);
+    line-height: 1.5;
   }
 }
 </style>

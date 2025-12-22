@@ -556,8 +556,13 @@ export default {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+  .section-container {
+    padding: 0 var(--space-4);
+  }
+  
   .hero-title {
-    font-size: var(--text-3xl);
+    font-size: var(--text-2xl);
+    line-height: 1.3;
   }
   
   .gallery-grid {
@@ -569,14 +574,36 @@ export default {
     grid-row: span 1;
   }
   
+  .community-info {
+    padding: var(--space-4);
+    text-align: center;
+  }
+  
+  .community-name {
+    font-size: var(--text-xl);
+  }
+  
   .services-grid {
     grid-template-columns: 1fr;
     gap: var(--space-6);
   }
   
+  .service-img {
+    height: 150px;
+  }
+  
+  .service-title {
+    font-size: var(--text-base);
+  }
+  
+  .section-title {
+    font-size: var(--text-2xl);
+  }
+  
   .portfolio-carousel {
     flex-direction: column;
     gap: var(--space-4);
+    padding: 0 var(--space-4);
   }
   
   .portfolio-grid {
@@ -586,11 +613,16 @@ export default {
   
   .portfolio-item {
     width: 100%;
-    max-width: 300px;
+    max-width: 280px;
+    height: 180px;
   }
   
   .cta-title {
     font-size: var(--text-2xl);
+  }
+  
+  .cta-container {
+    padding: 0 var(--space-4);
   }
 }
 </style>

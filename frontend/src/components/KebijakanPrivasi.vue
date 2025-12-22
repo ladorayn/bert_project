@@ -271,28 +271,56 @@ export default {
 @media (max-width: 768px) {
   .section-container {
     padding: 0 var(--space-4);
+    max-width: 100%;
   }
   
   .privacy-header {
     margin-bottom: var(--space-8);
+    gap: var(--space-3);
   }
   
   .privacy-title {
-    font-size: var(--text-3xl);
+    font-size: var(--text-2xl);
+  }
+  
+  .privacy-content {
+    gap: var(--space-6);
   }
   
   .privacy-section-item {
     padding: var(--space-4);
+    border-radius: var(--radius-md);
   }
   
   .section-heading {
     font-size: var(--text-lg);
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+  
+  .bullet {
+    font-size: var(--text-base);
   }
   
   .section-text,
   .privacy-list li,
   .contact-item {
     font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+  
+  .privacy-list {
+    padding-left: var(--space-4);
+    margin: var(--space-3) 0;
+  }
+  
+  .privacy-list li {
+    margin-bottom: var(--space-2);
+  }
+  
+  .contact-info {
+    padding: var(--space-3);
+    margin-top: var(--space-3);
   }
 }
 </style>
