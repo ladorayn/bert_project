@@ -239,7 +239,7 @@ export default {
 }
 
 .bert-btn--outline {
-  background-color: transparent;
+  background-color: white;
   color: var(--yellow-main);
   border-color: var(--yellow-main);
 }

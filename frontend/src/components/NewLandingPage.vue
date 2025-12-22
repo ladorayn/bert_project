@@ -31,7 +31,7 @@
             </bert-button>
           </div>
           <div class="hero-phones">
-            <img src="@/assets/phones-dashboard.png" alt="BERT Points" class="logo-img" />
+            <img src="@/assets/device.png" alt="BERT Points" class="logo-img" />
           </div>
         </div>
       </section>
@@ -90,20 +90,15 @@
           
           <div class="benefits-content">
             <div class="benefits-image">
-              <bert-card variant="outlined" class="benefit-image-card">
-                <img src="/assets/images/community-photo.jpg" alt="Community Members" class="benefit-photo" />
-              </bert-card>
+              <div class="benefit-image-frame">
+                <img src="@/assets/community-photo.png" alt="Community Members" class="benefit-photo" />
+              </div>
             </div>
             
             <div class="benefits-grid">
               <div class="benefit-item">
-                <div class="benefit-icon blue">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
-                    <circle cx="9" cy="7" r="4"></circle>
-                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
-                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
-                  </svg>
+                <div class="benefit-icon">
+                  <img src="@/assets/benefit-logo-1.svg" />
                 </div>
                 <div class="benefit-text">
                   <h3>Membangun network dengan member lain</h3>
@@ -111,24 +106,8 @@
               </div>
               
               <div class="benefit-item">
-                <div class="benefit-icon blue">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
-                    <line x1="16" y1="2" x2="16" y2="6"></line>
-                    <line x1="8" y1="2" x2="8" y2="6"></line>
-                    <line x1="3" y1="10" x2="21" y2="10"></line>
-                  </svg>
-                </div>
-                <div class="benefit-text">
-                  <h3>Mengikuti beragam event brands dan komunitas</h3>
-                </div>
-              </div>
-              
-              <div class="benefit-item">
-                <div class="benefit-icon blue">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="20,6 9,17 4,12"></polyline>
-                  </svg>
+                <div class="benefit-icon">
+                  <img src="@/assets/benefit-logo-2.svg" />
                 </div>
                 <div class="benefit-text">
                   <h3>Memiliki kesempatan menjadi BERT's Influencers</h3>
@@ -136,10 +115,17 @@
               </div>
               
               <div class="benefit-item">
-                <div class="benefit-icon blue">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                  </svg>
+                <div class="benefit-icon">
+                  <img src="@/assets/benefit-logo-3.svg" />
+                </div>
+                <div class="benefit-text">
+                  <h3>Mengikuti beragam event brands dan komunitas</h3>
+                </div>
+              </div>
+              
+              <div class="benefit-item">
+                <div class="benefit-icon">
+                  <img src="@/assets/benefit-logo-4.svg" />
                 </div>
                 <div class="benefit-text">
                   <h3>Mendapatkan produk gratis dan eksklusif dari brands</h3>
@@ -154,46 +140,16 @@
       <section class="how-to-section">
         <div class="section-container">
           <div class="how-to-content">
-            <div class="how-to-phone">
-              <div class="phone-mockup-large">
-                <div class="phone-screen-large">
-                  <div class="registration-form">
-                    <h3>Member Registration</h3>
-                    <div class="form-field">
-                      <label>Nama Lengkap</label>
-                      <input type="text" placeholder="Masukkan Nama Lengkap" />
-                    </div>
-                    <div class="form-field">
-                      <label>Email</label>
-                      <input type="email" placeholder="Masukkan Email" />
-                    </div>
-                    <div class="form-field">
-                      <label>Password</label>
-                      <input type="password" placeholder="Masukkan Password" />
-                    </div>
-                    <div class="form-field">
-                      <label>No Handphone</label>
-                      <input type="tel" placeholder="Masukkan No Handphone" />
-                    </div>
-                    <div class="form-field">
-                      <label>Community</label>
-                      <select>
-                        <option>Pilih Komunitas</option>
-                      </select>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <img src="@/assets/mockup-regis-phone.png" />
             
             <div class="how-to-text">
               <h2 class="how-to-title">Cara Mengumpulkan<br>Bert Points</h2>
               
               <div class="steps-list">
-                <div class="step-item">
-                  <div class="step-number">1</div>
+                <div class="step-item-active">
+                  <div class="step-number-active">1</div>
                   <div class="step-text">
-                    <strong>Daftar, pilih komunitas, dan lengkapi profil data Anda</strong>
+                    Daftar, pilih komunitas, dan lengkapi profil data Anda
                   </div>
                 </div>
                 
@@ -211,10 +167,11 @@
                   </div>
                 </div>
               </div>
-              
-              <bert-button variant="primary" size="lg" class="learn-more-btn">
-                Cari Tahu Lebih Lanjut →
-              </bert-button>
+              <div class="learn-more-btn">
+                <bert-button variant="ghost">
+                  Cari Tahu Lebih Lanjut →
+                </bert-button>
+              </div>
             </div>
           </div>
         </div>
@@ -228,24 +185,12 @@
           </div>
           
           <div class="sponsors-grid">
-            <div class="sponsor-logo">
-              <img src="/assets/images/innisfree-logo.png" alt="Innisfree" />
-            </div>
-            <div class="sponsor-logo">
-              <img src="/assets/images/laneige-logo.png" alt="Laneige" />
-            </div>
-            <div class="sponsor-logo">
-              <img src="/assets/images/aestura-logo.png" alt="Aestura" />
-            </div>
-            <div class="sponsor-logo">
-              <img src="/assets/images/innisfree-logo.png" alt="Innisfree" />
-            </div>
-            <div class="sponsor-logo">
-              <img src="/assets/images/laneige-logo.png" alt="Laneige" />
-            </div>
-            <div class="sponsor-logo">
-              <img src="/assets/images/aestura-logo.png" alt="Aestura" />
-            </div>
+            <img src="@/assets/isntree.svg"/>
+            <img src="@/assets/laneige.svg"/>
+            <img src="@/assets/aestura.svg"/>
+            <img src="@/assets/isntree.svg"/>
+            <img src="@/assets/laneige.svg"/>
+            <img src="@/assets/aestura.svg"/>
           </div>
         </div>
       </section>
@@ -257,7 +202,7 @@
             <h2 class="cta-title">Ingin Menjadi Brand Partner Kami?</h2>
           </div>
           <div class="cta-action">
-            <bert-button variant="white" size="lg">
+            <bert-button variant="outline">
               Klik Disini!
             </bert-button>
           </div>
@@ -319,8 +264,16 @@
           <div class="social-grid">
             <bert-card variant="default" class="social-card">
               <div class="social-icons">
-                <span class="social-icon instagram">📷</span>
-                <span class="social-icon tiktok">🎵</span>
+                <div class="social-icon instagram">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </div>
+                <div class="social-icon tiktok">
+                  <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                  </svg>
+                </div>
               </div>
               <h3 class="social-handle">@ibu2canggih</h3>
               <p class="social-desc">
@@ -332,8 +285,16 @@
             
             <bert-card variant="default" class="social-card">
               <div class="social-icons">
-                <span class="social-icon instagram">📷</span>
-                <span class="social-icon tiktok">🎵</span>
+                <div class="social-icon instagram">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </div>
+                <div class="social-icon tiktok">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                  </svg>
+                </div>
               </div>
               <h3 class="social-handle">@Geng.glowing</h3>
               <p class="social-desc">
@@ -345,8 +306,16 @@
             
             <bert-card variant="default" class="social-card">
               <div class="social-icons">
-                <span class="social-icon instagram">📷</span>
-                <span class="social-icon tiktok">🎵</span>
+                <div class="social-icon instagram">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                  </svg>
+                </div>
+                <div class="social-icon tiktok">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                  </svg>
+                </div>
               </div>
               <h3 class="social-handle">@ikan.galau</h3>
               <p class="social-desc">
@@ -375,34 +344,26 @@
             </button>
             
             <div class="merchandise-grid">
-              <div class="merchandise-item">
-                <div class="merchandise-placeholder">
-                  <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
-                    <rect width="200" height="200" rx="8" fill="#E5E7EB"/>
-                    <circle cx="100" cy="80" r="20" fill="#9CA3AF"/>
-                    <rect x="60" y="120" width="80" height="8" rx="4" fill="#9CA3AF"/>
-                    <rect x="70" y="140" width="60" height="6" rx="3" fill="#D1D5DB"/>
-                  </svg>
-                </div>
-              </div>
-              <div class="merchandise-item">
-                <div class="merchandise-placeholder">
-                  <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
-                    <rect width="200" height="200" rx="8" fill="#E5E7EB"/>
-                    <circle cx="100" cy="80" r="20" fill="#9CA3AF"/>
-                    <rect x="60" y="120" width="80" height="8" rx="4" fill="#9CA3AF"/>
-                    <rect x="70" y="140" width="60" height="6" rx="3" fill="#D1D5DB"/>
-                  </svg>
-                </div>
-              </div>
-              <div class="merchandise-item">
-                <div class="merchandise-placeholder">
-                  <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
-                    <rect width="200" height="200" rx="8" fill="#E5E7EB"/>
-                    <circle cx="100" cy="80" r="20" fill="#9CA3AF"/>
-                    <rect x="60" y="120" width="80" height="8" rx="4" fill="#9CA3AF"/>
-                    <rect x="70" y="140" width="60" height="6" rx="3" fill="#D1D5DB"/>
-                  </svg>
+              <div 
+                v-for="item in visibleMerchandise" 
+                :key="item.id"
+                class="merchandise-item"
+              >
+                <div class="merchandise-card">
+                  <div class="merchandise-image">
+                    <div class="merchandise-placeholder">
+                      <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+                        <rect width="200" height="200" rx="8" fill="#E5E7EB"/>
+                        <circle cx="100" cy="80" r="20" fill="#9CA3AF"/>
+                        <rect x="60" y="120" width="80" height="8" rx="4" fill="#9CA3AF"/>
+                        <rect x="70" y="140" width="60" height="6" rx="3" fill="#D1D5DB"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="merchandise-info">
+                    <h4 class="merchandise-name">{{ item.name }}</h4>
+                    <p class="merchandise-points">{{ item.points }} Points</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -442,26 +403,65 @@ export default {
     return {
       isLoading: false,
       currentTestimonial: 0,
+      currentMerchandise: 0,
+      merchandiseItems: [
+        {
+          id: 1,
+          name: 'BERT T-Shirt',
+          image: '@/assets/merch-tshirt.png',
+          points: 500
+        },
+        {
+          id: 2,
+          name: 'BERT Tote Bag',
+          image: '@/assets/merch-totebag.png',
+          points: 300
+        },
+        {
+          id: 3,
+          name: 'BERT Mug',
+          image: '@/assets/merch-mug.png',
+          points: 250
+        },
+        {
+          id: 4,
+          name: 'BERT Sticker Pack',
+          image: '@/assets/merch-stickers.png',
+          points: 100
+        },
+        {
+          id: 5,
+          name: 'BERT Notebook',
+          image: '@/assets/merch-notebook.png',
+          points: 200
+        },
+        {
+          id: 6,
+          name: 'BERT Cap',
+          image: '@/assets/merch-cap.png',
+          points: 400
+        }
+      ],
       testimonials: [
         {
           id: 1,
           name: 'Della Jullyanti',
           role: 'Member Ibu2Canggih',
-          avatar: '/assets/images/testimonial-1.jpg',
+          avatar: require('@/assets/testi1.svg'),
           text: 'Sejak menjadi member Bert Points, aku jadi semakin kreatif dalam membuat video konten. Meskipun aku seorang ibu rumah tangga, aku tetap bisa produktif dari rumah, senang deh!'
         },
         {
           id: 2,
           name: 'Deira Razaq Harsono',
           role: 'Member Geng Glowing',
-          avatar: '/assets/images/testimonial-2.jpg',
+          avatar: require('@/assets/testi2.svg'),
           text: 'Menjadi member Bert Points membuatku lebih produktif sebagai mahasiswi, karena selain menambah wawasan dan relasi, aku juga mendapatkan penghasilan dari rumah. Terima kasih!'
         },
         {
           id: 3,
           name: 'Ria Prat',
           role: 'Member BERT',
-          avatar: '/assets/images/testimonial-3.jpg',
+          avatar: require('@/assets/testi3.svg'),
           text: 'Bergabung Bert Points bisa kerja dari rumah sambil mengurus anak. Kegiatannya seru-seru dan banyak insight, dan pastinya mendapat reward!'
         }
       ]
@@ -469,13 +469,20 @@ export default {
   },
   computed: {
     visibleTestimonials() {
-      // Show 3 testimonials at a time, cycling through them
       const testimonials = []
       for (let i = 0; i < 3; i++) {
         const index = (this.currentTestimonial + i) % this.testimonials.length
         testimonials.push(this.testimonials[index])
       }
       return testimonials
+    },
+    visibleMerchandise() {
+      const merchandise = []
+      for (let i = 0; i < 3; i++) {
+        const index = (this.currentMerchandise + i) % this.merchandiseItems.length
+        merchandise.push(this.merchandiseItems[index])
+      }
+      return merchandise
     }
   },
   methods: {
@@ -494,10 +501,12 @@ export default {
       this.currentTestimonial = (this.currentTestimonial + 1) % this.testimonials.length
     },
     prevMerchandise() {
-      // Add merchandise carousel logic
+      this.currentMerchandise = this.currentMerchandise === 0 
+        ? this.merchandiseItems.length - 1 
+        : this.currentMerchandise - 1
     },
     nextMerchandise() {
-      // Add merchandise carousel logic
+      this.currentMerchandise = (this.currentMerchandise + 1) % this.merchandiseItems.length
     },
     loading() {
       this.isLoading = true
@@ -808,7 +817,11 @@ export default {
   justify-content: center;
 }
 
-.benefit-image-card {
+.benefit-image-frame {
+  border: 4px solid #228CDB;
+  border-radius: var(--radius-2xl);
+  padding: var(--space-4);
+  background: #F1F9FF;
   max-width: 400px;
 }
 
@@ -816,31 +829,34 @@ export default {
   width: 100%;
   height: auto;
   border-radius: var(--radius-lg);
+  display: block;
 }
 
 .benefits-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: var(--space-6);
+  gap: 2.7rem;
 }
 
 .benefit-item {
   display: flex;
+  flex-direction: column;
+  align-items: start;
+  text-align: start;
   gap: var(--space-4);
-  align-items: flex-start;
+  background: #F1F9FF;
+  padding: 24px;
+  border-radius: 12px;
 }
 
 .benefit-icon {
-  width: 48px;
-  height: 48px;
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-}
-
-.benefit-icon.blue {
   background: var(--blue-medium);
   color: white;
 }
@@ -848,7 +864,7 @@ export default {
 .benefit-text h3 {
   font-size: var(--text-base);
   font-weight: var(--font-medium);
-  color: var(--neutral-800);
+  color: var(--text-dark-grey);
   margin: 0;
   line-height: 1.4;
 }
@@ -912,7 +928,7 @@ export default {
 }
 
 .how-to-title {
-  font-size: var(--text-3xl);
+  font-size: var(--text-5xl);
   font-weight: var(--font-bold);
   color: var(--neutral-800);
   margin: 0 0 var(--space-8) 0;
@@ -926,17 +942,43 @@ export default {
   margin-bottom: var(--space-8);
 }
 
+.step-item-active {
+  display: flex;
+  gap: var(--space-4);
+  align-items: flex-start;
+  padding: 20px 24px;
+  border: 2px solid #F9A619;
+  background: #FFBD4D;
+  border-radius: 12px;
+}
+
 .step-item {
   display: flex;
   gap: var(--space-4);
   align-items: flex-start;
+  padding: 20px 24px;
+  border: 1px solid #E4E4E4;
+  border-radius: 12px;
+}
+
+.step-number-active {
+  width: 32px;
+  height: 32px;
+  background: var(--yellow-main);
+  color: black;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: var(--font-bold);
+  flex-shrink: 0;
 }
 
 .step-number {
   width: 32px;
   height: 32px;
-  background: var(--yellow-main);
-  color: white;
+  border: 1px solid #E4E4E4;
+  color: black;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -948,12 +990,12 @@ export default {
 .step-text {
   font-size: var(--text-base);
   line-height: 1.5;
-  color: var(--text-dark-grey);
+  color: #2B2F3C;
+  align-self: center;
 }
 
 .learn-more-btn {
-  background: var(--yellow-main);
-  border: none;
+  text-align: end;
 }
 
 /* Sponsors Section */
@@ -1010,7 +1052,7 @@ export default {
 }
 
 .cta-title {
-  font-size: var(--text-2xl);
+  font-size: var(--text-3xl);
   font-weight: var(--font-bold);
   color: white;
   margin: 0;
@@ -1030,7 +1072,7 @@ export default {
 }
 
 .testimonials-title {
-  font-size: var(--text-3xl);
+  font-size: var(--text-5xl);
   font-weight: var(--font-bold);
   color: var(--neutral-800);
   margin: 0;
@@ -1074,7 +1116,7 @@ export default {
 }
 
 .testimonial-card {
-  padding: var(--space-6);
+  padding: var(--space-3);
 }
 
 .testimonial-header {
@@ -1115,12 +1157,12 @@ export default {
   color: var(--neutral-600);
   margin: 0;
 }
-
-/* Social Section */
+/* Social Section Styles */
 .social-section {
   padding: var(--space-20) 0;
-  background: var(--blue-medium);
+  background: #4A90E2; /* The blue background from your image */
   color: white;
+  text-align: center;
 }
 
 .social-header {
@@ -1128,67 +1170,66 @@ export default {
   margin-bottom: var(--space-12);
 }
 
-.social-title {
-  font-size: var(--text-3xl);
-  font-weight: var(--font-bold);
-  color: white;
-  margin: 0 0 var(--space-4) 0;
-}
-
-.social-subtitle {
-  font-size: var(--text-lg);
-  color: rgba(255, 255, 255, 0.9);
-  margin: 0;
-}
-
 .social-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-6);
+  gap: var(--space-8); /* Increased gap for the shadow effect */
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 .social-card {
-  text-align: center;
-  padding: var(--space-6);
+  background: white;
+  border-radius: 16px;
+  padding: var(--space-2);
+  text-align: left;
+  position: relative;
+  border: none; /* Remove previous border */
+  /* This creates the solid offset "shadow" seen in the image */
+  box-shadow: 12px 12px 0px #F9A619; 
+  transition: transform 0.2s ease;
+}
+
+.social-card:hover {
+  transform: translate(-4px, -4px);
+  box-shadow: 16px 16px 0px #F9A619;
 }
 
 .social-icons {
   display: flex;
-  justify-content: center;
   gap: var(--space-3);
   margin-bottom: var(--space-4);
 }
 
-.social-icon {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.2rem;
+/* Adjusting icon sizes to match the screenshot */
+.social-icon svg {
+  width: 24px;
+  height: 24px;
 }
 
+/* Instagram Icon Style */
 .social-icon.instagram {
-  background: linear-gradient(45deg, #f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%);
+  color: #E4405F; /* Use direct colors if not using gradients */
+  background: transparent;
 }
 
+/* TikTok Icon Style */
 .social-icon.tiktok {
-  background: #000;
-  color: white;
+  color: #000000;
+  background: transparent;
 }
 
 .social-handle {
-  font-size: var(--text-xl);
-  font-weight: var(--font-bold);
-  color: var(--neutral-800);
-  margin: 0 0 var(--space-4) 0;
+  font-size: 24px;
+  font-weight: 800;
+  color: #1A1A1A;
+  margin: 0 0 var(--space-2) 0;
 }
 
 .social-desc {
-  font-size: var(--text-sm);
-  line-height: 1.5;
-  color: var(--neutral-600);
+  font-size: 16px;
+  line-height: 1.6;
+  color: #666666;
   margin: 0;
 }
 
@@ -1234,11 +1275,46 @@ export default {
   flex-shrink: 0;
 }
 
+.merchandise-card {
+  background: white;
+  border-radius: var(--radius-xl);
+  padding: var(--space-4);
+  box-shadow: var(--shadow-sm);
+  transition: all var(--transition-base);
+}
+
+.merchandise-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.merchandise-image {
+  margin-bottom: var(--space-3);
+}
+
 .merchandise-placeholder {
   width: 200px;
   height: 200px;
   border-radius: var(--radius-lg);
   overflow: hidden;
+}
+
+.merchandise-info {
+  text-align: center;
+}
+
+.merchandise-name {
+  font-size: var(--text-lg);
+  font-weight: var(--font-semibold);
+  color: var(--text-dark);
+  margin: 0 0 var(--space-2) 0;
+}
+
+.merchandise-points {
+  font-size: var(--text-base);
+  font-weight: var(--font-medium);
+  color: var(--yellow-main);
+  margin: 0;
 }
 
 /* Footer */
