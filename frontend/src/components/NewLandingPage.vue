@@ -328,7 +328,7 @@
         </div>
       </section>
 
-      <section class="merchandise-section">
+     <section class="merchandise-section">
         <div class="section-container">
           <div class="section-header">
             <div class="merchandise-header-content">
@@ -336,74 +336,78 @@
                 <h2 class="section-title">Merchandise Bert Points</h2>
                 <p class="section-subtitle">Kumpulkan Poinnya, Koleksi Merchnya!</p>
               </div>
-              <div class="merchandise-nav">
-                <button class="carousel-btn prev" @click="prevMerchandise">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="15,18 9,12 15,6"></polyline>
-                  </svg>
-                </button>
-                <button class="carousel-btn next" @click="nextMerchandise">
-                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <polyline points="9,18 15,12 9,6"></polyline>
-                  </svg>
-                </button>
-              </div>
             </div>
           </div>
           
-          <div class="merchandise-slider-container">
-            <div 
-              class="merchandise-slider" 
-              :style="{ 
-                transform: `translateX(${merchandiseTransform}px)`,
-                transition: `transform ${transitionDuration}s ease` 
-              }"
-            >
+          <div class="merchandise-wrapper">
+            
+            <button class="carousel-btn prev-floating" @click="prevMerchandise">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15,18 9,12 15,6"></polyline>
+              </svg>
+            </button>
+
+            <div class="merchandise-slider-container">
               <div 
-                v-for="item in merchandiseItems" 
-                :key="`first-${item.id}`"
-                class="merchandise-item"
+                class="merchandise-slider" 
+                :style="{ 
+                  transform: `translateX(${merchandiseTransform}px)`,
+                  transition: `transform ${transitionDuration}s ease` 
+                }"
               >
-                <div class="merchandise-card">
-                  <div class="merchandise-image">
-                    <div class="merchandise-placeholder">
-                      <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
-                        <rect width="200" height="200" rx="8" fill="#E5E7EB"/>
-                        <circle cx="100" cy="80" r="20" fill="#9CA3AF"/>
-                        <rect x="60" y="120" width="80" height="8" rx="4" fill="#9CA3AF"/>
-                        <rect x="70" y="140" width="60" height="6" rx="3" fill="#D1D5DB"/>
-                      </svg>
+                <div 
+                  v-for="item in merchandiseItems" 
+                  :key="`first-${item.id}`"
+                  class="merchandise-item"
+                >
+                  <div class="merchandise-card">
+                    <div class="merchandise-image">
+                      <div class="merchandise-placeholder">
+                        <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+                          <rect width="200" height="200" rx="8" fill="#E5E7EB"/>
+                          <circle cx="100" cy="80" r="20" fill="#9CA3AF"/>
+                          <rect x="60" y="120" width="80" height="8" rx="4" fill="#9CA3AF"/>
+                          <rect x="70" y="140" width="60" height="6" rx="3" fill="#D1D5DB"/>
+                        </svg>
+                      </div>
                     </div>
-                  </div>
-                  <div class="merchandise-info">
-                    <h4 class="merchandise-name">{{ item.name }}</h4>
-                    <p class="merchandise-points">{{ item.points }} Points</p>
+                    <div class="merchandise-info">
+                      <h4 class="merchandise-name">{{ item.name }}</h4>
+                      <p class="merchandise-points">{{ item.points }} Points</p>
+                    </div>
                   </div>
                 </div>
-              </div>
-              <div 
-                v-for="item in merchandiseItems" 
-                :key="`second-${item.id}`"
-                class="merchandise-item"
-              >
-                <div class="merchandise-card">
-                  <div class="merchandise-image">
-                    <div class="merchandise-placeholder">
-                      <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
-                        <rect width="200" height="200" rx="8" fill="#E5E7EB"/>
-                        <circle cx="100" cy="80" r="20" fill="#9CA3AF"/>
-                        <rect x="60" y="120" width="80" height="8" rx="4" fill="#9CA3AF"/>
-                        <rect x="70" y="140" width="60" height="6" rx="3" fill="#D1D5DB"/>
-                      </svg>
+                <div 
+                  v-for="item in merchandiseItems" 
+                  :key="`second-${item.id}`"
+                  class="merchandise-item"
+                >
+                  <div class="merchandise-card">
+                    <div class="merchandise-image">
+                      <div class="merchandise-placeholder">
+                        <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+                          <rect width="200" height="200" rx="8" fill="#E5E7EB"/>
+                          <circle cx="100" cy="80" r="20" fill="#9CA3AF"/>
+                          <rect x="60" y="120" width="80" height="8" rx="4" fill="#9CA3AF"/>
+                          <rect x="70" y="140" width="60" height="6" rx="3" fill="#D1D5DB"/>
+                        </svg>
+                      </div>
                     </div>
-                  </div>
-                  <div class="merchandise-info">
-                    <h4 class="merchandise-name">{{ item.name }}</h4>
-                    <p class="merchandise-points">{{ item.points }} Points</p>
+                    <div class="merchandise-info">
+                      <h4 class="merchandise-name">{{ item.name }}</h4>
+                      <p class="merchandise-points">{{ item.points }} Points</p>
+                    </div>
                   </div>
                 </div>
               </div>
             </div>
+
+            <button class="carousel-btn next-floating" @click="nextMerchandise">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9,18 15,12 9,6"></polyline>
+              </svg>
+            </button>
+
           </div>
         </div>
       </section>
@@ -1277,10 +1281,11 @@ export default {
   color: var(--neutral-600);
   margin: 0;
 }
+
 /* Social Section Styles */
 .social-section {
   padding: var(--space-20) 0;
-  background: #4A90E2; /* The blue background from your image */
+  background: #4A90E2; 
   color: white;
   text-align: center;
 }
@@ -1293,7 +1298,7 @@ export default {
 .social-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: var(--space-8); /* Increased gap for the shadow effect */
+  gap: var(--space-8);
   max-width: 1200px;
   margin: 0 auto;
 }
@@ -1304,8 +1309,7 @@ export default {
   padding: var(--space-2);
   text-align: left;
   position: relative;
-  border: none; /* Remove previous border */
-  /* This creates the solid offset "shadow" seen in the image */
+  border: none;
   box-shadow: 12px 12px 0px #F9A619; 
   transition: transform 0.2s ease;
 }
@@ -1321,19 +1325,16 @@ export default {
   margin-bottom: var(--space-4);
 }
 
-/* Adjusting icon sizes to match the screenshot */
 .social-icon svg {
   width: 24px;
   height: 24px;
 }
 
-/* Instagram Icon Style */
 .social-icon.instagram {
-  color: #E4405F; /* Use direct colors if not using gradients */
+  color: #E4405F;
   background: transparent;
 }
 
-/* TikTok Icon Style */
 .social-icon.tiktok {
   color: #000000;
   background: transparent;
@@ -1353,7 +1354,7 @@ export default {
   margin: 0;
 }
 
-/* Merchandise Section */
+/* Merchandise Section (UPDATED) */
 .merchandise-section {
   padding: var(--space-20) 0;
   background: #F5F5F5;
@@ -1361,28 +1362,28 @@ export default {
 
 .merchandise-header-content {
   display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
+  justify-content: center;
   margin-bottom: var(--space-8);
 }
 
 .merchandise-title-section {
-  text-align: left;
+  text-align: center;
 }
 
-.merchandise-nav {
-  display: flex;
-  gap: var(--space-3);
+.merchandise-wrapper {
+  position: relative;
+  padding: 0 var(--space-4); 
 }
 
 .merchandise-slider-container {
   overflow: hidden;
   width: 100%;
+  padding: var(--space-2) 0; 
 }
 
 .merchandise-slider {
   display: flex;
-  width: 200%; /* Double width to accommodate duplicated items */
+  width: 200%; 
 }
 
 .merchandise-item {
@@ -1403,10 +1404,25 @@ export default {
   justify-content: center;
   cursor: pointer;
   transition: all var(--transition-base);
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 .carousel-btn:hover {
   background: var(--yellow-soft);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.prev-floating {
+  left: -24px; 
+}
+
+.next-floating {
+  right: -24px; 
 }
 
 .merchandise-card {
@@ -1816,6 +1832,21 @@ export default {
   
   .section-title {
     font-size: var(--text-2xl);
+  }
+  
+  /* Mobile adjustments for floating buttons */
+  .prev-floating {
+    left: 0;
+  }
+  
+  .next-floating {
+    right: 0;
+  }
+  
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+    opacity: 0.9;
   }
 }
 </style>
