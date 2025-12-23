@@ -25,37 +25,41 @@
               </p>
             </div>
             <div class="point-card reward">
-              <div class="card-header">
-                <div class="point-icon-wrapper">
-                  <img src="@/assets/berts-point-reward.svg" alt="Point Reward" />
-                </div>
-                <h3 class="point-title">Reward Points</h3>
+              <div class="point-icon-wrapper">
+                <img src="@/assets/berts-point-reward.svg" alt="Point Reward" />
               </div>
-              <div class="card-body">
-                <p class="point-description">
-                  Points yang didapat jika mendaftar 
-                  di website ini sebagai anggota dari 
-                  salah satu BERT's community, 
-                  yaitu Ibu2Canggih, Geng Glowing 
-                  atau Ikan Galau.
-                </p>
+              <div class="card-content">
+                <div class="card-header">
+                  <h3 class="point-title">Reward Points</h3>
+                </div>
+                <div class="card-body">
+                  <p class="point-description">
+                    Points yang didapat jika mendaftar 
+                    di website ini sebagai anggota dari 
+                    salah satu BERT's community, 
+                    yaitu Ibu2Canggih, Geng Glowing 
+                    atau Ikan Galau.
+                  </p>
+                </div>
               </div>
             </div>
             
             <div class="point-card award">
-              <div class="card-header">
-                <div class="point-icon-wrapper">
-                  <img src="@/assets/berts-point-award.svg" alt="Point Award" />
-                </div>
-                <h3 class="point-title">Award Points</h3>
+              <div class="point-icon-wrapper">
+                <img src="@/assets/berts-point-award.svg" alt="Point Award" />
               </div>
-              <div class="card-body">
-                <p class="point-description">
-                  Points yang didapat jika mendaftar 
-                  di website ini sebagai BERT's 
-                  Influencer, termasuk Momfluencer, 
-                  Creators maupun Glowfluencer.
-                </p>
+              <div class="card-content">
+                <div class="card-header">
+                  <h3 class="point-title">Award Points</h3>
+                </div>
+                <div class="card-body">
+                  <p class="point-description">
+                    Points yang didapat jika mendaftar 
+                    di website ini sebagai BERT's 
+                    Influencer, termasuk Momfluencer, 
+                    Creators maupun Glowfluencer.
+                  </p>
+                </div>
               </div>
             </div>
           </div>
@@ -336,10 +340,12 @@ export default {
 
 .card-header {
   padding: 24px;
+  background-color: white;
 }
 
 .point-icon-wrapper {
   margin-bottom: var(--space-6);
+  margin-top: var(--space-6);
   display: flex;
   justify-content: center;
   transition: transform 0.3s ease;
@@ -375,11 +381,57 @@ export default {
   }
   
   .points-intro {
-    text-align: left;
+    text-align: center;
   }
   
   .point-card {
     padding: var(--space-6);
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-4);
+    text-align: left;
+  }
+
+  .point-icon-wrapper {
+    margin-bottom: 0;
+    flex-shrink: 0;
+    margin: 0;
+    align-self: center;
+  }
+
+  .point-icon-wrapper img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card-header {
+    padding: 0;
+    margin-bottom: var(--space-3);
+  }
+
+  .point-title {
+    font-size: var(--text-xl);
+    margin: 0;
+  }
+
+  .card-body {
+    text-align: left;
+    padding: 0;
+  }
+
+  .point-description {
+    margin: 0;
+  }
+
+  .points-types-section {
+    padding: var(--space-8) 0;
   }
 }
 
@@ -722,7 +774,7 @@ export default {
   
   .intro-title,
   .section-title {
-    font-size: var(--text-2xl);
+    font-size: var(--text-3xl);
     text-align: center;
   }
   
