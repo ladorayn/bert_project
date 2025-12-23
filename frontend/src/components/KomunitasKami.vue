@@ -28,7 +28,8 @@
       <!-- Communities Gallery Section -->
       <section class="communities-gallery">
         <div class="section-container">
-          <div class="gallery-grid">
+          <!-- Desktop Layout -->
+          <div class="gallery-grid desktop-layout">
             <!-- Ibu2Canggih -->
             <div class="gallery-item large">
               <img src="@/assets/ibu-canggih-1.svg" alt="Ibu2Canggih Community" class="gallery-image" />
@@ -81,6 +82,75 @@
                 dikembangkan menjadi komunitas untuk 
                 sharing dan berkolaborasi dengan brands.
               </p>
+            </div>
+          </div>
+
+          <!-- Mobile Layout -->
+          <div class="mobile-layout">
+            <!-- Ibu2Canggih Mobile -->
+            <div class="mobile-community-section">
+              <div class="mobile-community-header">
+                <div class="mobile-community-logo">
+                  <img src="@/assets/ibu-canggih.png" alt="Ibu2Canggih" class="mobile-logo-img" />
+                </div>
+                <p class="mobile-community-desc">
+                  Komunitas para ibu modern & serba bisa 
+                  untuk saling belajar, berdaya, dan 
+                  bertumbuh bersama.
+                </p>
+              </div>
+              <div class="mobile-gallery-images">
+                <div class="mobile-gallery-item">
+                  <img src="@/assets/ibu-canggih-1.svg" alt="Ibu2Canggih Community" class="mobile-gallery-image" />
+                </div>
+                <div class="mobile-gallery-item">
+                  <img src="@/assets/ibu-canggih-2.svg" alt="Ibu2Canggih Event" class="mobile-gallery-image" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Geng Glowing Mobile -->
+            <div class="mobile-community-section">
+              <div class="mobile-community-header">
+                <div class="mobile-community-logo">
+                  <img src="@/assets/geng-glowing.png" alt="Geng Glowing" class="mobile-logo-img" />
+                </div>
+                <p class="mobile-community-desc">
+                  Komunitas yang fokus memberikan tips, 
+                  ulasan, dan edukasi mengenai kesehatan 
+                  kulit dan kecantikan.
+                </p>
+              </div>
+              <div class="mobile-gallery-images">
+                <div class="mobile-gallery-item">
+                  <img src="@/assets/gg-1.svg" alt="Geng Glowing" class="mobile-gallery-image" />
+                </div>
+                <div class="mobile-gallery-item">
+                  <img src="@/assets/gg-2.svg" alt="Geng Glowing Event" class="mobile-gallery-image" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Ikan Galau Mobile -->
+            <div class="mobile-community-section">
+              <div class="mobile-community-header">
+                <div class="mobile-community-logo">
+                  <img src="@/assets/ikan-galau.png" alt="Ikan Galau" class="mobile-logo-img" />
+                </div>
+                <p class="mobile-community-desc">
+                  Talent agency di mana Creators-nya 
+                  dikembangkan menjadi komunitas untuk 
+                  sharing dan berkolaborasi dengan brands.
+                </p>
+              </div>
+              <div class="mobile-gallery-images">
+                <div class="mobile-gallery-item">
+                  <img src="@/assets/ikan-galau-1.svg" alt="Ikan Galau" class="mobile-gallery-image" />
+                </div>
+                <div class="mobile-gallery-item">
+                  <img src="@/assets/ikan-galau-2.svg" alt="Ikan Galau Event" class="mobile-gallery-image" />
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -327,6 +397,15 @@ export default {
   padding: 0 var(--space-6);
 }
 
+/* Desktop Layout */
+.desktop-layout {
+  display: block;
+}
+
+.mobile-layout {
+  display: none;
+}
+
 .gallery-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -386,6 +465,12 @@ export default {
   margin-bottom: var(--space-4);
 }
 
+.community-logo-img {
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+}
+
 .community-name {
   font-size: var(--text-2xl);
   font-weight: var(--font-bold);
@@ -403,6 +488,55 @@ export default {
   line-height: 1.6;
   color: var(--text-dark-grey);
   margin: 0;
+}
+
+/* Mobile Layout Styles */
+.mobile-community-section {
+  margin-bottom: var(--space-12);
+  text-align: center;
+}
+
+.mobile-community-header {
+  margin-bottom: var(--space-6);
+}
+
+.mobile-community-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--space-4);
+}
+
+.mobile-logo-img {
+  width: 120px;
+  height: auto;
+  object-fit: contain;
+}
+
+.mobile-community-desc {
+  font-size: var(--text-base);
+  line-height: 1.6;
+  color: var(--text-dark-grey);
+  margin: 0;
+  padding: 0 var(--space-4);
+}
+
+.mobile-gallery-images {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-4);
+}
+
+.mobile-gallery-item {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  aspect-ratio: 1;
+}
+
+.mobile-gallery-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* Services Section */
@@ -559,9 +693,27 @@ export default {
   .section-container {
     padding: 0 var(--space-4);
   }
+
+  .hero-section {
+    padding: var(--space-6) 0;
+    background: white;
+  }
   
+  .communities-gallery {
+    padding: var(--space-6) 0;
+    background: white;
+  }
+
+  .desktop-layout {
+    display: none;
+  }
+  
+  .mobile-layout {
+    display: block;
+  }
+
   .hero-title {
-    font-size: var(--text-2xl);
+    font-size: var(--text-3xl);
     line-height: 1.3;
   }
   

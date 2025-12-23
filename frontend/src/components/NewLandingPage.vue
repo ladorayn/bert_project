@@ -846,7 +846,7 @@ export default {
 }
 
 .about-title {
-  font-size: 48px;
+  font-size: var(--text-5xl);
   font-weight: 700;
   color: #292D32;
   margin: 0 0 var(--space-6) 0;
@@ -1633,7 +1633,7 @@ export default {
   }
   
   .hero-title {
-    font-size: var(--text-2xl);
+    font-size: var(--text-3xl);
     line-height: 1.3;
   }
   
@@ -1665,7 +1665,7 @@ export default {
   }
   
   .about-title {
-    font-size: var(--text-2xl);
+    font-size: var(--text-3xl);
   }
   
   .communities-content {
