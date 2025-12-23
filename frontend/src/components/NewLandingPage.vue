@@ -98,7 +98,7 @@
             <div class="benefits-grid">
               <div class="benefit-item">
                 <div class="benefit-icon">
-                  <img src="@/assets/benefit-logo-1.svg" />
+                  <img src="@/assets/benefit-logo-1.svg" class="benefit-logo" />
                 </div>
                 <div class="benefit-text">
                   <h3>Membangun network dengan member lain</h3>
@@ -107,7 +107,7 @@
               
               <div class="benefit-item">
                 <div class="benefit-icon">
-                  <img src="@/assets/benefit-logo-2.svg" />
+                  <img src="@/assets/benefit-logo-2.svg" class="benefit-logo" />
                 </div>
                 <div class="benefit-text">
                   <h3>Memiliki kesempatan menjadi BERT's Influencers</h3>
@@ -116,7 +116,7 @@
               
               <div class="benefit-item">
                 <div class="benefit-icon">
-                  <img src="@/assets/benefit-logo-3.svg" />
+                  <img src="@/assets/benefit-logo-3.svg" class="benefit-logo" />
                 </div>
                 <div class="benefit-text">
                   <h3>Mengikuti beragam event brands dan komunitas</h3>
@@ -125,7 +125,7 @@
               
               <div class="benefit-item">
                 <div class="benefit-icon">
-                  <img src="@/assets/benefit-logo-4.svg" />
+                  <img src="@/assets/benefit-logo-4.svg" class="benefit-logo" />
                 </div>
                 <div class="benefit-text">
                   <h3>Mendapatkan produk gratis dan eksklusif dari brands</h3>
@@ -140,8 +140,7 @@
       <section class="how-to-section">
         <div class="section-container">
           <div class="how-to-content">
-            <img src="@/assets/mockup-regis-phone.png" />
-            
+            <img src="@/assets/phone-regis.png" />
             <div class="how-to-text">
               <h2 class="how-to-title">Cara Mengumpulkan<br>Bert Points</h2>
               
@@ -217,7 +216,7 @@
               BERT's Community<br>
               Sudah Memiliki 15.000+ Members!
             </h2>
-            <div class="testimonials-nav">
+            <div class="testimonials-nav desktop-nav">
               <button class="nav-btn prev" @click="prevTestimonial">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <polyline points="15,18 9,12 15,6"></polyline>
@@ -249,6 +248,20 @@
               </div>
               <p class="testimonial-text">{{ testimonial.text }}</p>
             </bert-card>
+          </div>
+          
+          <!-- Mobile Navigation -->
+          <div class="testimonials-nav mobile-nav">
+            <button class="nav-btn prev" @click="prevTestimonial">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15,18 9,12 15,6"></polyline>
+              </svg>
+            </button>
+            <button class="nav-btn next" @click="nextTestimonial">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9,18 15,12 9,6"></polyline>
+              </svg>
+            </button>
           </div>
         </div>
       </section>
@@ -332,21 +345,55 @@
       <section class="merchandise-section">
         <div class="section-container">
           <div class="section-header">
-            <h2 class="section-title">Merchandise Bert Points</h2>
-            <p class="section-subtitle">Kumpulkan Poinnya, Koleksi Merchnya!</p>
+            <div class="merchandise-header-content">
+              <div class="merchandise-title-section">
+                <h2 class="section-title">Merchandise Bert Points</h2>
+                <p class="section-subtitle">Kumpulkan Poinnya, Koleksi Merchnya!</p>
+              </div>
+              <div class="merchandise-nav">
+                <button class="carousel-btn prev" @click="prevMerchandise">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15,18 9,12 15,6"></polyline>
+                  </svg>
+                </button>
+                <button class="carousel-btn next" @click="nextMerchandise">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9,18 15,12 9,6"></polyline>
+                  </svg>
+                </button>
+              </div>
+            </div>
           </div>
           
-          <div class="merchandise-carousel">
-            <button class="carousel-btn prev" @click="prevMerchandise">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="15,18 9,12 15,6"></polyline>
-              </svg>
-            </button>
-            
-            <div class="merchandise-grid">
+          <div class="merchandise-slider-container">
+            <div class="merchandise-slider" :style="{ transform: `translateX(${merchandiseTransform}px)` }">
+              <!-- First set of items -->
               <div 
-                v-for="item in visibleMerchandise" 
-                :key="item.id"
+                v-for="item in merchandiseItems" 
+                :key="`first-${item.id}`"
+                class="merchandise-item"
+              >
+                <div class="merchandise-card">
+                  <div class="merchandise-image">
+                    <div class="merchandise-placeholder">
+                      <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
+                        <rect width="200" height="200" rx="8" fill="#E5E7EB"/>
+                        <circle cx="100" cy="80" r="20" fill="#9CA3AF"/>
+                        <rect x="60" y="120" width="80" height="8" rx="4" fill="#9CA3AF"/>
+                        <rect x="70" y="140" width="60" height="6" rx="3" fill="#D1D5DB"/>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="merchandise-info">
+                    <h4 class="merchandise-name">{{ item.name }}</h4>
+                    <p class="merchandise-points">{{ item.points }} Points</p>
+                  </div>
+                </div>
+              </div>
+              <!-- Duplicate set for infinite scroll -->
+              <div 
+                v-for="item in merchandiseItems" 
+                :key="`second-${item.id}`"
                 class="merchandise-item"
               >
                 <div class="merchandise-card">
@@ -367,12 +414,6 @@
                 </div>
               </div>
             </div>
-            
-            <button class="carousel-btn next" @click="nextMerchandise">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <polyline points="9,18 15,12 9,6"></polyline>
-              </svg>
-            </button>
           </div>
         </div>
       </section>
@@ -404,6 +445,9 @@ export default {
       isLoading: false,
       currentTestimonial: 0,
       currentMerchandise: 0,
+      merchandiseTranslateX: 0,
+      merchandiseItemWidth: 0,
+      isMobile: false,
       merchandiseItems: [
         {
           id: 1,
@@ -469,8 +513,11 @@ export default {
   },
   computed: {
     visibleTestimonials() {
+      // Use the reactive isMobile data property instead of window.innerWidth
+      const count = this.isMobile ? 1 : 3
+      
       const testimonials = []
-      for (let i = 0; i < 3; i++) {
+      for (let i = 0; i < count; i++) {
         const index = (this.currentTestimonial + i) % this.testimonials.length
         testimonials.push(this.testimonials[index])
       }
@@ -483,9 +530,28 @@ export default {
         merchandise.push(this.merchandiseItems[index])
       }
       return merchandise
+    },
+    visibleMerchandiseCount() {
+      return this.isMobile ? 1 : 3
+    },
+    merchandiseTransform() {
+      return this.merchandiseTranslateX
     }
   },
   methods: {
+    checkScreenSize() {
+      this.isMobile = window.innerWidth <= 768
+      this.calculateMerchandiseItemWidth()
+    },
+    calculateMerchandiseItemWidth() {
+      this.$nextTick(() => {
+        const container = this.$el?.querySelector('.merchandise-slider-container')
+        if (container) {
+          const containerWidth = container.offsetWidth
+          this.merchandiseItemWidth = this.isMobile ? containerWidth : containerWidth / 3
+        }
+      })
+    },
     goToLogin() {
       this.$router.push('/login')
     },
@@ -501,12 +567,24 @@ export default {
       this.currentTestimonial = (this.currentTestimonial + 1) % this.testimonials.length
     },
     prevMerchandise() {
-      this.currentMerchandise = this.currentMerchandise === 0 
-        ? this.merchandiseItems.length - 1 
-        : this.currentMerchandise - 1
+      const itemsToMove = this.isMobile ? 1 : 1
+      this.merchandiseTranslateX += this.merchandiseItemWidth * itemsToMove
+      
+      // Reset position when we've scrolled past the original set
+      const totalWidth = this.merchandiseItemWidth * this.merchandiseItems.length
+      if (this.merchandiseTranslateX > 0) {
+        this.merchandiseTranslateX = -totalWidth + this.merchandiseItemWidth * itemsToMove
+      }
     },
     nextMerchandise() {
-      this.currentMerchandise = (this.currentMerchandise + 1) % this.merchandiseItems.length
+      const itemsToMove = this.isMobile ? 1 : 1
+      this.merchandiseTranslateX -= this.merchandiseItemWidth * itemsToMove
+      
+      // Reset position when we've scrolled past the duplicate set
+      const totalWidth = this.merchandiseItemWidth * this.merchandiseItems.length
+      if (this.merchandiseTranslateX <= -totalWidth) {
+        this.merchandiseTranslateX = 0
+      }
     },
     loading() {
       this.isLoading = true
@@ -517,6 +595,11 @@ export default {
   },
   mounted() {
     this.loading()
+    this.checkScreenSize()
+    window.addEventListener('resize', this.checkScreenSize)
+  },
+  beforeDestroy() {
+    window.removeEventListener('resize', this.checkScreenSize)
   }
 }
 </script>
@@ -857,16 +940,8 @@ export default {
   border-radius: 12px;
 }
 
-.benefit-icon {
-  width: 60px;
-  height: 60px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
-  background: var(--blue-medium);
-  color: white;
+.benefit-logo {
+  width: 90%;
 }
 
 .benefit-text h3 {
@@ -1092,6 +1167,14 @@ export default {
   gap: var(--space-3);
 }
 
+.mobile-nav {
+  display: none;
+}
+
+.desktop-nav {
+  display: flex;
+}
+
 .nav-btn {
   width: 48px;
   height: 48px;
@@ -1111,7 +1194,7 @@ export default {
   color: white;
 }
 
-.nav-btn.next {
+.nav-btn.next:hover {
   background: var(--yellow-main);
   border-color: var(--yellow-main);
   color: white;
@@ -1247,11 +1330,37 @@ export default {
   background: #F5F5F5;
 }
 
-.merchandise-carousel {
-  position: relative;
+.merchandise-header-content {
   display: flex;
-  align-items: center;
-  gap: var(--space-6);
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: var(--space-8);
+}
+
+.merchandise-title-section {
+  text-align: left;
+}
+
+.merchandise-nav {
+  display: flex;
+  gap: var(--space-3);
+}
+
+.merchandise-slider-container {
+  overflow: hidden;
+  width: 100%;
+}
+
+.merchandise-slider {
+  display: flex;
+  transition: transform 0.3s ease;
+  width: 200%; /* Double width to accommodate duplicated items */
+}
+
+.merchandise-item {
+  flex: 0 0 16.666%; /* 100% / 6 items (3 visible on desktop) */
+  padding: 0 var(--space-3);
+  box-sizing: border-box;
 }
 
 .carousel-btn {
@@ -1272,23 +1381,13 @@ export default {
   background: var(--yellow-soft);
 }
 
-.merchandise-grid {
-  display: flex;
-  gap: var(--space-6);
-  flex: 1;
-  justify-content: center;
-}
-
-.merchandise-item {
-  flex-shrink: 0;
-}
-
 .merchandise-card {
   background: white;
   border-radius: var(--radius-xl);
   padding: var(--space-4);
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-base);
+  width: 100%;
 }
 
 .merchandise-card:hover {
@@ -1301,10 +1400,15 @@ export default {
 }
 
 .merchandise-placeholder {
-  width: 200px;
+  width: 100%;
   height: 200px;
   border-radius: var(--radius-lg);
   overflow: hidden;
+}
+
+.merchandise-placeholder svg {
+  width: 100%;
+  height: 100%;
 }
 
 .merchandise-info {
@@ -1436,8 +1540,45 @@ export default {
   margin: 0;
 }
 
+/* Utility Classes for Responsive Visibility */
+.hide-mobile {
+  display: block;
+}
+
+.hide-desktop {
+  display: none;
+}
+
+.show-mobile {
+  display: none;
+}
+
+.show-desktop {
+  display: block;
+}
+
 /* Responsive Design */
 @media (max-width: 768px) {
+  .hide-mobile {
+    display: none;
+  }
+  
+  .hide-desktop {
+    display: block;
+  }
+  
+  .show-mobile {
+    display: block;
+  }
+  
+  .show-desktop {
+    display: none;
+  }
+
+  .communities-title-section .section-title {
+    text-align: center;
+  }
+
   .hero-container {
     grid-template-columns: 1fr;
     text-align: center;
@@ -1519,6 +1660,14 @@ export default {
   .how-to-content {
     grid-template-columns: 1fr;
     gap: var(--space-8);
+    text-align: center;
+  }
+  
+  .how-to-content img {
+    display: block;
+    margin: 0 auto;
+    max-width: 90vw;
+    height: auto;
   }
   
   .phone-mockup-large {
@@ -1562,19 +1711,42 @@ export default {
     font-size: var(--text-xl);
   }
   
-  .testimonials-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-4);
+  .testimonials-section {
+    padding: var(--space-12) 0;
   }
   
   .testimonials-header {
     flex-direction: column;
     gap: var(--space-4);
     text-align: center;
+    margin-bottom: var(--space-8);
   }
   
   .testimonials-title {
     font-size: var(--text-2xl);
+  }
+  
+  .desktop-nav {
+    display: none;
+  }
+  
+  .mobile-nav {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-6);
+  }
+  
+  .testimonials-grid {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .testimonial-card {
+    width: 100%;
+    max-width: 350px;
+    margin: 0 auto;
+    border: 3px solid var(--yellow-main);
+    border-radius: var(--radius-xl);
   }
   
   .social-grid {
@@ -1586,19 +1758,28 @@ export default {
     font-size: var(--text-2xl);
   }
   
-  .merchandise-carousel {
-    flex-direction: column;
-    gap: var(--space-4);
+  .merchandise-section {
+    padding: var(--space-12) 0;
   }
   
-  .merchandise-grid {
+  .merchandise-header-content {
     flex-direction: column;
+    gap: var(--space-4);
+    text-align: center;
     align-items: center;
   }
   
+  .merchandise-title-section {
+    text-align: center;
+  }
+  
   .merchandise-item {
-    width: 100%;
-    max-width: 250px;
+    flex: 0 0 50%; /* 100% / 2 items (1 visible on mobile) */
+  }
+  
+  .merchandise-card {
+    max-width: 300px;
+    margin: 0 auto;
   }
   
   .section-container {
