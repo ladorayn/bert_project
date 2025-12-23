@@ -632,44 +632,54 @@ export default {
 
 /* CTA Section */
 .cta-section {
-  background-image: url('@/assets/cta-background.png');
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-color: white;
-  padding: var(--space-20) 0;
-  position: relative;
+  padding: 40px 20px;
+  background-color: white; /* Space around the card */
 }
 
 .cta-container {
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 0 var(--space-6);
-  position: relative;
-  z-index: 2;
+  /* Apply background image here */
+  background: #F9A619 url('@/assets/cta-background.png') no-repeat center center;
+  background-size: cover;
+  border-radius: 20px; /* Rounded corners for the card */
+  padding: 60px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(249, 166, 25, 0.2);
 }
 
 .cta-content {
-  text-align: center;
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
   align-items: center;
+  gap: 24px;
 }
 
 .cta-title {
-  font-size: var(--text-4xl);
-  font-weight: var(--font-bold);
-  color: var(--text-dark);
+  color: #2B2F3C;
+  font-size: 32px;
+  font-weight: 800;
   margin: 0;
+  line-height: 1.2;
 }
 
+/* Style for the button to make it pop against the orange */
 .cta-button {
-  background: white;
-  color: var(--text-dark);
+  background-color: white !important;
+  color: #2B2F3C !important;
+  border-radius: 50px;
+  padding: 12px 40px;
+  font-weight: 700;
   border: none;
-  padding: var(--space-4) var(--space-8);
-  font-weight: var(--font-semibold);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
 }
 
 .empty-section {
@@ -866,10 +876,6 @@ export default {
   
   .cta-title {
     font-size: var(--text-2xl);
-  }
-  
-  .cta-container {
-    padding: 0 var(--space-4);
   }
 }
 
