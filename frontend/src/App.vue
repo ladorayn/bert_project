@@ -33,7 +33,10 @@ export default {
 
 
 
-<style> 
+<style>
+/* Import BERT Design System */
+@import './styles/design-system.css';
+
 .loader {
   position: absolute;
   left: 50%;
