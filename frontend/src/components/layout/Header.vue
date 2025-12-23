@@ -2,14 +2,14 @@
   <header class="header-nav">
     <div class="nav-container">
       <div class="nav-logo">
-        <router-link to="/new">
+        <router-link to="/">
           <img src="@/assets/berts-logo-header.png" alt="BERT Points" class="logo-img" />
         </router-link>
       </div>
       
       <!-- Desktop Navigation -->
       <nav class="nav-menu desktop-menu">
-        <router-link to="/new" class="nav-link" :class="{ active: $route.path === '/new' }">
+        <router-link to="/" class="nav-link" :class="{ active: $route.path === '/' }">
           Beranda
         </router-link>
         <router-link to="/komunitas" class="nav-link" :class="{ active: $route.path === '/komunitas' }">
@@ -51,9 +51,9 @@
         
         <nav class="mobile-nav-menu">
           <router-link 
-            to="/new" 
+            to="/" 
             class="mobile-nav-link" 
-            :class="{ active: $route.path === '/new' }"
+            :class="{ active: $route.path === '/' }"
             @click="closeMobileMenu"
           >
             Beranda

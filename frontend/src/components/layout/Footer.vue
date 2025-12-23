@@ -15,7 +15,7 @@
           <div class="footer-links">
             <div class="footer-column">
               <h4 class="footer-column-title">Links</h4>
-              <router-link to="/new" class="footer-link">Beranda</router-link>
+              <router-link to="/" class="footer-link">Beranda</router-link>
               <router-link to="/komunitas" class="footer-link">Komunitas Kami</router-link>
               <router-link to="/benefit" class="footer-link">Benefit Bert Points</router-link>
               <a href="/faq" class="footer-link">FAQ</a>

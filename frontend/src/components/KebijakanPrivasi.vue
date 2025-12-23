@@ -135,7 +135,7 @@ export default {
       if (window.history.length > 1) {
         this.$router.go(-1)
       } else {
-        this.$router.push('/new')
+        this.$router.push('/')
       }
     },
     loading() {
@@ -270,7 +270,7 @@ export default {
 /* Responsive Design */
 @media (max-width: 768px) {
   .section-container {
-    padding: 0 var(--space-4);
+    padding: var(--space-4);
     max-width: 100%;
   }
   
@@ -285,6 +285,11 @@ export default {
   
   .privacy-content {
     gap: var(--space-6);
+  }
+
+  .privacy-section {
+    padding: var(--space-20) var(--space-6);
+    border-radius: var(--radius-md);
   }
   
   .privacy-section-item {
