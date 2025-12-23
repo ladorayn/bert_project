@@ -9,9 +9,12 @@ import BenefitBertPoints from "@/components/BenefitBertPoints.vue";
 import FAQ from "@/components/FAQ.vue";
 import KebijakanPrivasi from "@/components/KebijakanPrivasi.vue";
 import ComponentShowcase from "@/components/ComponentShowcase.vue";
-import UserLogin from "@/components/UserLogin.vue";
-import UserRegistrasi from "@/components/UserRegistrasi.vue";
-import ForgotPassword from "@/components/ForgotPassword.vue";
+// import UserLogin from "@/components/UserLogin.vue";
+// import UserRegistrasi from "@/components/UserRegistrasi.vue";
+import NewUserLogin from "@/components/NewUserLogin.vue";
+import NewUserRegistration from "@/components/NewUserRegistration.vue";
+import NewForgotPassword from "@/components/NewForgotPassword.vue";
+// import ForgotPassword from "@/components/ForgotPassword.vue";
 import ResetPassword from "@/components/ResetUserPassword.vue";
 import PageNotFound from "@/components/UserPageNotFound.vue";
 import ServerErrorPage from "@/components/UserPageServerError.vue";
@@ -161,34 +164,60 @@ const routes = [
     name: "ComponentShowcase",
     component: ComponentShowcase
   },
-
-  {
-    path: "/login",
-    meta: {
-      title: "BERT",
-      allowAnonymous: true
-    },
-    name: "UserLogin",
-    component: UserLogin
-  },
+  // {
+  //   path: "/login",
+  //   meta: {
+  //     title: "BERT",
+  //     allowAnonymous: true
+  //   },
+  //   name: "UserLogin",
+  //   component: UserLogin
+  // },
+  // {
+  //   path: "/registrasi",
+  //   meta: {
+  //     title: "BERT",
+  //     allowAnonymous: true
+  //   },
+  //   name: "UserRegistrasi",
+  //   component: UserRegistrasi
+  // },
   {
     path: "/registrasi",
     meta: {
-      title: "BERT",
+      title: "BERT - Registration",
       allowAnonymous: true
     },
-    name: "UserRegistrasi",
-    component: UserRegistrasi
+    name: "NewUserRegistration",
+    component: NewUserRegistration
+  },
+  {
+    path: "/login",
+    meta: {
+      title: "BERT - Login",
+      allowAnonymous: true
+    },
+    name: "NewUserLogin",
+    component: NewUserLogin
   },
   {
     path: "/forgot-password",
     meta: {
-      title: "BERT",
+      title: "BERT - Forgot Password",
       allowAnonymous: true
     },
-    name: "ForgotPassword",
-    component: ForgotPassword
+    name: "NewForgotPassword",
+    component: NewForgotPassword
   },
+  // {
+  //   path: "/forgot-password",
+  //   meta: {
+  //     title: "BERT",
+  //     allowAnonymous: true
+  //   },
+  //   name: "ForgotPassword",
+  //   component: ForgotPassword
+  // },
   {
     path: "/reset-password/:email/:token",
     meta: {
