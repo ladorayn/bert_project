@@ -373,68 +373,6 @@ export default {
   margin: 0;
 }
 
-/* Responsive adjustments */
-@media (max-width: 768px) {
-  .points-grid {
-    grid-template-columns: 1fr; /* Stack on mobile */
-    gap: var(--space-8);
-  }
-  
-  .points-intro {
-    text-align: center;
-  }
-  
-  .point-card {
-    padding: var(--space-6);
-    display: flex;
-    flex-direction: row;
-    align-items: flex-start;
-    gap: var(--space-4);
-    text-align: left;
-  }
-
-  .point-icon-wrapper {
-    margin-bottom: 0;
-    flex-shrink: 0;
-    margin: 0;
-    align-self: center;
-  }
-
-  .point-icon-wrapper img {
-    width: 60px;
-    height: 60px;
-  }
-
-  .card-content {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-
-  .card-header {
-    padding: 0;
-    margin-bottom: var(--space-3);
-  }
-
-  .point-title {
-    font-size: var(--text-xl);
-    margin: 0;
-  }
-
-  .card-body {
-    text-align: left;
-    padding: 0;
-  }
-
-  .point-description {
-    margin: 0;
-  }
-
-  .points-types-section {
-    padding: var(--space-8) 0;
-  }
-}
-
 /* Pointers Section */
 .pointers-section {
   padding: var(--space-20) 0;
@@ -527,18 +465,6 @@ export default {
   margin-bottom: var(--space-4);
 }
 
-.pointer-badge {
-  font-size: var(--text-sm);
-  font-weight: 700;
-  color: var(--text-dark);
-  background: var(--yellow-main);
-  padding: 8px 16px;
-  border-radius: 20px;
-  align-self: center; /* Centers the badge */
-  display: inline-block;
-  margin-top: auto; /* Pushes badge to bottom if cards have uneven text */
-}
-
 .pointer-points {
   font-weight: var(--font-semibold);
 }
@@ -559,40 +485,6 @@ export default {
   background: var(--yellow-main);
   border-radius: var(--radius-3xl);
   z-index: 0;
-}
-
-
-@media (max-width: 768px) {
-  .pointers-bg::before {
-    top: 120px;
-    border-radius: var(--radius-2xl);
-  }
-
-  .pointers-showcase {
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-8);
-    transform: translateY(-40px);
-  }
-
-  .pointer-card {
-    width: 100%;
-    max-width: 340px;
-  }
-
-  .pointer-photo {
-    height: 180px;
-  }
-}
-
-@media (max-width: 480px) {
-  .pointers-bg::before {
-    top: 140px;
-  }
-
-  .pointer-photo {
-    height: 160px;
-  }
 }
 
 /* Benefits Section */
@@ -784,31 +676,111 @@ export default {
     text-align: center;
   }
   
+  /* Point Types Mobile */
   .points-grid {
     grid-template-columns: 1fr;
     gap: var(--space-8);
   }
   
-  .point-type {
+  .point-card {
     padding: var(--space-6);
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: var(--space-4);
+    text-align: left;
   }
-  
+
+  .point-icon-wrapper {
+    margin-bottom: 0;
+    flex-shrink: 0;
+    margin: 0;
+    align-self: center;
+  }
+
+  .point-icon-wrapper img {
+    width: 60px;
+    height: 60px;
+  }
+
+  .card-content {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .card-header {
+    padding: 0;
+    margin-bottom: var(--space-3);
+  }
+
   .point-title {
     font-size: var(--text-xl);
+    margin: 0;
+  }
+
+  .card-body {
+    text-align: left;
+    padding: 0;
+  }
+
+  .point-description {
+    margin: 0;
+  }
+
+  .points-types-section {
+    padding: var(--space-8) 0;
   }
   
+  /* --- POINTERS MOBILE FIX START --- */
+  .pointers-bg::before {
+    top: 60px;
+    border-radius: var(--radius-2xl);
+  }
+
   .pointers-showcase {
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-6);
-    padding: var(--space-8);
+    flex-direction: row; /* Force row layout */
+    align-items: flex-start;
+    justify-content: center;
+    gap: var(--space-3); /* Tighter gap */
+    padding: 0 var(--space-2);
+    transform: translateY(10px);
   }
-  
+
   .pointer-card {
-    max-width: 280px;
-    width: 100%;
+    max-width: none;
+    width: 50%; /* Force 50% width */
+    flex: 1;
   }
+
+  .pointer-image-header {
+    height: 120px; /* Smaller image height */
+  }
+
+  .pointer-photo {
+    height: 120px;
+  }
+
+  .pointer-info {
+    padding: var(--space-3);
+  }
+
+  .pointer-name {
+    font-size: 14px; /* Smaller font */
+  }
+
+  .pointer-community {
+    font-size: 11px;
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .pointer-points {
+    font-size: 10px;
+  }
+  /* --- POINTERS MOBILE FIX END --- */
   
+  /* Benefits Mobile */
   .benefits-grid {
     grid-template-columns: 1fr;
     gap: var(--space-6);
@@ -848,6 +820,12 @@ export default {
   
   .cta-container {
     padding: 0 var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .pointers-bg::before {
+    top: 100px;
   }
 }
 </style>
