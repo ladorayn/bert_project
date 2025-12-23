@@ -1,6 +1,5 @@
 <template>
   <div class="komunitas-page">
-    <!-- Loading State -->
     <bert-loading 
       v-if="isLoading" 
       :fullscreen="true" 
@@ -8,12 +7,9 @@
       text="Loading Komunitas Kami..."
     />
 
-    <!-- Main Content -->
     <div v-else class="page-content">
-      <!-- Header -->
       <AppHeader />
 
-      <!-- Hero Section -->
       <section class="hero-section">
         <div class="hero-container">
           <div class="hero-content">
@@ -25,12 +21,9 @@
         </div>
       </section>
 
-      <!-- Communities Gallery Section -->
       <section class="communities-gallery">
         <div class="section-container">
-          <!-- Desktop Layout -->
           <div class="gallery-grid desktop-layout">
-            <!-- Ibu2Canggih -->
             <div class="gallery-item large">
               <img src="@/assets/ibu-canggih-1.svg" alt="Ibu2Canggih Community" class="gallery-image" />
             </div>
@@ -48,7 +41,6 @@
               </p>
             </div>
 
-            <!-- Geng Glowing -->
             <div class="community-info left">
               <div class="community-brand">
                 <img src="@/assets/geng-glowing.png" alt="Geng Glowing" class="community-logo-img" />
@@ -66,7 +58,6 @@
               <img src="@/assets/gg-2.svg" alt="Geng Glowing Event" class="gallery-image" />
             </div>
 
-            <!-- Ikan Galau -->
             <div class="gallery-item large">
               <img src="@/assets/ikan-galau-1.svg" alt="Ikan Galau" class="gallery-image" />
             </div>
@@ -85,9 +76,7 @@
             </div>
           </div>
 
-          <!-- Mobile Layout -->
           <div class="mobile-layout">
-            <!-- Ibu2Canggih Mobile -->
             <div class="mobile-community-section">
               <div class="mobile-community-header">
                 <div class="mobile-community-logo">
@@ -109,7 +98,6 @@
               </div>
             </div>
 
-            <!-- Geng Glowing Mobile -->
             <div class="mobile-community-section">
               <div class="mobile-community-header">
                 <div class="mobile-community-logo">
@@ -131,7 +119,6 @@
               </div>
             </div>
 
-            <!-- Ikan Galau Mobile -->
             <div class="mobile-community-section">
               <div class="mobile-community-header">
                 <div class="mobile-community-logo">
@@ -156,7 +143,6 @@
         </div>
       </section>
 
-      <!-- Services Section -->
       <section class="services-section">
         <div class="section-container">
           <div class="section-header">
@@ -209,34 +195,56 @@
         </div>
       </section>
 
-      <!-- Portfolio Carousel -->
       <section class="portfolio-section">
-        <div class="portfolio-carousel">
-          <button class="carousel-btn prev" @click="prevPortfolio">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="15,18 9,12 15,6"></polyline>
-            </svg>
-          </button>
-          
-          <div class="portfolio-grid">
-            <div 
-              v-for="item in visiblePortfolio" 
-              :key="item.id"
-              class="portfolio-item"
-            >
-              <img :src="item.image" :alt="item.title" class="portfolio-image" />
+        <div class="section-container">
+          <div class="portfolio-wrapper">
+            
+            <button class="carousel-btn prev-floating" @click="prevPortfolio">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="15,18 9,12 15,6"></polyline>
+              </svg>
+            </button>
+
+            <div class="portfolio-slider-container">
+              <div 
+                class="portfolio-slider" 
+                :style="{ 
+                  transform: `translateX(${portfolioTranslateX}px)`,
+                  transition: `transform ${transitionDuration}s ease` 
+                }"
+              >
+                <div 
+                  v-for="item in portfolioItems" 
+                  :key="`real-${item.id}`"
+                  class="portfolio-item"
+                >
+                  <div class="portfolio-card">
+                    <img :src="item.image" :alt="item.title" class="portfolio-image" />
+                  </div>
+                </div>
+
+                <div 
+                  v-for="item in portfolioItems" 
+                  :key="`dup-${item.id}`"
+                  class="portfolio-item"
+                >
+                  <div class="portfolio-card">
+                    <img :src="item.image" :alt="item.title" class="portfolio-image" />
+                  </div>
+                </div>
+              </div>
             </div>
+            
+            <button class="carousel-btn next-floating" @click="nextPortfolio">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <polyline points="9,18 15,12 9,6"></polyline>
+              </svg>
+            </button>
+
           </div>
-          
-          <button class="carousel-btn next" @click="nextPortfolio">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polyline points="9,18 15,12 9,6"></polyline>
-            </svg>
-          </button>
         </div>
       </section>
 
-      <!-- CTA Section -->
       <section class="cta-section">
         <div class="cta-container">
           <div class="cta-content">
@@ -252,7 +260,6 @@
 
       </section>
 
-      <!-- Footer -->
       <AppFooter />
     </div>
   </div>
@@ -275,7 +282,15 @@ export default {
   data() {
     return {
       isLoading: false,
-      currentPortfolio: 0,
+      isMobile: false,
+      
+      // Portfolio Carousel State
+      portfolioTranslateX: 0,
+      portfolioItemWidth: 0,
+      portfolioIndex: 0,
+      transitionDuration: 0.3,
+      isAnimating: false,
+
       portfolioItems: [
         {
           id: 1,
@@ -310,35 +325,102 @@ export default {
       ]
     }
   },
-  computed: {
-    visiblePortfolio() {
-      // Show 5 portfolio items at a time
-      const portfolio = []
-      for (let i = 0; i < 6; i++) {
-        const index = (this.currentPortfolio + i) % this.portfolioItems.length
-        portfolio.push(this.portfolioItems[index])
-      }
-      return portfolio
-    }
-  },
   methods: {
-    prevPortfolio() {
-      this.currentPortfolio = this.currentPortfolio === 0 
-        ? this.portfolioItems.length - 1 
-        : this.currentPortfolio - 1
+    checkScreenSize() {
+      this.isMobile = window.innerWidth <= 768
+      this.calculatePortfolioItemWidth()
     },
+    calculatePortfolioItemWidth() {
+      this.$nextTick(() => {
+        const container = this.$el?.querySelector('.portfolio-slider-container')
+        if (container) {
+          const containerWidth = container.offsetWidth
+          // Desktop: Show 4 items. Mobile: Show 1 item.
+          const itemsVisible = this.isMobile ? 1 : 4 
+          this.portfolioItemWidth = containerWidth / itemsVisible
+        }
+      })
+    },
+    
+    // --- Infinite Slider Logic ---
     nextPortfolio() {
-      this.currentPortfolio = (this.currentPortfolio + 1) % this.portfolioItems.length
+      if (this.isAnimating) return
+      this.isAnimating = true
+
+      const itemsToMove = 1
+      this.portfolioIndex += itemsToMove
+      this.portfolioTranslateX -= this.portfolioItemWidth * itemsToMove
+
+      // Check if we reached the duplicate set
+      if (this.portfolioIndex >= this.portfolioItems.length) {
+        setTimeout(() => {
+          // Disable animation (snap)
+          this.transitionDuration = 0
+          
+          // Snap back to start
+          this.portfolioIndex = 0
+          this.portfolioTranslateX = 0
+
+          // Re-enable animation
+          setTimeout(() => {
+            this.transitionDuration = 0.3
+            this.isAnimating = false
+          }, 50)
+        }, 300)
+      } else {
+        setTimeout(() => {
+          this.isAnimating = false
+        }, 300)
+      }
     },
+    prevPortfolio() {
+      if (this.isAnimating) return
+      this.isAnimating = true
+
+      // If at start, snap to the end of duplicate set first
+      if (this.portfolioIndex <= 0) {
+        this.transitionDuration = 0
+        this.portfolioIndex = this.portfolioItems.length
+        this.portfolioTranslateX = -this.portfolioItemWidth * this.portfolioItems.length
+
+        setTimeout(() => {
+          this.transitionDuration = 0.3
+          
+          // Now slide back one item
+          this.portfolioIndex -= 1
+          this.portfolioTranslateX += this.portfolioItemWidth
+          
+          setTimeout(() => {
+            this.isAnimating = false
+          }, 300)
+        }, 50)
+      } else {
+        this.portfolioIndex -= 1
+        this.portfolioTranslateX += this.portfolioItemWidth
+        setTimeout(() => {
+          this.isAnimating = false
+        }, 300)
+      }
+    },
+    // ----------------------------
+
     loading() {
       this.isLoading = true
       setTimeout(() => {
         this.isLoading = false
+        this.$nextTick(() => {
+            this.calculatePortfolioItemWidth()
+        })
       }, 1000)
     }
   },
   mounted() {
     this.loading()
+    this.checkScreenSize()
+    window.addEventListener('resize', this.checkScreenSize)
+  },
+  beforeDestroy() {
+    window.removeEventListener('resize', this.checkScreenSize)
   }
 }
 </script>
@@ -580,21 +662,58 @@ export default {
   line-height: 1.4;
 }
 
-/* Portfolio Section */
+/* Portfolio Section (Updated to Infinite Slider) */
 .portfolio-section {
   padding: var(--space-16) 0;
   background: white;
 }
 
-.portfolio-carousel {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-  max-width: 1400px;
-  margin: 0 auto;
-  padding: 0 var(--space-6);
+.portfolio-wrapper {
+  position: relative;
+  /* Add side padding to prevent button overlap on content if needed */
+  padding: 0 var(--space-4);
 }
 
+.portfolio-slider-container {
+  overflow: hidden;
+  width: 100%;
+  padding: var(--space-2) 0;
+}
+
+.portfolio-slider {
+  display: flex;
+  width: 200%; /* Enough width to hold duplicates */
+}
+
+.portfolio-item {
+  /* Default desktop: 4 items visible = 25% of 100% container width */
+  /* But since .portfolio-slider is wide, we use calc in JS or strict percentage here relative to view */
+  flex: 0 0 25%; 
+  padding: 0 var(--space-2);
+  box-sizing: border-box;
+}
+
+.portfolio-card {
+  width: 100%;
+  aspect-ratio: 3/2; /* Standardize aspect ratio */
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: transform 0.2s ease;
+}
+
+.portfolio-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.portfolio-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Floating Buttons */
 .carousel-btn {
   width: 48px;
   height: 48px;
@@ -607,34 +726,27 @@ export default {
   justify-content: center;
   cursor: pointer;
   transition: all var(--transition-base);
-  flex-shrink: 0;
+  
+  /* Floating Logic */
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
 }
 
 .carousel-btn:hover {
   background: var(--yellow-soft);
-  transform: scale(1.05);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
 }
 
-.portfolio-grid {
-  display: flex;
-  gap: var(--space-4);
-  flex: 1;
-  overflow: hidden;
+.prev-floating {
+  left: -24px;
 }
 
-.portfolio-item {
-  flex-shrink: 0;
-  width: 240px;
-  height: 160px;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-sm);
-}
-
-.portfolio-image {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.next-floating {
+  right: -24px;
 }
 
 .empty-section {
@@ -644,44 +756,54 @@ export default {
 
 /* CTA Section */
 .cta-section {
-  background-image: url('@/assets/cta-background.png');
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-color: white;
-  padding: var(--space-20) 0;
-  position: relative;
+  padding: 40px 20px;
+  background-color: white; /* Space around the card */
 }
 
 .cta-container {
-  max-width: 1200px;
+  max-width: 1100px;
   margin: 0 auto;
-  padding: 0 var(--space-6);
-  position: relative;
-  z-index: 2;
+  /* Apply background image here */
+  background: #F9A619 url('@/assets/cta-background.png') no-repeat center center;
+  background-size: cover;
+  border-radius: 20px; /* Rounded corners for the card */
+  padding: 60px 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  box-shadow: 0 10px 30px rgba(249, 166, 25, 0.2);
 }
 
 .cta-content {
-  text-align: center;
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
   align-items: center;
+  gap: 24px;
 }
 
 .cta-title {
-  font-size: var(--text-4xl);
-  font-weight: var(--font-bold);
-  color: var(--text-dark);
+  color: #2B2F3C;
+  font-size: 32px;
+  font-weight: 800;
   margin: 0;
+  line-height: 1.2;
 }
 
+/* Style for the button to make it pop against the orange */
 .cta-button {
-  background: white;
-  color: var(--text-dark);
+  background-color: white !important;
+  color: #2B2F3C !important;
+  border-radius: 50px;
+  padding: 12px 40px;
+  font-weight: 700;
   border: none;
-  padding: var(--space-4) var(--space-8);
-  font-weight: var(--font-semibold);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease;
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
 }
 
 .footer {
@@ -736,45 +858,53 @@ export default {
   }
   
   .services-grid {
-    grid-template-columns: 1fr;
-    gap: var(--space-6);
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-4);
+  }
+  
+  .service-item {
+    text-align: center;
   }
   
   .service-img {
-    height: 150px;
+    width: 100%;
+    height: 120px;
+    object-fit: cover;
+    border-radius: var(--radius-lg);
   }
   
   .service-title {
-    font-size: var(--text-base);
+    font-size: var(--text-sm);
+    margin-top: var(--space-3);
+    line-height: 1.3;
+    padding: 0 var(--space-1);
   }
   
   .section-title {
     font-size: var(--text-2xl);
   }
   
-  .portfolio-carousel {
-    flex-direction: column;
-    gap: var(--space-4);
-    padding: 0 var(--space-4);
-  }
-  
-  .portfolio-grid {
-    flex-direction: column;
-    align-items: center;
-  }
-  
+  /* Portfolio Mobile Adjustments */
   .portfolio-item {
-    width: 100%;
-    max-width: 280px;
-    height: 180px;
+    flex: 0 0 100%; /* Show 1 item on mobile */
+  }
+  
+  .prev-floating {
+    left: 0;
+  }
+
+  .next-floating {
+    right: 0;
+  }
+  
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+    opacity: 0.9;
   }
   
   .cta-title {
     font-size: var(--text-2xl);
-  }
-  
-  .cta-container {
-    padding: 0 var(--space-4);
   }
 }
 </style>
