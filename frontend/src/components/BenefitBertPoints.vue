@@ -505,17 +505,27 @@ export default {
   padding: 8px 0px 36px 0px;
   border-radius: 12px;
   box-shadow: var(--shadow-md);
+  overflow: hidden; /* Ensures image corners obey border radius */
 }
 
 .benefit-image {
   margin-bottom: var(--space-6);
   border-radius: var(--radius-xl);
   overflow: hidden;
+  width: 100%;
+}
+
+/* Specific styling for the Main Benefit Image */
+.benefit-image .benefit-photo {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  display: block;
 }
 
 .benefit-content {
-  padding-left: 8px;
-  padding-right: 8px;
+  padding-left: 20px;
+  padding-right: 20px;
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -524,6 +534,16 @@ export default {
 
 .benefit-icon {
   flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Specific styling for the Icon */
+.benefit-icon .benefit-photo {
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
 }
 
 .benefit-text {
@@ -660,6 +680,10 @@ export default {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+
+  .campaign-section {
+    padding: var(--space-8) 0;
+  }
   .section-container {
     padding: 0 var(--space-4);
   }
@@ -732,7 +756,7 @@ export default {
     padding: var(--space-8) 0;
   }
   
-  /* --- POINTERS MOBILE FIX START --- */
+  /* Pointers Mobile Fix */
   .pointers-bg::before {
     top: 60px;
     border-radius: var(--radius-2xl);
@@ -742,19 +766,19 @@ export default {
     flex-direction: row; /* Force row layout */
     align-items: flex-start;
     justify-content: center;
-    gap: var(--space-3); /* Tighter gap */
+    gap: var(--space-3);
     padding: 0 var(--space-2);
     transform: translateY(10px);
   }
 
   .pointer-card {
     max-width: none;
-    width: 50%; /* Force 50% width */
+    width: 50%;
     flex: 1;
   }
 
   .pointer-image-header {
-    height: 120px; /* Smaller image height */
+    height: 120px;
   }
 
   .pointer-photo {
@@ -766,7 +790,7 @@ export default {
   }
 
   .pointer-name {
-    font-size: 14px; /* Smaller font */
+    font-size: 14px;
   }
 
   .pointer-community {
@@ -778,36 +802,62 @@ export default {
   .pointer-points {
     font-size: 10px;
   }
-  /* --- POINTERS MOBILE FIX END --- */
   
-  /* Benefits Mobile */
+  /* Benefits Mobile Fix */
   .benefits-grid {
     grid-template-columns: 1fr;
     gap: var(--space-6);
   }
-  
-  .benefit-photo {
-    height: 150px;
+
+  .benefit-item {
+     padding-bottom: 24px;
+  }
+
+  .benefit-content {
+    padding-left: 16px;
+    padding-right: 16px;
   }
   
+  /* Main Image Mobile Size */
+  .benefit-image .benefit-photo {
+    height: 180px; /* Force reasonable height */
+    width: 100%;
+    object-fit: cover;
+  }
+  
+  /* Icon Mobile Size */
+  .benefit-icon .benefit-photo {
+    width: 40px; /* Smaller icon size */
+    height: 40px;
+    object-fit: contain;
+  }
+  
+  .benefit-text {
+    font-size: 14px;
+  }
+  
+  /* Rewards & Campaigns */
   .rewards-content,
   .campaign-content {
     grid-template-columns: 1fr;
-    gap: var(--space-8);
+    gap: var(--space-6);
+    text-align: center;
   }
-  
+
+  .rewards-visual,
+  .campaign-visual {
+    order: -1;
+  }
+
   .rewards-title,
   .campaign-title {
     font-size: var(--text-2xl);
     text-align: center;
   }
-  
-  .campaign-content {
-    grid-template-rows: auto auto;
-  }
-  
-  .campaign-image {
-    order: -1;
+
+  .rewards-image {
+    max-width: 100%;
+    height: auto;
   }
   
   .campaign-photo {
