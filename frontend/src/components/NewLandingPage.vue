@@ -1,6 +1,5 @@
 <template>
   <div class="new-landing">
-    <!-- Loading State -->
     <bert-loading 
       v-if="isLoading" 
       :fullscreen="true" 
@@ -8,12 +7,9 @@
       text="Loading BERT Community..."
     />
 
-    <!-- Main Content -->
     <div v-else class="landing-content">
-      <!-- Header -->
       <AppHeader />
 
-      <!-- Hero Section -->
       <section id="beranda" class="hero-section">
         <div class="hero-container">
           <div class="hero-content">
@@ -36,7 +32,6 @@
         </div>
       </section>
 
-      <!-- What is BERT Points Section -->
       <section class="about-section">
         <div class="section-container">
           <div class="about-content">
@@ -58,7 +53,6 @@
         </div>
       </section>
 
-      <!-- Communities Section -->
       <section id="komunitas" class="communities-section">
         <div class="communities-container">
           <div class="communities-content">
@@ -81,7 +75,6 @@
         </div>
       </section>
 
-      <!-- Benefits Section -->
       <section id="benefit" class="benefits-section">
         <div class="section-container">
           <div class="section-header">
@@ -136,7 +129,6 @@
         </div>
       </section>
 
-      <!-- How to Collect Points Section -->
       <section class="how-to-section">
         <div class="section-container">
           <div class="how-to-content">
@@ -176,7 +168,6 @@
         </div>
       </section>
 
-      <!-- Sponsors Section -->
       <section class="sponsors-section">
         <div class="section-container">
           <div class="section-header">
@@ -194,7 +185,6 @@
         </div>
       </section>
 
-      <!-- Brand Partner CTA -->
       <section class="brand-partner-cta">
         <div class="cta-container">
           <div class="cta-content">
@@ -208,7 +198,6 @@
         </div>
       </section>
 
-      <!-- Testimonials Section -->
       <section class="testimonials-section">
         <div class="section-container">
           <div class="testimonials-header">
@@ -250,7 +239,6 @@
             </bert-card>
           </div>
           
-          <!-- Mobile Navigation -->
           <div class="testimonials-nav mobile-nav">
             <button class="nav-btn prev" @click="prevTestimonial">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -266,7 +254,6 @@
         </div>
       </section>
 
-      <!-- Social Media Section -->
       <section class="social-section">
         <div class="section-container">
           <div class="social-header">
@@ -341,7 +328,6 @@
         </div>
       </section>
 
-      <!-- Merchandise Section -->
       <section class="merchandise-section">
         <div class="section-container">
           <div class="section-header">
@@ -366,8 +352,13 @@
           </div>
           
           <div class="merchandise-slider-container">
-            <div class="merchandise-slider" :style="{ transform: `translateX(${merchandiseTransform}px)` }">
-              <!-- First set of items -->
+            <div 
+              class="merchandise-slider" 
+              :style="{ 
+                transform: `translateX(${merchandiseTransform}px)`,
+                transition: `transform ${transitionDuration}s ease` 
+              }"
+            >
               <div 
                 v-for="item in merchandiseItems" 
                 :key="`first-${item.id}`"
@@ -390,7 +381,6 @@
                   </div>
                 </div>
               </div>
-              <!-- Duplicate set for infinite scroll -->
               <div 
                 v-for="item in merchandiseItems" 
                 :key="`second-${item.id}`"
@@ -418,7 +408,6 @@
         </div>
       </section>
 
-      <!-- Footer -->
       <AppFooter />
     </div>
   </div>
@@ -444,9 +433,14 @@ export default {
     return {
       isLoading: false,
       currentTestimonial: 0,
-      currentMerchandise: 0,
+      
+      // Merchandise Carousel State
       merchandiseTranslateX: 0,
       merchandiseItemWidth: 0,
+      merchandiseIndex: 0,
+      transitionDuration: 0.3,
+      isAnimating: false,
+      
       isMobile: false,
       merchandiseItems: [
         {
@@ -513,7 +507,6 @@ export default {
   },
   computed: {
     visibleTestimonials() {
-      // Use the reactive isMobile data property instead of window.innerWidth
       const count = this.isMobile ? 1 : 3
       
       const testimonials = []
@@ -522,17 +515,6 @@ export default {
         testimonials.push(this.testimonials[index])
       }
       return testimonials
-    },
-    visibleMerchandise() {
-      const merchandise = []
-      for (let i = 0; i < 3; i++) {
-        const index = (this.currentMerchandise + i) % this.merchandiseItems.length
-        merchandise.push(this.merchandiseItems[index])
-      }
-      return merchandise
-    },
-    visibleMerchandiseCount() {
-      return this.isMobile ? 1 : 3
     },
     merchandiseTransform() {
       return this.merchandiseTranslateX
@@ -566,30 +548,77 @@ export default {
     nextTestimonial() {
       this.currentTestimonial = (this.currentTestimonial + 1) % this.testimonials.length
     },
-    prevMerchandise() {
-      const itemsToMove = this.isMobile ? 1 : 1
-      this.merchandiseTranslateX += this.merchandiseItemWidth * itemsToMove
-      
-      // Reset position when we've scrolled past the original set
-      const totalWidth = this.merchandiseItemWidth * this.merchandiseItems.length
-      if (this.merchandiseTranslateX > 0) {
-        this.merchandiseTranslateX = -totalWidth + this.merchandiseItemWidth * itemsToMove
-      }
-    },
+    
+    // --- Seamless Infinite Carousel Logic ---
     nextMerchandise() {
-      const itemsToMove = this.isMobile ? 1 : 1
+      if (this.isAnimating) return
+      this.isAnimating = true
+
+      const itemsToMove = 1
+      this.merchandiseIndex += itemsToMove
       this.merchandiseTranslateX -= this.merchandiseItemWidth * itemsToMove
-      
-      // Reset position when we've scrolled past the duplicate set
-      const totalWidth = this.merchandiseItemWidth * this.merchandiseItems.length
-      if (this.merchandiseTranslateX <= -totalWidth) {
-        this.merchandiseTranslateX = 0
+
+      // Check if we reached the duplicate set
+      if (this.merchandiseIndex >= this.merchandiseItems.length) {
+        setTimeout(() => {
+          // Disable animation
+          this.transitionDuration = 0
+          
+          // Snap back to start (index 0)
+          this.merchandiseIndex = 0
+          this.merchandiseTranslateX = 0
+
+          // Re-enable animation after tiny delay
+          setTimeout(() => {
+            this.transitionDuration = 0.3
+            this.isAnimating = false
+          }, 50)
+        }, 300) // Wait for transition to finish
+      } else {
+        setTimeout(() => {
+          this.isAnimating = false
+        }, 300)
       }
     },
+    prevMerchandise() {
+      if (this.isAnimating) return
+      this.isAnimating = true
+
+      // If at start, snap to the end of duplicate set first
+      if (this.merchandiseIndex <= 0) {
+        this.transitionDuration = 0
+        this.merchandiseIndex = this.merchandiseItems.length
+        this.merchandiseTranslateX = -this.merchandiseItemWidth * this.merchandiseItems.length
+
+        setTimeout(() => {
+          this.transitionDuration = 0.3
+          
+          // Now slide back one item
+          this.merchandiseIndex -= 1
+          this.merchandiseTranslateX += this.merchandiseItemWidth
+          
+          setTimeout(() => {
+            this.isAnimating = false
+          }, 300)
+        }, 50)
+      } else {
+        this.merchandiseIndex -= 1
+        this.merchandiseTranslateX += this.merchandiseItemWidth
+        setTimeout(() => {
+          this.isAnimating = false
+        }, 300)
+      }
+    },
+    // ----------------------------------------
+
     loading() {
       this.isLoading = true
       setTimeout(() => {
         this.isLoading = false
+        // Recalculate width after loading
+        this.$nextTick(() => {
+          this.calculateMerchandiseItemWidth()
+        })
       }, 1500)
     }
   },
@@ -1353,7 +1382,6 @@ export default {
 
 .merchandise-slider {
   display: flex;
-  transition: transform 0.3s ease;
   width: 200%; /* Double width to accommodate duplicated items */
 }
 
