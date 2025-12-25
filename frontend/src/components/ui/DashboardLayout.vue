@@ -209,7 +209,6 @@ export default {
 
 .content-wrapper {
   flex: 1;
-  padding: 2rem;
 }
 
 /* Mobile Bottom Navigation */

@@ -1,117 +1,127 @@
 <template>
   <DashboardLayout>
-    <div class="home-container">
-      <!-- Loading State -->
-      <div v-if="isLoading" class="loading-overlay">
-        <div class="loading-content">
-          <div class="spinner-border text-primary" role="status">
-            <span class="visually-hidden">Loading...</span>
-          </div>
+
+    <div v-if="isLoading" class="loading-overlay">
+      <div class="loading-content">
+        <div class="spinner-border text-primary" role="status">
+          <span class="visually-hidden">Loading...</span>
         </div>
       </div>
+    </div>
+    <div v-else class="home-container">
+      <!-- Loading State -->
+      <div class="home-content">
+        
+        <div class="header-stack">
+          <img 
+            src="@/assets/layout-header-bg.png" 
+            alt="Background" 
+            class="header-bg" 
+          />
 
-      <!-- Main Content -->
-      <div v-else class="home-content">
-        <!-- Header Section -->
-        <div class="header-section">
-          <div class="header-content">
-            <h1 class="page-title">Beranda</h1>
-            <div class="bert-points-logo">
-              <img src="@/assets/berts-logo-header.png" alt="Bert Points" class="logo" />
-            </div>
-          </div>
-        </div>
-
-        <!-- Welcome Banner -->
-        <div class="welcome-banner">
-          <div class="welcome-content">
-            <div class="welcome-text">
-              <h2>Selamat untuk para Pointers of the Month!</h2>
-            </div>
-            <button class="detail-button" @click="viewDetails">
-              Lihat Disini
-            </button>
-          </div>
-        </div>
-
-        <!-- Banner Carousel Section -->
-        <div class="banner-section">
-          <div class="banner-carousel">
-            <carousel 
-              :perPage="1" 
-              :autoplay="true" 
-              :loop="true" 
-              :adjustableHeight="false"
-              :navigationEnabled="true"
-              :paginationEnabled="true"
-              :paginationActiveColor="'#ffc107'"
-              :paginationColor="'#e9ecef'"
-              class="custom-carousel"
-            >
-              <slide v-for="(item, index) in bannerItems" :key="index" class="banner-slide">
-                <a :href="item.link" class="banner-link">
-                  <img :src="item.image" :alt="item.title" class="banner-image" />
-                </a>
-              </slide>
-            </carousel>
-          </div>
-        </div>
-
-        <!-- Campaign Section -->
-        <div class="campaign-section">
-          <div class="section-header">
-            <h3 class="section-title">Campaign Bulan Ini</h3>
-            <router-link to="/user/campaign" class="view-all-link">
-              Lihat Lainnya <i class="mdi mdi-arrow-right"></i>
-            </router-link>
-          </div>
-
-          <div class="campaign-list">
-            <div v-for="(campaign, index) in campaigns" :key="index" class="campaign-item">
-              <div class="campaign-image">
-                <img :src="campaign.image || '/assets/images/placeholder.png'" :alt="campaign.title" />
+          <div class="header-content-layer">
+            
+            <div class="top-bar">
+              <div class="user-greeting">
+                <h1 class="page-title">Beranda</h1>
+                </div>
+              <div class="bert-points-logo">
+                <img src="@/assets/berts-logo-header.png" alt="Bert Points" class="logo" />
               </div>
-              <div class="campaign-info">
-                <div class="campaign-category">{{ campaign.category }}</div>
-                <h4 class="campaign-title">{{ campaign.title }}</h4>
-                <div class="campaign-meta">
-                  <span class="campaign-date">{{ formatDate(campaign.date) }}</span>
-                  <span class="campaign-participants">{{ campaign.participants }} Influencers</span>
+            </div>
+
+            <div class="notification-card">
+              <span class="notification-text">Selamat untuk para Pointers of the Month!</span>
+              <button class="notification-btn" @click="viewDetails">
+                Lihat Disini
+              </button>
+            </div>
+
+          </div>
+        </div>
+        <div class="content-body">
+          <div class="banner-section">
+            <div class="banner-carousel-wrapper">
+              <carousel 
+                :perPage="1" 
+                :autoplay="true" 
+                :loop="true" 
+                :adjustableHeight="false"
+                :navigationEnabled="false"
+                :paginationEnabled="true"
+                class="custom-carousel"
+              >
+                <slide v-if="bannerItems.length === 0">
+                   <div class="placeholder-slide">
+                      <i class="mdi mdi-image-area"></i>
+                   </div>
+                </slide>
+
+                <slide v-for="(item, index) in bannerItems" :key="index" class="banner-slide">
+                  <a :href="item.link" class="banner-link">
+                    <img :src="item.image" :alt="item.title" class="banner-image" />
+                  </a>
+                </slide>
+              </carousel>
+            </div>
+          </div>
+
+          <div class="campaign-section">
+            <div class="section-header">
+              <h3 class="section-title">Campaign Bulan Ini</h3>
+              <router-link to="/user/campaign" class="view-all-link">
+                Lihat Lainnya <i class="mdi mdi-arrow-right"></i>
+              </router-link>
+            </div>
+
+            <div class="campaign-list">
+              <div v-for="(campaign, index) in campaigns" :key="index" class="campaign-item">
+                <div class="campaign-left">
+                  <div class="campaign-image">
+                    <img :src="campaign.image || '/assets/images/placeholder.png'" :alt="campaign.title" />
+                  </div>
+                  <div class="campaign-info">
+                    <div class="campaign-category">{{ campaign.category }}</div>
+                    <h4 class="campaign-title">{{ campaign.title }}</h4>
+                    <div class="campaign-meta">
+                      <span class="meta-text">Waktu Registrasi: {{ formatDate(campaign.date) }}</span>
+                      <span class="meta-text">Dibutuhkan: {{ campaign.participants }} Influencers</span>
+                    </div>
+                  </div>
+                </div>
+                
+                <div class="campaign-right">
+                  <div class="points-badge">
+                    <span class="point-value">{{ campaign.points }}</span>
+                    <span class="point-label">Points</span>
+                  </div>
                 </div>
               </div>
-              <div class="campaign-points">
-                <div class="points-badge">
-                  {{ campaign.points }}<br>
-                  <small>Points</small>
+            </div>
+          </div>
+
+          <div class="sponsor-section">
+            <div class="sponsor-content">
+              <h3 class="sponsor-title">Sponsor Hadiah Bulan Ini</h3>
+              <div class="sponsor-logos">
+                <div class="sponsor-logo">
+                  <span style="color:white; font-size: 1.2rem;">LANEIGE</span>
+                </div>
+                <div class="sponsor-logo">
+                  <span style="color:white; font-size: 1.2rem;">AESTURA</span>
+                </div>
+                <div class="sponsor-logo">
+                  <span style="color:white; font-size: 1.2rem;">Isntree</span>
                 </div>
               </div>
             </div>
           </div>
-        </div>
 
-        <!-- Sponsor Section -->
-        <div class="sponsor-section">
-          <div class="sponsor-content">
-            <h3 class="sponsor-title">Sponsor Hadiah Bulan Ini</h3>
-            <div class="sponsor-logos">
-              <div class="sponsor-logo">
-                <img src="/assets/images/sponsor-1.png" alt="Sponsor 1" />
-              </div>
-              <div class="sponsor-logo">
-                <img src="/assets/images/sponsor-2.png" alt="Sponsor 2" />
-              </div>
-              <div class="sponsor-logo">
-                <img src="/assets/images/sponsor-3.png" alt="Sponsor 3" />
-              </div>
-              <div class="sponsor-logo">
-                <img src="/assets/images/sponsor-4.png" alt="Sponsor 4" />
-              </div>
-              <div class="sponsor-logo">
-                <img src="/assets/images/sponsor-5.png" alt="Sponsor 5" />
-              </div>
-            </div>
+          <div class="footer-copyright">
+            © Copyright 2025 Bert Solution All rights reserved.
           </div>
         </div>
+
       </div>
     </div>
   </DashboardLayout>
@@ -181,7 +191,6 @@ export default {
     },
 
     loadCampaigns() {
-      // Mock data for campaigns - replace with actual API call
       this.campaigns = [
         {
           id: 1,
@@ -205,7 +214,6 @@ export default {
     },
 
     viewDetails() {
-      // Handle view details action
       this.$router.push('/user/reward');
     },
 
@@ -303,120 +311,132 @@ export default {
 </script>
 
 <style scoped>
+/* General Layout */
 .home-container {
   min-height: 100vh;
-  background: #f8f9fa;
+  background: #f5f5f5; /* Light grey background for the whole page */
 }
 
-.loading-overlay {
-  position: fixed;
+.home-content {
+  width: 100%;
+  max-width: 100%; /* Header takes full width */
+  margin: 0;
+  padding: 0;
+}
+
+.content-body {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 1rem;
+  margin-top: 1rem; /* Space between header and body */
+}
+
+/* === HEADER STACK STYLES === */
+.header-stack {
+  position: relative;
+  width: 100%;
+  min-height: 280px; /* Adjust based on your SVG height */
+  overflow: visible; /* Allows content to flow properly */
+}
+
+/* Layer 1: Background Image */
+.header-bg {
+  position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 100%;
-  background: rgba(255, 255, 255, 0.9);
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  z-index: 9999;
+  object-fit: cover;
+  object-position: bottom; /* Ensures the wave stays at bottom */
+  z-index: 0;
 }
 
-.loading-content {
-  text-align: center;
-}
-
-.home-content {
+/* Layer 2: Content */
+.header-content-layer {
+  position: relative;
+  z-index: 10; /* Sits on top of bg */
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0;
+  padding: 2rem 1rem 4rem 1rem; /* Extra bottom padding for the wave area */
 }
 
-/* Header Section */
-.header-section {
-  background: #ffc107;
-  padding: 2rem;
-  border-radius: 0 0 20px 20px;
-  margin-bottom: 2rem;
-  position: relative;
-}
-
-.header-content {
+.top-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  margin-bottom: 2rem;
 }
 
 .page-title {
-  font-size: 2rem;
+  font-size: 2.2rem;
   font-weight: 700;
-  color: white;
+  color: white; /* White text on Orange background */
   margin: 0;
 }
 
 .bert-points-logo .logo {
-  height: 50px;
-  width: auto;
+  height: 45px;
+  background: white; /* Optional: if logo needs white bg box */
+  padding: 5px;
+  border-radius: 8px;
 }
 
-/* Welcome Banner */
-.welcome-banner {
+/* Notification Card inside Header */
+.notification-card {
   background: white;
-  border-radius: 15px;
-  padding: 1.5rem;
-  margin-bottom: 2rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-}
-
-.welcome-content {
+  border-radius: 12px;
+  padding: 1rem 1.5rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 1rem;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.05);
 }
 
-.welcome-text h2 {
-  font-size: 1.2rem;
+.notification-text {
   font-weight: 600;
-  color: #2c3e50;
-  margin: 0;
+  color: #333;
+  font-size: 1rem;
 }
 
-.detail-button {
-  background: #ffc107;
+.notification-btn {
+  background: #F2A93B; /* Match the orange from Figma */
   color: white;
   border: none;
-  padding: 0.75rem 1.5rem;
-  border-radius: 25px;
+  padding: 0.6rem 1.5rem;
+  border-radius: 20px;
   font-weight: 600;
+  font-size: 0.9rem;
   cursor: pointer;
-  transition: all 0.3s ease;
-  white-space: nowrap;
+  transition: opacity 0.2s;
 }
 
-.detail-button:hover {
-  background: #e0a800;
-  transform: translateY(-2px);
+.notification-btn:hover {
+  opacity: 0.9;
 }
 
-/* Banner Carousel */
+/* === CAROUSEL SECTION === */
 .banner-section {
-  margin-bottom: 2rem;
-}
-
-.banner-carousel {
   background: white;
-  border-radius: 15px;
+  border-radius: 16px;
+  padding: 2rem; /* Large padding to create the white frame */
+  margin-bottom: 1.5rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+.banner-carousel-wrapper {
+  border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  background: #e0e0e0; /* Grey placeholder bg */
 }
 
-.banner-slide {
-  position: relative;
-}
-
-.banner-link {
-  display: block;
-  width: 100%;
+.placeholder-slide {
+  height: 250px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #d1d5db;
+  color: white;
+  font-size: 4rem;
 }
 
 .banner-image {
@@ -425,65 +445,13 @@ export default {
   object-fit: cover;
 }
 
-/* Custom Carousel Styling */
-.custom-carousel >>> .VueCarousel-pagination {
-  position: absolute;
-  bottom: 15px;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.custom-carousel >>> .VueCarousel-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 50%;
-  margin: 0 4px;
-  background: rgba(255, 255, 255, 0.5);
-  border: none;
-  outline: none;
-  cursor: pointer;
-  transition: all 0.3s ease;
-}
-
-.custom-carousel >>> .VueCarousel-dot--active {
-  background: #ffc107;
-  transform: scale(1.2);
-}
-
-.custom-carousel >>> .VueCarousel-navigation-button {
-  position: absolute;
-  top: 50%;
-  transform: translateY(-50%);
-  background: rgba(0, 0, 0, 0.5);
-  color: white;
-  border: none;
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  cursor: pointer;
-  transition: all 0.3s ease;
-  z-index: 2;
-}
-
-.custom-carousel >>> .VueCarousel-navigation-prev {
-  left: 15px;
-}
-
-.custom-carousel >>> .VueCarousel-navigation-next {
-  right: 15px;
-}
-
-.custom-carousel >>> .VueCarousel-navigation-button:hover {
-  background: rgba(0, 0, 0, 0.7);
-}
-
-/* Campaign Section */
+/* === CAMPAIGN SECTION === */
 .campaign-section {
   background: white;
-  border-radius: 15px;
-  padding: 2rem;
+  border-radius: 16px;
+  padding: 1.5rem;
   margin-bottom: 2rem;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  border: 1px solid #eee;
 }
 
 .section-header {
@@ -494,26 +462,20 @@ export default {
 }
 
 .section-title {
-  font-size: 1.5rem;
+  font-size: 1.25rem;
   font-weight: 700;
-  color: #2c3e50;
+  color: #1a1a1a;
   margin: 0;
 }
 
 .view-all-link {
-  color: #ffc107;
+  color: #F2A93B;
   text-decoration: none;
   font-weight: 600;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: color 0.3s ease;
+  font-size: 0.9rem;
 }
 
-.view-all-link:hover {
-  color: #e0a800;
-}
-
+/* Campaign List */
 .campaign-list {
   display: flex;
   flex-direction: column;
@@ -522,197 +484,131 @@ export default {
 
 .campaign-item {
   display: flex;
+  justify-content: space-between; /* Space betwen info and points */
   align-items: center;
-  gap: 1rem;
   padding: 1rem;
-  border: 1px solid #e9ecef;
+  background: #fff;
+  border: 1px solid #eee;
   border-radius: 12px;
-  transition: all 0.3s ease;
 }
 
-.campaign-item:hover {
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-  transform: translateY(-2px);
+.campaign-left {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
 }
 
 .campaign-image {
   width: 80px;
   height: 80px;
   border-radius: 8px;
+  background: #e0e0e0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   overflow: hidden;
-  flex-shrink: 0;
 }
 
 .campaign-image img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  background: #f8f9fa;
-}
-
-.campaign-info {
-  flex: 1;
 }
 
 .campaign-category {
-  font-size: 0.8rem;
-  color: #6c757d;
-  margin-bottom: 0.25rem;
+  font-size: 0.75rem;
+  color: #888;
+  margin-bottom: 4px;
 }
 
 .campaign-title {
-  font-size: 1.1rem;
-  font-weight: 600;
-  color: #2c3e50;
-  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: #333;
+  margin: 0 0 6px 0;
 }
 
 .campaign-meta {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
+  gap: 2px;
 }
 
-.campaign-date,
-.campaign-participants {
-  font-size: 0.85rem;
-  color: #6c757d;
-}
-
-.campaign-points {
-  flex-shrink: 0;
+.meta-text {
+  font-size: 0.75rem;
+  color: #888;
 }
 
 .points-badge {
-  background: #007bff;
+  background: #4A90E2; /* Blue badge */
   color: white;
-  padding: 0.75rem 1rem;
-  border-radius: 8px;
-  text-align: center;
-  font-weight: 600;
-  font-size: 1rem;
-  line-height: 1.2;
+  width: 70px;
+  height: 60px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
-.points-badge small {
-  font-size: 0.8rem;
+.point-value {
+  font-weight: 700;
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.point-label {
+  font-size: 0.7rem;
   font-weight: 400;
 }
 
-/* Sponsor Section */
+/* === SPONSOR SECTION === */
 .sponsor-section {
-  background: linear-gradient(135deg, #007bff, #0056b3);
-  border-radius: 15px;
-  padding: 2rem;
+  background: #4A90E2; /* Solid Blue */
+  padding: 3rem 1rem;
   text-align: center;
   color: white;
-  margin-bottom: 2rem;
 }
 
 .sponsor-title {
-  font-size: 1.5rem;
   font-weight: 700;
-  margin: 0 0 2rem 0;
+  margin-bottom: 2rem;
+  font-size: 1.4rem;
 }
 
 .sponsor-logos {
   display: flex;
   justify-content: center;
-  align-items: center;
-  gap: 2rem;
+  gap: 3rem;
   flex-wrap: wrap;
 }
 
-.sponsor-logo {
-  height: 40px;
-  opacity: 0.8;
-  transition: opacity 0.3s ease;
+.footer-copyright {
+  background: #333;
+  color: #888;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.8rem;
 }
 
-.sponsor-logo:hover {
-  opacity: 1;
-}
-
-.sponsor-logo img {
-  height: 100%;
-  width: auto;
-  filter: brightness(0) invert(1);
-}
-
-/* Responsive Design */
+/* Responsive adjustments */
 @media (max-width: 768px) {
-  .header-section {
-    padding: 1.5rem 1rem;
-  }
-  
-  .page-title {
-    font-size: 1.5rem;
-  }
-  
-  .bert-points-logo .logo {
-    height: 40px;
-  }
-  
-  .welcome-content {
+  .notification-card {
     flex-direction: column;
-    text-align: center;
     gap: 1rem;
+    text-align: center;
   }
   
-  .welcome-text h2 {
-    font-size: 1rem;
-  }
-  
-  .banner-image {
-    height: 200px;
-  }
-  
-  .campaign-section {
-    padding: 1.5rem 1rem;
-  }
-  
-  .section-header {
+  .campaign-item {
     flex-direction: column;
     align-items: flex-start;
     gap: 1rem;
   }
   
-  .campaign-item {
-    flex-direction: column;
-    text-align: center;
-  }
-  
-  .campaign-image {
+  .campaign-right {
     width: 100%;
-    height: 150px;
+    display: flex;
+    justify-content: flex-end;
   }
-  
-  .campaign-meta {
-    align-items: center;
-  }
-  
-  .sponsor-logos {
-    gap: 1rem;
-  }
-  
-  .sponsor-logo {
-    height: 30px;
-  }
-}
-
-/* Animation */
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.home-content > * {
-  animation: fadeIn 0.6s ease-out;
 }
 </style>
