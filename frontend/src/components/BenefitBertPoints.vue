@@ -177,7 +177,7 @@
                 Kumpulkan Reward Points<br>
                 dan Klaim Hadiahnya!
               </h2>
-              <bert-button variant="primary" size="lg" class="claim-button">
+              <bert-button variant="primary" size="lg" class="claim-button" @click="goToLogin">
                 Klaim Sekarang
               </bert-button>
             </div>
@@ -202,7 +202,7 @@
                 Award Points, dan Hadiah<br>
                 Eksklusif!
               </h2>
-              <bert-button variant="primary" size="lg" class="campaign-button">
+              <bert-button variant="primary" size="lg" class="campaign-button"  @click="goToRegister">
                 Daftar Sekarang
               </bert-button>
             </div>
@@ -257,7 +257,13 @@ export default {
       setTimeout(() => {
         this.isLoading = false
       }, 1000)
-    }
+    },
+    goToLogin() {
+      this.$router.push('/login')
+    },
+    goToRegister() {
+      this.$router.push('/register')
+    },
   },
   mounted() {
     this.loading()

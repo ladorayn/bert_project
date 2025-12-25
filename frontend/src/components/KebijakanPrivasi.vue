@@ -1,6 +1,5 @@
 <template>
   <div class="privacy-page">
-    <!-- Loading State -->
     <bert-loading 
       v-if="isLoading" 
       :fullscreen="true" 
@@ -8,12 +7,9 @@
       text="Loading Kebijakan Privasi..."
     />
 
-    <!-- Main Content -->
     <div v-else class="page-content">
-      <!-- Header -->
       <AppHeader />
 
-      <!-- Privacy Policy Section -->
       <section class="privacy-section">
         <div class="section-container">
           <div class="privacy-header">
@@ -27,86 +23,22 @@
           </div>
           
           <div class="privacy-content">
-            <div class="privacy-section-item">
+            <div 
+              v-for="section in privacySections" 
+              :key="section.id" 
+              class="privacy-section-item"
+            >
               <h2 class="section-heading">
                 <span class="bullet">●</span>
-                Pengenalan
+                {{ section.title }}
               </h2>
-              <p class="section-text">
-                Selamat datang di bertpoints.com. Kami menyediakan sebuah pengunjung yang akan menggunakan situs ini membaca 
-                dan memahami Kebijakan Privasi yang tercantum di sini. Di bertpoints.com, salah satu prioritas utama kami adalah privasi 
-                pengunjung kami. Kebijakan Privasi ini berisi jenis informasi yang dikumpulkan dan dicatat oleh bertpoints.com dan 
-                bagaimana kami menggunakannya.
-              </p>
-            </div>
-
-            <div class="privacy-section-item">
-              <h2 class="section-heading">
-                <span class="bullet">●</span>
-                Koleksi Informasi
-              </h2>
-              <p class="section-text">
-                Kami mengumpulkan informasi pribadi Anda ketika dijadikan secara sukarela saat mendaftar menjadi member 
-                bertpoints.com, serta menggunakan pengalaman bertpoints.com, kami mungkin memerlukan Anda untuk memberikan informasi pribadi tertentu, termasuk namun tidak terbatas pada nama, nomor 
-                telepon, dan alamat pos Anda. Informasi yang kami kumpulkan akan digunakan untuk menghubungi atau 
-                mengidentifikasi Anda.
-              </p>
-            </div>
-
-            <div class="privacy-section-item">
-              <h2 class="section-heading">
-                <span class="bullet">●</span>
-                Komitmen untuk Keamanan Data
-              </h2>
-              <p class="section-text">
-                Informasi pribadi Anda akan disimpan secara aman & tidak disebarluaskan kepada pihak lain. Hanya karyawan BERT's 
-                yang dapat memiliki akses ke informasi ini. Anda juga memiliki hak untuk meminta penghapusan data apabila sudah tidak 
-                ingin terlibat dalam kegiatan di dalam bertpoints.com.
-              </p>
-            </div>
-
-            <div class="privacy-section-item">
-              <h2 class="section-heading">
-                <span class="bullet">●</span>
-                Permintaan Penghapusan Data
-              </h2>
-              <p class="section-text">
-                Member Bert Points dapat mengajukan permintaan penghapusan data di bertpoints.com dengan menghubungi Care 
-                Center kami dengan melampirkan:
-              </p>
-              <ul class="privacy-list">
-                <li>1. Copy identitas (KTP/SIM) sesuai yang digunakan saat mendaftar di bertpoints.com</li>
-                <li>2. Nomor handphone yang digunakan untuk situs bertpoints.com</li>
-                <li>3. Alamat email aktif</li>
-                <li>4. Alasan permintaan penghapusan data</li>
-              </ul>
-              <p class="section-text">
-                Jika member Bert Points mengajukan permintaan penghapusan data, maka mereka otomatis menyetujui bahwa Reward 
-                Points dan atau Award Points yang tersimpan di bertpoints.com akan hangus.
-              </p>
-            </div>
-
-            <div class="privacy-section-item">
-              <h2 class="section-heading">
-                <span class="bullet">●</span>
-                Kontak Informasi
-              </h2>
-              <p class="section-text">
-                Jika Anda memiliki pertanyaan tambahan atau memerlukan informasi lebih lanjut tentang Kebijakan Privasi kami, jangan 
-                ragu untuk menghubungi kami.
-              </p>
-              <div class="contact-info">
-                <p class="contact-item">
-                  <strong>Bert Points Care Center:</strong><br>
-                  Tel: +62 878-3175-1536
-                </p>
-              </div>
+              
+              <div class="formatted-text" v-html="section.content"></div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- Footer -->
       <AppFooter />
     </div>
   </div>
@@ -126,12 +58,50 @@ export default {
   },
   data() {
     return {
-      isLoading: false
+      isLoading: false,
+      privacySections: [
+        {
+          id: 1,
+          title: 'Pengenalan',
+          content: `Selamat datang di bertpoints.com. Kami menyediakan sebuah pengunjung yang akan menggunakan situs ini membaca dan memahami Kebijakan Privasi yang tercantum di sini. Di bertpoints.com, salah satu prioritas utama kami adalah privasi pengunjung kami. Kebijakan Privasi ini berisi jenis informasi yang dikumpulkan dan dicatat oleh bertpoints.com dan bagaimana kami menggunakannya.`
+        },
+        {
+          id: 2,
+          title: 'Koleksi Informasi',
+          content: `Kami mengumpulkan informasi pribadi Anda ketika dijadikan secara sukarela saat mendaftar menjadi member bertpoints.com, serta menggunakan pengalaman bertpoints.com, kami mungkin memerlukan Anda untuk memberikan informasi pribadi tertentu, termasuk namun tidak terbatas pada nama, nomor telepon, dan alamat pos Anda. Informasi yang kami kumpulkan akan digunakan untuk menghubungi atau mengidentifikasi Anda.`
+        },
+        {
+          id: 3,
+          title: 'Komitmen untuk Keamanan Data',
+          content: `Informasi pribadi Anda akan disimpan secara aman & tidak disebarluaskan kepada pihak lain. Hanya karyawan BERT's yang dapat memiliki akses ke informasi ini. Anda juga memiliki hak untuk meminta penghapusan data apabila sudah tidak ingin terlibat dalam kegiatan di dalam bertpoints.com.`
+        },
+        {
+          id: 4,
+          title: 'Permintaan Penghapusan Data',
+          content: `Member Bert Points dapat mengajukan permintaan penghapusan data di bertpoints.com dengan menghubungi Care Center kami dengan melampirkan:
+          <ol>
+            <li>Copy identitas (KTP/SIM) sesuai yang digunakan saat mendaftar di bertpoints.com</li>
+            <li>Nomor handphone yang digunakan untuk situs bertpoints.com</li>
+            <li>Alamat email aktif</li>
+            <li>Alasan permintaan penghapusan data</li>
+          </ol>
+          Jika member Bert Points mengajukan permintaan penghapusan data, maka mereka otomatis menyetujui bahwa Reward Points dan atau Award Points yang tersimpan di bertpoints.com akan hangus.`
+        },
+        {
+          id: 5,
+          title: 'Kontak Informasi',
+          content: `Jika Anda memiliki pertanyaan tambahan atau memerlukan informasi lebih lanjut tentang Kebijakan Privasi kami, jangan ragu untuk menghubungi kami.
+          <br><br>
+          <div class="contact-box">
+            <strong>Bert Points Care Center:</strong><br>
+            Tel: +62 878-3175-1536
+          </div>`
+        }
+      ]
     }
   },
   methods: {
     goBack() {
-      // Go back to previous page or home if no history
       if (window.history.length > 1) {
         this.$router.go(-1)
       } else {
@@ -173,13 +143,16 @@ export default {
   padding: var(--space-12);
   border-radius: var(--radius-lg);
   border: 1px solid var(--neutral-200);
+  background: white;
 }
 
 .privacy-header {
   display: flex;
   align-items: center;
   gap: var(--space-4);
-  margin-bottom: var(--space-20);
+  margin-bottom: var(--space-12);
+  border-bottom: 1px solid var(--neutral-200);
+  padding-bottom: var(--space-8);
 }
 
 .privacy-icon {
@@ -203,7 +176,7 @@ export default {
 .privacy-content {
   display: flex;
   flex-direction: column;
-  gap: var(--space-8);
+  gap: var(--space-10);
 }
 
 .privacy-section-item {
@@ -225,58 +198,64 @@ export default {
   font-size: var(--text-lg);
 }
 
-.section-text {
+/* --- FORMATTED TEXT STYLES (Matches FAQ Page) --- */
+.formatted-text {
   color: var(--text-dark-grey);
   line-height: 1.6;
-  margin: 0 0 var(--space-4) 0;
   font-size: var(--text-base);
 }
 
-.section-text:last-child {
-  margin-bottom: 0;
+/* Deep Selectors for v-html content */
+.formatted-text >>> p {
+  margin-bottom: var(--space-4);
 }
 
-.privacy-list {
+.formatted-text >>> strong, 
+.formatted-text >>> b {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* List Styling */
+.formatted-text >>> ol, 
+.formatted-text >>> ul {
   margin: var(--space-4) 0;
   padding-left: var(--space-6);
 }
 
-.privacy-list li {
-  color: var(--text-dark-grey);
-  line-height: 1.6;
+.formatted-text >>> li {
   margin-bottom: var(--space-2);
-  font-size: var(--text-base);
+  padding-left: var(--space-1);
 }
 
-.contact-info {
+/* Contact Box Styling specific for ID 5 */
+.formatted-text >>> .contact-box {
   background: var(--neutral-50);
   padding: var(--space-4);
   border-radius: var(--radius-md);
-  margin-top: var(--space-4);
+  border: 1px solid var(--neutral-200);
+  display: inline-block;
+  min-width: 250px;
 }
 
-.contact-item {
-  color: var(--text-dark);
-  line-height: 1.6;
-  margin: 0;
-  font-size: var(--text-base);
-}
-
-.contact-item strong {
-  color: var(--text-dark);
-  font-weight: var(--font-semibold);
+.formatted-text >>> br {
+  display: block;
+  margin-bottom: 4px;
+  content: "";
 }
 
 /* Responsive Design */
 @media (max-width: 768px) {
   .section-container {
-    padding: var(--space-4);
+    padding: var(--space-6) var(--space-4);
     max-width: 100%;
+    border: none;
   }
   
   .privacy-header {
     margin-bottom: var(--space-8);
     gap: var(--space-3);
+    padding-bottom: var(--space-6);
   }
   
   .privacy-title {
@@ -284,17 +263,11 @@ export default {
   }
   
   .privacy-content {
-    gap: var(--space-6);
+    gap: var(--space-8);
   }
 
   .privacy-section {
-    padding: var(--space-20) var(--space-6);
-    border-radius: var(--radius-md);
-  }
-  
-  .privacy-section-item {
-    padding: var(--space-4);
-    border-radius: var(--radius-md);
+    padding: var(--space-4) 0;
   }
   
   .section-heading {
@@ -307,25 +280,13 @@ export default {
     font-size: var(--text-base);
   }
   
-  .section-text,
-  .privacy-list li,
-  .contact-item {
+  .formatted-text {
     font-size: var(--text-sm);
     line-height: 1.5;
   }
   
-  .privacy-list {
+  .formatted-text >>> ol {
     padding-left: var(--space-4);
-    margin: var(--space-3) 0;
-  }
-  
-  .privacy-list li {
-    margin-bottom: var(--space-2);
-  }
-  
-  .contact-info {
-    padding: var(--space-3);
-    margin-top: var(--space-3);
   }
 }
 </style>

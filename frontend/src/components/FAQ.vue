@@ -1,6 +1,5 @@
 <template>
   <div class="faq-page">
-    <!-- Loading State -->
     <bert-loading 
       v-if="isLoading" 
       :fullscreen="true" 
@@ -8,12 +7,9 @@
       text="Loading FAQ..."
     />
 
-    <!-- Main Content -->
     <div v-else class="page-content">
-      <!-- Header -->
       <AppHeader />
 
-      <!-- FAQ Section -->
       <section class="faq-section">
         <div class="section-container">
           <div class="faq-header">
@@ -44,7 +40,7 @@
               </div>
               <div class="faq-answer" :class="{ open: faq.isOpen }" ref="faqAnswer">
                 <div class="faq-answer-content" ref="faqContent">
-                  <p>{{ faq.answer }}</p>
+                  <div class="formatted-text" v-html="faq.answer"></div>
                 </div>
               </div>
             </div>
@@ -52,7 +48,6 @@
         </div>
       </section>
 
-      <!-- Footer -->
       <AppFooter />
     </div>
   </div>
@@ -83,49 +78,67 @@ export default {
         {
           id: 2,
           question: 'Komunitas apa yang sebaiknya saya pilih saat mendaftar?',
-          answer: 'Pilih komunitas yang sesuai dengan minat dan passion Anda. Ibu2Canggih untuk para ibu modern, Geng Glowing untuk beauty enthusiast, dan Ikan Galau untuk content creators.',
+          answer: 'Silakan memilih komunitas sesuai WhatsApp Group (WAG) yang Anda ikuti. Jika Anda merupakan member WAG BERT\'s Community (Ibu2Canggih, Geng Glowing, atau Ikan Galau) Anda bisa langsung memilih salah satu komunitas tersebut. Namun, jika Anda adalah Influencer dari BERT\'s Community (Momfluencer, Glowfluencer, Creator) silakan mendaftar sebagai BERT\'s Influencer.',
           isOpen: false
         },
         {
           id: 3,
           question: 'Saya bukan member BERT\'s community, dan bukan BERT\'s Influencer. Bolehkah saya bergabung, dan bagaimana caranya?',
-          answer: 'Tentu saja! Anda bisa mendaftar sebagai member komunitas terlebih dahulu. Pilih komunitas yang sesuai dengan minat Anda dan ikuti proses registrasi yang tersedia.',
+          answer: 'Anda bisa bergabung terlebih dahulu ke WhatsApp Group (WAG) komunitas yang Anda minati melalui link pada bio Instagram Ibu2Canggih, Geng Glowing, atau Ikan Galau. Setelah menjadi anggota WAG, silakan registrasi melalui bertpoints.com.',
           isOpen: false
         },
         {
           id: 4,
           question: 'Apakah saya harus membayar untuk mengumpulkan Bert Points?',
-          answer: 'Tidak, mengumpulkan Bert Points sepenuhnya gratis. Anda hanya perlu aktif berpartisipasi dalam kegiatan komunitas untuk mendapatkan points.',
+          answer: 'Tidak. Program ini GRATIS dan tidak dipungut biaya apapun.',
           isOpen: false
         },
         {
           id: 5,
           question: 'Apa saja jenis-jenis Bert Points?',
-          answer: 'Ada dua jenis Bert Points: Reward Points untuk member komunitas dan Award Points untuk BERT\'s Influencer (Momfluencer, Creators, Glowfluencer).',
+          answer: 'Bert Points terdiri dari 2 jenis Points, yaitu Reward Points & Award Points.',
           isOpen: false
         },
         {
           id: 6,
           question: 'Apa perbedaan Reward Points dan Award Points?',
-          answer: 'Reward Points diperoleh member komunitas melalui partisipasi kegiatan, sedangkan Award Points diperoleh influencer melalui kolaborasi dan campaign khusus.',
+          // UPDATED: Added <br> tags for spacing
+          answer: `Reward Points adalah Points yang didapat jika mendaftar di bertpoints.com sebagai member salah satu BERT's Community, yaitu Ibu2Canggih, Geng Glowing, dan Ikan Galau. Reward Points ini diperoleh dengan cara mengikuti kegiatan seperti menyukai komentar di media sosial, mengikuti Kuliah WhatsApp, menonton IG Live, Webinar dan kegiatan lainnya. Reward Points yang terkumpul bisa dipergunakan untuk Klaim Hadiah dari beragam brands di website ini.
+          <br><br>
+          Award Points adalah Points yang didapatkan jika mendaftar di bertpoints.com sebagai BERT's Influencer. Award Points ini diperoleh dengan cara mengikuti kegiatan seperti Product Review, Event Visit, Host, Challenge, dan kegiatan lainnya. Influencer terpilih di setiap bulan akan mendapatkan gelar Pointers of the Month dan mendapatkan hadiah eksklusif dari BERT's. 
+          <br><br>
+          Segala informasi terkait kegiatan yang memiliki benefit Reward dan Award Points akan di-share di WAG setiap komunitas.`,
           isOpen: false
         },
         {
           id: 7,
           question: 'Bagaimana caranya menjadi Pointers of the Month?',
-          answer: 'Kumpulkan sebanyak mungkin points dalam satu bulan dengan aktif berpartisipasi dalam kegiatan komunitas. Member dengan points tertinggi akan menjadi Pointers of the Month.',
+          answer: 'Reward Points akan di-reset tiap 3 bulan sekali, dan Points akan hangus jika tidak digunakan untuk Klaim Hadiah.',
           isOpen: false
         },
         {
           id: 8,
           question: 'Bagaimana caranya Klaim Hadiah?',
-          answer: 'Masuk ke halaman rewards, pilih hadiah yang diinginkan, pastikan points Anda mencukupi, lalu ikuti proses klaim yang tersedia.',
+          answer: 'Untuk menjadi Pointers of the Month, pastikan Anda selalu Klaim Point di website setelah Project selesai agar Points masuk ke dalam akun. Pointers of the Month nantinya akan mendapatkan hadiah eksklusif dari BERT’s.',
           isOpen: false
         },
         {
           id: 9,
           question: 'Kapan saya bisa Klaim Hadiah untuk Reward Points?',
-          answer: 'Anda bisa klaim hadiah kapan saja selama points Anda mencukupi dan hadiah masih tersedia. Beberapa hadiah mungkin memiliki periode terbatas.',
+          answer: 'Masuk ke menu Points, dan lihat jumlah Points yang sudah Anda peroleh. Pilih hadiah yang ingin Anda klaim sesuai jumlah Points & jangan lupa lihat stock barangnya. Info terkait Resi & Brief Product akan diinfokan oleh Admin kami melalui WhatsApp.',
+          isOpen: false
+        },
+        {
+          id: 10,
+          question: 'Kapan saya bisa Klaim Hadiah untuk Reward Points?',
+          // UPDATED: Added HTML for ordered list and bold text
+          answer: `Anda bisa melakukan Klaim Hadiah di bertpoints.com satu kali setiap minggu, yaitu di hari Kamis atau Jumat. Admin kami akan mengumumkan jadwal Klaim Hadiah setiap Kamis pagi di seluruh WAG community. Pengiriman Hadiah yang sudah diklaim akan dilakukan 2 minggu sekali. 
+          <br><br>
+          <b>Contoh:</b>
+          <ol>
+            <li>Hadiah yang diklaim pada minggu pertama dan kedua Juli akan dikirim pada Jumat minggu ketiga Juli.</li>
+            <li>Hadiah yang diklaim pada minggu ketiga dan keempat Juli akan dikirim pada Jumat minggu kelima Juli, atau Jumat minggu pertama Agustus.</li>
+          </ol>`,
           isOpen: false
         }
       ]
@@ -139,7 +152,6 @@ export default {
       }
     },
     goBack() {
-      // Go back to previous page or home if no history
       if (window.history.length > 1) {
         this.$router.go(-1)
       } else {
@@ -276,11 +288,36 @@ export default {
   padding: 0 var(--space-6) var(--space-6) var(--space-6);
 }
 
-.faq-answer p {
+/* --- UPDATED FORMATTED TEXT STYLES --- */
+.formatted-text {
   color: var(--text-dark-grey);
   line-height: 1.6;
-  margin: 0;
   font-size: var(--text-base);
+  padding-bottom: 2px;
+}
+
+/* Deep selector (>>>) is used to style v-html content inside scoped styles */
+.formatted-text >>> b,
+.formatted-text >>> strong {
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.formatted-text >>> ol, 
+.formatted-text >>> ul {
+  margin: 8px 0;
+  padding-left: 24px; /* Creates the indentation for numbers */
+}
+
+.formatted-text >>> li {
+  margin-bottom: 6px;
+  padding-left: 4px;
+}
+
+.formatted-text >>> br {
+  display: block;
+  margin-bottom: 4px;
+  content: "";
 }
 
 /* Responsive Design */
@@ -325,7 +362,7 @@ export default {
     padding: 0 var(--space-4) var(--space-4) var(--space-4);
   }
   
-  .faq-answer p {
+  .formatted-text {
     font-size: var(--text-sm);
     line-height: 1.5;
   }

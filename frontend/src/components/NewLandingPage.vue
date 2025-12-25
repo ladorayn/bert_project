@@ -159,7 +159,7 @@
                 </div>
               </div>
               <div class="learn-more-btn">
-                <bert-button variant="ghost">
+                <bert-button variant="ghost" @click="goToBenefitBertPoints">
                   Cari Tahu Lebih Lanjut →
                 </bert-button>
               </div>
@@ -543,6 +543,9 @@ export default {
     },
     goToRegister() {
       this.$router.push('/registrasi')
+    },
+    goToBenefitBertPoints() {
+      this.$router.push('/benefit')
     },
     prevTestimonial() {
       this.currentTestimonial = this.currentTestimonial === 0 
