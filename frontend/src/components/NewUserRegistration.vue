@@ -145,7 +145,7 @@
 
               <!-- Login Link -->
               <div class="login-link">
-                Sudah Punya Akun? <router-link to="/login" class="link-primary">Masuk Disini</router-link>
+                Sudah Punya Akun? <router-link to="/new-login" class="link-primary">Masuk Disini</router-link>
               </div>
 
               <!-- Form Actions -->
@@ -291,7 +291,7 @@
 
             <!-- Login Link -->
             <div class="mobile-login-link">
-              Sudah Punya Akun? <router-link to="/login" class="link-primary">Masuk Disini</router-link>
+              Sudah Punya Akun? <router-link to="/new-login" class="link-primary">Masuk Disini</router-link>
             </div>
 
             <!-- Form Actions -->
@@ -441,7 +441,7 @@ export default {
             if (response.data.status === 200) {
               this.success("Registrasi berhasil! Silakan login.");
               setTimeout(() => {
-                this.$router.push("/login");
+                this.$router.push("/new-login");
               }, 2000);
             } else {
               this.errors = response.data.errors;
