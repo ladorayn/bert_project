@@ -139,12 +139,12 @@
 
             <!-- Forgot Password Link -->
             <div class="mobile-forgot-password">
-              <router-link to="/new-forgot-password" class="link-primary">Lupa Kata Sandi?</router-link>
+              <router-link to="/forgot-password" class="link-primary">Lupa Kata Sandi?</router-link>
             </div>
 
             <!-- Register Link -->
             <div class="mobile-register-link">
-              Belum Punya Akun? <router-link to="/new-registration" class="link-primary">Daftar Disini</router-link>
+              Belum Punya Akun? <router-link to="/registration" class="link-primary">Daftar Disini</router-link>
             </div>
 
             <!-- Form Actions -->
@@ -158,15 +158,6 @@
                 :disabled="isLoading"
               >
                 Masuk
-              </bert-button>
-              <bert-button 
-                type="button" 
-                variant="outline" 
-                size="lg"
-                :full-width="true"
-                @click="resetForm"
-              >
-                Batal
               </bert-button>
             </div>
           </form>

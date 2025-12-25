@@ -110,6 +110,21 @@
                     />
                     <i class="password-toggle mdi mdi-eye" @click="togglePassword('password')"></i>
                   </div>
+                  <!-- Password Requirements -->
+                  <div class="password-requirements">
+                    <div class="requirement" :class="{ 'valid': hasMinLength }">
+                      <i class="mdi mdi-check-circle"></i>
+                      Minimal 8 Karakter
+                    </div>
+                    <div class="requirement" :class="{ 'valid': hasUpperLower }">
+                      <i class="mdi mdi-check-circle"></i>
+                      Gabungan Huruf, Angka, & Karakter Khusus
+                    </div>
+                    <div class="requirement" :class="{ 'valid': hasCapital }">
+                      <i class="mdi mdi-check-circle"></i>
+                      Huruf Kapital
+                    </div>
+                  </div>
                 </div>
 
                 <div class="form-group">
@@ -141,7 +156,7 @@
                   size="lg"
                   :full-width="true"
                   :loading="isLoading"
-                  :disabled="isLoading"
+                  :disabled="isLoading || !isPasswordValid"
                 >
                   Daftar
                 </bert-button>
@@ -242,6 +257,21 @@
                 />
                 <i class="password-toggle mdi mdi-eye" @click="togglePassword('mobile-password')"></i>
               </div>
+              <!-- Password Requirements -->
+              <div class="password-requirements">
+                <div class="requirement" :class="{ 'valid': hasMinLength }">
+                  <i class="mdi mdi-check-circle"></i>
+                  Minimal 8 Karakter
+                </div>
+                <div class="requirement" :class="{ 'valid': hasUpperLower }">
+                  <i class="mdi mdi-check-circle"></i>
+                  Gabungan Huruf, Angka, & Karakter Khusus
+                </div>
+                <div class="requirement" :class="{ 'valid': hasCapital }">
+                  <i class="mdi mdi-check-circle"></i>
+                  Huruf Kapital
+                </div>
+              </div>
             </div>
 
             <div class="mobile-form-group">
@@ -272,7 +302,7 @@
                 size="lg"
                 :full-width="true"
                 :loading="isLoading"
-                :disabled="isLoading"
+                :disabled="isLoading || !isPasswordValid"
               >
                 Daftar
               </bert-button>
@@ -323,6 +353,25 @@ export default {
       options: []
     };
   },
+  computed: {
+    hasMinLength() {
+      return this.forms.password.length >= 8;
+    },
+    hasUpperLower() {
+      return /[a-z]/.test(this.forms.password) && 
+             /[0-9]/.test(this.forms.password) && 
+             /[^a-zA-Z0-9]/.test(this.forms.password);
+    },
+    hasCapital() {
+      return /[A-Z]/.test(this.forms.password);
+    },
+    isPasswordValid() {
+      return this.hasMinLength && 
+             this.hasUpperLower && 
+             this.hasCapital && 
+             this.forms.password === this.forms.password_konf;
+    }
+  },
   methods: {
     loadItems() {
       const baseURI = this.$settings.endPoint + "get-community";
@@ -363,6 +412,17 @@ export default {
 
     submitData() {
       if (this.forms.name.trim()) {
+        // Check password validation
+        if (this.forms.password !== this.forms.password_konf) {
+          this.error("Konfirmasi kata sandi tidak cocok");
+          return;
+        }
+
+        if (!this.isPasswordValid) {
+          this.error("Kata sandi tidak memenuhi persyaratan");
+          return;
+        }
+
         let formData = new FormData();
         formData.append("name", this.forms.name.trim());
         formData.append("email", this.forms.email);
@@ -668,6 +728,28 @@ export default {
 
 .password-toggle:hover {
   color: #495057;
+}
+
+.password-requirements {
+  margin-top: 0.5rem;
+  padding: 0.5rem 0;
+}
+
+.requirement {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+  color: #6c757d;
+  margin-bottom: 0.25rem;
+}
+
+.requirement.valid {
+  color: #28a745;
+}
+
+.requirement i {
+  font-size: 0.9rem;
 }
 
 .login-link {
