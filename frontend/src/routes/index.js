@@ -14,8 +14,9 @@ import ComponentShowcase from "@/components/ComponentShowcase.vue";
 import NewUserLogin from "@/components/NewUserLogin.vue";
 import NewUserRegistration from "@/components/NewUserRegistration.vue";
 import NewForgotPassword from "@/components/NewForgotPassword.vue";
+import NewResetPassword from "@/components/NewResetPassword.vue";
 // import ForgotPassword from "@/components/ForgotPassword.vue";
-import ResetPassword from "@/components/ResetUserPassword.vue";
+// import ResetPassword from "@/components/ResetUserPassword.vue";
 import PageNotFound from "@/components/UserPageNotFound.vue";
 import ServerErrorPage from "@/components/UserPageServerError.vue";
 import AuthorizedErrorPage from "@/components/UserPageAuthorized.vue";
@@ -209,6 +210,16 @@ const routes = [
     name: "NewForgotPassword",
     component: NewForgotPassword
   },
+  {
+    path: "/reset-password/:email/:token",
+    meta: {
+      title: "BERT - Reset Password",
+      allowAnonymous: true
+    },
+    name: "NewResetPassword",
+    component: NewResetPassword,
+    props: true
+  },
   // {
   //   path: "/forgot-password",
   //   meta: {
@@ -218,16 +229,16 @@ const routes = [
   //   name: "ForgotPassword",
   //   component: ForgotPassword
   // },
-  {
-    path: "/reset-password/:email/:token",
-    meta: {
-      title: "BERT",
-      allowAnonymous: true
-    },
-    name: "ResetPassword",
-    component: ResetPassword,
-    props: true
-  },
+  // {
+  //   path: "/reset-password/:email/:token",
+  //   meta: {
+  //     title: "BERT",
+  //     allowAnonymous: true
+  //   },
+  //   name: "ResetPassword",
+  //   component: ResetPassword,
+  //   props: true
+  // },
   {
     path: '/server-error',
     meta: {

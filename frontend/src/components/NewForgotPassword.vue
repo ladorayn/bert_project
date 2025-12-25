@@ -24,9 +24,6 @@
         <div class="banner-section">
           <div class="banner-content">
             <img src="@/assets/banner-auth.svg" alt="Community Banner" class="banner-image" />
-            <div class="member-badge">
-              <img src="@/assets/sub-banner-auth.svg" alt="5000+ Members" class="member-image" />
-            </div>
           </div>
         </div>
 
@@ -42,112 +39,41 @@
               <!-- Form Title -->
               <h2 class="form-title">Forgot Password</h2>
 
-              <!-- Step 1: Email Input -->
-              <div v-if="currentStep === 1">
-                <form @submit.prevent="submitEmail" class="forgot-password-form">
-                  <div class="form-group">
-                    <label for="email">Email :</label>
-                    <div class="input-wrapper">
-                      <i class="input-icon mdi mdi-email"></i>
-                      <input
-                        type="email"
-                        id="email"
-                        v-model="forms.email"
-                        placeholder="Masukkan Email Terdaftar"
-                        required
-                      />
-                    </div>
+              <!-- Email Input Form -->
+              <form @submit.prevent="submitEmail" class="forgot-password-form">
+                <div class="form-group">
+                  <label for="email">Email :</label>
+                  <div class="input-wrapper">
+                    <i class="input-icon mdi mdi-email"></i>
+                    <input
+                      type="email"
+                      id="email"
+                      v-model="forms.email"
+                      placeholder="Masukkan Email Terdaftar"
+                      required
+                    />
                   </div>
+                </div>
 
-                  <!-- Form Actions -->
-                  <div class="form-actions">
-                    <bert-button 
-                      type="submit" 
-                      variant="primary" 
-                      size="lg"
-                      :full-width="true"
-                      :loading="isLoading"
-                      :disabled="isLoading"
-                    >
-                      Selanjutnya
-                    </bert-button>
-                  </div>
+                <!-- Form Actions -->
+                <div class="form-actions">
+                  <bert-button 
+                    type="submit" 
+                    variant="primary" 
+                    size="lg"
+                    :full-width="true"
+                    :loading="isLoading"
+                    :disabled="isLoading"
+                  >
+                    Selanjutnya
+                  </bert-button>
+                </div>
 
-                  <!-- Register Link -->
-                  <div class="register-link">
-                    Belum Punya Akun? <router-link to="/new-registration" class="link-primary">Daftar Disini</router-link>
-                  </div>
-                </form>
-              </div>
-
-              <!-- Step 2: Password Reset -->
-              <div v-if="currentStep === 2">
-                <form @submit.prevent="submitPasswordReset" class="forgot-password-form">
-                  <div class="form-group">
-                    <label for="new-password">Kata Sandi Baru :</label>
-                    <div class="input-wrapper">
-                      <i class="input-icon mdi mdi-lock"></i>
-                      <input
-                        type="password"
-                        id="new-password"
-                        v-model="forms.newPassword"
-                        placeholder="Masukkan Kata Sandi Baru"
-                        required
-                      />
-                      <i class="password-toggle mdi mdi-eye" @click="togglePassword('new-password')"></i>
-                    </div>
-                    <!-- Password Requirements -->
-                    <div class="password-requirements">
-                      <div class="requirement" :class="{ 'valid': hasMinLength }">
-                        <i class="mdi mdi-check-circle"></i>
-                        Minimal 8 Karakter
-                      </div>
-                      <div class="requirement" :class="{ 'valid': hasUpperLower }">
-                        <i class="mdi mdi-check-circle"></i>
-                        Gabungan Huruf, Angka, & Karakter Khusus
-                      </div>
-                      <div class="requirement" :class="{ 'valid': hasCapital }">
-                        <i class="mdi mdi-check-circle"></i>
-                        Huruf Kapital
-                      </div>
-                    </div>
-                  </div>
-
-                  <div class="form-group">
-                    <label for="confirm-password">Konfirmasi Kata Sandi Baru :</label>
-                    <div class="input-wrapper">
-                      <i class="input-icon mdi mdi-lock"></i>
-                      <input
-                        type="password"
-                        id="confirm-password"
-                        v-model="forms.confirmPassword"
-                        placeholder="Masukkan Kata Sandi Baru"
-                        required
-                      />
-                      <i class="password-toggle mdi mdi-eye" @click="togglePassword('confirm-password')"></i>
-                    </div>
-                  </div>
-
-                  <!-- Form Actions -->
-                  <div class="form-actions">
-                    <bert-button 
-                      type="submit" 
-                      variant="primary" 
-                      size="lg"
-                      :full-width="true"
-                      :loading="isLoading"
-                      :disabled="isLoading || !isPasswordValid"
-                    >
-                      Selanjutnya
-                    </bert-button>
-                  </div>
-
-                  <!-- Register Link -->
-                  <div class="register-link">
-                    Belum Punya Akun? <router-link to="/new-registration" class="link-primary">Daftar Disini</router-link>
-                  </div>
-                </form>
-              </div>
+                <!-- Register Link -->
+                <div class="register-link">
+                  Belum Punya Akun? <router-link to="/registration" class="link-primary">Daftar Disini</router-link>
+                </div>
+              </form>
             </div>
           </div>
         </div>
@@ -164,112 +90,41 @@
           <!-- Form Title -->
           <h2 class="mobile-title">Forgot Password</h2>
 
-          <!-- Step 1: Email Input -->
-          <div v-if="currentStep === 1">
-            <form @submit.prevent="submitEmail" class="mobile-form">
-              <div class="mobile-form-group">
-                <label for="mobile-email">Email :</label>
-                <div class="mobile-input-wrapper">
-                  <i class="input-icon mdi mdi-email"></i>
-                  <input
-                    type="email"
-                    id="mobile-email"
-                    v-model="forms.email"
-                    placeholder="Masukkan Email Terdaftar"
-                    required
-                  />
-                </div>
+          <!-- Email Input Form -->
+          <form @submit.prevent="submitEmail" class="mobile-form">
+            <div class="mobile-form-group">
+              <label for="mobile-email">Email :</label>
+              <div class="mobile-input-wrapper">
+                <i class="input-icon mdi mdi-email"></i>
+                <input
+                  type="email"
+                  id="mobile-email"
+                  v-model="forms.email"
+                  placeholder="Masukkan Email Terdaftar"
+                  required
+                />
               </div>
+            </div>
 
-              <!-- Form Actions -->
-              <div class="mobile-form-actions">
-                <bert-button 
-                  type="submit" 
-                  variant="primary" 
-                  size="lg"
-                  :full-width="true"
-                  :loading="isLoading"
-                  :disabled="isLoading"
-                >
-                  Selanjutnya
-                </bert-button>
-              </div>
+            <!-- Form Actions -->
+            <div class="mobile-form-actions">
+              <bert-button 
+                type="submit" 
+                variant="primary" 
+                size="lg"
+                :full-width="true"
+                :loading="isLoading"
+                :disabled="isLoading"
+              >
+                Selanjutnya
+              </bert-button>
+            </div>
 
-              <!-- Register Link -->
-              <div class="mobile-register-link">
-                Belum Punya Akun? <router-link to="/new-registration" class="link-primary">Daftar Disini</router-link>
-              </div>
-            </form>
-          </div>
-
-          <!-- Step 2: Password Reset -->
-          <div v-if="currentStep === 2">
-            <form @submit.prevent="submitPasswordReset" class="mobile-form">
-              <div class="mobile-form-group">
-                <label for="mobile-new-password">Kata Sandi Baru :</label>
-                <div class="mobile-input-wrapper">
-                  <i class="input-icon mdi mdi-lock"></i>
-                  <input
-                    type="password"
-                    id="mobile-new-password"
-                    v-model="forms.newPassword"
-                    placeholder="Masukkan Kata Sandi Baru"
-                    required
-                  />
-                  <i class="password-toggle mdi mdi-eye" @click="togglePassword('mobile-new-password')"></i>
-                </div>
-                <!-- Password Requirements -->
-                <div class="password-requirements">
-                  <div class="requirement" :class="{ 'valid': hasMinLength }">
-                    <i class="mdi mdi-check-circle"></i>
-                    Minimal 8 Karakter
-                  </div>
-                  <div class="requirement" :class="{ 'valid': hasUpperLower }">
-                    <i class="mdi mdi-check-circle"></i>
-                    Gabungan Huruf, Angka, & Karakter Khusus
-                  </div>
-                  <div class="requirement" :class="{ 'valid': hasCapital }">
-                    <i class="mdi mdi-check-circle"></i>
-                    Huruf Kapital
-                  </div>
-                </div>
-              </div>
-
-              <div class="mobile-form-group">
-                <label for="mobile-confirm-password">Konfirmasi Kata Sandi Baru :</label>
-                <div class="mobile-input-wrapper">
-                  <i class="input-icon mdi mdi-lock"></i>
-                  <input
-                    type="password"
-                    id="mobile-confirm-password"
-                    v-model="forms.confirmPassword"
-                    placeholder="Masukkan Kata Sandi Baru"
-                    required
-                  />
-                  <i class="password-toggle mdi mdi-eye" @click="togglePassword('mobile-confirm-password')"></i>
-                </div>
-              </div>
-
-              <!-- Form Actions -->
-              <div class="mobile-form-actions">
-                <bert-button 
-                  type="submit" 
-                  variant="primary" 
-                  size="lg"
-                  :full-width="true"
-                  :loading="isLoading"
-                  :disabled="isLoading || !isPasswordValid"
-                >
-                  Selanjutnya
-                </bert-button>
-              </div>
-
-              <!-- Register Link -->
-              <div class="mobile-register-link">
-                Belum Punya Akun? <router-link to="/new-registration" class="link-primary">Daftar Disini</router-link>
-              </div>
-            </form>
-          </div>
+            <!-- Register Link -->
+            <div class="mobile-register-link">
+              Belum Punya Akun? <router-link to="/registration" class="link-primary">Daftar Disini</router-link>
+            </div>
+          </form>
         </div>
       </div>
 
@@ -295,40 +150,14 @@ export default {
     return {
       isLoading: false,
       errors: [],
-      currentStep: 1, // 1 = email input, 2 = password reset
       forms: {
-        email: "",
-        newPassword: "",
-        confirmPassword: ""
+        email: ""
       }
     };
   },
-  computed: {
-    hasMinLength() {
-      return this.forms.newPassword.length >= 8;
-    },
-    hasUpperLower() {
-      return /[a-z]/.test(this.forms.newPassword) && 
-             /[0-9]/.test(this.forms.newPassword) && 
-             /[^a-zA-Z0-9]/.test(this.forms.newPassword);
-    },
-    hasCapital() {
-      return /[A-Z]/.test(this.forms.newPassword);
-    },
-    isPasswordValid() {
-      return this.hasMinLength && 
-             this.hasUpperLower && 
-             this.hasCapital && 
-             this.forms.newPassword === this.forms.confirmPassword;
-    }
-  },
   methods: {
     goBack() {
-      if (this.currentStep === 2) {
-        this.currentStep = 1;
-      } else {
-        this.$router.push("/new-login");
-      }
+      this.$router.push("/login");
     },
 
     submitEmail() {
@@ -345,8 +174,10 @@ export default {
             this.isLoading = false;
             if (response.data.status === 200) {
               this.success("Email verifikasi telah dikirim. Silakan periksa email Anda.");
-              // Move to step 2 for password reset
-              this.currentStep = 2;
+              // Redirect to login after success
+              setTimeout(() => {
+                this.$router.push("/login");
+              }, 2000);
             } else {
               this.errors = response.data.errors;
               this.resultError(response.data.errors);
@@ -367,69 +198,6 @@ export default {
           });
       } else {
         this.error("Email wajib diisi");
-      }
-    },
-
-    submitPasswordReset() {
-      if (this.forms.newPassword !== this.forms.confirmPassword) {
-        this.error("Konfirmasi kata sandi tidak cocok");
-        return;
-      }
-
-      if (!this.isPasswordValid) {
-        this.error("Kata sandi tidak memenuhi persyaratan");
-        return;
-      }
-
-      let formData = new FormData();
-      formData.append("email", this.forms.email);
-      formData.append("password", this.forms.newPassword);
-      formData.append("password_confirmation", this.forms.confirmPassword);
-
-      const baseURI = this.$settings.endPoint + "auth/update-password";
-      this.isLoading = true;
-
-      this.$http
-        .post(baseURI, formData)
-        .then(response => {
-          this.isLoading = false;
-          if (response.data.status === 200) {
-            this.success("Kata sandi berhasil diubah! Silakan login dengan kata sandi baru.");
-            setTimeout(() => {
-              this.$router.push("/new-login");
-            }, 2000);
-          } else {
-            this.errors = response.data.errors;
-            this.resultError(response.data.errors);
-          }
-        })
-        .catch(error => {
-          this.isLoading = false;
-          if (error.response) {
-            if (error.response.status === 422) {
-              this.errors = error.response.data.errors;
-              this.resultError(error.response.data.errors);
-            } else if (error.response.status === 500) {
-              this.$router.push("/server-error");
-            } else {
-              this.$router.push("/page-not-found");
-            }
-          }
-        });
-    },
-
-    togglePassword(fieldId) {
-      const field = document.getElementById(fieldId);
-      const icon = field.nextElementSibling;
-      
-      if (field.type === "password") {
-        field.type = "text";
-        icon.classList.remove("mdi-eye");
-        icon.classList.add("mdi-eye-off");
-      } else {
-        field.type = "password";
-        icon.classList.remove("mdi-eye-off");
-        icon.classList.add("mdi-eye");
       }
     },
 
@@ -561,15 +329,14 @@ export default {
   color: white;
 }
 
-
 .banner-section {
   flex: 0.7;
-  background: url('@/assets/banner-auth.svg') ;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
   padding: 2rem;
+  background: url('@/assets/banner-auth.svg') ;
 }
 
 .banner-content {
@@ -609,7 +376,7 @@ export default {
 }
 
 .logo-container {
-  text-align: start;
+  text-align: center;
   margin-bottom: 1.5rem;
 }
 
@@ -622,7 +389,7 @@ export default {
   font-size: 1.8rem;
   font-weight: 700;
   color: #2c3e50;
-  text-align: start;
+  text-align: center;
   margin-bottom: 2rem;
 }
 
@@ -671,40 +438,6 @@ export default {
   border-color: #ffc107;
   background: white;
   box-shadow: 0 0 0 3px rgba(255, 193, 7, 0.1);
-}
-
-.password-toggle {
-  position: absolute;
-  right: 12px;
-  color: #6c757d;
-  cursor: pointer;
-  font-size: 1.1rem;
-}
-
-.password-toggle:hover {
-  color: #495057;
-}
-
-.password-requirements {
-  margin-top: 0.5rem;
-  padding: 0.5rem 0;
-}
-
-.requirement {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8rem;
-  color: #6c757d;
-  margin-bottom: 0.25rem;
-}
-
-.requirement.valid {
-  color: #28a745;
-}
-
-.requirement i {
-  font-size: 0.9rem;
 }
 
 .form-actions {
