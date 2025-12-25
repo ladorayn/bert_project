@@ -1,0 +1,43 @@
+<svg width="400" height="600" viewBox="0 0 400 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background gradient -->
+  <defs>
+    <linearGradient id="bgGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#f8f9fa;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#e9ecef;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background -->
+  <rect width="400" height="600" fill="url(#bgGradient)"/>
+  
+  <!-- Community images placeholder -->
+  <g opacity="0.8">
+    <!-- First group of people -->
+    <rect x="20" y="50" width="360" height="150" rx="10" fill="#dee2e6"/>
+    <circle cx="80" cy="125" r="25" fill="#6c757d"/>
+    <circle cx="140" cy="125" r="25" fill="#6c757d"/>
+    <circle cx="200" cy="125" r="25" fill="#6c757d"/>
+    <circle cx="260" cy="125" r="25" fill="#6c757d"/>
+    <circle cx="320" cy="125" r="25" fill="#6c757d"/>
+    
+    <!-- Second group -->
+    <rect x="20" y="220" width="360" height="150" rx="10" fill="#dee2e6"/>
+    <circle cx="100" cy="295" r="25" fill="#6c757d"/>
+    <circle cx="160" cy="295" r="25" fill="#6c757d"/>
+    <circle cx="220" cy="295" r="25" fill="#6c757d"/>
+    <circle cx="280" cy="295" r="25" fill="#6c757d"/>
+    
+    <!-- Third group -->
+    <rect x="20" y="390" width="360" height="150" rx="10" fill="#dee2e6"/>
+    <circle cx="80" cy="465" r="25" fill="#6c757d"/>
+    <circle cx="140" cy="465" r="25" fill="#6c757d"/>
+    <circle cx="200" cy="465" r="25" fill="#6c757d"/>
+    <circle cx="260" cy="465" r="25" fill="#6c757d"/>
+    <circle cx="320" cy="465" r="25" fill="#6c757d"/>
+  </g>
+  
+  <!-- Decorative elements -->
+  <circle cx="50" cy="580" r="8" fill="#ffc107" opacity="0.6"/>
+  <circle cx="350" cy="30" r="12" fill="#28a745" opacity="0.6"/>
+  <circle cx="380" cy="300" r="6" fill="#dc3545" opacity="0.6"/>
+</svg>
