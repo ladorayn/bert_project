@@ -82,12 +82,12 @@
 
                 <!-- Forgot Password Link -->
                 <div class="forgot-password">
-                  <router-link to="/new-forgot-password" class="link-primary">Lupa Password?</router-link>
+                  <router-link to="/forgot-password" class="link-primary">Lupa Password?</router-link>
                 </div>
 
                 <!-- Register Link -->
                 <div class="register-link">
-                  Belum Punya Akun? <router-link to="/new-registration" class="link-primary">Daftar Disini</router-link>
+                  Belum Punya Akun? <router-link to="/registrasi" class="link-primary">Daftar Disini</router-link>
                 </div>
               </form>
             </div>
