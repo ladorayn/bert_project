@@ -139,8 +139,7 @@ export default {
   z-index: 10;
   padding: 32px 0px 24px 0px;
   max-width: 1200px;
-  margin: 0 auto;
-  width: 100%;
+  margin: 0 32px;
 }
 
 .top-bar {
@@ -202,8 +201,7 @@ export default {
   z-index: 10;
   padding: 0 0px 32px 0px;
   max-width: 1200px;
-  margin: 0 auto;
-  width: 100%;
+  margin: 0 32px;
 }
 
 .notification-card {
@@ -244,9 +242,11 @@ export default {
 @media (max-width: 1024px) {
   .notification-card-wrapper {
     padding: 24px 32px;
+    margin: 0;
   }
   .header-content {
     padding: 24px 32px;
+    margin: 0;
   }
 }
 
@@ -257,6 +257,7 @@ export default {
 
   .header-content {
     padding: 24px 20px 16px 20px;
+    margin: 0;
   }
 
   .page-title {
@@ -278,6 +279,7 @@ export default {
 
   .notification-card-wrapper {
     padding: 0 20px 24px 20px;
+    margin: 0;
   }
 
   .notification-card {

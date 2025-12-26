@@ -137,9 +137,8 @@ export default {
 .banner-carousel-section {
   margin-bottom: 2rem;
   max-width: 1200px;
-  margin-left: auto;
-  margin-right: auto;
-  width: 100%;
+  margin-left: 32px;
+  margin-right: 32px;
 }
 
 .banner-carousel-wrapper {
@@ -236,13 +235,14 @@ export default {
 @media (max-width: 1024px) {
   .banner-carousel-section {
     padding: 24px 32px;
+    margin: 0;
   }
 }
 
 @media (max-width: 768px) {
   .banner-carousel-section {
     max-width: 350px;
-    width: 92%;
+    width: 100%;
     margin: 0 auto 1.5rem auto;
   }
 
