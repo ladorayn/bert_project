@@ -24,6 +24,7 @@ import UserDashboard from "@/components/UserDashboard.vue";
 import UserProfile from "@/components/users/Profile.vue";
 import UserProfileEdit from "@/components/users/ProfileEdit.vue";
 import UserHome from "@/components/users/Home.vue";
+import NewUserHome from "@/components/users/NewHome.vue";
 import UserEvent from "@/components/users/Event.vue";
 import UserArticle from "@/components/users/Article.vue";
 import UserReward from "@/components/users/Reward.vue";
@@ -288,12 +289,20 @@ const routes = [
    * User
    */
   {
-    path: '/user/home',
+    path: 'old/user/home',
     meta: {
       title: "BERT",
     },
     name: "UserHome",
     component: UserHome
+  },
+  {
+    path: '/user/home',
+    meta: {
+      title: "BERT",
+    },
+    name: "UserHome",
+    component: NewUserHome
   },
   {
     path: '/user/profile',
