@@ -239,10 +239,6 @@ export default {
     padding-top: 60px;
     padding-bottom: 80px;
   }
-  
-  .content-wrapper {
-    padding: 1rem;
-  }
 }
 
 /* Smooth transitions */
