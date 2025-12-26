@@ -29,7 +29,7 @@
             @click="handleBannerClick(item, $event)"
           >
             <img 
-              :src="item.image" 
+              :src="item.link" 
               :alt="item.title || `Banner ${index + 1}`" 
               class="banner-image" 
               @error="handleImageError"
