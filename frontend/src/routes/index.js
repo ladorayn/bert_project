@@ -15,8 +15,8 @@ import NewUserLogin from "@/components/NewUserLogin.vue";
 import NewUserRegistration from "@/components/NewUserRegistration.vue";
 import NewForgotPassword from "@/components/NewForgotPassword.vue";
 import NewResetPassword from "@/components/NewResetPassword.vue";
+// import ResetUserPassword from "@/components/ResetUserPassword.vue";
 // import ForgotPassword from "@/components/ForgotPassword.vue";
-// import ResetPassword from "@/components/ResetUserPassword.vue";
 import PageNotFound from "@/components/UserPageNotFound.vue";
 import ServerErrorPage from "@/components/UserPageServerError.vue";
 import AuthorizedErrorPage from "@/components/UserPageAuthorized.vue";
@@ -24,6 +24,8 @@ import UserDashboard from "@/components/UserDashboard.vue";
 import UserProfile from "@/components/users/Profile.vue";
 import UserProfileEdit from "@/components/users/ProfileEdit.vue";
 import UserHome from "@/components/users/Home.vue";
+import NewUserHome from "@/components/users/NewHome.vue";
+import PointersOfTheMonth from "@/components/users/PointersOfTheMonth.vue";
 import UserEvent from "@/components/users/Event.vue";
 import UserArticle from "@/components/users/Article.vue";
 import UserReward from "@/components/users/Reward.vue";
@@ -288,12 +290,28 @@ const routes = [
    * User
    */
   {
-    path: '/user/home',
+    path: 'old/user/home',
     meta: {
       title: "BERT",
     },
     name: "UserHome",
     component: UserHome
+  },
+  {
+    path: '/user/home',
+    meta: {
+      title: "BERT",
+    },
+    name: "UserHome",
+    component: NewUserHome
+  },
+  {
+    path: '/user/pointers-of-the-month',
+    meta: {
+      title: "BERT - Pointers of the Month",
+    },
+    name: "PointersOfTheMonth",
+    component: PointersOfTheMonth
   },
   {
     path: '/user/profile',

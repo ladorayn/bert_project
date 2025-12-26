@@ -215,7 +215,7 @@
         <div class="cta-container">
           <div class="cta-content">
             <h2 class="cta-title">Tertarik Untuk Bekerja Sama?</h2>
-            <bert-button variant="outline" size="lg" class="cta-button">
+            <bert-button variant="outline" size="lg" class="cta-button" @click="contactUs('Halo Admin, saya berminat untuk daftar jadi Brand Partner. Bagaimana caranya?')">
               Klik Disini!
             </bert-button>
           </div>
@@ -263,6 +263,11 @@ export default {
     },
     goToRegister() {
       this.$router.push('/register')
+    },
+    contactUs(message) {
+      const phoneNumber = "628115674433"; 
+      const url = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
+      window.location.href = url;
     },
   },
   mounted() {
