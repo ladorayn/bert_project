@@ -217,6 +217,7 @@
                   v-for="item in portfolioItems" 
                   :key="`real-${item.id}`"
                   class="portfolio-item"
+                  :style="{ width: portfolioItemWidth + 'px' }"
                 >
                   <div class="portfolio-card">
                     <img :src="item.image" :alt="item.title" class="portfolio-image" />
@@ -227,6 +228,7 @@
                   v-for="item in portfolioItems" 
                   :key="`dup-${item.id}`"
                   class="portfolio-item"
+                  :style="{ width: portfolioItemWidth + 'px' }"
                 >
                   <div class="portfolio-card">
                     <img :src="item.image" :alt="item.title" class="portfolio-image" />
@@ -249,7 +251,7 @@
         <div class="cta-container">
           <div class="cta-content">
             <h2 class="cta-title">Tertarik Untuk Bekerja Sama?</h2>
-            <bert-button variant="outline" size="lg" class="cta-button">
+            <bert-button variant="outline" size="lg" class="cta-button"  @click="contactUs('Halo Admin, saya berminat untuk daftar jadi Brand Partner. Bagaimana caranya?')">
               Klik Disini!
             </bert-button>
           </div>
@@ -293,6 +295,11 @@ export default {
 
       portfolioItems: [
         {
+          id: 0,
+          title: 'Portfolio 0',
+          image: require('@/assets/product-0.svg')
+        },
+        {
           id: 1,
           title: 'Portfolio 1',
           image: require('@/assets/product-1.svg')
@@ -310,18 +317,8 @@ export default {
         {
           id: 4,
           title: 'Portfolio 4',
-          image: require('@/assets/product-1.svg')
+          image: require('@/assets/product-4.svg')
         },
-        {
-          id: 5,
-          title: 'Portfolio 5',
-          image: require('@/assets/product-2.svg')
-        },
-        {
-          id: 6,
-          title: 'Portfolio 6',
-          image: require('@/assets/product-3.svg')
-        }
       ]
     }
   },
@@ -335,9 +332,9 @@ export default {
         const container = this.$el?.querySelector('.portfolio-slider-container')
         if (container) {
           const containerWidth = container.offsetWidth
-          // Desktop: Show 4 items. Mobile: Show 1 item.
           const itemsVisible = this.isMobile ? 1 : 4 
           this.portfolioItemWidth = containerWidth / itemsVisible
+          this.portfolioTranslateX = -(this.portfolioIndex * this.portfolioItemWidth)
         }
       })
     },
@@ -405,14 +402,19 @@ export default {
     // ----------------------------
 
     loading() {
-      this.isLoading = true
+      this.checkScreenSize()
+      window.addEventListener('resize', this.checkScreenSize)
+      // Removed the this.loading() delay for the calculation to ensure it runs immediately
       setTimeout(() => {
-        this.isLoading = false
-        this.$nextTick(() => {
-            this.calculatePortfolioItemWidth()
-        })
-      }, 1000)
-    }
+          this.calculatePortfolioItemWidth()
+      }, 100)
+    },
+    contactUs(message) {
+      const phoneNumber = "628115674433"; 
+      const url = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
+      window.location.href = url;
+    },
+
   },
   mounted() {
     this.loading()
@@ -663,6 +665,7 @@ export default {
 }
 
 /* Portfolio Section (Updated to Infinite Slider) */
+/* Portfolio Section */
 .portfolio-section {
   padding: var(--space-16) 0;
   background: white;
@@ -670,7 +673,6 @@ export default {
 
 .portfolio-wrapper {
   position: relative;
-  /* Add side padding to prevent button overlap on content if needed */
   padding: 0 var(--space-4);
 }
 
@@ -682,20 +684,22 @@ export default {
 
 .portfolio-slider {
   display: flex;
-  width: 200%; /* Enough width to hold duplicates */
+  /* CHANGED: Remove width: 200%. Let it grow naturally based on content */
+  width: max-content; 
+  /* Ensure items don't wrap */
+  flex-wrap: nowrap; 
 }
 
 .portfolio-item {
-  /* Default desktop: 4 items visible = 25% of 100% container width */
-  /* But since .portfolio-slider is wide, we use calc in JS or strict percentage here relative to view */
-  flex: 0 0 25%; 
+  /* CHANGED: Remove flex: 0 0 25%. Width is now handled via inline style in Template */
+  flex-shrink: 0; 
   padding: 0 var(--space-2);
   box-sizing: border-box;
 }
 
 .portfolio-card {
   width: 100%;
-  aspect-ratio: 3/2; /* Standardize aspect ratio */
+  aspect-ratio: 4/3; 
   border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
@@ -812,6 +816,7 @@ export default {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+  
   .section-container {
     padding: 0 var(--space-4);
   }
@@ -882,11 +887,6 @@ export default {
   
   .section-title {
     font-size: var(--text-2xl);
-  }
-  
-  /* Portfolio Mobile Adjustments */
-  .portfolio-item {
-    flex: 0 0 100%; /* Show 1 item on mobile */
   }
   
   .prev-floating {

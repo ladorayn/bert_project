@@ -165,7 +165,7 @@ export default {
           // Clear user data and redirect to login
           localStorage.removeItem('userModels');
           localStorage.removeItem('authToken');
-          this.$router.push('/new-login');
+          this.$router.push('/login');
         }
       });
     }

@@ -1,14 +1,14 @@
 <template>
   <div class="dashboard-layout">
     <!-- Sidebar for Desktop -->
-    <Sidebar class="desktop-sidebar" />
+    <Sidebar v-if="!hideSidebar" class="desktop-sidebar" />
     
     <!-- Mobile Header -->
     <div class="mobile-header">
-      <button @click="toggleMobileSidebar" class="menu-toggle">
+      <button v-if="!hideSidebar" @click="toggleMobileSidebar" class="menu-toggle">
         <i class="mdi mdi-menu"></i>
       </button>
-      <div class="header-logo">
+      <div class="header-logo" :class="{ 'centered': hideSidebar }">
         <img src="@/assets/berts-logo-header.png" alt="Bert Points" class="logo" />
       </div>
       <div class="header-actions">
@@ -21,6 +21,7 @@
 
     <!-- Mobile Sidebar Overlay -->
     <div 
+      v-if="!hideSidebar"
       class="mobile-sidebar-overlay" 
       :class="{ 'active': isMobileSidebarOpen }"
       @click="closeMobileSidebar"
@@ -32,14 +33,14 @@
     </div>
 
     <!-- Main Content Area -->
-    <div class="main-content">
+    <div class="main-content" :class="{ 'no-sidebar': hideSidebar }">
       <div class="content-wrapper">
         <slot></slot>
       </div>
     </div>
 
     <!-- Bottom Navigation for Mobile -->
-    <BottomNavigation class="mobile-bottom-nav" />
+    <BottomNavigation v-if="!hideSidebar" class="mobile-bottom-nav" />
   </div>
 </template>
 
@@ -52,6 +53,12 @@ export default {
   components: {
     Sidebar: DashboardSidebar,
     BottomNavigation: MobileBottomNavigation
+  },
+  props: {
+    hideSidebar: {
+      type: Boolean,
+      default: false
+    }
   },
   data() {
     return {
@@ -81,7 +88,7 @@ export default {
 .dashboard-layout {
   display: flex;
   min-height: 100vh;
-  background: #f8f9fa;
+  background: white;
 }
 
 /* Desktop Sidebar */
@@ -207,8 +214,18 @@ export default {
   flex-direction: column;
 }
 
+.main-content.no-sidebar {
+  margin-left: 0;
+}
+
 .content-wrapper {
   flex: 1;
+}
+
+/* Mobile Header Logo Centering */
+.header-logo.centered {
+  justify-content: flex-start;
+  padding-left: 1rem;
 }
 
 /* Mobile Bottom Navigation */
@@ -238,6 +255,10 @@ export default {
     margin-left: 0;
     padding-top: 60px;
     padding-bottom: 80px;
+  }
+  
+  .main-content.no-sidebar {
+    padding-bottom: 0;
   }
 }
 
