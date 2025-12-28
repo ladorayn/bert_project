@@ -98,7 +98,6 @@ export default {
       type: String,
       default: ""
     },
-    
     // Banner props
     showBanner: {
       type: Boolean,
@@ -132,7 +131,10 @@ export default {
       type: String,
       default: "No banners available"
     },
-    
+    // bannerLocation: {
+    //   type: String,
+    //   default: ""
+    // },
     // Footer props
     showSponsors: {
       type: Boolean,

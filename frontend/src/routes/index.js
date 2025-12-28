@@ -27,6 +27,7 @@ import UserHome from "@/components/users/Home.vue";
 import NewUserHome from "@/components/users/NewHome.vue";
 import PointersOfTheMonth from "@/components/users/PointersOfTheMonth.vue";
 import UserEvent from "@/components/users/Event.vue";
+import NewUserEvent from "@/components/users/NewEvent.vue";
 import UserArticle from "@/components/users/Article.vue";
 import UserReward from "@/components/users/Reward.vue";
 import UserRewardAdd from "@/components/users/RewardAdd.vue";
@@ -290,7 +291,7 @@ const routes = [
    * User
    */
   {
-    path: 'old/user/home',
+    path: '/old/user/home',
     meta: {
       title: "BERT",
     },
@@ -340,7 +341,15 @@ const routes = [
   {
     path: '/user/event',
     meta: {
-      title: "BERT",
+      title: "BERT - Event",
+    },
+    name: "UserEvent",
+    component: NewUserEvent
+  },
+  {
+    path: '/old/user/event',
+    meta: {
+      title: "BERT - Event",
     },
     name: "UserEvent",
     component: UserEvent

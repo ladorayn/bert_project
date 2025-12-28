@@ -71,7 +71,7 @@ export default {
       return this.$http
         .get(
           baseURI +
-          `?limit=10&page=1&sort_field=&sort_type=&title=&link=&priority=`,
+          `?limit=10&page=1&sort_field=&sort_type=&title=&link=&priority=&location=home`,
           {
             timeout: 10000,
             'headers': {
