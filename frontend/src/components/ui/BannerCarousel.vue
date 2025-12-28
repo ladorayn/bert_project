@@ -32,6 +32,7 @@
               :src="item.link" 
               :alt="item.title || `Banner ${index + 1}`" 
               class="banner-image" 
+              @error="handleImageError"
             />
           </a>
         </slide>
@@ -118,7 +119,16 @@ export default {
       if (this.$listeners['banner-click']) {
         event.preventDefault();
       }
-    }
+    },
+    handleImageError(event) {
+      // Replace broken image with placeholder
+      event.target.style.display = 'none';
+      const placeholder = event.target.parentNode.querySelector('.error-placeholder') || 
+                        document.createElement('div');
+      placeholder.className = 'error-placeholder';
+      placeholder.innerHTML = '<i class="mdi mdi-image-broken" style="font-size: 3rem; color: #ccc;"></i>';
+      event.target.parentNode.appendChild(placeholder);
+    },
   }
 };
 </script>
