@@ -35,7 +35,7 @@
         <bert-button 
           variant="primary" 
           size="sm" 
-          @click="showComingSoonModal"
+          @click="goToRewardAdd"
           class="footer-action-btn"
         >
           Tambah Poin +
@@ -350,10 +350,6 @@ export default {
       event.target.src = require('@/assets/cta-background.png');
     },
     
-    goToRewardAdd() {
-      this.showComingSoonModal();
-    },
-    
     showComingSoonModal() {
       this.$swal({
         title: 'Segera Hadir!',
@@ -380,6 +376,10 @@ export default {
           popup: 'coming-soon-modal'
         }
       });
+    },
+    
+    goToRewardAdd() {
+      this.$router.push('/user/reward/add');
     },
     
     goToRewardDetail() {
