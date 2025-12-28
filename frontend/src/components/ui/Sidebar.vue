@@ -71,9 +71,9 @@
 
         <li class="nav-item">
           <router-link 
-            to="/user/reward" 
+            to="/user/points" 
             class="nav-link"
-            :class="{ 'active': isActive('/user/reward') }"
+            :class="{ 'active': isActive('/user/points') }"
           >
             <div class="nav-icon">
               <i class="mdi mdi-star"></i>

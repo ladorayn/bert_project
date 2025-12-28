@@ -30,6 +30,7 @@ import UserEvent from "@/components/users/Event.vue";
 import NewUserEvent from "@/components/users/NewEvent.vue";
 import UserArticle from "@/components/users/Article.vue";
 import UserReward from "@/components/users/Reward.vue";
+import NewUserPoints from "@/components/users/NewPoints.vue";
 import UserRewardAdd from "@/components/users/RewardAdd.vue";
 import UserRedeem from "@/components/users/RedeemProduk.vue";
 import UserRedeemHistory from "@/components/users/Redeem.vue";
@@ -356,6 +357,14 @@ const routes = [
     },
     name: "UserEvent",
     component: UserEvent
+  },
+  {
+    path: '/user/points',
+    meta: {
+      title: "BERT - Points",
+    },
+    name: "UserPoints",
+    component: NewUserPoints
   },
   {
     path: '/user/reward',
