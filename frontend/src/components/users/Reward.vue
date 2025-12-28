@@ -37,17 +37,17 @@
                 import SearchIcon from '../../../assets/search_icon.png';
                 import CloseIcon from '../../../assets/close_icon.png'; -->
 
-                    <img class='header-reward' src='/assets/images/header_reward.png' alt='Header' />
+                    <img class='header-reward' src='/assets/header_reward.png' alt='Header' />
                     <div class='section-reward'>
                         <div class='toolbar'>
-                            <img src='/assets/images/arrow_white.png' alt='Arrow' @click='previousPage' />
+                            <img src='/assets/arrow_white.png' alt='Arrow' @click='previousPage' />
                             <p>Detail Poin</p>
                         </div>
 
                         <div class='profile'>
                             <div>
-                                <!-- <img src='/assets/images/maternity.png' alt='Profile' /> -->
-                                <img v-if="!detailUser.image" src="/assets/images/maternity.png" alt="Profile" />
+                                <!-- <img src='/assets/maternity.png' alt='Profile' /> -->
+                                <img v-if="!detailUser.image" src="/assets/maternity.png" alt="Profile" />
                                 <img v-else :src="detailUser.image" alt="Profile" />
                                 <p>
                                     {{ detailUser.community.community }}<br />
@@ -56,7 +56,7 @@
                             </div>
 
                             <div>
-                                <img src='/assets/images/point_icon.png' alt='Profile' />
+                                <img src='/assets/point_icon.png' alt='Profile' />
                                 <p>
                                     Total Poin<br />
                                     <b v-if="!forms">0</b>
@@ -73,7 +73,7 @@
                         </div>
 
                         <div v-for="(form, index) in forms" :key="form.id" class='item'>
-                            <img src='/assets/images/internet_icon.png' alt='Event Icon' />
+                            <img src='/assets/internet_icon.png' alt='Event Icon' />
                             <div class='detail'>
                                 <div class='content'>
                                     <div>
@@ -87,12 +87,12 @@
                                             :class="form.status == 'valid' ? 'status-valid' : (form.status == 'invalid' ? 'status-invalid' : 'status-pending')">
 
                                             <!-- {`status status-${form.status}`}> -->
-                                            <!-- <img :src="form.status == 'valid' ? '/assets/images/done_icon.png' : (form.status == 'invalid' ? '/assets/images/close_icon.png':'/assets/images/pending.png')"
+                                            <!-- <img :src="form.status == 'valid' ? '/assets/done_icon.png' : (form.status == 'invalid' ? '/assets/close_icon.png':'/assets/pending.png')"
                                                 alt='Status Icon' /> -->
-                                            <img :src="form.status == 'valid' ? '/assets/images/done_icon.png' :
-            form.status == 'invalid' ? '/assets/images/close_icon.png' :
-                form.status == 'expired' ? '/assets/images/expired_icon.png' :
-                    '/assets/images/pending.png'" alt='Status Icon' />
+                                            <img :src="form.status == 'valid' ? '/assets/done_icon.png' :
+            form.status == 'invalid' ? '/assets/close_icon.png' :
+                form.status == 'expired' ? '/assets/expired_icon.png' :
+                    '/assets/pending.png'" alt='Status Icon' />
                                             <div>{{ form.status }}</div>
 
                                         </div>

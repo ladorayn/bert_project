@@ -30,6 +30,7 @@ import UserEvent from "@/components/users/Event.vue";
 import NewUserEvent from "@/components/users/NewEvent.vue";
 import UserArticle from "@/components/users/Article.vue";
 import UserReward from "@/components/users/Reward.vue";
+import NewUserReward from "@/components/users/NewReward.vue";
 import NewUserPoints from "@/components/users/NewPoints.vue";
 import UserRewardAdd from "@/components/users/RewardAdd.vue";
 import NewUserRewardAdd from "@/components/users/NewRewardAdd.vue";
@@ -370,9 +371,17 @@ const routes = [
   {
     path: '/user/reward',
     meta: {
-      title: "BERT",
+      title: "BERT - Reward Details",
     },
     name: "UserReward",
+    component: NewUserReward
+  },
+  {
+    path: '/old/user/reward',
+    meta: {
+      title: "BERT - Reward Details",
+    },
+    name: "OldUserReward",
     component: UserReward
   },
   {

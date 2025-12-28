@@ -105,7 +105,6 @@
           
           <div class="product-content">
             <h4 class="product-title">{{ product.nama }}</h4>
-            <p class="product-description">{{ product.deskripsi || 'Deskripsi produk tidak tersedia' }}</p>
             
             <div class="product-meta">
               <div class="product-stock">
