@@ -22,6 +22,7 @@ import ServerErrorPage from "@/components/UserPageServerError.vue";
 import AuthorizedErrorPage from "@/components/UserPageAuthorized.vue";
 import UserDashboard from "@/components/UserDashboard.vue";
 import UserProfile from "@/components/users/Profile.vue";
+import NewUserProfile from "@/components/users/NewProfile.vue";
 import UserProfileEdit from "@/components/users/ProfileEdit.vue";
 import UserHome from "@/components/users/Home.vue";
 import NewUserHome from "@/components/users/NewHome.vue";
@@ -323,15 +324,23 @@ const routes = [
   {
     path: '/user/profile',
     meta: {
-      title: "BERT",
+      title: "BERT - Profile",
     },
     name: "UserProfile",
+    component: NewUserProfile
+  },
+  {
+    path: '/old/user/profile',
+    meta: {
+      title: "BERT - Profile (Old)",
+    },
+    name: "OldUserProfile",
     component: UserProfile
   },
   {
     path: '/user/profile/edit',
     meta: {
-      title: "BERT",
+      title: "BERT - Edit Profile",
     },
     name: "UserProfileEdit",
     component: UserProfileEdit

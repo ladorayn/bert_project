@@ -1,7 +1,9 @@
 <template>
   <div class="sidebar-container">
     <!-- User Profile Section -->
-    <div class="user-profile">
+    <div class="user-profile" 
+         :class="{ 'active': isActive('/user/profile') }"
+         @click="navigateToProfile">
       <UserAvatar 
         :src="userAvatar" 
         :name="userName" 
@@ -101,9 +103,9 @@
 
         <li class="nav-item">
           <router-link 
-            to="/user/profile" 
+            to="/user/notifications" 
             class="nav-link"
-            :class="{ 'active': isActive('/user/profile') }"
+            :class="{ 'active': isActive('/user/notifications') }"
           >
             <div class="nav-icon">
               <i class="mdi mdi-bell"></i>
@@ -150,6 +152,10 @@ export default {
       return this.$route.path === path;
     },
     
+    navigateToProfile() {
+      this.$router.push('/user/profile');
+    },
+    
     handleSignOut() {
       this.$swal({
         title: 'Sign Out',
@@ -190,11 +196,32 @@ export default {
 
 /* User Profile Section */
 .user-profile {
-  padding: 2rem 1.5rem 1.5rem;
+  padding: 1rem;
   border-bottom: 1px solid #f0f0f0;
   display: flex;
   align-items: center;
   gap: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  margin: 1rem;
+}
+
+.user-profile:hover {
+  background: #f8f9fa;
+}
+
+.user-profile.active {
+  background: var(--yellow-main);
+  color: white;
+}
+
+.user-profile.active .user-name {
+  color: white;
+}
+
+.user-profile.active .user-role {
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .user-avatar {
