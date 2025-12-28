@@ -11,16 +11,10 @@
       <div class="profile-header-card">
         <div class="profile-avatar-container">
           <img 
-            v-if="!detailUser.image" 
+            :src="getUserImage(detailUser.image)" 
             class="profile-avatar" 
-            src="/assets/images/maternity.png" 
             alt="Profile" 
-          />
-          <img 
-            v-else 
-            class="profile-avatar" 
-            :src="detailUser.image" 
-            alt="Profile" 
+            @error="handleImageError"
           />
         </div>
         <h2 class="profile-name">{{ detailUser.name || 'Della Juliyanti' }}</h2>
@@ -135,33 +129,41 @@ export default {
       errors: [],
     };
   },
+  watch: {
+    '$route'(to, from) {
+      // Refetch data when navigating to profile page
+      if (to.path === '/user/profile') {
+        this.fetchIt();
+      }
+    }
+  },
   methods: {
     editProfile() {
-      this.$router.push('/user/profile/edit');
+      this.$router.push('/user/profile/edit?section=profile');
     },
     
     editBasicInfo() {
-      this.$router.push('/user/profile/edit');
+      this.$router.push('/user/profile/edit?section=basic');
     },
     
     editPrivacyInfo() {
-      this.$router.push('/user/profile/edit');
+      this.$router.push('/user/profile/edit?section=privacy');
     },
     
     editAdditionalInfo() {
-      this.$router.push('/user/profile/edit');
+      this.$router.push('/user/profile/edit?section=additional');
     },
     
     editInstagram() {
-      this.$router.push('/user/profile/edit');
+      this.$router.push('/user/profile/edit?section=social');
     },
     
     editTiktok() {
-      this.$router.push('/user/profile/edit');
+      this.$router.push('/user/profile/edit?section=social');
     },
     
     editDevicePortfolio() {
-      this.$router.push('/user/profile/edit');
+      this.$router.push('/user/profile/edit?section=social');
     },
 
     formatFollowers(count) {
@@ -172,6 +174,19 @@ export default {
         return (count / 1000).toFixed(1) + 'K';
       }
       return count.toString();
+    },
+
+    getUserImage(imageUrl) {
+      // Return default image if no image URL or if it's null/empty
+      if (!imageUrl || imageUrl === null || imageUrl === '') {
+        return '/assets/images/maternity.png';
+      }
+      return imageUrl;
+    },
+
+    handleImageError(event) {
+      // Set default image when image fails to load
+      event.target.src = '/assets/images/maternity.png';
     },
 
     error(message) {
@@ -214,7 +229,62 @@ export default {
 
     fetchIt() {
       const userDatas = this.$getUserInfo();
-      this.detailUser = userDatas.sub || {};
+      const userId = userDatas.sub?.user_id;
+      
+      if (userId) {
+        this.fetchUserData(userId);
+      } else {
+        // Fallback to localStorage if no user_id
+        this.detailUser = userDatas.sub || {};
+      }
+    },
+
+    fetchUserData(userId) {
+      this.isLoading = true;
+      const baseURI = this.$settings.endPoint + "get-user/detail/" + userId;
+      
+      this.$http
+        .get(baseURI, {
+          timeout: 10000,
+          headers: {
+            'AppToken': this.$settings.jwtSecret,
+          }
+        })
+        .then((response) => {
+          this.isLoading = false;
+          if (response.data.status === 200) {
+            this.detailUser = response.data.datas;
+            // Update localStorage with fresh data
+            this.updateLocalStorage(response.data.datas);
+            // Emit event to update other components (like sidebar)
+            this.$root.$emit('userDataUpdated');
+          } else {
+            // Fallback to localStorage data
+            const userDatas = this.$getUserInfo();
+            this.detailUser = userDatas.sub || {};
+          }
+        })
+        .catch(error => {
+          this.isLoading = false;
+          console.log('Error fetching user data:', error);
+          // Fallback to localStorage data
+          const userDatas = this.$getUserInfo();
+          this.detailUser = userDatas.sub || {};
+          this.handleError(error);
+        });
+    },
+
+    updateLocalStorage(userData) {
+      try {
+        const currentUserData = JSON.parse(localStorage.getItem('userModels'));
+        if (currentUserData && currentUserData.sub) {
+          // Update the user data in localStorage
+          currentUserData.sub = { ...currentUserData.sub, ...userData };
+          localStorage.setItem('userModels', JSON.stringify(currentUserData));
+        }
+      } catch (error) {
+        console.log('Error updating localStorage:', error);
+      }
     },
 
     success(message) {

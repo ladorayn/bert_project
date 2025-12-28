@@ -142,8 +142,8 @@ export default {
   data() {
     return {
       searchQuery: "",
-      userName: "Della Jullyanti",
-      userRole: "Member IbuOmagh",
+      userName: "Loading...",
+      userRole: "Loading...",
       userAvatar: null // Will use initials from UserAvatar component
     };
   },
@@ -154,6 +154,64 @@ export default {
     
     navigateToProfile() {
       this.$router.push('/user/profile');
+    },
+
+    fetchUserData() {
+      const userDatas = this.$getUserInfo();
+      const userId = userDatas.sub?.user_id;
+      
+      if (userId) {
+        const baseURI = this.$settings.endPoint + "get-user/detail/" + userId;
+        
+        this.$http
+          .get(baseURI, {
+            timeout: 10000,
+            headers: {
+              'AppToken': this.$settings.jwtSecret,
+            }
+          })
+          .then((response) => {
+            if (response.data.status === 200) {
+              const userData = response.data.datas;
+              this.userName = userData.name || "User";
+              this.userRole = userData.community?.community || "Member";
+              this.userAvatar = userData.image;
+              
+              // Update localStorage with fresh data
+              this.updateLocalStorage(userData);
+            } else {
+              // Fallback to localStorage data
+              this.setUserDataFromLocalStorage(userDatas);
+            }
+          })
+          .catch(error => {
+            console.log('Error fetching user data in sidebar:', error);
+            // Fallback to localStorage data
+            this.setUserDataFromLocalStorage(userDatas);
+          });
+      } else {
+        // Fallback to localStorage if no user_id
+        this.setUserDataFromLocalStorage(userDatas);
+      }
+    },
+
+    setUserDataFromLocalStorage(userDatas) {
+      this.userName = userDatas.sub?.name || "User";
+      this.userRole = userDatas.sub?.community?.community || "Member";
+      this.userAvatar = userDatas.sub?.image;
+    },
+
+    updateLocalStorage(userData) {
+      try {
+        const currentUserData = JSON.parse(localStorage.getItem('userModels'));
+        if (currentUserData && currentUserData.sub) {
+          // Update the user data in localStorage
+          currentUserData.sub = { ...currentUserData.sub, ...userData };
+          localStorage.setItem('userModels', JSON.stringify(currentUserData));
+        }
+      } catch (error) {
+        console.log('Error updating localStorage:', error);
+      }
     },
     
     handleSignOut() {
@@ -175,6 +233,18 @@ export default {
         }
       });
     }
+  },
+  mounted() {
+    this.fetchUserData();
+    
+    // Listen for user data updates
+    this.$root.$on('userDataUpdated', () => {
+      this.fetchUserData();
+    });
+  },
+  beforeDestroy() {
+    // Clean up event listener
+    this.$root.$off('userDataUpdated');
   }
 };
 </script>

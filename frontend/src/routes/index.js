@@ -24,6 +24,7 @@ import UserDashboard from "@/components/UserDashboard.vue";
 import UserProfile from "@/components/users/Profile.vue";
 import NewUserProfile from "@/components/users/NewProfile.vue";
 import UserProfileEdit from "@/components/users/ProfileEdit.vue";
+import NewUserProfileEdit from "@/components/users/NewProfileEdit.vue";
 import UserHome from "@/components/users/Home.vue";
 import NewUserHome from "@/components/users/NewHome.vue";
 import PointersOfTheMonth from "@/components/users/PointersOfTheMonth.vue";
@@ -343,6 +344,14 @@ const routes = [
       title: "BERT - Edit Profile",
     },
     name: "UserProfileEdit",
+    component: NewUserProfileEdit
+  },
+  {
+    path: '/old/user/profile/edit',
+    meta: {
+      title: "BERT - Edit Profile (Old)",
+    },
+    name: "OldUserProfileEdit",
     component: UserProfileEdit
   },
   {
