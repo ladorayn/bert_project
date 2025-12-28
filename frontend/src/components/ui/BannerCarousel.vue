@@ -32,7 +32,6 @@
               :src="item.link" 
               :alt="item.title || `Banner ${index + 1}`" 
               class="banner-image" 
-              @error="handleImageError"
             />
           </a>
         </slide>
@@ -94,7 +93,11 @@ export default {
     clickable: {
       type: Boolean,
       default: true
-    }
+    },
+    // bannerLocation: {
+    //   type: String,
+    //   default: ""
+    // },
   },
   methods: {
     handleBannerClick(item, event) {
@@ -115,16 +118,6 @@ export default {
       if (this.$listeners['banner-click']) {
         event.preventDefault();
       }
-    },
-    
-    handleImageError(event) {
-      // Replace broken image with placeholder
-      event.target.style.display = 'none';
-      const placeholder = event.target.parentNode.querySelector('.error-placeholder') || 
-                         document.createElement('div');
-      placeholder.className = 'error-placeholder';
-      placeholder.innerHTML = '<i class="mdi mdi-image-broken" style="font-size: 3rem; color: #ccc;"></i>';
-      event.target.parentNode.appendChild(placeholder);
     }
   }
 };
@@ -136,7 +129,7 @@ export default {
 /* ========================================= */
 .banner-carousel-section {
   margin-bottom: 2rem;
-  max-width: 1200px;
+  max-width: 1100px;
   margin-left: 32px;
   margin-right: 32px;
 }
@@ -250,38 +243,5 @@ export default {
     padding: 12px;
     border-radius: 12px;
   }
-
-  .banner-image,
-  .placeholder-slide,
-  .error-placeholder {
-    height: v-bind(mobileHeight);
-  }
-
-  .custom-carousel >>> .VueCarousel-pagination {
-    bottom: 20px;
-    right: 20px;
-    padding: 0 8px;
-  }
-
-  .placeholder-text {
-    font-size: 0.9rem;
-  }
-}
-
-/* ========================================= */
-/* LOADING ANIMATION                          */
-/* ========================================= */
-@keyframes pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.5;
-  }
-}
-
-.banner-image[src=""],
-.banner-image:not([src]) {
-  animation: pulse 2s infinite;
 }
 </style>
