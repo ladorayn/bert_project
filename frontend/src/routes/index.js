@@ -33,9 +33,12 @@ import UserReward from "@/components/users/Reward.vue";
 import UserRewardAdd from "@/components/users/RewardAdd.vue";
 import UserRedeem from "@/components/users/RedeemProduk.vue";
 import UserRedeemHistory from "@/components/users/Redeem.vue";
-import UserCampaign from "@/components/users/Campaign.vue";
-import UserCampaignDetail from "@/components/users/CampaignDetail.vue";
-import UserCampaignHistory from "@/components/users/CampaignHistory.vue";
+// import UserCampaign from "@/components/users/Campaign.vue";
+import NewUserCampaign from "@/components/users/NewCampaign.vue";
+// import UserCampaignDetail from "@/components/users/CampaignDetail.vue";
+import NewUserCampaignDetail from "@/components/users/NewCampaignDetail.vue";
+// import UserCampaignHistory from "@/components/users/CampaignHistory.vue";
+import NewUserCampaignHistory from "@/components/users/NewCampaignHistory.vue";
 import ChangePassword from "@/components/users/ChangePassword.vue";
 import ContactUs from "@/components/support/ContactUs.vue";
 
@@ -390,27 +393,27 @@ const routes = [
   {
     path: '/user/campaign',
     meta: {
-      title: "BERT",
+      title: "BERT - Campaign",
     },
     name: "UserCampaign",
-    component: UserCampaign
+    component: NewUserCampaign
   },
   {
     path: '/user/campaign-detail/:id',
     meta: {
-      title: "BERT",
+      title: "BERT - Campaign Detail",
     },
     name: "UserCampaignDetail",
-    component: UserCampaignDetail
+    component: NewUserCampaignDetail
   },
 
   {
     path: '/user/campaign-history',
     meta: {
-      title: "BERT",
+      title: "BERT - Campaign History",
     },
     name: "UserCampaignHistory",
-    component: UserCampaignHistory
+    component: NewUserCampaignHistory
   },
 
   
