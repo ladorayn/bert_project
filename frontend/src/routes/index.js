@@ -30,7 +30,10 @@ import UserEvent from "@/components/users/Event.vue";
 import NewUserEvent from "@/components/users/NewEvent.vue";
 import UserArticle from "@/components/users/Article.vue";
 import UserReward from "@/components/users/Reward.vue";
+import NewUserReward from "@/components/users/NewReward.vue";
+import NewUserPoints from "@/components/users/NewPoints.vue";
 import UserRewardAdd from "@/components/users/RewardAdd.vue";
+import NewUserRewardAdd from "@/components/users/NewRewardAdd.vue";
 import UserRedeem from "@/components/users/RedeemProduk.vue";
 import UserRedeemHistory from "@/components/users/Redeem.vue";
 // import UserCampaign from "@/components/users/Campaign.vue";
@@ -358,19 +361,43 @@ const routes = [
     component: UserEvent
   },
   {
+    path: '/user/points',
+    meta: {
+      title: "BERT - Points",
+    },
+    name: "UserPoints",
+    component: NewUserPoints
+  },
+  {
     path: '/user/reward',
     meta: {
-      title: "BERT",
+      title: "BERT - Reward Details",
     },
     name: "UserReward",
+    component: NewUserReward
+  },
+  {
+    path: '/old/user/reward',
+    meta: {
+      title: "BERT - Reward Details",
+    },
+    name: "OldUserReward",
     component: UserReward
   },
   {
     path: '/user/reward/add',
     meta: {
-      title: "BERT",
+      title: "BERT - Add Reward",
     },
     name: "UserRewardAdd",
+    component: NewUserRewardAdd
+  },
+  {
+    path: '/old/user/reward/add',
+    meta: {
+      title: "BERT - Add Reward",
+    },
+    name: "OldUserRewardAdd",
     component: UserRewardAdd
   },
   {
