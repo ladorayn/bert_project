@@ -132,27 +132,65 @@
       <section class="how-to-section">
         <div class="section-container">
           <div class="how-to-content">
-            <img src="@/assets/phone-regis.png" />
+            <!-- Dynamic Image Display -->
+            <div class="mockup-container">
+              <transition name="fade" mode="out-in">
+                <img 
+                  :key="activeStep" 
+                  :src="getCurrentMockupImage()" 
+                  :alt="`Step ${activeStep} mockup`"
+                  class="mockup-image"
+                />
+              </transition>
+            </div>
+            
             <div class="how-to-text">
               <h2 class="how-to-title">Cara Mengumpulkan<br>Bert Points</h2>
               
               <div class="steps-list">
-                <div class="step-item-active">
-                  <div class="step-number-active">1</div>
+                <div 
+                  class="step-item"
+                  :class="{ 'step-item-active': activeStep === 1 }"
+                  @click="setActiveStep(1)"
+                >
+                  <div 
+                    class="step-number"
+                    :class="{ 'step-number-active': activeStep === 1 }"
+                  >
+                    1
+                  </div>
                   <div class="step-text">
                     Daftar, pilih komunitas, dan lengkapi profil data Anda
                   </div>
                 </div>
                 
-                <div class="step-item">
-                  <div class="step-number">2</div>
+                <div 
+                  class="step-item"
+                  :class="{ 'step-item-active': activeStep === 2 }"
+                  @click="setActiveStep(2)"
+                >
+                  <div 
+                    class="step-number"
+                    :class="{ 'step-number-active': activeStep === 2 }"
+                  >
+                    2
+                  </div>
                   <div class="step-text">
                     Ikuti beragam aktivitas untuk mendapatkan Bert Points
                   </div>
                 </div>
                 
-                <div class="step-item">
-                  <div class="step-number">3</div>
+                <div 
+                  class="step-item"
+                  :class="{ 'step-item-active': activeStep === 3 }"
+                  @click="setActiveStep(3)"
+                >
+                  <div 
+                    class="step-number"
+                    :class="{ 'step-number-active': activeStep === 3 }"
+                  >
+                    3
+                  </div>
                   <div class="step-text">
                     Tukarkan Bert Points dengan beragam hadiah dari brand
                   </div>
@@ -337,8 +375,8 @@
           </div>
         </div>
       </section>
-
-     <section class="merchandise-section">
+      <!-- Further Development -->
+     <!-- <section class="merchandise-section">
         <div class="section-container">
           <div class="section-header">
             <div class="merchandise-header-content">
@@ -420,7 +458,7 @@
 
           </div>
         </div>
-      </section>
+      </section> -->
 
       <AppFooter />
     </div>
@@ -447,6 +485,7 @@ export default {
     return {
       isLoading: false,
       currentTestimonial: 0,
+      activeStep: 1, // Active step for how-to section
       
       // Merchandise Carousel State
       merchandiseTranslateX: 0,
@@ -556,6 +595,21 @@ export default {
     },
     goToBenefitBertPoints() {
       this.$router.push('/benefit')
+    },
+    setActiveStep(step) {
+      this.activeStep = step
+    },
+    getCurrentMockupImage() {
+      switch(this.activeStep) {
+        case 1:
+          return require('@/assets/phone-regis.png')
+        case 2:
+          return require('@/assets/event-mockup.png')
+        case 3:
+          return require('@/assets/point-mockup.png')
+        default:
+          return require('@/assets/phone-regis.png')
+      }
     },
     prevTestimonial() {
       this.currentTestimonial = this.currentTestimonial === 0 
@@ -1016,6 +1070,35 @@ export default {
   align-items: center;
 }
 
+.mockup-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.mockup-image {
+  max-width: 100%;
+  height: auto;
+  object-fit: contain;
+  transition: all 0.3s ease;
+}
+
+/* Fade Animation for Image Transitions */
+.fade-enter-active, .fade-leave-active {
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.fade-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(-10px);
+}
+
 .phone-mockup-large {
   width: 300px;
   height: 600px;
@@ -1084,6 +1167,10 @@ export default {
   border: 2px solid #F9A619;
   background: #FFBD4D;
   border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  transform: scale(1.02);
+  box-shadow: 0 4px 12px rgba(249, 166, 25, 0.3);
 }
 
 .step-item {
@@ -1093,6 +1180,15 @@ export default {
   padding: 20px 24px;
   border: 1px solid #E4E4E4;
   border-radius: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.step-item:hover {
+  border-color: #F9A619;
+  background: #FFF8E7;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .step-number-active {
@@ -1106,6 +1202,7 @@ export default {
   justify-content: center;
   font-weight: var(--font-bold);
   flex-shrink: 0;
+  transition: all 0.3s ease;
 }
 
 .step-number {
@@ -1119,6 +1216,13 @@ export default {
   justify-content: center;
   font-weight: var(--font-bold);
   flex-shrink: 0;
+  background: white;
+  transition: all 0.3s ease;
+}
+
+.step-item:hover .step-number {
+  border-color: #F9A619;
+  background: #FFF8E7;
 }
 
 .step-text {
@@ -1725,9 +1829,11 @@ export default {
     text-align: center;
   }
   
-  .how-to-content img {
-    display: block;
-    margin: 0 auto;
+  .mockup-container {
+    order: -1; /* Show image first on mobile */
+  }
+  
+  .mockup-image {
     max-width: 90vw;
     height: auto;
   }

@@ -8,7 +8,8 @@
     <!-- Points Overview Section -->
     <div class="points-overview-section">
       <div class="points-cards-container">
-        <div class="points-card-mini">
+        <!-- Award Points Card with Overlay -->
+        <div class="points-card-mini award-points-card">
           <div class="mini-icon blue">
             <img src="@/assets/berts-point-award.svg" alt="Award Points" />
           </div>
@@ -16,10 +17,24 @@
             <div class="mini-number">0</div>
             <div class="mini-label">Award Points</div>
           </div>
+          
+          <!-- Coming Soon Overlay for Award Points -->
+          <div class="award-points-overlay">
+            <div class="overlay-content">
+              <div class="lock-icon">
+                <i class="mdi mdi-lock"></i>
+              </div>
+              <div class="overlay-text">
+                <span class="overlay-title">Coming Soon</span>
+                <span class="overlay-subtitle">Segera Hadir</span>
+              </div>
+            </div>
+          </div>
         </div>
 
         <div class="vertical-divider"></div>
 
+        <!-- Reward Points Card (Normal) -->
         <div class="points-card-mini">
           <div class="mini-icon orange">
             <img src="@/assets/berts-point-reward.svg" alt="Reward Points" />
@@ -63,107 +78,71 @@
         >
           Redeem Reward Point
         </bert-button>
-        <bert-button 
-          variant="outline"
-          size="md"
-          @click="showComingSoonModal"
-          class="action-tab-btn"
-        >
-          Klaim Award Point
-        </bert-button>
       </div>
     </div>
 
     <!-- Redeem Section -->
     <div v-if="activeTab === 'redeem'" class="redeem-section">
-      <div class="section-header">
-        <h3 class="section-title">Klaim Hadiah</h3>
-        <p class="section-subtitle">Tukar poinmu dengan produk atau voucher di bawah ini!</p>
-      </div>
-      
-      <div v-if="redeemProducts.length === 0" class="empty-state">
-        <div class="empty-icon">
-          <i class="mdi mdi-gift-outline"></i>
-        </div>
-        <h3 class="empty-title">Belum Ada Produk</h3>
-        <p class="empty-description">Produk redeem akan segera tersedia. Pantau terus halaman ini!</p>
-      </div>
-
-      <div v-else class="products-grid">
-        <div v-for="(product, index) in redeemProducts" :key="index" class="product-card">
-          <div class="product-image">
-            <img 
-              :src="getProductImage(product)" 
-              :alt="product.nama" 
-              class="product-photo"
-              @error="handleImageError"
-            />
-            <div class="product-badge">
-              <span class="badge-text">{{ product.point }} Poin</span>
-            </div>
+          <div class="section-header">
+            <h3 class="section-title">Klaim Hadiah</h3>
+            <p class="section-subtitle">Tukar poinmu dengan produk atau voucher di bawah ini!</p>
           </div>
           
-          <div class="product-content">
-            <h4 class="product-title">{{ product.nama }}</h4>
-            
-            <div class="product-meta">
-              <div class="product-stock">
-                <i class="mdi mdi-package-variant"></i>
-                <span>{{ product.stok }} Stok</span>
+          <div v-if="redeemProducts.length === 0" class="empty-state">
+            <div class="empty-icon">
+              <i class="mdi mdi-gift-outline"></i>
+            </div>
+            <h3 class="empty-title">Belum Ada Produk</h3>
+            <p class="empty-description">Produk redeem akan segera tersedia. Pantau terus halaman ini!</p>
+          </div>
+
+          <div v-else class="products-grid">
+            <div v-for="(product, index) in redeemProducts" :key="index" class="product-card">
+              <div class="product-image">
+                <img 
+                  :src="getProductImage(product)" 
+                  :alt="product.nama" 
+                  class="product-photo"
+                  @error="handleImageError"
+                />
+                <div class="product-badge">
+                  <span class="badge-text">{{ product.point }} Poin</span>
+                </div>
               </div>
-              <div class="product-points">
-                <i class="mdi mdi-star"></i>
-                <span>{{ product.point }} Poin</span>
+              
+              <div class="product-content">
+                <h4 class="product-title">{{ product.nama }}</h4>
+                
+                <div class="product-meta">
+                  <div class="product-stock">
+                    <i class="mdi mdi-package-variant"></i>
+                    <span>{{ product.stok }} Stok</span>
+                  </div>
+                  <div class="product-points">
+                    <i class="mdi mdi-star"></i>
+                    <span>{{ product.point }} Poin</span>
+                  </div>
+                </div>
+              </div>
+              
+              <div class="product-actions">
+                <bert-button 
+                  variant="primary"
+                  size="md"
+                  :disabled="userPoints.reward_points < product.point || product.stok <= 0 || !product.aktif"
+                  @click="exchangeProduct(product)"
+                  full-width
+                  class="exchange-btn"
+                >
+                  <span v-if="!product.aktif">Tidak Tersedia</span>
+                  <span v-else-if="product.stok <= 0">Stok Habis</span>
+                  <span v-else-if="userPoints.reward_points < product.point">Poin Tidak Cukup</span>
+                  <span v-else>Exchange Points</span>
+                </bert-button>
               </div>
             </div>
           </div>
-          
-          <div class="product-actions">
-            <bert-button 
-              variant="primary"
-              size="md"
-              :disabled="userPoints.reward_points < product.point || product.stok <= 0 || !product.aktif"
-              @click="exchangeProduct(product)"
-              full-width
-              class="exchange-btn"
-            >
-              <span v-if="!product.aktif">Tidak Tersedia</span>
-              <span v-else-if="product.stok <= 0">Stok Habis</span>
-              <span v-else-if="userPoints.reward_points < product.point">Poin Tidak Cukup</span>
-              <span v-else>Exchange Points</span>
-            </bert-button>
-          </div>
         </div>
-      </div>
-    </div>
-
-    <!-- Claim Award Points Section (Coming Soon Modal) -->
-    <div v-if="activeTab === 'claim'" class="claim-section">
-      <div class="section-header">
-        <h3 class="section-title">Klaim Award Point</h3>
-        <p class="section-subtitle">Klik tombol di bawah untuk informasi lebih lanjut</p>
-      </div>
-      
-      <div class="coming-soon-action">
-        <bert-button 
-          variant="outline" 
-          size="lg"
-          @click="showComingSoonModal"
-          class="coming-soon-btn"
-        >
-          <template #icon-left>
-            <i class="mdi mdi-rocket-launch"></i>
-          </template>
-          <div class="coming-soon-content">
-            <div class="coming-soon-title">Fitur Segera Hadir</div>
-            <div class="coming-soon-subtitle">Klik untuk detail informasi</div>
-          </div>
-          <template #icon-right>
-            <i class="mdi mdi-arrow-right"></i>
-          </template>
-        </bert-button>
-      </div>
-    </div>
   </PageLayout>
 </template>
 
@@ -446,6 +425,65 @@ export default {
   border: 1px solid #E5E7EB;
   border-radius: 12px;
   background: white;
+  position: relative; /* Added for overlay positioning */
+}
+
+/* Award Points Card with Overlay */
+.award-points-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.award-points-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  backdrop-filter: blur(2px);
+  border-radius: 12px;
+}
+
+.award-points-overlay .overlay-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  color: white;
+}
+
+.award-points-overlay .lock-icon {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 8px;
+  font-size: 20px;
+}
+
+.award-points-overlay .overlay-text {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.award-points-overlay .overlay-title {
+  font-size: 14px;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.award-points-overlay .overlay-subtitle {
+  font-size: 12px;
+  opacity: 0.8;
 }
 
 /* Specific Border Rounding to separate the two boxes visually if needed */

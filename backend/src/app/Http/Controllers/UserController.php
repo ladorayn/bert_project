@@ -1402,5 +1402,295 @@ class UserController extends Controller
 
     }
 
+    // New section-specific update methods
+    public function updateProfile(Request $request, $user_id)
+    {
+        $auth = $request->auth;
+
+        $rules = [
+            'name' => 'required|max:255',
+            'image' => 'max:2000|mimes:jpg,jpeg,png,gif'
+        ];
+
+        if (!$request->file('image')) {
+            unset($rules['image']);
+        }
+
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return response()
+                ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+                ->withHeaders(['Content-Type' => 'application/json'])
+                ->setStatusCode(422);
+        }
+
+        $userCheck = User::where("user_id", $user_id)->first();
+
+        if ($userCheck) {
+            User::where("user_id", $user_id)->update([
+                "name" => $request->name,
+                "updated_by" => $auth->username,
+                "updated_at" => date('Y-m-d H:i:s'),
+            ]);
+
+            if ($request->file('image')) {
+                $file = $request->file('image');
+                $path = public_path('user');
+                $file_name = $file->getClientOriginalName();
+                $extension = explode('.', $file_name);
+                $name = $userCheck->user_id . "." . end($extension);
+                $mediaUrl = $path . "/" . $name;
+                if (File::exists($mediaUrl)) {
+                    unlink($mediaUrl);
+                }
+                $file->move($path, $name);
+
+                User::where("user_id", $user_id)->update([
+                    "image" => env("APP_URL") . "user/" . $name,
+                ]);
+            }
+
+            $message = trans("translate.successfullyUpdate");
+            return response()
+                ->json(['status' => 200, 'datas' => ['messages' => $message], 'errors' => null])
+                ->withHeaders(['Content-Type' => 'application/json'])
+                ->setStatusCode(200);
+        } else {
+            $message = trans("translate.dataNotFound");
+            return response()
+                ->json(['status' => 422, 'datas' => null, 'errors' => ["user_id" => [$message]]])
+                ->withHeaders(['Content-Type' => 'application/json'])
+                ->setStatusCode(422);
+        }
+    }
+
+    public function updateBasicInfo(Request $request, $user_id)
+    {
+        $auth = $request->auth;
+
+        $validator = Validator::make($request->all(), [
+            'name' => 'required|max:255',
+            'phone' => 'required|max:20',
+            'tanggal_lahir' => 'nullable|date',
+            'jenis_kelamin' => 'nullable|in:Laki-laki,Wanita',
+            'area_domisili' => 'nullable|in:Jabodetabek,Luar Jabodetabek',
+        ]);
+
+        if ($validator->fails()) {
+            return response()
+                ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+                ->withHeaders(['Content-Type' => 'application/json'])
+                ->setStatusCode(422);
+        }
+
+        $userCheck = User::where("user_id", $user_id)->first();
+
+        if ($userCheck) {
+            User::where("user_id", $user_id)->update([
+                "name" => $request->name,
+                "phone" => $request->phone,
+                "address" => $request->address,
+                "tanggal_lahir" => $request->tanggal_lahir,
+                "jenis_kelamin" => $request->jenis_kelamin,
+                "area_domisili" => $request->area_domisili,
+                "provinsi" => $request->provinsi,
+                "kota" => $request->kota,
+                "kecamatan" => $request->kecamatan,
+                "kode_pos" => $request->kode_pos,
+                "community_id" => $request->community_id,
+                "updated_by" => $auth->username,
+                "updated_at" => date('Y-m-d H:i:s'),
+            ]);
+
+            $message = trans("translate.successfullyUpdate");
+            return response()
+                ->json(['status' => 200, 'datas' => ['messages' => $message], 'errors' => null])
+                ->withHeaders(['Content-Type' => 'application/json'])
+                ->setStatusCode(200);
+        } else {
+            $message = trans("translate.dataNotFound");
+            return response()
+                ->json(['status' => 422, 'datas' => null, 'errors' => ["user_id" => [$message]]])
+                ->withHeaders(['Content-Type' => 'application/json'])
+                ->setStatusCode(422);
+        }
+    }
+
+    public function updatePrivacy(Request $request, $user_id)
+    {
+        $auth = $request->auth;
+
+        $rules = [
+            'email' => 'required|email|max:255|unique:users,email,' . $user_id . ',user_id',
+        ];
+
+        if ($request->password) {
+            $rules['password'] = [
+                'required',
+                'string',
+                'min:8',
+                'confirmed'
+            ];
+        }
+
+        $validator = Validator::make($request->all(), $rules);
+
+        if ($validator->fails()) {
+            return response()
+                ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+                ->withHeaders(['Content-Type' => 'application/json'])
+                ->setStatusCode(422);
+        }
+
+        $userCheck = User::where("user_id", $user_id)->first();
+
+        if ($userCheck) {
+            $updateData = [
+                "email" => $request->email,
+                "updated_by" => $auth->username,
+                "updated_at" => date('Y-m-d H:i:s'),
+            ];
+
+            if ($request->password) {
+                $updateData["password"] = sha1($request->password);
+            }
+
+            User::where("user_id", $user_id)->update($updateData);
+
+            $message = trans("translate.successfullyUpdate");
+            return response()
+                ->json(['status' => 200, 'datas' => ['messages' => $message], 'errors' => null])
+                ->withHeaders(['Content-Type' => 'application/json'])
+                ->setStatusCode(200);
+        } else {
+            $message = trans("translate.dataNotFound");
+            return response()
+                ->json(['status' => 422, 'datas' => null, 'errors' => ["user_id" => [$message]]])
+                ->withHeaders(['Content-Type' => 'application/json'])
+                ->setStatusCode(422);
+        }
+    }
+
+    public function updateAdditionalInfo(Request $request, $user_id)
+    {
+        $auth = $request->auth;
+
+        $validator = Validator::make($request->all(), [
+            'skintype' => 'nullable|in:Normal Skin,Dry Skin,Oily Skin,Combination Skin,Acne Prone Skin,Sensitive Skin',
+            'hijab' => 'nullable|in:Ya,Tidak',
+            'tanggal_lahir_anak_pertama' => 'nullable|date',
+            'tanggal_lahir_anak_kedua' => 'nullable|date',
+            'tanggal_lahir_anak_ketiga' => 'nullable|date',
+            'tanggal_lahir_anak_keempat' => 'nullable|date',
+        ]);
+
+        if ($validator->fails()) {
+            return response()
+                ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+                ->withHeaders(['Content-Type' => 'application/json'])
+                ->setStatusCode(422);
+        }
+
+        $userCheck = User::where("user_id", $user_id)->first();
+
+        if ($userCheck) {
+            User::where("user_id", $user_id)->update([
+                "wa_group" => $request->wa_group,
+                "skintype" => $request->skintype,
+                "hijab" => $request->hijab,
+                "tanggal_lahir_anak_pertama" => $request->tanggal_lahir_anak_pertama,
+                "tanggal_lahir_anak_kedua" => $request->tanggal_lahir_anak_kedua,
+                "tanggal_lahir_anak_ketiga" => $request->tanggal_lahir_anak_ketiga,
+                "tanggal_lahir_anak_keempat" => $request->tanggal_lahir_anak_keempat,
+                "updated_by" => $auth->username,
+                "updated_at" => date('Y-m-d H:i:s'),
+            ]);
+
+            $message = trans("translate.successfullyUpdate");
+            return response()
+                ->json(['status' => 200, 'datas' => ['messages' => $message], 'errors' => null])
+                ->withHeaders(['Content-Type' => 'application/json'])
+                ->setStatusCode(200);
+        } else {
+            $message = trans("translate.dataNotFound");
+            return response()
+                ->json(['status' => 422, 'datas' => null, 'errors' => ["user_id" => [$message]]])
+                ->withHeaders(['Content-Type' => 'application/json'])
+                ->setStatusCode(422);
+        }
+    }
+
+    public function updateSocialMedia(Request $request, $user_id)
+    {
+        $auth = $request->auth;
+
+        $validator = Validator::make($request->all(), [
+            'username_instagram' => 'nullable|max:255',
+            'profile_instagram' => 'nullable|url|max:255',
+            'followers_instagram' => 'nullable|numeric|min:0',
+            'engagement_rate_instagram' => 'nullable|numeric|min:0|max:100',
+            'username_tiktok' => 'nullable|max:255',
+            'profile_tiktok' => 'nullable|url|max:255',
+            'followers_tiktok' => 'nullable|numeric|min:0',
+            'engagement_rate_tiktok' => 'nullable|numeric|min:0|max:100',
+            'device' => 'nullable|max:255',
+            'portofolio' => 'nullable|mimes:mp4,avi,mov,wmv|max:10000', // 10MB max for video
+        ]);
+
+        if ($validator->fails()) {
+            return response()
+                ->json(['status' => 422, 'datas' => null, 'errors' => $validator->errors()])
+                ->withHeaders(['Content-Type' => 'application/json'])
+                ->setStatusCode(422);
+        }
+
+        $userCheck = User::where("user_id", $user_id)->first();
+
+        if ($userCheck) {
+            User::where("user_id", $user_id)->update([
+                "username_instagram" => $request->username_instagram,
+                "profile_instagram" => $request->profile_instagram,
+                "followers_instagram" => $request->followers_instagram,
+                "engagement_rate_instagram" => $request->engagement_rate_instagram,
+                "username_tiktok" => $request->username_tiktok,
+                "profile_tiktok" => $request->profile_tiktok,
+                "followers_tiktok" => $request->followers_tiktok,
+                "engagement_rate_tiktok" => $request->engagement_rate_tiktok,
+                "device" => $request->device,
+                "updated_by" => $auth->username,
+                "updated_at" => date('Y-m-d H:i:s'),
+            ]);
+
+            if ($request->file('portofolio')) {
+                $file = $request->file('portofolio');
+                $path = public_path('portofolio');
+                $file_name = $file->getClientOriginalName();
+                $extension = explode('.', $file_name);
+                $name = $userCheck->user_id . "." . end($extension);
+                $mediaUrl = $path . "/" . $name;
+                if (File::exists($mediaUrl)) {
+                    unlink($mediaUrl);
+                }
+                $file->move($path, $name);
+
+                User::where("user_id", $user_id)->update([
+                    "portofolio" => env("APP_URL") . "portofolio/" . $name,
+                ]);
+            }
+
+            $message = trans("translate.successfullyUpdate");
+            return response()
+                ->json(['status' => 200, 'datas' => ['messages' => $message], 'errors' => null])
+                ->withHeaders(['Content-Type' => 'application/json'])
+                ->setStatusCode(200);
+        } else {
+            $message = trans("translate.dataNotFound");
+            return response()
+                ->json(['status' => 422, 'datas' => null, 'errors' => ["user_id" => [$message]]])
+                ->withHeaders(['Content-Type' => 'application/json'])
+                ->setStatusCode(422);
+        }
+    }
 
 }

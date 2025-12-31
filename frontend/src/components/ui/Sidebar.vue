@@ -1,7 +1,9 @@
 <template>
   <div class="sidebar-container">
     <!-- User Profile Section -->
-    <div class="user-profile">
+    <div class="user-profile" 
+         :class="{ 'active': isActive('/user/profile') }"
+         @click="navigateToProfile">
       <UserAvatar 
         :src="userAvatar" 
         :name="userName" 
@@ -88,27 +90,14 @@
 
         <li class="nav-item">
           <router-link 
-            to="/faq" 
+            to="/user/faq" 
             class="nav-link"
-            :class="{ 'active': isActive('/faq') }"
+            :class="{ 'active': isActive('/user/faq') }"
           >
             <div class="nav-icon">
               <i class="mdi mdi-help-circle"></i>
             </div>
             <span class="nav-text">FAQ</span>
-          </router-link>
-        </li>
-
-        <li class="nav-item">
-          <router-link 
-            to="/user/profile" 
-            class="nav-link"
-            :class="{ 'active': isActive('/user/profile') }"
-          >
-            <div class="nav-icon">
-              <i class="mdi mdi-bell"></i>
-            </div>
-            <span class="nav-text">Notifikasi</span>
           </router-link>
         </li>
 
@@ -140,14 +129,82 @@ export default {
   data() {
     return {
       searchQuery: "",
-      userName: "Della Jullyanti",
-      userRole: "Member IbuOmagh",
+      userName: "Loading...",
+      userRole: "Loading...",
       userAvatar: null // Will use initials from UserAvatar component
     };
   },
   methods: {
     isActive(path) {
       return this.$route.path === path;
+    },
+    
+    navigateToProfile() {
+      if (this.$route.path !== '/user/profile') {
+        this.$router.push('/user/profile').catch(err => {
+          if (err.name !== 'NavigationDuplicated') {
+            console.error('Navigation error:', err);
+          }
+        });
+      }
+    },
+
+    fetchUserData() {
+      const userDatas = this.$getUserInfo();
+      const userId = userDatas.sub?.user_id;
+      
+      if (userId) {
+        const baseURI = this.$settings.endPoint + "get-user/detail/" + userId;
+        
+        this.$http
+          .get(baseURI, {
+            timeout: 10000,
+            headers: {
+              'AppToken': this.$settings.jwtSecret,
+            }
+          })
+          .then((response) => {
+            if (response.data.status === 200) {
+              const userData = response.data.datas;
+              this.userName = userData.name || "User";
+              this.userRole = userData.community?.community || "Member";
+              this.userAvatar = userData.image;
+              
+              // Update localStorage with fresh data
+              this.updateLocalStorage(userData);
+            } else {
+              // Fallback to localStorage data
+              this.setUserDataFromLocalStorage(userDatas);
+            }
+          })
+          .catch(error => {
+            console.log('Error fetching user data in sidebar:', error);
+            // Fallback to localStorage data
+            this.setUserDataFromLocalStorage(userDatas);
+          });
+      } else {
+        // Fallback to localStorage if no user_id
+        this.setUserDataFromLocalStorage(userDatas);
+      }
+    },
+
+    setUserDataFromLocalStorage(userDatas) {
+      this.userName = userDatas.sub?.name || "User";
+      this.userRole = userDatas.sub?.community?.community || "Member";
+      this.userAvatar = userDatas.sub?.image;
+    },
+
+    updateLocalStorage(userData) {
+      try {
+        const currentUserData = JSON.parse(localStorage.getItem('userModels'));
+        if (currentUserData && currentUserData.sub) {
+          // Update the user data in localStorage
+          currentUserData.sub = { ...currentUserData.sub, ...userData };
+          localStorage.setItem('userModels', JSON.stringify(currentUserData));
+        }
+      } catch (error) {
+        console.log('Error updating localStorage:', error);
+      }
     },
     
     handleSignOut() {
@@ -169,6 +226,18 @@ export default {
         }
       });
     }
+  },
+  mounted() {
+    this.fetchUserData();
+    
+    // Listen for user data updates
+    this.$root.$on('userDataUpdated', () => {
+      this.fetchUserData();
+    });
+  },
+  beforeDestroy() {
+    // Clean up event listener
+    this.$root.$off('userDataUpdated');
   }
 };
 </script>
@@ -190,11 +259,32 @@ export default {
 
 /* User Profile Section */
 .user-profile {
-  padding: 2rem 1.5rem 1.5rem;
+  padding: 1rem;
   border-bottom: 1px solid #f0f0f0;
   display: flex;
   align-items: center;
   gap: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+  margin: 1rem;
+}
+
+.user-profile:hover {
+  background: #f8f9fa;
+}
+
+.user-profile.active {
+  background: var(--yellow-main);
+  color: white;
+}
+
+.user-profile.active .user-name {
+  color: white;
+}
+
+.user-profile.active .user-role {
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .user-avatar {

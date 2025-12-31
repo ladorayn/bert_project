@@ -22,7 +22,9 @@ import ServerErrorPage from "@/components/UserPageServerError.vue";
 import AuthorizedErrorPage from "@/components/UserPageAuthorized.vue";
 import UserDashboard from "@/components/UserDashboard.vue";
 import UserProfile from "@/components/users/Profile.vue";
+import NewUserProfile from "@/components/users/NewProfile.vue";
 import UserProfileEdit from "@/components/users/ProfileEdit.vue";
+import NewUserProfileEdit from "@/components/users/NewProfileEdit.vue";
 import UserHome from "@/components/users/Home.vue";
 import NewUserHome from "@/components/users/NewHome.vue";
 import PointersOfTheMonth from "@/components/users/PointersOfTheMonth.vue";
@@ -43,6 +45,7 @@ import NewUserCampaignDetail from "@/components/users/NewCampaignDetail.vue";
 // import UserCampaignHistory from "@/components/users/CampaignHistory.vue";
 import NewUserCampaignHistory from "@/components/users/NewCampaignHistory.vue";
 import ChangePassword from "@/components/users/ChangePassword.vue";
+import NewFAQ from "@/components/users/NewFAQ.vue";
 import ContactUs from "@/components/support/ContactUs.vue";
 
 import Users from "@/components/administration/users/Users.vue";
@@ -153,6 +156,15 @@ const routes = [
     },
     name: "FAQ",
     component: FAQ
+  },
+  {
+    path: "/user/faq",
+    meta: {
+      title: "BERT - FAQ",
+      allowAnonymous: true
+    },
+    name: "NewFAQ",
+    component: NewFAQ
   },
 
   {
@@ -323,17 +335,33 @@ const routes = [
   {
     path: '/user/profile',
     meta: {
-      title: "BERT",
+      title: "BERT - Profile",
     },
     name: "UserProfile",
+    component: NewUserProfile
+  },
+  {
+    path: '/old/user/profile',
+    meta: {
+      title: "BERT - Profile (Old)",
+    },
+    name: "OldUserProfile",
     component: UserProfile
   },
   {
     path: '/user/profile/edit',
     meta: {
-      title: "BERT",
+      title: "BERT - Edit Profile",
     },
     name: "UserProfileEdit",
+    component: NewUserProfileEdit
+  },
+  {
+    path: '/old/user/profile/edit',
+    meta: {
+      title: "BERT - Edit Profile (Old)",
+    },
+    name: "OldUserProfileEdit",
     component: UserProfileEdit
   },
   {
@@ -789,6 +817,16 @@ const router = new VueRouter({
   mode: "history",
   routes
 });
+
+// Global navigation error handler to prevent redundant navigation errors
+const originalPush = VueRouter.prototype.push;
+VueRouter.prototype.push = function push(location) {
+  return originalPush.call(this, location).catch(err => {
+    if (err.name !== 'NavigationDuplicated') {
+      throw err;
+    }
+  });
+};
 
 // This callback runs before every route change, including on page load.
 router.beforeEach((to, from, next) => {

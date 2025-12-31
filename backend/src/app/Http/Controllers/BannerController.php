@@ -218,10 +218,17 @@ class BannerController extends Controller
 
         $sort_field = "id";
         $sort_type = "DESC";
+        $location = $request->location; // Get location from query params
 
-        $query = Banner::where("priority",1)->orderBy($sort_field, $sort_type);
+        // Start the query with your default priority condition
+        $query = Banner::where("priority", 1);
 
-        $response = $query->get();
+        // Add the location filter if it exists in the request
+        if ($location) {
+            $query->where('location', 'LIKE', "%{$location}%");
+        }
+
+        $response = $query->orderBy($sort_field, $sort_type)->get();
 
         return response()
             ->json(['status' => 200, 'datas' => $response, 'errors' => null])
