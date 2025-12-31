@@ -130,7 +130,7 @@ export default {
     };
   },
   watch: {
-    '$route'(to, from) {
+    '$route'(to) {
       // Refetch data when navigating to profile page
       if (to.path === '/user/profile') {
         this.fetchIt();

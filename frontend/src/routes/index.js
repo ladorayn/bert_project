@@ -45,6 +45,7 @@ import NewUserCampaignDetail from "@/components/users/NewCampaignDetail.vue";
 // import UserCampaignHistory from "@/components/users/CampaignHistory.vue";
 import NewUserCampaignHistory from "@/components/users/NewCampaignHistory.vue";
 import ChangePassword from "@/components/users/ChangePassword.vue";
+import NewFAQ from "@/components/users/NewFAQ.vue";
 import ContactUs from "@/components/support/ContactUs.vue";
 
 import Users from "@/components/administration/users/Users.vue";
@@ -155,6 +156,15 @@ const routes = [
     },
     name: "FAQ",
     component: FAQ
+  },
+  {
+    path: "/user/faq",
+    meta: {
+      title: "BERT - FAQ",
+      allowAnonymous: true
+    },
+    name: "NewFAQ",
+    component: NewFAQ
   },
 
   {
@@ -807,6 +817,16 @@ const router = new VueRouter({
   mode: "history",
   routes
 });
+
+// Global navigation error handler to prevent redundant navigation errors
+const originalPush = VueRouter.prototype.push;
+VueRouter.prototype.push = function push(location) {
+  return originalPush.call(this, location).catch(err => {
+    if (err.name !== 'NavigationDuplicated') {
+      throw err;
+    }
+  });
+};
 
 // This callback runs before every route change, including on page load.
 router.beforeEach((to, from, next) => {

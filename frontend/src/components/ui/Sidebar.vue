@@ -90,27 +90,14 @@
 
         <li class="nav-item">
           <router-link 
-            to="/faq" 
+            to="/user/faq" 
             class="nav-link"
-            :class="{ 'active': isActive('/faq') }"
+            :class="{ 'active': isActive('/user/faq') }"
           >
             <div class="nav-icon">
               <i class="mdi mdi-help-circle"></i>
             </div>
             <span class="nav-text">FAQ</span>
-          </router-link>
-        </li>
-
-        <li class="nav-item">
-          <router-link 
-            to="/user/notifications" 
-            class="nav-link"
-            :class="{ 'active': isActive('/user/notifications') }"
-          >
-            <div class="nav-icon">
-              <i class="mdi mdi-bell"></i>
-            </div>
-            <span class="nav-text">Notifikasi</span>
           </router-link>
         </li>
 
@@ -153,7 +140,13 @@ export default {
     },
     
     navigateToProfile() {
-      this.$router.push('/user/profile');
+      if (this.$route.path !== '/user/profile') {
+        this.$router.push('/user/profile').catch(err => {
+          if (err.name !== 'NavigationDuplicated') {
+            console.error('Navigation error:', err);
+          }
+        });
+      }
     },
 
     fetchUserData() {
