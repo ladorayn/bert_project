@@ -9,6 +9,11 @@
 
     <!-- Main Content -->
     <div v-else class="login-wrapper">
+      <div class="back-button-fixed">
+        <button @click="goBack" class="back-button-circle">
+          <i class="mdi mdi-arrow-left"></i>
+        </button>
+      </div>
       <!-- Desktop Layout -->
       <div class="desktop-layout">
         <!-- Left Side - Banner -->
@@ -193,6 +198,9 @@ export default {
     };
   },
   methods: {
+    goBack() {
+      this.$router.push("/");
+    },
     submitData() {
       if (this.forms.username.trim() && this.forms.password.trim()) {
         let formData = new FormData();
@@ -623,6 +631,47 @@ export default {
 .footer-content p {
   margin: 0;
   font-size: 0.9rem;
+}
+
+
+/* Fixed Back Button */
+.back-button-fixed {
+  position: fixed;
+  top: 2rem;
+  left: 2rem;
+  z-index: 1000;
+}
+
+.back-button-circle {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #e9ecef;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.back-button-circle:hover {
+  background: #ffc107;
+  border-color: #ffc107;
+  color: white;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255, 193, 7, 0.3);
+}
+
+.back-button-circle i {
+  font-size: 1.2rem;
+  color: #6c757d;
+  transition: color 0.3s ease;
+}
+
+.back-button-circle:hover i {
+  color: white;
 }
 
 /* Responsive Design */
