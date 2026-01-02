@@ -22,7 +22,9 @@ import ServerErrorPage from "@/components/UserPageServerError.vue";
 import AuthorizedErrorPage from "@/components/UserPageAuthorized.vue";
 import UserDashboard from "@/components/UserDashboard.vue";
 import UserProfile from "@/components/users/Profile.vue";
+import NewUserProfile from "@/components/users/NewProfile.vue";
 import UserProfileEdit from "@/components/users/ProfileEdit.vue";
+import NewUserProfileEdit from "@/components/users/NewProfileEdit.vue";
 import UserHome from "@/components/users/Home.vue";
 import NewUserHome from "@/components/users/NewHome.vue";
 import PointersOfTheMonth from "@/components/users/PointersOfTheMonth.vue";
@@ -30,7 +32,10 @@ import UserEvent from "@/components/users/Event.vue";
 import NewUserEvent from "@/components/users/NewEvent.vue";
 import UserArticle from "@/components/users/Article.vue";
 import UserReward from "@/components/users/Reward.vue";
+import NewUserReward from "@/components/users/NewReward.vue";
+import NewUserPoints from "@/components/users/NewPoints.vue";
 import UserRewardAdd from "@/components/users/RewardAdd.vue";
+import NewUserRewardAdd from "@/components/users/NewRewardAdd.vue";
 import UserRedeem from "@/components/users/RedeemProduk.vue";
 import UserRedeemHistory from "@/components/users/Redeem.vue";
 // import UserCampaign from "@/components/users/Campaign.vue";
@@ -40,6 +45,7 @@ import NewUserCampaignDetail from "@/components/users/NewCampaignDetail.vue";
 // import UserCampaignHistory from "@/components/users/CampaignHistory.vue";
 import NewUserCampaignHistory from "@/components/users/NewCampaignHistory.vue";
 import ChangePassword from "@/components/users/ChangePassword.vue";
+import NewFAQ from "@/components/users/NewFAQ.vue";
 import ContactUs from "@/components/support/ContactUs.vue";
 
 import Users from "@/components/administration/users/Users.vue";
@@ -79,6 +85,7 @@ import routesProduk from "@/components/master/produk/routes";
 import routesBanner from "@/components/master/banner/routes";
 import routesArticle from "@/components/master/article/routes";
 import routesWaGroup from "@/components/master/wa-group/routes";
+import routesPointersOfMonth from "@/components/master/pointers-of-month/routes";
 
 import Event from "@/components/master/event/Index";
 import EventEmployee from "@/components/master/event-employee/Index";
@@ -94,6 +101,7 @@ import Produk from "@/components/master/produk/Index";
 import Banner from "@/components/master/banner/Index";
 import Article from "@/components/master/article/Index";
 import WaGroup from "@/components/master/wa-group/Index";
+import PointersOfMonth from "@/components/master/pointers-of-month/RouterContainer";
 
 
 Vue.use(VueRouter);
@@ -150,6 +158,15 @@ const routes = [
     },
     name: "FAQ",
     component: FAQ
+  },
+  {
+    path: "/user/faq",
+    meta: {
+      title: "BERT - FAQ",
+      allowAnonymous: true
+    },
+    name: "NewFAQ",
+    component: NewFAQ
   },
 
   {
@@ -320,17 +337,33 @@ const routes = [
   {
     path: '/user/profile',
     meta: {
-      title: "BERT",
+      title: "BERT - Profile",
     },
     name: "UserProfile",
+    component: NewUserProfile
+  },
+  {
+    path: '/old/user/profile',
+    meta: {
+      title: "BERT - Profile (Old)",
+    },
+    name: "OldUserProfile",
     component: UserProfile
   },
   {
     path: '/user/profile/edit',
     meta: {
-      title: "BERT",
+      title: "BERT - Edit Profile",
     },
     name: "UserProfileEdit",
+    component: NewUserProfileEdit
+  },
+  {
+    path: '/old/user/profile/edit',
+    meta: {
+      title: "BERT - Edit Profile (Old)",
+    },
+    name: "OldUserProfileEdit",
     component: UserProfileEdit
   },
   {
@@ -358,19 +391,43 @@ const routes = [
     component: UserEvent
   },
   {
+    path: '/user/points',
+    meta: {
+      title: "BERT - Points",
+    },
+    name: "UserPoints",
+    component: NewUserPoints
+  },
+  {
     path: '/user/reward',
     meta: {
-      title: "BERT",
+      title: "BERT - Reward Details",
     },
     name: "UserReward",
+    component: NewUserReward
+  },
+  {
+    path: '/old/user/reward',
+    meta: {
+      title: "BERT - Reward Details",
+    },
+    name: "OldUserReward",
     component: UserReward
   },
   {
     path: '/user/reward/add',
     meta: {
-      title: "BERT",
+      title: "BERT - Add Reward",
     },
     name: "UserRewardAdd",
+    component: NewUserRewardAdd
+  },
+  {
+    path: '/old/user/reward/add',
+    meta: {
+      title: "BERT - Add Reward",
+    },
+    name: "OldUserRewardAdd",
     component: UserRewardAdd
   },
   {
@@ -756,12 +813,31 @@ const routes = [
     component: WaGroup
   },
 
+  {
+    path: '/pointers-of-month',
+    meta: {
+      title: "BERT - Pointers of Month",
+    },
+    children:routesPointersOfMonth,
+    component: PointersOfMonth
+  },
+
 ]
 
 const router = new VueRouter({
   mode: "history",
   routes
 });
+
+// Global navigation error handler to prevent redundant navigation errors
+const originalPush = VueRouter.prototype.push;
+VueRouter.prototype.push = function push(location) {
+  return originalPush.call(this, location).catch(err => {
+    if (err.name !== 'NavigationDuplicated') {
+      throw err;
+    }
+  });
+};
 
 // This callback runs before every route change, including on page load.
 router.beforeEach((to, from, next) => {

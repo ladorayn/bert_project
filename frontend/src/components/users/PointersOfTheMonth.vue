@@ -8,29 +8,84 @@
     :hide-sidebar="true"
     @back="goBack"
   >
-    <!-- Pointers Section -->
-    <div class="pointers-section">
+    <!-- Current Pointer Section -->
+    <div class="pointers-section" v-if="currentPointer">
       <div class="section-container">
         <div class="section-header">
-          <h2 class="section-title">Pointers of the Month</h2>
+          <h2 class="section-title">Pointer of the Month</h2>
           <p class="section-subtitle">
-            Peringkat tertinggi perolehan BERT's Point bulan ini,<br>
-            kumpulkan point dan jadilah yang terbaik di bulan berikutnya!
+            {{ formatMonthYear(currentPointer.month_year) }}<br>
+            Selamat kepada pemenang bulan ini!
           </p>
         </div>
         
         <div class="pointers-bg">
           <div class="pointers-showcase">
-            <div v-for="(pointer, index) in pointers" :key="index" class="pointer-card">
+            <div class="pointer-card featured">
               <div class="pointer-image-header">
-                <img :src="pointer.image" :alt="pointer.name" class="pointer-photo" />
+                <img :src="getDisplayImage(currentPointer)" :alt="currentPointer.user_name" class="pointer-photo" />
+                <div class="winner-badge">
+                  <i class="mdi mdi-crown"></i>
+                  Winner
+                </div>
               </div>
               
               <div class="pointer-info">
-                <h3 class="pointer-name">{{ pointer.name }}</h3>
-                <p class="pointer-community">{{ pointer.community }}</p>
-                <p class="pointer-points">Total BERT's Point: {{ pointer.points }}</p>
+                <h3 class="pointer-name">{{ currentPointer.user_name }}</h3>
+                <div class="pointer-stats">
+                  <div class="stat-item">
+                    <span class="stat-label">Total Points</span>
+                    <span class="stat-value">{{ formatPoints(currentPointer.user_points || 0) }}</span>
+                  </div>
+                </div>
               </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- No Active Pointer -->
+    <div class="no-pointer-section" v-else-if="!isLoading">
+      <div class="section-container">
+        <div class="no-pointer-content">
+          <div class="no-pointer-icon">
+            <i class="mdi mdi-trophy-outline"></i>
+          </div>
+          <h3>Belum Ada Pointer Bulan Ini</h3>
+          <p>Pointer of the Month untuk bulan ini belum ditentukan. Tetap kumpulkan BERT's Point untuk kesempatan menjadi pemenang bulan depan!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Performers Section -->
+    <div class="top-performers-section" v-if="topUsers.length > 0">
+      <div class="section-container">
+        <div class="section-header">
+          <h3 class="section-title">Top Performers</h3>
+          <p class="section-subtitle">Pengguna dengan poin tertinggi bulan ini</p>
+        </div>
+        
+        <div class="performers-list">
+          <div v-for="(pointer, index) in topUsers" :key="pointer.id" class="performer-item">
+            <div class="rank-badge" :class="getRankClass(index)">
+              <span v-if="index < 3">
+                <i :class="getRankIcon(index)"></i>
+              </span>
+              <span v-else>{{ index + 1 }}</span>
+            </div>
+            
+            <div class="performer-avatar">
+              <img :src="getUserImageFromSnapshot(pointer)" :alt="pointer.user_name" class="avatar-photo" />
+            </div>
+            
+            <div class="performer-details">
+              <h4 class="performer-name">{{ pointer.user_name }}</h4>
+            </div>
+            
+            <div class="performer-score">
+              <span class="points-value">{{ formatPoints(pointer.user_points || 0) }}</span>
+              <span class="points-label">BERT's Points</span>
             </div>
           </div>
         </div>
@@ -50,46 +105,9 @@ export default {
   data() {
     return {
       isLoading: false,
-      pointers: [
-        {
-          name: "Salma Nadiya",
-          community: "Komunitas Ibu2Canggih",
-          points: "1.100",
-          image: require('@/assets/pointers-1.svg')
-        },
-        {
-          name: "Aprilia",
-          community: "Komunitas Geng Glowing",
-          points: "1.100",
-          image: require('@/assets/pointers-2.svg')
-        }
-      ],
-      additionalPointers: [
-        {
-          name: "Sari Dewi",
-          community: "Komunitas Ikan Galau",
-          points: "950",
-          image: require('@/assets/pointers-1.svg')
-        },
-        {
-          name: "Maya Putri",
-          community: "Komunitas Ibu2Canggih",
-          points: "890",
-          image: require('@/assets/pointers-2.svg')
-        },
-        {
-          name: "Rina Sari",
-          community: "Komunitas Geng Glowing",
-          points: "820",
-          image: require('@/assets/pointers-1.svg')
-        },
-        {
-          name: "Dina Lestari",
-          community: "Komunitas Ikan Galau",
-          points: "780",
-          image: require('@/assets/pointers-2.svg')
-        }
-      ]
+      currentPointer: null,
+      topUsers: [],
+      errors: []
     };
   },
   methods: {
@@ -102,10 +120,121 @@ export default {
       setTimeout(() => {
         this.isLoading = false;
       }, 1000);
+    },
+
+    fetchCurrentPointer() {
+      const baseURI = this.$settings.endPoint + "pointers-of-month/public";
+      
+      return this.$http
+        .get(baseURI, { 
+          timeout: 10000,
+          headers: {
+            'AppToken': this.$settings.jwtSecret,
+          }
+        })
+        .then((response) => {
+          if (response.data.status === 200) {
+            this.currentPointer = response.data.datas.current_pointer;
+            this.topUsers = response.data.datas.recent_pointers || [];
+          }
+        })
+        .catch((error) => {
+          console.error("Error fetching pointers data:", error);
+        });
+    },
+
+    getDisplayImage(pointer) {
+      if (pointer.custom_image) {
+        return pointer.custom_image;
+      }
+      return this.getUserImageFromSnapshot(pointer);
+    },
+
+    getUserImage(user) {
+      if (user?.image) {
+        return user.image;
+      }
+      return require('@/assets/maternity.png');
+    },
+
+    formatPoints(points) {
+      if (!points) return '0';
+      return new Intl.NumberFormat('id-ID').format(points);
+    },
+
+    getUserImageFromSnapshot(pointer) {
+      if (pointer?.user_image) {
+        return pointer.user_image;
+      }
+      return require('@/assets/maternity.png');
+    },
+
+    formatMonthYear(monthYear) {
+      if (!monthYear) return '';
+      const date = new Date(monthYear + '-01');
+      return date.toLocaleDateString('id-ID', { 
+        year: 'numeric', 
+        month: 'long' 
+      });
+    },
+
+    getRankClass(index) {
+      if (index === 0) return 'rank-gold';
+      if (index === 1) return 'rank-silver';
+      if (index === 2) return 'rank-bronze';
+      return 'rank-default';
+    },
+
+    getRankIcon(index) {
+      if (index === 0) return 'mdi mdi-trophy';
+      if (index === 1) return 'mdi mdi-medal';
+      if (index === 2) return 'mdi mdi-medal-outline';
+      return '';
+    },
+
+    success(kata) {
+      const Toast = this.$swal.mixin({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+          toast.addEventListener("mouseenter", this.$swal.stopTimer);
+          toast.addEventListener("mouseleave", this.$swal.resumeTimer);
+        },
+      });
+      Toast.fire({
+        icon: "success",
+        title: kata,
+      });
+    },
+
+    error(kata) {
+      const Toast = this.$swal.mixin({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+          toast.addEventListener("mouseenter", this.$swal.stopTimer);
+          toast.addEventListener("mouseleave", this.$swal.resumeTimer);
+        },
+      });
+      Toast.fire({
+        icon: "error",
+        title: kata,
+      });
     }
   },
   mounted() {
-    this.loading();
+    this.isLoading = true;
+    
+    // Fetch data from single endpoint
+    this.fetchCurrentPointer().finally(() => {
+      this.isLoading = false;
+    });
   }
 };
 </script>
@@ -161,12 +290,17 @@ export default {
   padding: 0; 
   text-align: center;
   box-shadow: 0 12px 32px rgba(0, 0, 0, 0.08), 0 4px 8px rgba(0,0,0,0.02);
-  max-width: 320px;
+  max-width: 400px;
   width: 100%;
   transition: all 0.4s ease;
   overflow: hidden;
   display: flex;
   flex-direction: column;
+}
+
+.pointer-card.featured {
+  border: 3px solid #FFD700;
+  box-shadow: 0 20px 48px rgba(255, 215, 0, 0.2), 0 12px 32px rgba(0, 0, 0, 0.08);
 }
 
 .pointer-card:hover {
@@ -176,7 +310,7 @@ export default {
 
 .pointer-image-header {
   width: 100%;
-  height: 220px;
+  height: 280px;
   background-color: #f0f0f0;
   position: relative;
 }
@@ -191,29 +325,92 @@ export default {
   display: block;
 }
 
+.winner-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+}
+
+.winner-badge i {
+  font-size: 16px;
+}
+
 .pointer-info {
-  padding: 24px;
+  padding: 32px 24px;
   display: flex;
   flex-direction: column;
-  gap: var(--space-2);
+  gap: var(--space-4);
   flex-grow: 1;
 }
 
 .pointer-name {
-  font-size: var(--text-2xl);
+  font-size: var(--text-3xl);
   font-weight: 800;
   color: var(--text-dark);
   margin: 0;
 }
 
-.pointer-community {
+.pointer-email {
   font-size: var(--text-base);
   color: var(--text-dark-grey);
-  margin-bottom: var(--space-4);
+  margin: 0;
 }
 
-.pointer-points {
-  font-weight: var(--font-semibold);
+.pointer-stats {
+  display: flex;
+  gap: 24px;
+  margin: 16px 0;
+  justify-content: center;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-dark-grey);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.stat-value.active {
+  color: #10B981;
+}
+
+.pointer-description {
+  margin-top: 16px;
+  padding: 16px;
+  background: #F9FAFB;
+  border-radius: 12px;
+  border-left: 4px solid #FFD700;
+}
+
+.pointer-description p {
+  margin: 0;
+  font-style: italic;
+  color: var(--text-dark-grey);
+  line-height: 1.5;
 }
 
 .pointers-bg {
@@ -229,51 +426,82 @@ export default {
   left: 0;
   right: 0;
   bottom: 0;
-  background: var(--yellow-main);
+  background: linear-gradient(135deg, var(--yellow-main), #FFE066);
   border-radius: var(--radius-3xl);
   z-index: 0;
 }
 
 /* ========================================= */
-/* ADDITIONAL POINTERS LIST STYLES           */
+/* NO POINTER SECTION                        */
 /* ========================================= */
-.additional-pointers-section {
+.no-pointer-section {
+  padding: var(--space-20) 0;
+}
+
+.no-pointer-content {
+  text-align: center;
+  padding: var(--space-16);
+}
+
+.no-pointer-icon {
+  font-size: 80px;
+  color: var(--text-dark-grey);
+  margin-bottom: var(--space-8);
+}
+
+.no-pointer-content h3 {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 var(--space-4) 0;
+}
+
+.no-pointer-content p {
+  font-size: var(--text-base);
+  color: var(--text-dark-grey);
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
+/* ========================================= */
+/* TOP PERFORMERS SECTION                    */
+/* ========================================= */
+.top-performers-section {
   padding: var(--space-16) 0;
-  background: white;
+  background: #F9FAFB;
 }
 
-.page-content {
-  background: transparent;
+.top-performers-section .section-title {
+  font-size: var(--text-3xl);
 }
 
-.pointers-list {
+.performers-list {
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  gap: 12px;
   max-width: 800px;
   margin: 0 auto;
 }
 
-.pointer-list-item {
+.performer-item {
   display: flex;
   align-items: center;
   padding: 20px;
   background: white;
-  border-radius: 12px;
+  border-radius: 16px;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
   transition: all 0.3s ease;
 }
 
-.pointer-list-item:hover {
+.performer-item:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
 }
 
-.rank-number {
-  width: 40px;
-  height: 40px;
-  background: #4A90E2;
-  color: white;
+.rank-badge {
+  width: 48px;
+  height: 48px;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -284,7 +512,27 @@ export default {
   flex-shrink: 0;
 }
 
-.pointer-avatar {
+.rank-gold {
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: white;
+}
+
+.rank-silver {
+  background: linear-gradient(135deg, #C0C0C0, #A8A8A8);
+  color: white;
+}
+
+.rank-bronze {
+  background: linear-gradient(135deg, #CD7F32, #B8860B);
+  color: white;
+}
+
+.rank-default {
+  background: #E5E7EB;
+  color: #374151;
+}
+
+.performer-avatar {
   width: 60px;
   height: 60px;
   border-radius: 50%;
@@ -299,24 +547,24 @@ export default {
   object-fit: cover;
 }
 
-.pointer-details {
+.performer-details {
   flex: 1;
 }
 
-.pointer-details .pointer-name {
+.performer-name {
   font-size: 1.1rem;
   font-weight: 700;
   color: #1F2937;
   margin: 0 0 4px 0;
 }
 
-.pointer-details .pointer-community {
+.performer-email {
   font-size: 0.9rem;
   color: #6B7280;
   margin: 0;
 }
 
-.pointer-score {
+.performer-score {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -324,7 +572,7 @@ export default {
 }
 
 .points-value {
-  font-size: 1.2rem;
+  font-size: 1.3rem;
   font-weight: 700;
   color: #4A90E2;
 }
@@ -332,6 +580,63 @@ export default {
 .points-label {
   font-size: 0.8rem;
   color: #6B7280;
+}
+
+/* ========================================= */
+/* MOTIVATION SECTION                        */
+/* ========================================= */
+.motivation-section {
+  padding: var(--space-16) 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.motivation-content {
+  text-align: center;
+  padding: var(--space-12);
+  color: white;
+}
+
+.motivation-icon {
+  font-size: 60px;
+  margin-bottom: var(--space-6);
+  opacity: 0.9;
+}
+
+.motivation-content h3 {
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  margin: 0 0 var(--space-4) 0;
+}
+
+.motivation-content p {
+  font-size: var(--text-lg);
+  line-height: 1.6;
+  margin: 0 0 var(--space-8) 0;
+  opacity: 0.9;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cta-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  background: white;
+  color: #667eea;
+  text-decoration: none;
+  border-radius: 25px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.cta-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  color: #5a67d8;
+  text-decoration: none;
 }
 
 /* ========================================= */
@@ -364,95 +669,105 @@ export default {
     padding: var(--space-8) 0;
   }
   
-  /* Pointers Mobile Fix */
   .pointers-bg::before {
     top: 60px;
     border-radius: var(--radius-2xl);
   }
 
   .pointers-showcase {
-    flex-direction: row;
-    align-items: flex-start;
-    justify-content: center;
-    gap: var(--space-3);
-    padding: 0 var(--space-2);
     transform: translateY(10px);
   }
 
   .pointer-card {
-    max-width: none;
-    width: 50%;
-    flex: 1;
+    max-width: 100%;
   }
 
   .pointer-image-header {
-    height: 120px;
-  }
-
-  .pointer-photo {
-    height: 120px;
+    height: 200px;
   }
 
   .pointer-info {
-    padding: var(--space-3);
+    padding: 24px 16px;
   }
 
   .pointer-name {
-    font-size: 14px;
+    font-size: var(--text-2xl);
   }
 
-  .pointer-community {
-    font-size: 11px;
-    margin-bottom: 4px;
-    line-height: 1.2;
+  .pointer-stats {
+    gap: 16px;
   }
 
-  .pointer-points {
-    font-size: 10px;
+  .stat-value {
+    font-size: 16px;
   }
 
-  /* Additional Pointers Mobile */
-  .additional-pointers-section {
+  .top-performers-section {
     padding: var(--space-8) 0;
   }
 
-  .pointer-list-item {
-    padding: 12px;
+  .performer-item {
+    padding: 16px;
   }
 
-  .rank-number {
-    width: 32px;
-    height: 32px;
-    font-size: 0.9rem;
+  .rank-badge {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
     margin-right: 12px;
   }
 
-  .pointer-avatar {
-    width: 48px;
-    height: 48px;
+  .performer-avatar {
+    width: 50px;
+    height: 50px;
     margin-right: 12px;
   }
 
-  .pointer-details .pointer-name {
+  .performer-name {
     font-size: 1rem;
   }
 
-  .pointer-details .pointer-community {
+  .performer-email {
     font-size: 0.8rem;
   }
 
   .points-value {
-    font-size: 1rem;
+    font-size: 1.1rem;
   }
 
   .points-label {
     font-size: 0.7rem;
+  }
+
+  .motivation-section {
+    padding: var(--space-8) 0;
+  }
+
+  .motivation-content {
+    padding: var(--space-8);
+  }
+
+  .motivation-icon {
+    font-size: 48px;
+  }
+
+  .motivation-content h3 {
+    font-size: var(--text-2xl);
+  }
+
+  .motivation-content p {
+    font-size: var(--text-base);
   }
 }
 
 @media (max-width: 480px) {
   .pointers-bg::before {
     top: 100px;
+  }
+
+  .pointer-stats {
+    flex-direction: column;
+    gap: 12px;
   }
 }
 </style>

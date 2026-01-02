@@ -56,6 +56,7 @@ Route::group([
     ], function ($router) {
         Route::get('/get-article', 'ArticleController@select');
         Route::get('/get-banner', 'BannerController@select');
+        Route::get('/banners', 'BannerController@index');
         Route::get('/get-community', 'CommunityController@select');
         Route::get('/get-user/detail/{user_id}', 'UserController@detailUser');
 
@@ -63,6 +64,7 @@ Route::group([
         Route::get('/get-user', 'UserController@indexApi');
         Route::get('/expired', 'UserController@expPoint');
 
+        Route::get('/pointers-of-month/public', 'PointersOfMonthController@getPublicPointers');
 
     });
 
@@ -136,6 +138,14 @@ Route::group([
             Route::post('/create', 'UserController@store');
             Route::get('/detail/{user_id}', 'UserController@detail');
             Route::post('/update/{user_id}', 'UserController@update');
+            
+            // New section-specific update endpoints
+            Route::post('/update-profile/{user_id}', 'UserController@updateProfile');
+            Route::post('/update-basic-info/{user_id}', 'UserController@updateBasicInfo');
+            Route::post('/update-privacy/{user_id}', 'UserController@updatePrivacy');
+            Route::post('/update-additional-info/{user_id}', 'UserController@updateAdditionalInfo');
+            Route::post('/update-social-media/{user_id}', 'UserController@updateSocialMedia');
+            
             Route::patch('/update-status/{user_id}', 'UserController@updateStatus');
             Route::delete('/delete/{user_id}', 'UserController@destroy');
             Route::post('change-password', 'UserController@changePassword');
@@ -177,6 +187,22 @@ Route::group([
             Route::delete('/delete/{banner_id}', 'BannerController@destroy');
             Route::get('/download-template', 'BannerController@downloadTemplate');
             Route::post('/upload', 'BannerController@upload');
+        });
+
+        /**
+         * Pointers of Month
+         */
+        Route::group([
+            'prefix' => 'pointers-of-month'
+        ], function ($router) {
+            Route::get('/', 'PointersOfMonthController@index');
+            Route::get('/detail/{pointer_id}', 'PointersOfMonthController@detail');
+            Route::get('/select', 'PointersOfMonthController@select');
+            Route::get('/current', 'PointersOfMonthController@getCurrentPointer');
+            Route::get('/users', 'PointersOfMonthController@getUsers');
+            Route::post('/create', 'PointersOfMonthController@store');
+            Route::post('/update/{pointer_id}', 'PointersOfMonthController@update');
+            Route::delete('/delete/{pointer_id}', 'PointersOfMonthController@destroy');
         });
 
         /**
