@@ -84,6 +84,19 @@
           </router-link>
         </li>
 
+        <li class="nav-item">
+          <router-link 
+            to="/user/pointers-of-the-month" 
+            class="nav-link"
+            :class="{ 'active': isActive('/user/pointers-of-the-month') }"
+          >
+            <div class="nav-icon">
+              <i class="mdi mdi-trophy"></i>
+            </div>
+            <span class="nav-text">Pointers of Month</span>
+          </router-link>
+        </li>
+
         <li class="nav-item nav-divider">
           <div class="divider-line"></div>
         </li>

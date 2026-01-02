@@ -135,6 +135,15 @@
                     <span class="link-title">Master WA Group</span>
                   </a>
                 </li>
+              </span>
+
+              <span v-if="permision.permission.controller == 'PointersOfMonthController'">
+                <li class="nav-item">
+                  <a href="/pointers-of-month" class="nav-link">
+                    <i class="link-icon" data-feather="award"></i>
+                    <span class="link-title">Pointers of Month</span>
+                  </a>
+                </li>
               </span>              
 
               <span v-if="permision.permission.controller == 'SettingController'">

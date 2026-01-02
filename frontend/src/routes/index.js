@@ -85,6 +85,7 @@ import routesProduk from "@/components/master/produk/routes";
 import routesBanner from "@/components/master/banner/routes";
 import routesArticle from "@/components/master/article/routes";
 import routesWaGroup from "@/components/master/wa-group/routes";
+import routesPointersOfMonth from "@/components/master/pointers-of-month/routes";
 
 import Event from "@/components/master/event/Index";
 import EventEmployee from "@/components/master/event-employee/Index";
@@ -100,6 +101,7 @@ import Produk from "@/components/master/produk/Index";
 import Banner from "@/components/master/banner/Index";
 import Article from "@/components/master/article/Index";
 import WaGroup from "@/components/master/wa-group/Index";
+import PointersOfMonth from "@/components/master/pointers-of-month/RouterContainer";
 
 
 Vue.use(VueRouter);
@@ -809,6 +811,15 @@ const routes = [
     },
     children:routesWaGroup,
     component: WaGroup
+  },
+
+  {
+    path: '/pointers-of-month',
+    meta: {
+      title: "BERT - Pointers of Month",
+    },
+    children:routesPointersOfMonth,
+    component: PointersOfMonth
   },
 
 ]
