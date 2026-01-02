@@ -64,6 +64,7 @@ Route::group([
         Route::get('/get-user', 'UserController@indexApi');
         Route::get('/expired', 'UserController@expPoint');
 
+        Route::get('/pointers-of-month/public', 'PointersOfMonthController@getPublicPointers');
 
     });
 
@@ -186,6 +187,22 @@ Route::group([
             Route::delete('/delete/{banner_id}', 'BannerController@destroy');
             Route::get('/download-template', 'BannerController@downloadTemplate');
             Route::post('/upload', 'BannerController@upload');
+        });
+
+        /**
+         * Pointers of Month
+         */
+        Route::group([
+            'prefix' => 'pointers-of-month'
+        ], function ($router) {
+            Route::get('/', 'PointersOfMonthController@index');
+            Route::get('/detail/{pointer_id}', 'PointersOfMonthController@detail');
+            Route::get('/select', 'PointersOfMonthController@select');
+            Route::get('/current', 'PointersOfMonthController@getCurrentPointer');
+            Route::get('/users', 'PointersOfMonthController@getUsers');
+            Route::post('/create', 'PointersOfMonthController@store');
+            Route::post('/update/{pointer_id}', 'PointersOfMonthController@update');
+            Route::delete('/delete/{pointer_id}', 'PointersOfMonthController@destroy');
         });
 
         /**
