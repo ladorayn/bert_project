@@ -36,7 +36,7 @@
     <!-- Campaign Terfavorit Section -->
     <div class="campaign-section">
       <div class="section-header">
-        <h3 class="section-title">Campaign Terfavorit</h3>
+        <h3 class="section-title">Campaign Terfavorit</h3>        
       </div>
       
       <div class="campaign-grid">
@@ -67,6 +67,10 @@
                 <div class="campaign-quota">
                   <i class="mdi mdi-account-multiple"></i>
                   Dibutuhkan: {{ campaign.kuota }} Influencer
+                </div>
+                <div class="campaign-participants">
+                  <i class="mdi mdi-account-group"></i>
+                  {{ getParticipantCount(campaign) }} Peserta Terdaftar
                 </div>
               </div>
             </div>
@@ -131,6 +135,10 @@
                 <i class="mdi mdi-clock-outline"></i>
                 {{ formatDate(campaign.end_reg) }}
               </div>
+              <div class="list-campaign-urgency">
+                <i class="mdi mdi-timer-sand"></i>
+                {{ getDaysRemaining(campaign.end_reg) }}
+              </div>
               <div class="list-campaign-quota">
                 <i class="mdi mdi-account-multiple"></i>
                 {{ campaign.kuota }} Influencer
@@ -171,10 +179,25 @@ export default {
   },
   computed: {
     featuredCampaigns() {
-      return this.campaigns.slice(0, 2);
+      return this.campaigns
+        .sort((a, b) => {
+          const participantsA = (a.user && a.user.length) ? a.user.length : 0;
+          const participantsB = (b.user && b.user.length) ? b.user.length : 0;
+          return participantsB - participantsA;
+        })
+        .slice(0, 2);
     },
     urgentCampaigns() {
-      return this.campaigns;
+      return this.campaigns
+        .filter(campaign => {
+          return campaign.end_reg && campaign.end_reg !== '';
+        })
+        .sort((a, b) => {
+          const dateA = new Date(a.end_reg);
+          const dateB = new Date(b.end_reg);
+          return dateA - dateB;
+        })
+        .slice(0, 5);
     }
   },
   methods: {
@@ -190,17 +213,14 @@ export default {
         .then((response) => {
           const userCampaigns = response.data.datas || [];
           
-          // Count active campaigns (all campaigns user is participating in)
           this.campaignStats.active = userCampaigns.length;
           
-          // Count completed campaigns
           this.campaignStats.completed = userCampaigns.filter(campaign => 
             campaign.status === 'BUKTI INSIGHT SUBMITTED'
           ).length;
         })
         .catch(error => {
           console.log('Error loading campaign stats:', error);
-          // Keep default values on error
         });
     },
     
@@ -311,6 +331,29 @@ export default {
         return "Cek Status";
       } else {
         return "Daftar";
+      }
+    },
+    
+    getParticipantCount(campaign) {
+      return (campaign.user && campaign.user.length) ? campaign.user.length : 0;
+    },
+    
+    getDaysRemaining(dateString) {
+      if (!dateString) return '';
+      
+      const endDate = new Date(dateString);
+      const today = new Date();
+      const diffTime = endDate - today;
+      const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+      
+      if (diffDays < 0) {
+        return 'Berakhir';
+      } else if (diffDays === 0) {
+        return 'Hari ini';
+      } else if (diffDays === 1) {
+        return '1 hari lagi';
+      } else {
+        return `${diffDays} hari lagi`;
       }
     },
     
@@ -433,6 +476,8 @@ export default {
   justify-content: space-between;
   align-items: center;
   margin-bottom: 24px;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 
 .section-title {
@@ -440,6 +485,12 @@ export default {
   font-weight: 700;
   color: #111827;
   margin: 0;
+}
+
+.section-subtitle {
+  font-size: 0.85rem;
+  color: #6B7280;
+  font-style: italic;
 }
 
 .view-all-link {
@@ -571,7 +622,8 @@ export default {
 }
 
 .campaign-deadline,
-.campaign-quota {
+.campaign-quota,
+.campaign-participants {
   display: flex;
   align-items: center;
   gap: 8px;
@@ -580,9 +632,19 @@ export default {
 }
 
 .campaign-deadline i,
-.campaign-quota i {
+.campaign-quota i,
+.campaign-participants i {
   font-size: 1rem;
   color: #9CA3AF;
+}
+
+.campaign-participants {
+  color: #F2994A;
+  font-weight: 600;
+}
+
+.campaign-participants i {
+  color: #F2994A;
 }
 
 .campaign-footer {
@@ -779,12 +841,22 @@ export default {
 }
 
 .list-campaign-deadline,
-.list-campaign-quota {
+.list-campaign-quota,
+.list-campaign-urgency {
   display: flex;
   align-items: center;
   gap: 6px;
   font-size: 0.8rem;
   color: #6B7280;
+}
+
+.list-campaign-urgency {
+  color: #DC2626;
+  font-weight: 600;
+}
+
+.list-campaign-urgency i {
+  color: #DC2626;
 }
 
 .campaign-list-action {
@@ -834,10 +906,17 @@ export default {
   
   .section-header {
     margin-bottom: 16px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
   }
   
   .section-title {
     font-size: 1.1rem;
+  }
+  
+  .section-subtitle {
+    font-size: 0.8rem;
   }
   
   .view-all-link {
