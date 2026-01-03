@@ -92,7 +92,7 @@
     </div>
 
     <!-- Flash Campaign Section -->
-    <div class="flash-campaign-section">
+    <!-- <div class="flash-campaign-section">
       <div class="flash-header">
         <h3 class="flash-title">Flash Campaign</h3>
         <span class="flash-badge">Terbatas</span>
@@ -110,7 +110,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
 
     <!-- Ikuti Sebelum Berakhir Section -->
     <div class="campaign-section">
