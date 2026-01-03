@@ -83,10 +83,22 @@
 
     <!-- Redeem Section -->
     <div v-if="activeTab === 'redeem'" class="redeem-section">
-          <div class="section-header">
-            <h3 class="section-title">Klaim Hadiah</h3>
-            <p class="section-subtitle">Tukar poinmu dengan produk atau voucher di bawah ini!</p>
+      <!-- Exchange Availability Notice -->
+      <div v-if="!isExchangeAvailable" class="exchange-notice">
+        <div class="notice-content">
+          <i class="mdi mdi-information notice-icon"></i>
+          <div class="notice-text">
+            <h4>Penukaran Tidak Tersedia Hari Ini</h4>
+            <p>Penukaran produk hanya tersedia pada hari: <strong>{{ exchangeDaysText }}</strong></p>
+            <p class="notice-hint">Kamu masih bisa melihat produk yang tersedia di bawah ini.</p>
           </div>
+        </div>
+      </div>
+
+      <div class="section-header">
+        <h3 class="section-title">Klaim Hadiah</h3>
+        <p class="section-subtitle">Tukar poinmu dengan produk atau voucher di bawah ini!</p>
+      </div>
           
           <div v-if="redeemProducts.length === 0" class="empty-state">
             <div class="empty-icon">
@@ -129,12 +141,13 @@
                 <bert-button 
                   variant="primary"
                   size="md"
-                  :disabled="userPoints.reward_points < product.point || product.stok <= 0 || !product.aktif"
+                  :disabled="!isExchangeAvailable || userPoints.reward_points < product.point || product.stok <= 0 || !product.aktif"
                   @click="exchangeProduct(product)"
                   full-width
                   class="exchange-btn"
                 >
-                  <span v-if="!product.aktif">Tidak Tersedia</span>
+                  <span v-if="!isExchangeAvailable">Tidak Tersedia Hari Ini</span>
+                  <span v-else-if="!product.aktif">Tidak Tersedia</span>
                   <span v-else-if="product.stok <= 0">Stok Habis</span>
                   <span v-else-if="userPoints.reward_points < product.point">Poin Tidak Cukup</span>
                   <span v-else>Exchange Points</span>
@@ -166,8 +179,26 @@ export default {
       },
       redeemProducts: [],
       activeTab: 'redeem',
-      detailUser: {}
+      detailUser: {},
+      setting: {},
+      todayName: ''
     };
+  },
+  computed: {
+    isExchangeAvailable() {
+      if (!this.setting.hari_redeem && !this.setting.hari_redeem2) {
+        return false;
+      }
+      return this.setting.hari_redeem === this.todayName || 
+             this.setting.hari_redeem2 === this.todayName;
+    },
+    
+    exchangeDaysText() {
+      const days = [];
+      if (this.setting.hari_redeem) days.push(this.setting.hari_redeem);
+      if (this.setting.hari_redeem2) days.push(this.setting.hari_redeem2);
+      return days.join(' dan ') || 'Belum ditentukan';
+    }
   },
   methods: {
     loadUserPoints() {
@@ -221,11 +252,52 @@ export default {
         });
     },
     
+    loadSetting() {
+      const baseURI = this.$settings.endPoint + "setting/detail/1";
+      
+      return this.$http
+        .get(baseURI, { 
+          timeout: 10000,
+          headers: {
+            'AppToken': this.$settings.jwtSecret,
+          }
+        })
+        .then((response) => {
+          this.setting = response.data.datas || {};
+          // Get current day name
+          const today = new Date();
+          const options = { weekday: 'long' };
+          this.todayName = today.toLocaleDateString('en-US', options);
+        })
+        .catch(error => {
+          console.log('Error loading setting:', error);
+          this.handleError(error);
+        });
+    },
+    
     setActiveTab(tab) {
       this.activeTab = tab;
     },
     
     exchangeProduct(product) {
+      if (!this.isExchangeAvailable) {
+        this.$swal({
+          title: 'Penukaran Tidak Tersedia',
+          html: `
+            <div style="text-align: center; padding: 20px;">
+              <div style="font-size: 3rem; margin-bottom: 16px;">📅</div>
+              <p style="margin-bottom: 16px;">Penukaran produk hanya tersedia pada hari:</p>
+              <p style="font-weight: bold; color: #F2994A; font-size: 1.1rem; margin-bottom: 16px;">${this.exchangeDaysText}</p>
+              <p style="color: #6B7280; font-size: 0.9rem;">Silakan kembali lagi pada hari yang telah ditentukan.</p>
+            </div>
+          `,
+          icon: 'info',
+          confirmButtonText: 'Mengerti',
+          confirmButtonColor: '#F2994A'
+        });
+        return;
+      }
+      
       if (!product.aktif) {
         this.$swal({
           title: 'Produk Tidak Tersedia',
@@ -294,12 +366,11 @@ export default {
         }
       });
       
-      // Redirect to redeem page with product info
-      // The actual exchange will be handled by the existing redeem functionality
+      // Redirect to new redeem page with product info
       setTimeout(() => {
         this.$swal.close();
         this.$router.push({
-          path: '/user/redeem',
+          path: '/user/redeem-produk',
           query: { 
             product_id: product.id,
             product_name: product.nama,
@@ -310,7 +381,7 @@ export default {
     },
     
     loadMoreProducts() {
-      this.$router.push('/user/redeem');
+      this.$router.push('/user/redeem-produk');
     },
     
     refreshPoints() {
@@ -387,6 +458,7 @@ export default {
     this.fetchUserData();
     this.loadUserPoints();
     this.loadRedeemProducts();
+    this.loadSetting();
   },
   
   activated() {
@@ -623,6 +695,49 @@ export default {
   width: calc(100% - 64px);
 }
 
+/* Exchange Notice */
+.exchange-notice {
+  background: #FEF3C7;
+  border: 1px solid #F59E0B;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 32px;
+}
+
+.notice-content {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+.notice-icon {
+  font-size: 1.5rem;
+  color: #F59E0B;
+  margin-top: 2px;
+}
+
+.notice-text h4 {
+  color: #92400E;
+  margin: 0 0 8px 0;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.notice-text p {
+  color: #92400E;
+  margin: 0 0 8px 0;
+  line-height: 1.5;
+}
+
+.notice-text p:last-child {
+  margin-bottom: 0;
+}
+
+.notice-hint {
+  font-size: 0.9rem;
+  opacity: 0.8;
+}
+
 .section-header {
   text-align: center;
   margin-bottom: 32px;
@@ -803,6 +918,16 @@ export default {
     width: calc(100% - 40px);
     margin: 0 20px 24px 20px;
     padding: 16px;
+  }
+  
+  .exchange-notice {
+    margin-bottom: 24px;
+  }
+  
+  .notice-content {
+    flex-direction: column;
+    gap: 12px;
+    text-align: center;
   }
   
   .points-cards-container {
