@@ -144,6 +144,15 @@
                     <span class="link-title">Pointers of Month</span>
                   </a>
                 </li>
+              </span>
+
+              <span v-if="permision.permission.controller == 'InformationEventsController'">
+                <li class="nav-item">
+                  <a href="/information-events" class="nav-link">
+                    <i class="link-icon" data-feather="calendar"></i>
+                    <span class="link-title">Information Events</span>
+                  </a>
+                </li>
               </span>              
 
               <span v-if="permision.permission.controller == 'SettingController'">

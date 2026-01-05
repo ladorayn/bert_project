@@ -65,6 +65,8 @@ Route::group([
         Route::get('/expired', 'UserController@expPoint');
 
         Route::get('/pointers-of-month/public', 'PointersOfMonthController@getPublicPointers');
+        Route::get('/information-events/public', 'InformationEventsController@publicEvents');
+        Route::get('/information-events/test', 'InformationEventsController@test');
 
     });
 
@@ -203,6 +205,19 @@ Route::group([
             Route::post('/create', 'PointersOfMonthController@store');
             Route::post('/update/{pointer_id}', 'PointersOfMonthController@update');
             Route::delete('/delete/{pointer_id}', 'PointersOfMonthController@destroy');
+        });
+
+        /**
+         * Information Events
+         */
+        Route::group([
+            'prefix' => 'information-events'
+        ], function ($router) {
+            Route::get('/', 'InformationEventsController@index');
+            Route::get('/detail/{event_id}', 'InformationEventsController@show');
+            Route::post('/create', 'InformationEventsController@store');
+            Route::post('/update/{event_id}', 'InformationEventsController@update');
+            Route::delete('/delete/{event_id}', 'InformationEventsController@destroy');
         });
 
         /**

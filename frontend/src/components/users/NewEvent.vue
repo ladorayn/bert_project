@@ -15,10 +15,11 @@
         <h3 class="section-title">Daftar Event</h3>
       </div>
       
-      <div class="event-grid">
+      <!-- Event Grid or Empty State -->
+      <div v-if="events.length > 0" class="event-grid">
         <div v-for="(event, index) in events" :key="index" class="event-card">
           <div class="event-image">
-            <img src="@/assets/cta-background.png" :alt="event.name" class="event-photo" />
+            <img :src="getEventImage(event)" :alt="event.name" class="event-photo" />
             <div class="event-overlay">
               <div class="event-date-badge">
                 <div class="event-day">{{ formattedDate(event.start_date) }}</div>
@@ -30,27 +31,43 @@
           <div class="event-content">
             <div class="event-header">
               <h4 class="event-title">{{ event.name }}</h4>
-              <div class="event-community">{{ event.community }}</div>
+              <div class="event-status">
+                <span 
+                  class="badge" 
+                  :class="{
+                    'badge-success': event.status === 'ongoing',
+                    'badge-info': event.status === 'upcoming',
+                    'badge-secondary': event.status === 'past'
+                  }"
+                >
+                  {{ getStatusText(event.status) }}
+                </span>
+              </div>
             </div>
             
             <div class="event-info">
               <div class="event-meta">
                 <div class="event-date-range">
                   <i class="mdi mdi-calendar"></i>
-                  {{ formatDateRange(event.start_date, event.end_date) }}
+                  {{ event.date_range }}
                 </div>
-                <div class="event-location">
-                  <i class="mdi mdi-map-marker"></i>
-                  Jakarta Selatan
+                <div class="event-duration">
+                  <i class="mdi mdi-clock-outline"></i>
+                  {{ event.duration_in_days }} hari
                 </div>
               </div>
             </div>
             
             <div class="event-footer">
-              <div class="event-points">
-                <i class="mdi mdi-star"></i>
-                <span class="points-value">{{ event.point }}</span>
-                <span class="points-label">Points</span>
+              <div class="event-actions">
+                <button v-if="event.link_event" @click="openEventLink(event.link_event)" class="link-button">
+                  <i class="mdi mdi-open-in-new"></i>
+                  Buka Link
+                </button>
+                <button @click="addToCalendar(event)" class="calendar-button">
+                  <i class="mdi mdi-calendar-plus"></i>
+                  Tambah ke Kalender
+                </button>
               </div>
               <button class="detail-button" @click="viewEventDetail(event)">
                 Lihat Detail
@@ -58,6 +75,23 @@
               </button>
             </div>
           </div>
+        </div>
+      </div>
+
+      <!-- Empty State -->
+      <div v-else class="empty-state">
+        <div class="empty-state-content">
+          <div class="empty-state-icon">
+            <i class="mdi mdi-calendar-blank"></i>
+          </div>
+          <h3 class="empty-state-title">Belum Ada Event</h3>
+          <p class="empty-state-description">
+            Saat ini belum ada event yang tersedia. Silakan cek kembali nanti untuk melihat event-event menarik yang akan datang.
+          </p>
+          <button class="refresh-button" @click="loadEvents">
+            <i class="mdi mdi-refresh"></i>
+            Muat Ulang
+          </button>
         </div>
       </div>
     </div>
@@ -75,30 +109,54 @@
         <div class="modal-content">
           <div class="event-info-grid">
             <div class="info-item">
-              <span class="info-label">Komunitas:</span>
-              <span class="info-value">{{ selectedEvent.community }}</span>
-            </div>
-            <div class="info-item">
-              <span class="info-label">Tipe Event:</span>
-              <span class="info-value">{{ selectedEvent.type }}</span>
+              <span class="info-label">Status:</span>
+              <span class="info-value">{{ getStatusText(selectedEvent.status) }}</span>
             </div>
             <div class="info-item">
               <span class="info-label">Tanggal Mulai:</span>
-              <span class="info-value">{{ formatFullDate(selectedEvent.start_date) }}</span>
+              <span class="info-value">{{ selectedEvent.formatted_start_date }}</span>
             </div>
             <div class="info-item">
               <span class="info-label">Tanggal Berakhir:</span>
-              <span class="info-value">{{ formatFullDate(selectedEvent.end_date) }}</span>
+              <span class="info-value">{{ selectedEvent.formatted_end_date }}</span>
             </div>
             <div class="info-item">
-              <span class="info-label">Nilai Point:</span>
-              <span class="info-value points-highlight">{{ selectedEvent.point }} Points</span>
+              <span class="info-label">Durasi:</span>
+              <span class="info-value">{{ selectedEvent.duration_in_days }} hari</span>
+            </div>
+            <div v-if="selectedEvent.link_event" class="info-item">
+              <span class="info-label">Link Event:</span>
+              <span class="info-value">
+                <a :href="selectedEvent.link_event" target="_blank" class="text-decoration-none">
+                  Buka Link Event
+                  <i class="mdi mdi-open-in-new"></i>
+                </a>
+              </span>
             </div>
           </div>
           
           <div class="event-description">
             <h4>Deskripsi Event</h4>
-            <div class="description-content" v-html="selectedEvent.deskripsi"></div>
+            <div class="description-content" v-html="formatDescription(selectedEvent.description)"></div>
+          </div>
+
+          <!-- Calendar Integration -->
+          <div class="calendar-integration">
+            <h4>Tambah ke Kalender</h4>
+            <div class="calendar-buttons">
+              <button @click="addToGoogleCalendar(selectedEvent)" class="btn btn-outline-primary">
+                <i class="mdi mdi-google"></i>
+                Google Calendar
+              </button>
+              <button @click="addToOutlookCalendar(selectedEvent)" class="btn btn-outline-info">
+                <i class="mdi mdi-microsoft-outlook"></i>
+                Outlook
+              </button>
+              <button @click="downloadICS(selectedEvent)" class="btn btn-outline-secondary">
+                <i class="mdi mdi-download"></i>
+                Download ICS
+              </button>
+            </div>
           </div>
         </div>
         
@@ -111,12 +169,12 @@
 </template>
 
 <script>
-import AppPageLayout from '@/components/ui/PageLayout.vue';
+import PageLayout from '@/components/ui/PageLayout.vue';
 
 export default {
   name: "NewEventUser",
   components: { 
-    PageLayout: AppPageLayout
+    PageLayout
   },
   data() {
     return {
@@ -153,12 +211,12 @@ export default {
     },
     
     loadEvents() {
-      const baseURI = this.$settings.endPoint + "master-event";
+      const baseURI = this.$settings.endPoint + "information-events/public";
       this.isLoading = true;
       return this.$http
         .get(
           baseURI +
-          `?limit=10&page=1&sort_field=&sort_type=&source=user`,
+          `?limit=10&status=active`,
           { 
             timeout: 10000,
             'headers': {
@@ -168,7 +226,7 @@ export default {
         )
         .then((response) => {
           this.isLoading = false;
-          this.events = response.data.datas.data;
+          this.events = response.data.datas || [];
         }).catch(error => {
           this.isLoading = false;
           console.log('Error:', error);
@@ -194,43 +252,130 @@ export default {
       this.selectedEvent = {};
       document.body.style.overflow = 'auto'; // Restore scroll
     },
+
+    getEventImage(event) {
+      if (event.image && event.image.trim() !== '') {
+        return event.image;
+      }
+      return require('@/assets/cta-background.png');
+    },
+
+    getStatusText(status) {
+      switch (status) {
+        case 'upcoming':
+          return 'Akan Datang';
+        case 'ongoing':
+          return 'Sedang Berlangsung';
+        case 'past':
+          return 'Selesai';
+        default:
+          return status;
+      }
+    },
+
+    openEventLink(link) {
+      if (link) {
+        window.open(link, '_blank');
+      }
+    },
+
+    addToCalendar(event) {
+      this.addToGoogleCalendar(event);
+    },
+
+    // Calendar integration methods
+    addToGoogleCalendar(event) {
+      if (!event) return;
+      
+      const startDate = new Date(event.start_date);
+      const endDate = new Date(event.end_date);
+      
+      const googleUrl = new URL('https://calendar.google.com/calendar/render');
+      googleUrl.searchParams.set('action', 'TEMPLATE');
+      googleUrl.searchParams.set('text', event.name);
+      googleUrl.searchParams.set('dates', 
+        `${this.formatDateForCalendar(startDate)}/${this.formatDateForCalendar(endDate)}`
+      );
+      googleUrl.searchParams.set('details', event.description || '');
+      if (event.link_event) {
+        googleUrl.searchParams.set('location', event.link_event);
+      }
+      
+      window.open(googleUrl.toString(), '_blank');
+    },
+
+    addToOutlookCalendar(event) {
+      if (!event) return;
+      
+      const startDate = new Date(event.start_date);
+      const endDate = new Date(event.end_date);
+      
+      const outlookUrl = new URL('https://outlook.live.com/calendar/0/deeplink/compose');
+      outlookUrl.searchParams.set('subject', event.name);
+      outlookUrl.searchParams.set('startdt', startDate.toISOString());
+      outlookUrl.searchParams.set('enddt', endDate.toISOString());
+      outlookUrl.searchParams.set('body', event.description || '');
+      if (event.link_event) {
+        outlookUrl.searchParams.set('location', event.link_event);
+      }
+      
+      window.open(outlookUrl.toString(), '_blank');
+    },
+
+    downloadICS(event) {
+      if (!event) return;
+      
+      const startDate = new Date(event.start_date);
+      const endDate = new Date(event.end_date);
+      
+      const icsContent = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//BERT//Information Events//EN',
+        'BEGIN:VEVENT',
+        `UID:${event.id}@bert-events.com`,
+        `DTSTART:${this.formatDateForICS(startDate)}`,
+        `DTEND:${this.formatDateForICS(endDate)}`,
+        `SUMMARY:${event.name}`,
+        `DESCRIPTION:${(event.description || '').replace(/\n/g, '\\n')}`,
+        event.link_event ? `URL:${event.link_event}` : '',
+        `DTSTAMP:${this.formatDateForICS(new Date())}`,
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].filter(line => line !== '').join('\r\n');
+      
+      const blob = new Blob([icsContent], { type: 'text/calendar;charset=utf-8' });
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = `${event.name.replace(/[^a-z0-9]/gi, '_').toLowerCase()}.ics`;
+      link.click();
+    },
+
+    formatDateForCalendar(date) {
+      return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    },
+
+    formatDateForICS(date) {
+      return date.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    },
+
+    formatDescription(description) {
+      if (!description) return '';
+      return description.replace(/\n/g, '<br>');
+    },
     
     formattedDate(inputDate) {
+      if (!inputDate) return '';
       const dateObj = new Date(inputDate);
       const day = dateObj.getDate();
       return day < 10 ? `0${day}` : day.toString();
     },
     
     formattedMonth(inputDate) {
+      if (!inputDate) return '';
       const dateObj = new Date(inputDate);
       const monthAbbreviation = new Intl.DateTimeFormat('id', { month: 'short' }).format(dateObj);
       return monthAbbreviation;
-    },
-    
-    formatDateRange(startDate, endDate) {
-      const start = new Date(startDate);
-      const end = new Date(endDate);
-      const startFormatted = start.toLocaleDateString('id-ID', { 
-        day: 'numeric', 
-        month: 'short', 
-        year: 'numeric' 
-      });
-      const endFormatted = end.toLocaleDateString('id-ID', { 
-        day: 'numeric', 
-        month: 'short', 
-        year: 'numeric' 
-      });
-      return `${startFormatted} - ${endFormatted}`;
-    },
-    
-    formatFullDate(inputDate) {
-      const dateObj = new Date(inputDate);
-      return dateObj.toLocaleDateString('id-ID', { 
-        weekday: 'long',
-        day: 'numeric', 
-        month: 'long', 
-        year: 'numeric' 
-      });
     },
     
     handleError(error) {
@@ -407,28 +552,101 @@ export default {
   align-items: center;
   padding-top: 16px;
   border-top: 1px solid #F3F4F6;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.event-points {
+.event-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.link-button,
+.calendar-button {
+  background: #E5F3FF;
+  color: #1E40AF;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 6px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.link-button:hover,
+.calendar-button:hover {
+  background: #DBEAFE;
+  transform: translateY(-1px);
+}
+
+.event-status {
+  margin-top: 8px;
+}
+
+.event-status .badge {
+  font-size: 0.75rem;
+  padding: 4px 8px;
+}
+
+.badge-success {
+  background-color: #10B981;
+  color: white;
+}
+
+.badge-info {
+  background-color: #3B82F6;
+  color: white;
+}
+
+.badge-secondary {
+  background-color: #6B7280;
+  color: white;
+}
+
+.event-duration {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #6B7280;
+}
+
+.event-duration i {
+  font-size: 1rem;
+  color: #9CA3AF;
+}
+
+/* Calendar Integration Styles */
+.calendar-integration {
+  margin-top: 24px;
+  padding-top: 20px;
+  border-top: 1px solid #E5E7EB;
+}
+
+.calendar-integration h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+  margin-bottom: 12px;
+}
+
+.calendar-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.calendar-buttons .btn {
   display: flex;
   align-items: center;
   gap: 6px;
-  color: #4A90E2;
-  font-weight: 600;
-}
-
-.event-points i {
-  font-size: 1.1rem;
-}
-
-.points-value {
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.points-label {
-  font-size: 0.8rem;
-  font-weight: 500;
+  font-size: 0.85rem;
+  padding: 8px 16px;
 }
 
 .detail-button {
@@ -663,7 +881,14 @@ export default {
     align-items: stretch;
   }
   
-  .event-points {
+  .event-actions {
+    justify-content: center;
+    width: 100%;
+  }
+  
+  .link-button,
+  .calendar-button {
+    flex: 1;
     justify-content: center;
   }
   
@@ -671,6 +896,43 @@ export default {
     width: 100%;
     justify-content: center;
     padding: 10px 16px;
+  }
+
+  .calendar-buttons {
+    flex-direction: column;
+  }
+  
+  .calendar-buttons .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  /* Empty State Mobile */
+  .empty-state {
+    min-height: 300px;
+    padding: 20px 10px;
+  }
+  
+  .empty-state-content {
+    max-width: 300px;
+  }
+  
+  .empty-state-icon i {
+    font-size: 3rem;
+  }
+  
+  .empty-state-title {
+    font-size: 1.25rem;
+  }
+  
+  .empty-state-description {
+    font-size: 0.9rem;
+  }
+  
+  .refresh-button {
+    width: 100%;
+    justify-content: center;
+    padding: 14px 20px;
   }
 
   /* Modal Mobile */
@@ -710,5 +972,68 @@ export default {
   .btn-primary {
     width: 100%;
   }
+}
+
+/* ========================================= */
+/* EMPTY STATE STYLES                        */
+/* ========================================= */
+.empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  padding: 40px 20px;
+}
+
+.empty-state-content {
+  text-align: center;
+  max-width: 400px;
+}
+
+.empty-state-icon {
+  margin-bottom: 24px;
+}
+
+.empty-state-icon i {
+  font-size: 4rem;
+  color: #D1D5DB;
+}
+
+.empty-state-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #374151;
+  margin: 0 0 12px 0;
+}
+
+.empty-state-description {
+  font-size: 1rem;
+  color: #6B7280;
+  line-height: 1.6;
+  margin: 0 0 24px 0;
+}
+
+.refresh-button {
+  background: #4A90E2;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.refresh-button:hover {
+  background: #357ABD;
+  transform: translateY(-1px);
+}
+
+.refresh-button i {
+  font-size: 1.1rem;
 }
 </style>

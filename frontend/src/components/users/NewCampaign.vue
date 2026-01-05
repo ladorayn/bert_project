@@ -179,7 +179,10 @@ export default {
   },
   computed: {
     featuredCampaigns() {
-      return this.campaigns
+      return [...this.campaigns]
+        .filter(campaign => {
+          return campaign.status === 'Running' || !campaign.status;
+        })
         .sort((a, b) => {
           const participantsA = (a.user && a.user.length) ? a.user.length : 0;
           const participantsB = (b.user && b.user.length) ? b.user.length : 0;
@@ -188,7 +191,7 @@ export default {
         .slice(0, 2);
     },
     urgentCampaigns() {
-      return this.campaigns
+      return [...this.campaigns]
         .filter(campaign => {
           return campaign.end_reg && campaign.end_reg !== '';
         })

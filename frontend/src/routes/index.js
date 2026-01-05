@@ -88,6 +88,7 @@ import routesBanner from "@/components/master/banner/routes";
 import routesArticle from "@/components/master/article/routes";
 import routesWaGroup from "@/components/master/wa-group/routes";
 import routesPointersOfMonth from "@/components/master/pointers-of-month/routes";
+import routesInformationEvents from "@/components/master/information-events/routes";
 
 import Event from "@/components/master/event/Index";
 import EventEmployee from "@/components/master/event-employee/Index";
@@ -838,6 +839,15 @@ const routes = [
     },
     children:routesPointersOfMonth,
     component: PointersOfMonth
+  },
+
+  {
+    path: '/information-events',
+    meta: {
+      title: "BERT - Information Events",
+    },
+    children:routesInformationEvents,
+    component: () => import("@/components/master/information-events/RouterContainer.vue")
   },
 
 ]
