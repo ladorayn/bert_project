@@ -4,7 +4,7 @@
     page-title="Event"
     :show-banner="true"
     :banner-items="bannerItems"
-    :show-sponsors="true"
+    :show-sponsors="false"
     :banner-location="'event'"
     sponsor-title="Sponsor Hadiah Bert Points"
     @banner-click="handleBannerClick"

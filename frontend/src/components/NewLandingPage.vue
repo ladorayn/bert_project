@@ -212,14 +212,9 @@
             <h2 class="section-title">Sponsor Hadiah Bert Points</h2>
           </div>
           
-          <div class="sponsors-grid">
-            <img src="@/assets/isntree.svg"/>
-            <img src="@/assets/laneige.svg"/>
-            <img src="@/assets/aestura.svg"/>
-            <img src="@/assets/isntree.svg"/>
-            <img src="@/assets/laneige.svg"/>
-            <img src="@/assets/aestura.svg"/>
-          </div>
+          <sponsor-carousel 
+            :autoplayTimeout="3000"
+          />
         </div>
       </section>
 
@@ -469,6 +464,7 @@
 import BertButton from './ui/Button.vue'
 import BertCard from './ui/Card.vue'
 import BertLoading from './ui/Loading.vue'
+import SponsorCarousel from './ui/SponsorCarousel.vue'
 import Header from './layout/Header.vue'
 import Footer from './layout/Footer.vue'
 
@@ -478,6 +474,7 @@ export default {
     BertButton,
     BertCard,
     BertLoading,
+    SponsorCarousel,
     AppHeader: Header,
     AppFooter: Footer
   },
@@ -1249,31 +1246,6 @@ export default {
   margin-bottom: var(--space-8);
 }
 
-.sponsors-grid {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--space-8);
-  flex-wrap: wrap;
-}
-
-.sponsor-logo {
-  background: white;
-  padding: var(--space-4);
-  border-radius: var(--radius-lg);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 120px;
-  height: 60px;
-}
-
-.sponsor-logo img {
-  max-width: 100%;
-  max-height: 100%;
-  object-fit: contain;
-}
-
 /* Brand Partner CTA */
 .brand-partner-cta {
   background: linear-gradient(135deg, var(--yellow-main) 0%, var(--yellow-soft) 100%);
@@ -1857,16 +1829,6 @@ export default {
     flex-direction: row;
     text-align: left;
     gap: var(--space-3);
-  }
-  
-  .sponsors-grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-4);
-  }
-  
-  .sponsor-logo {
-    width: 100px;
-    height: 50px;
   }
   
   .cta-container {
