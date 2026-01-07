@@ -1,6 +1,13 @@
 <template>
   <div class="sponsor-carousel-section">
-    <div class="sponsor-carousel-wrapper" ref="container">
+    <div v-if="displaySponsors.length === 0" class="sponsor-placeholder">
+      <div class="placeholder-content">
+        <i class="mdi mdi-image-area" style="font-size: 3rem; color: #ccc;"></i>
+        <p class="placeholder-text">No sponsors available</p>
+      </div>
+    </div>
+    
+    <div v-else class="sponsor-carousel-wrapper" ref="container">
       <div 
         class="sponsor-track" 
         :style="{ 
@@ -9,8 +16,8 @@
         }"
       >
         <div 
-          v-for="(sponsor, index) in sponsors" 
-          :key="`real-${index}`"
+          v-for="(sponsor, index) in displaySponsors" 
+          :key="`real-${sponsor.id || index}`"
           class="sponsor-item"
           :style="{ width: itemWidth + 'px' }"
         >
@@ -20,8 +27,8 @@
         </div>
 
         <div 
-          v-for="(sponsor, index) in sponsors" 
-          :key="`dup-${index}`"
+          v-for="(sponsor, index) in displaySponsors" 
+          :key="`dup-${sponsor.id || index}`"
           class="sponsor-item"
           :style="{ width: itemWidth + 'px' }"
         >
@@ -37,65 +44,122 @@
 <script>
 export default {
   name: "SponsorCarousel",
+  props: {
+    autoplayTimeout: {
+      type: Number,
+      default: 3000 // 3 seconds for sponsors
+    },
+    sponsors: {
+      type: Array,
+      default: () => []
+    }
+  },
   data() {
     return {
-      sponsors: [],
       translateX: 0,
       itemWidth: 0,
       currentIndex: 0,
       transitionDuration: 0.8,
       autoplayInterval: null,
-      isLoading: true
+      displaySponsors: []
     }
   },
   methods: {
     calculateWidth() {
       const container = this.$refs.container;
-      if (container) {
+      if (container && this.displaySponsors.length > 0) {
         const containerWidth = container.offsetWidth;
-        // More conservative approach for mobile
         let visibleItems;
+        
         if (window.innerWidth <= 480) {
-          visibleItems = 1; // Show 1.5 items on very small screens
+          visibleItems = Math.min(1, this.displaySponsors.length);
         } else if (window.innerWidth <= 768) {
-          visibleItems = 1; // Show 2.5 items on mobile
+          visibleItems = Math.min(2, this.displaySponsors.length);
         } else if (window.innerWidth <= 1024) {
-          visibleItems = 4; // Show 4 items on tablet
+          visibleItems = Math.min(4, this.displaySponsors.length);
         } else {
-          visibleItems = 5; // Show 5 items on desktop
+          visibleItems = Math.min(5, this.displaySponsors.length);
         }
         
         this.itemWidth = containerWidth / visibleItems;
-        // Reset position on resize
         this.translateX = -(this.currentIndex * this.itemWidth);
       }
     },
     
     startAutoPlay() {
-      this.autoplayInterval = setInterval(() => {
-        this.nextSlide();
-      }, 3000); // Change slide every 3 seconds
+      if (this.autoplayInterval) {
+        clearInterval(this.autoplayInterval);
+      }
+      
+      if (this.displaySponsors.length > 1) {
+        this.autoplayInterval = setInterval(() => {
+          this.nextSlide();
+        }, this.autoplayTimeout);
+      }
     },
 
     nextSlide() {
+      if (this.displaySponsors.length <= 1) {
+        return;
+      }
+      
       this.currentIndex++;
       this.transitionDuration = 0.8;
       this.translateX = -(this.currentIndex * this.itemWidth);
 
-      // If we reach the end of the first set, snap back to beginning
-      if (this.currentIndex >= this.sponsors.length) {
+      if (this.currentIndex >= this.displaySponsors.length) {
         setTimeout(() => {
-          this.transitionDuration = 0; // Disable animation
+          this.transitionDuration = 0;
           this.currentIndex = 0;
           this.translateX = 0;
-        }, 800); // Match transition duration
+        }, 800);
       }
     },
 
-    async loadSponsors() {
-      // Your existing API logic here
-      // For this example, I'll use your static fallback
-      this.sponsors = [
+    setupSponsors() {
+      let sponsors = [];
+      
+      if (this.sponsors && this.sponsors.length > 0) {
+        sponsors = this.sponsors;
+      } else {
+        sponsors = this.getStaticSponsors();
+      }
+      
+      this.displaySponsors = this.prepareSponsorsForCarousel(sponsors);
+      
+      this.$nextTick(() => {
+        this.calculateWidth();
+        this.startAutoPlay();
+      });
+    },
+
+    prepareSponsorsForCarousel(sponsors) {
+      if (!sponsors || sponsors.length === 0) {
+        return this.getStaticSponsors();
+      }
+
+      const minSponsorsNeeded = 6;
+      
+      if (sponsors.length >= minSponsorsNeeded) {
+        return sponsors;
+      }
+      
+      const duplicatedSponsors = [];
+      let currentIndex = 0;
+      
+      while (duplicatedSponsors.length < minSponsorsNeeded) {
+        duplicatedSponsors.push({
+          ...sponsors[currentIndex],
+          id: `${sponsors[currentIndex].id || currentIndex}-${Math.floor(duplicatedSponsors.length / sponsors.length)}`
+        });
+        currentIndex = (currentIndex + 1) % sponsors.length;
+      }
+      
+      return duplicatedSponsors;
+    },
+
+    getStaticSponsors() {
+      return [
         { title: 'Isntree', image: require('@/assets/isntree.svg') },
         { title: 'Laneige', image: require('@/assets/laneige.svg') },
         { title: 'Aestura', image: require('@/assets/aestura.svg') },
@@ -103,18 +167,22 @@ export default {
         { title: 'Laneige', image: require('@/assets/laneige.svg') },
         { title: 'Aestura', image: require('@/assets/aestura.svg') }
       ];
-      this.$nextTick(() => {
-        this.calculateWidth();
-        this.startAutoPlay();
-      });
     },
 
     handleImageLoad(event) {
       event.target.style.opacity = '1';
     }
   },
+  watch: {
+    sponsors: {
+      handler() {
+        this.setupSponsors();
+      },
+      immediate: true
+    }
+  },
   mounted() {
-    this.loadSponsors();
+    this.setupSponsors();
     window.addEventListener('resize', this.calculateWidth);
   },
   beforeDestroy() {
@@ -129,6 +197,25 @@ export default {
   width: 100%;
   background: transparent;
   overflow: hidden; /* Prevent horizontal overflow */
+}
+
+.sponsor-placeholder {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 80px;
+  padding: 2rem;
+}
+
+.placeholder-content {
+  text-align: center;
+  color: #9CA3AF;
+}
+
+.placeholder-text {
+  margin: 0.5rem 0 0 0;
+  font-size: 0.9rem;
+  font-weight: 500;
 }
 
 .sponsor-carousel-wrapper {
@@ -168,8 +255,6 @@ export default {
   max-height: 60px;
   scale: 1.5;
   object-fit: contain;
-  opacity: 0.7;
-  transition: opacity 0.3s;
 }
 
 .sponsor-logo:hover {

@@ -63,8 +63,8 @@ export default {
     };
   },
   methods: {
-    fetchUserData() {}, // ... existing code
-    getPoint() {}, // ... existing code
+    fetchUserData() {},
+    getPoint() {},
     loadBanners() {
       const baseURI = this.$settings.endPoint + "get-banner";
       this.isLoading = true;

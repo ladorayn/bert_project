@@ -214,6 +214,7 @@
           
           <sponsor-carousel 
             :autoplayTimeout="3000"
+            :sponsors="sponsorBanners"
           />
         </div>
       </section>
@@ -483,6 +484,7 @@ export default {
       isLoading: false,
       currentTestimonial: 0,
       activeStep: 1, // Active step for how-to section
+      sponsorBanners: [], // Add sponsor banners data
       
       // Merchandise Carousel State
       merchandiseTranslateX: 0,
@@ -622,6 +624,78 @@ export default {
       window.location.href = url;
     },
     
+    loadSponsorBanners() {
+      if (!this.$http || !this.$settings) {
+        console.warn('HTTP client or settings not available, using static sponsors');
+        this.sponsorBanners = this.getStaticSponsors();
+        return Promise.resolve();
+      }
+      
+      const baseURI = this.$settings.endPoint + "get-banner";
+      return this.$http
+        .get(
+          baseURI +
+          `?limit=10&page=1&sort_field=&sort_type=&title=&link=&priority=&location=sponsor`,
+          {
+            timeout: 10000,
+            'headers': {
+              'AppToken': this.$settings.jwtSecret,
+            }
+          }
+        )
+        .then((response) => {
+          this.sponsorBanners = response.data.datas || [];
+          
+          if (this.sponsorBanners.length === 0) {
+            this.sponsorBanners = this.getStaticSponsors();
+          }
+        }).catch(error => {
+          console.log('Error loading sponsor banners:', error);
+          this.sponsorBanners = this.getStaticSponsors();
+        });
+    },
+    
+    getStaticSponsors() {
+      return [
+        { 
+          id: 1, 
+          title: 'Isntree', 
+          image: require('@/assets/isntree.svg'),
+          link: '#'
+        },
+        { 
+          id: 2, 
+          title: 'Laneige', 
+          image: require('@/assets/laneige.svg'),
+          link: '#'
+        },
+        { 
+          id: 3, 
+          title: 'Aestura', 
+          image: require('@/assets/aestura.svg'),
+          link: '#'
+        },
+        { 
+          id: 4, 
+          title: 'Isntree', 
+          image: require('@/assets/isntree.svg'),
+          link: '#'
+        },
+        { 
+          id: 5, 
+          title: 'Laneige', 
+          image: require('@/assets/laneige.svg'),
+          link: '#'
+        },
+        { 
+          id: 6, 
+          title: 'Aestura', 
+          image: require('@/assets/aestura.svg'),
+          link: '#'
+        }
+      ];
+    },
+    
     // --- Seamless Infinite Carousel Logic ---
     nextMerchandise() {
       if (this.isAnimating) return
@@ -631,22 +705,18 @@ export default {
       this.merchandiseIndex += itemsToMove
       this.merchandiseTranslateX -= this.merchandiseItemWidth * itemsToMove
 
-      // Check if we reached the duplicate set
       if (this.merchandiseIndex >= this.merchandiseItems.length) {
         setTimeout(() => {
-          // Disable animation
           this.transitionDuration = 0
           
-          // Snap back to start (index 0)
           this.merchandiseIndex = 0
           this.merchandiseTranslateX = 0
 
-          // Re-enable animation after tiny delay
           setTimeout(() => {
             this.transitionDuration = 0.3
             this.isAnimating = false
           }, 50)
-        }, 300) // Wait for transition to finish
+        }, 300)
       } else {
         setTimeout(() => {
           this.isAnimating = false
@@ -666,7 +736,6 @@ export default {
         setTimeout(() => {
           this.transitionDuration = 0.3
           
-          // Now slide back one item
           this.merchandiseIndex -= 1
           this.merchandiseTranslateX += this.merchandiseItemWidth
           
@@ -697,6 +766,7 @@ export default {
   },
   mounted() {
     this.loading()
+    this.loadSponsorBanners()
     this.checkScreenSize()
     window.addEventListener('resize', this.checkScreenSize)
   },

@@ -31,18 +31,27 @@
           <div class="event-content">
             <div class="event-header">
               <h4 class="event-title">{{ event.name }}</h4>
-              <div class="event-status">
-                <span 
-                  class="badge" 
-                  :class="{
-                    'badge-success': event.status === 'ongoing',
-                    'badge-info': event.status === 'upcoming',
-                    'badge-secondary': event.status === 'past'
-                  }"
-                >
-                  {{ getStatusText(event.status) }}
-                </span>
+              <div class="event-actions-top">
+                <button @click="addToCalendar(event)" class="action-button notification-btn" title="Tambah ke Kalender">
+                  <i class="mdi mdi-bell"></i>
+                </button>
+                <button @click="shareEvent(event)" class="action-button share-btn" title="Bagikan Event">
+                  <i class="mdi mdi-share-variant"></i>
+                </button>
               </div>
+            </div>
+            
+            <div class="event-status">
+              <span 
+                class="badge" 
+                :class="{
+                  'badge-success': event.status === 'ongoing',
+                  'badge-info': event.status === 'upcoming',
+                  'badge-secondary': event.status === 'past'
+                }"
+              >
+                {{ getStatusText(event.status) }}
+              </span>
             </div>
             
             <div class="event-info">
@@ -59,16 +68,6 @@
             </div>
             
             <div class="event-footer">
-              <div class="event-actions">
-                <button v-if="event.link_event" @click="openEventLink(event.link_event)" class="link-button">
-                  <i class="mdi mdi-open-in-new"></i>
-                  Buka Link
-                </button>
-                <button @click="addToCalendar(event)" class="calendar-button">
-                  <i class="mdi mdi-calendar-plus"></i>
-                  Tambah ke Kalender
-                </button>
-              </div>
               <button class="detail-button" @click="viewEventDetail(event)">
                 Lihat Detail
                 <i class="mdi mdi-arrow-right"></i>
@@ -280,7 +279,74 @@ export default {
     },
 
     addToCalendar(event) {
+      // Show toast notification
+      this.showToast('Event berhasil ditambahkan ke kalender!', 'success');
       this.addToGoogleCalendar(event);
+    },
+
+    shareEvent(event) {
+      // Create shareable link
+      const eventUrl = `${window.location.origin}/event/${event.id}`;
+      
+      // Copy to clipboard
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(eventUrl).then(() => {
+          this.showToast('Link event berhasil disalin!', 'success');
+        }).catch(() => {
+          this.fallbackCopyTextToClipboard(eventUrl);
+        });
+      } else {
+        this.fallbackCopyTextToClipboard(eventUrl);
+      }
+    },
+
+    fallbackCopyTextToClipboard(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.top = "0";
+      textArea.style.left = "0";
+      textArea.style.position = "fixed";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      
+      try {
+        document.execCommand('copy');
+        this.showToast('Link event berhasil disalin!', 'success');
+      } catch (err) {
+        this.showToast('Gagal menyalin link. Silakan salin manual.', 'error');
+      }
+      
+      document.body.removeChild(textArea);
+    },
+
+    showToast(message, type = 'info') {
+      // Simple toast notification - you can replace this with your preferred toast library
+      const toast = document.createElement('div');
+      toast.className = `toast toast-${type}`;
+      toast.textContent = message;
+      toast.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        background: ${type === 'success' ? '#10B981' : type === 'error' ? '#EF4444' : '#3B82F6'};
+        color: white;
+        padding: 12px 20px;
+        border-radius: 8px;
+        z-index: 10000;
+        font-weight: 600;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        animation: slideInRight 0.3s ease;
+      `;
+      
+      document.body.appendChild(toast);
+      
+      setTimeout(() => {
+        toast.style.animation = 'slideOutRight 0.3s ease';
+        setTimeout(() => {
+          document.body.removeChild(toast);
+        }, 300);
+      }, 3000);
     },
 
     // Calendar integration methods
@@ -501,95 +567,70 @@ export default {
 }
 
 .event-header {
-  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
 }
 
 .event-title {
   font-size: 1.1rem;
   font-weight: 700;
   color: #1F2937;
-  margin: 0 0 8px 0;
+  margin: 0;
   line-height: 1.3;
+  flex: 1;
+  margin-right: 12px;
 }
 
-.event-community {
-  font-size: 0.8rem;
-  color: #F2994A;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.5px;
-}
-
-.event-info {
-  margin-bottom: 20px;
-}
-
-.event-meta {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.event-date-range,
-.event-location {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  color: #6B7280;
-}
-
-.event-date-range i,
-.event-location i {
-  font-size: 1rem;
-  color: #9CA3AF;
-}
-
-.event-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding-top: 16px;
-  border-top: 1px solid #F3F4F6;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.event-actions {
+.event-actions-top {
   display: flex;
   gap: 8px;
-  flex-wrap: wrap;
+  flex-shrink: 0;
 }
 
-.link-button,
-.calendar-button {
-  background: #E5F3FF;
-  color: #1E40AF;
+.action-button {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
   border: none;
-  padding: 6px 12px;
-  border-radius: 6px;
-  font-size: 0.8rem;
-  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
   transition: all 0.3s ease;
-  display: flex;
-  align-items: center;
-  gap: 4px;
+  font-size: 1.1rem;
 }
 
-.link-button:hover,
-.calendar-button:hover {
-  background: #DBEAFE;
-  transform: translateY(-1px);
+.notification-btn {
+  background: #F59E0B;
+  color: white;
+}
+
+.notification-btn:hover {
+  background: #D97706;
+  transform: scale(1.05);
+}
+
+.share-btn {
+  background: #F59E0B;
+  color: white;
+}
+
+.share-btn:hover {
+  background: #D97706;
+  transform: scale(1.05);
 }
 
 .event-status {
-  margin-top: 8px;
+  margin-bottom: 16px;
 }
 
 .event-status .badge {
   font-size: 0.75rem;
   padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: 600;
 }
 
 .badge-success {
@@ -620,52 +661,59 @@ export default {
   color: #9CA3AF;
 }
 
-/* Calendar Integration Styles */
-.calendar-integration {
-  margin-top: 24px;
-  padding-top: 20px;
-  border-top: 1px solid #E5E7EB;
+.event-info {
+  margin-bottom: 20px;
 }
 
-.calendar-integration h4 {
-  font-size: 1rem;
-  font-weight: 600;
-  color: #374151;
-  margin-bottom: 12px;
-}
-
-.calendar-buttons {
+.event-meta {
   display: flex;
+  flex-direction: column;
   gap: 8px;
-  flex-wrap: wrap;
 }
 
-.calendar-buttons .btn {
+.event-date-range,
+.event-location {
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
   font-size: 0.85rem;
-  padding: 8px 16px;
+  color: #6B7280;
+}
+
+.event-date-range i,
+.event-location i {
+  font-size: 1rem;
+  color: #9CA3AF;
+}
+
+.event-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid #F3F4F6;
 }
 
 .detail-button {
-  background: #F2994A;
+  background: #F59E0B;
   color: white;
   border: none;
-  padding: 8px 16px;
+  padding: 12px 24px;
   border-radius: 8px;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
   transition: all 0.3s ease;
   display: flex;
   align-items: center;
-  gap: 6px;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
 }
 
 .detail-button:hover {
-  background: #e0874a;
-  transform: translateX(2px);
+  background: #D97706;
+  transform: translateY(-1px);
 }
 
 /* ========================================= */
@@ -811,6 +859,31 @@ export default {
 }
 
 /* ========================================= */
+/* TOAST ANIMATIONS                          */
+/* ========================================= */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* ========================================= */
 /* MOBILE RESPONSIVE STYLES                  */
 /* ========================================= */
 @media (max-width: 768px) {
@@ -857,8 +930,24 @@ export default {
     padding: 16px;
   }
   
+  .event-header {
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
   .event-title { 
-    font-size: 1rem; 
+    font-size: 1rem;
+    margin-right: 8px;
+  }
+  
+  .event-actions-top {
+    gap: 6px;
+  }
+  
+  .action-button {
+    width: 36px;
+    height: 36px;
+    font-size: 1rem;
   }
   
   .event-community {
@@ -880,21 +969,10 @@ export default {
     align-items: stretch;
   }
   
-  .event-actions {
-    justify-content: center;
-    width: 100%;
-  }
-  
-  .link-button,
-  .calendar-button {
-    flex: 1;
-    justify-content: center;
-  }
-  
   .detail-button {
     width: 100%;
     justify-content: center;
-    padding: 10px 16px;
+    padding: 12px 16px;
   }
 
   .calendar-buttons {
