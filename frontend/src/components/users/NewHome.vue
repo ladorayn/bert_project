@@ -13,7 +13,7 @@
     @banner-click="handleBannerClick"
   >
     <!-- Campaign Section -->
-    <div class="campaign-section">
+    <!-- <div class="campaign-section">
       <div class="section-header">
         <h3 class="section-title">Campaign Bulan Ini</h3>
         <router-link to="/user/campaign" class="view-all-link">
@@ -43,7 +43,7 @@
           </div>
         </div>
       </div>
-    </div>
+    </div> -->
   </PageLayout>
 </template>
 
@@ -63,8 +63,8 @@ export default {
     };
   },
   methods: {
-    fetchUserData() {}, // ... existing code
-    getPoint() {}, // ... existing code
+    fetchUserData() {},
+    getPoint() {},
     loadBanners() {
       const baseURI = this.$settings.endPoint + "get-banner";
       this.isLoading = true;

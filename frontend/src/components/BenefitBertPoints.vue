@@ -67,7 +67,7 @@
       </section>
 
       <!-- Pointers of the Month Section -->
-      <section class="pointers-section">
+      <section class="pointers-section" v-if="currentPointer">
         <div class="section-container">
           <div class="section-header">
             <h2 class="section-title">Pointers of the Month</h2>
@@ -79,35 +79,41 @@
           
           <div class="pointers-bg">
             <div class="pointers-showcase">
-            <div class="pointer-card">
-              <div class="pointer-image-header">
-                <img src="@/assets/pointers-1.svg" alt="Salma Nadiya" class="pointer-photo" />
-              </div>
-              
-              <div class="pointer-info">
-                <h3 class="pointer-name">Salma Nadiya</h3>
-                <p class="pointer-community">Komunitas Ibu2Canggih</p>
-                <p class="pointer-points">Total BERT's Point: 1.100</p>
-              </div>
-            </div>
-            
-            <div class="pointer-card">
-              <div class="pointer-image-header">
-                <img src="@/assets/pointers-2.svg" alt="Aprilia" class="pointer-photo" />
-              </div>
-              
-              <div class="pointer-info">
-                <h3 class="pointer-name">Aprilia</h3>
-                <p class="pointer-community">Komunitas Geng Glowing</p>
-                <div class="pointer-points">
-                  Total BERT's Point: 1.100
+              <div class="pointer-card featured">
+                <div class="pointer-image-header">
+                  <img :src="getDisplayImage(currentPointer)" :alt="currentPointer.user_name" class="pointer-photo" />
+                  <div class="winner-badge">
+                    <i class="mdi mdi-crown"></i>
+                    Winner
+                  </div>
+                </div>
+                
+                <div class="pointer-info">
+                  <h3 class="pointer-name">{{ currentPointer.user_name }}</h3>
+                  <div class="pointer-stats">
+                    <div class="stat-item">
+                      <span class="stat-label">Total Points</span>
+                      <span class="stat-value">{{ formatPoints(currentPointer.user_points || 0) }}</span>
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>
           </div>
-          </div>
         </div>
       </section>
+
+      <div class="no-pointer-section" v-else-if="!isLoading">
+        <div class="section-container">
+          <div class="no-pointer-content">
+            <div class="no-pointer-icon">
+              <i class="mdi mdi-trophy-outline"></i>
+            </div>
+            <h3>Belum Ada Pointer Bulan Ini</h3>
+            <p>Pointer of the Month untuk bulan ini belum ditentukan. Tetap kumpulkan BERT's Point untuk kesempatan menjadi pemenang bulan depan!</p>
+          </div>
+        </div>
+      </div>
 
       <!-- Benefits Section -->
       <section class="benefits-section">
@@ -248,7 +254,8 @@ export default {
   },
   data() {
     return {
-      isLoading: false
+      isLoading: false,
+      currentPointer: null,
     }
   },
   methods: {
@@ -262,21 +269,183 @@ export default {
       this.$router.push('/login')
     },
     goToRegister() {
-      this.$router.push('/register')
+      this.$router.push('/login')
     },
     contactUs(message) {
       const phoneNumber = "628115674433"; 
       const url = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
       window.location.href = url;
     },
+    fetchCurrentPointer() {
+      const baseURI = this.$settings.endPoint + "pointers-of-month/public";
+      
+      return this.$http
+        .get(baseURI, { 
+          timeout: 10000,
+          headers: {
+            'AppToken': this.$settings.jwtSecret,
+          }
+        })
+        .then((response) => {
+          if (response.data.status === 200) {
+            this.currentPointer = response.data.datas.current_pointer;
+            this.topUsers = response.data.datas.recent_pointers || [];
+          }
+        })
+        .catch((error) => {
+          console.error("Error fetching pointers data:", error);
+        });
+    },
+
+    getDisplayImage(pointer) {
+      if (pointer.custom_image) {
+        return pointer.custom_image;
+      }
+      return this.getUserImageFromSnapshot(pointer);
+    },
+
+    getUserImage(user) {
+      if (user?.image) {
+        return user.image;
+      }
+      return require('@/assets/maternity.png');
+    },
+
+    formatPoints(points) {
+      if (!points) return '0';
+      return new Intl.NumberFormat('id-ID').format(points);
+    },
+
+    getUserImageFromSnapshot(pointer) {
+      if (pointer?.user_image) {
+        return pointer.user_image;
+      }
+      return require('@/assets/maternity.png');
+    },
+
+    formatMonthYear(monthYear) {
+      if (!monthYear) return '';
+      const date = new Date(monthYear + '-01');
+      return date.toLocaleDateString('id-ID', { 
+        year: 'numeric', 
+        month: 'long' 
+      });
+    },
+
+    getRankClass(index) {
+      if (index === 0) return 'rank-gold';
+      if (index === 1) return 'rank-silver';
+      if (index === 2) return 'rank-bronze';
+      return 'rank-default';
+    },
+
+    getRankIcon(index) {
+      if (index === 0) return 'mdi mdi-trophy';
+      if (index === 1) return 'mdi mdi-medal';
+      if (index === 2) return 'mdi mdi-medal-outline';
+      return '';
+    },
+
+    success(kata) {
+      const Toast = this.$swal.mixin({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+          toast.addEventListener("mouseenter", this.$swal.stopTimer);
+          toast.addEventListener("mouseleave", this.$swal.resumeTimer);
+        },
+      });
+      Toast.fire({
+        icon: "success",
+        title: kata,
+      });
+    },
+
+    error(kata) {
+      const Toast = this.$swal.mixin({
+        toast: true,
+        position: "top-end",
+        showConfirmButton: false,
+        timer: 3000,
+        timerProgressBar: true,
+        didOpen: (toast) => {
+          toast.addEventListener("mouseenter", this.$swal.stopTimer);
+          toast.addEventListener("mouseleave", this.$swal.resumeTimer);
+        },
+      });
+      Toast.fire({
+        icon: "error",
+        title: kata,
+      });
+    }
   },
   mounted() {
-    this.loading()
+    this.isLoading = true;
+    
+    this.fetchCurrentPointer().finally(() => {
+      this.isLoading = false;
+    });
   }
 }
 </script>
 
 <style scoped>
+
+.winner-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: linear-gradient(135deg, #FFD700, #FFA500);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+}
+
+.winner-badge i {
+  font-size: 16px;
+}
+
+.pointer-stats {
+  display: flex;
+  gap: 24px;
+  margin: 16px 0;
+  justify-content: center;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: var(--text-dark-grey);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+.stat-value.active {
+  color: #10B981;
+}
+
 .benefit-page {
   min-height: 100vh;
   background: #F5F5F5;
@@ -793,7 +962,7 @@ export default {
   }
 
   .pointer-card {
-    max-width: none;
+    max-width: 200px;
     width: 50%;
     flex: 1;
   }

@@ -201,7 +201,6 @@ export default {
   position: relative;
   z-index: 5;
   background-color: transparent;
-  min-height: 200px;
 }
 
 /* Ensure proper spacing and layout */

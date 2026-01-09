@@ -37,7 +37,9 @@ import NewUserPoints from "@/components/users/NewPoints.vue";
 import UserRewardAdd from "@/components/users/RewardAdd.vue";
 import NewUserRewardAdd from "@/components/users/NewRewardAdd.vue";
 import UserRedeem from "@/components/users/RedeemProduk.vue";
-import UserRedeemHistory from "@/components/users/Redeem.vue";
+import NewRedeemProduk from "@/components/users/NewRedeemProduk.vue";
+// import UserRedeemHistory from "@/components/users/Redeem.vue";
+import NewRedeem from "@/components/users/NewRedeem.vue";
 // import UserCampaign from "@/components/users/Campaign.vue";
 import NewUserCampaign from "@/components/users/NewCampaign.vue";
 // import UserCampaignDetail from "@/components/users/CampaignDetail.vue";
@@ -86,6 +88,7 @@ import routesBanner from "@/components/master/banner/routes";
 import routesArticle from "@/components/master/article/routes";
 import routesWaGroup from "@/components/master/wa-group/routes";
 import routesPointersOfMonth from "@/components/master/pointers-of-month/routes";
+import routesInformationEvents from "@/components/master/information-events/routes";
 
 import Event from "@/components/master/event/Index";
 import EventEmployee from "@/components/master/event-employee/Index";
@@ -439,12 +442,28 @@ const routes = [
     component: UserRedeem
   },
   {
+    path: '/user/redeem-produk',
+    meta: {
+      title: "BERT - Redeem Produk",
+    },
+    name: "NewRedeemProduk",
+    component: NewRedeemProduk
+  },
+  // {
+  //   path: '/user/redeem-history',
+  //   meta: {
+  //     title: "BERT",
+  //   },
+  //   name: "UserRedeemHistory",
+  //   component: UserRedeemHistory
+  // },
+  {
     path: '/user/redeem-history',
     meta: {
-      title: "BERT",
+      title: "BERT - Riwayat Redeem",
     },
-    name: "UserRedeemHistory",
-    component: UserRedeemHistory
+    name: "NewRedeem",
+    component: NewRedeem
   },
 
   {
@@ -820,6 +839,15 @@ const routes = [
     },
     children:routesPointersOfMonth,
     component: PointersOfMonth
+  },
+
+  {
+    path: '/information-events',
+    meta: {
+      title: "BERT - Information Events",
+    },
+    children:routesInformationEvents,
+    component: () => import("@/components/master/information-events/RouterContainer.vue")
   },
 
 ]

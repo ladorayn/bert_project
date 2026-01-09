@@ -679,7 +679,9 @@ export default {
   }
 
   .pointer-card {
-    max-width: 100%;
+    max-width: 280px;
+    width: 50%;
+    flex: 1;
   }
 
   .pointer-image-header {
