@@ -17,7 +17,7 @@
     </div>
 
     <!-- Search Bar -->
-    <div class="search-section">
+    <!-- <div class="search-section">
       <div class="search-wrapper">
         <i class="mdi mdi-magnify search-icon"></i>
         <input 
@@ -27,7 +27,7 @@
           v-model="searchQuery"
         />
       </div>
-    </div>
+    </div> -->
 
     <!-- Navigation Menu -->
     <nav class="sidebar-nav">
@@ -58,7 +58,7 @@
           </router-link>
         </li>
 
-        <li class="nav-item">
+        <!-- <li class="nav-item">
           <router-link 
             to="/user/campaign" 
             class="nav-link"
@@ -69,7 +69,7 @@
             </div>
             <span class="nav-text">Campaign</span>
           </router-link>
-        </li>
+        </li> -->
 
         <li class="nav-item">
           <router-link 

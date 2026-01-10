@@ -164,6 +164,36 @@
         </div>
       </div>
     </div>
+
+    <!-- Toast Notifications -->
+    <div class="toast-container">
+      <div 
+        v-for="toast in toasts" 
+        :key="toast.id"
+        class="toast"
+        :class="{
+          'toast-success': toast.type === 'success',
+          'toast-warning': toast.type === 'warning',
+          'toast-error': toast.type === 'error'
+        }"
+        @click="removeToast(toast.id)"
+      >
+        <div class="toast-content">
+          <i 
+            class="toast-icon"
+            :class="{
+              'mdi mdi-check-circle': toast.type === 'success',
+              'mdi mdi-alert-circle': toast.type === 'warning',
+              'mdi mdi-close-circle': toast.type === 'error'
+            }"
+          ></i>
+          <span class="toast-message">{{ toast.message }}</span>
+        </div>
+        <button class="toast-close" @click.stop="removeToast(toast.id)">
+          <i class="mdi mdi-close"></i>
+        </button>
+      </div>
+    </div>
   </PageLayout>
 </template>
 
@@ -181,7 +211,8 @@ export default {
       bannerItems: [],
       events: [],
       showEventDetail: false,
-      selectedEvent: {}
+      selectedEvent: {},
+      toasts: []
     };
   },
   methods: {
@@ -272,9 +303,72 @@ export default {
       }
     },
 
-    openEventLink(link) {
-      if (link) {
-        window.open(link, '_blank');
+    shareEvent(event) {
+      if (event.link_event) {
+        // Copy the event link to clipboard
+        this.copyToClipboard(event.link_event);
+      } else {
+        // If no link_event, show a message
+        this.showToast('Event link tidak tersedia', 'warning');
+      }
+    },
+
+    copyToClipboard(text) {
+      // Try using the modern Clipboard API first
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          this.showToast('Link berhasil disalin!', 'success');
+        }).catch(() => {
+          this.fallbackCopyToClipboard(text);
+        });
+      } else {
+        // Fallback for older browsers or non-secure contexts
+        this.fallbackCopyToClipboard(text);
+      }
+    },
+
+    fallbackCopyToClipboard(text) {
+      // Create a temporary textarea element
+      const textArea = document.createElement('textarea');
+      textArea.value = text;
+      textArea.style.position = 'fixed';
+      textArea.style.left = '-999999px';
+      textArea.style.top = '-999999px';
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      
+      try {
+        document.execCommand('copy');
+        this.showToast('Link berhasil disalin!', 'success');
+      } catch (err) {
+        this.showToast('Gagal menyalin link', 'error');
+      } finally {
+        document.body.removeChild(textArea);
+      }
+    },
+
+    showToast(message, type = 'success') {
+      // Create toast notification
+      const toast = {
+        id: Date.now(),
+        message: message,
+        type: type,
+        show: true
+      };
+      
+      this.toasts.push(toast);
+      
+      // Auto remove toast after 3 seconds
+      setTimeout(() => {
+        this.removeToast(toast.id);
+      }, 3000);
+    },
+
+    removeToast(toastId) {
+      const index = this.toasts.findIndex(toast => toast.id === toastId);
+      if (index > -1) {
+        this.toasts.splice(index, 1);
       }
     },
 
@@ -282,71 +376,6 @@ export default {
       // Show toast notification
       this.showToast('Event berhasil ditambahkan ke kalender!', 'success');
       this.addToGoogleCalendar(event);
-    },
-
-    shareEvent(event) {
-      // Create shareable link
-      const eventUrl = `${window.location.origin}/event/${event.id}`;
-      
-      // Copy to clipboard
-      if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(eventUrl).then(() => {
-          this.showToast('Link event berhasil disalin!', 'success');
-        }).catch(() => {
-          this.fallbackCopyTextToClipboard(eventUrl);
-        });
-      } else {
-        this.fallbackCopyTextToClipboard(eventUrl);
-      }
-    },
-
-    fallbackCopyTextToClipboard(text) {
-      const textArea = document.createElement("textarea");
-      textArea.value = text;
-      textArea.style.top = "0";
-      textArea.style.left = "0";
-      textArea.style.position = "fixed";
-      document.body.appendChild(textArea);
-      textArea.focus();
-      textArea.select();
-      
-      try {
-        document.execCommand('copy');
-        this.showToast('Link event berhasil disalin!', 'success');
-      } catch (err) {
-        this.showToast('Gagal menyalin link. Silakan salin manual.', 'error');
-      }
-      
-      document.body.removeChild(textArea);
-    },
-
-    showToast(message, type = 'info') {
-      // Simple toast notification - you can replace this with your preferred toast library
-      const toast = document.createElement('div');
-      toast.className = `toast toast-${type}`;
-      toast.textContent = message;
-      toast.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        background: ${type === 'success' ? '#10B981' : type === 'error' ? '#EF4444' : '#3B82F6'};
-        color: white;
-        padding: 12px 20px;
-        border-radius: 8px;
-        z-index: 10000;
-        font-weight: 600;
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-        animation: slideInRight 0.3s ease;
-      `;
-      
-      document.body.appendChild(toast);
-      
-      setTimeout(() => {
-        toast.style.animation = 'slideOutRight 0.3s ease';
-        setTimeout(() => {
-          document.body.removeChild(toast);
-        }, 300);
-      }, 3000);
     },
 
     // Calendar integration methods
@@ -859,6 +888,202 @@ export default {
 }
 
 /* ========================================= */
+/* TOAST NOTIFICATION STYLES                 */
+/* ========================================= */
+.toast-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 10000;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  pointer-events: none;
+}
+
+.toast {
+  background: white;
+  border-radius: 12px;
+  padding: 16px 20px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-width: 300px;
+  max-width: 400px;
+  pointer-events: auto;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  animation: slideInRight 0.3s ease;
+  border-left: 4px solid #E5E7EB;
+}
+
+.toast:hover {
+  transform: translateX(-4px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
+}
+
+.toast-success {
+  border-left-color: #10B981;
+  background: linear-gradient(135deg, #ECFDF5 0%, #F0FDF4 100%);
+}
+
+.toast-warning {
+  border-left-color: #F59E0B;
+  background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+}
+
+.toast-error {
+  border-left-color: #EF4444;
+  background: linear-gradient(135deg, #FEF2F2 0%, #FECACA 100%);
+}
+
+.toast-content {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex: 1;
+}
+
+.toast-icon {
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.toast-success .toast-icon {
+  color: #10B981;
+}
+
+.toast-warning .toast-icon {
+  color: #F59E0B;
+}
+
+.toast-error .toast-icon {
+  color: #EF4444;
+}
+
+.toast-message {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #374151;
+  line-height: 1.4;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  color: #9CA3AF;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+  font-size: 1rem;
+  flex-shrink: 0;
+  margin-left: 8px;
+}
+
+.toast-close:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: #6B7280;
+}
+
+/* Toast animations */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideOutRight {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+/* ========================================= */
+/* CALENDAR INTEGRATION STYLES               */
+/* ========================================= */
+.calendar-integration {
+  margin-top: 24px;
+  padding-top: 24px;
+  border-top: 1px solid #F3F4F6;
+}
+
+.calendar-integration h4 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 16px 0;
+}
+
+.calendar-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.calendar-buttons .btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  border: 2px solid;
+  background: white;
+  flex: 1;
+  justify-content: center;
+  min-width: 140px;
+}
+
+.btn-outline-primary {
+  color: #4285F4;
+  border-color: #4285F4;
+}
+
+.btn-outline-primary:hover {
+  background: #4285F4;
+  color: white;
+  transform: translateY(-1px);
+}
+
+.btn-outline-info {
+  color: #0078D4;
+  border-color: #0078D4;
+}
+
+.btn-outline-info:hover {
+  background: #0078D4;
+  color: white;
+  transform: translateY(-1px);
+}
+
+.btn-outline-secondary {
+  color: #6B7280;
+  border-color: #6B7280;
+}
+
+.btn-outline-secondary:hover {
+  background: #6B7280;
+  color: white;
+  transform: translateY(-1px);
+}
+
+/* ========================================= */
 /* TOAST ANIMATIONS                          */
 /* ========================================= */
 @keyframes slideInRight {
@@ -1048,6 +1273,24 @@ export default {
   .btn-secondary,
   .btn-primary {
     width: 100%;
+  }
+
+  /* Toast Mobile */
+  .toast-container {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    align-items: stretch;
+  }
+  
+  .toast {
+    min-width: auto;
+    max-width: none;
+    width: 100%;
+  }
+  
+  .toast-message {
+    font-size: 0.85rem;
   }
 }
 

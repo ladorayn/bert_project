@@ -41,11 +41,11 @@ import NewRedeemProduk from "@/components/users/NewRedeemProduk.vue";
 // import UserRedeemHistory from "@/components/users/Redeem.vue";
 import NewRedeem from "@/components/users/NewRedeem.vue";
 // import UserCampaign from "@/components/users/Campaign.vue";
-import NewUserCampaign from "@/components/users/NewCampaign.vue";
+// import NewUserCampaign from "@/components/users/NewCampaign.vue";
 // import UserCampaignDetail from "@/components/users/CampaignDetail.vue";
-import NewUserCampaignDetail from "@/components/users/NewCampaignDetail.vue";
+// import NewUserCampaignDetail from "@/components/users/NewCampaignDetail.vue";
 // import UserCampaignHistory from "@/components/users/CampaignHistory.vue";
-import NewUserCampaignHistory from "@/components/users/NewCampaignHistory.vue";
+// import NewUserCampaignHistory from "@/components/users/NewCampaignHistory.vue";
 import ChangePassword from "@/components/users/ChangePassword.vue";
 import NewFAQ from "@/components/users/NewFAQ.vue";
 import ContactUs from "@/components/support/ContactUs.vue";
@@ -466,31 +466,31 @@ const routes = [
     component: NewRedeem
   },
 
-  {
-    path: '/user/campaign',
-    meta: {
-      title: "BERT - Campaign",
-    },
-    name: "UserCampaign",
-    component: NewUserCampaign
-  },
-  {
-    path: '/user/campaign-detail/:id',
-    meta: {
-      title: "BERT - Campaign Detail",
-    },
-    name: "UserCampaignDetail",
-    component: NewUserCampaignDetail
-  },
+  // {
+  //   path: '/user/campaign',
+  //   meta: {
+  //     title: "BERT - Campaign",
+  //   },
+  //   name: "UserCampaign",
+  //   component: NewUserCampaign
+  // },
+  // {
+  //   path: '/user/campaign-detail/:id',
+  //   meta: {
+  //     title: "BERT - Campaign Detail",
+  //   },
+  //   name: "UserCampaignDetail",
+  //   component: NewUserCampaignDetail
+  // },
 
-  {
-    path: '/user/campaign-history',
-    meta: {
-      title: "BERT - Campaign History",
-    },
-    name: "UserCampaignHistory",
-    component: NewUserCampaignHistory
-  },
+  // {
+  //   path: '/user/campaign-history',
+  //   meta: {
+  //     title: "BERT - Campaign History",
+  //   },
+  //   name: "UserCampaignHistory",
+  //   component: NewUserCampaignHistory
+  // },
 
   
   {
