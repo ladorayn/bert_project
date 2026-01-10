@@ -195,6 +195,8 @@
         </div>
       </section>
 
+      <!-- Portfolio Section - Commented for future use -->
+      <!-- 
       <section class="portfolio-section">
         <div class="section-container">
           <div class="portfolio-wrapper">
@@ -246,6 +248,139 @@
           </div>
         </div>
       </section>
+      -->
+
+      <!-- Articles Section -->
+      <section class="articles-section">
+        <div class="section-container">
+          <div class="section-header">
+            <h2 class="section-title">Artikel Terbaru</h2>
+          </div>
+          
+          <div v-if="articles.length > 0">
+            <!-- Single Article - Featured Layout -->
+            <div v-if="articles.length === 1" class="articles-featured">
+              <div class="featured-article-card">
+                <div class="featured-article-image">
+                  <img :src="articles[0].image || require('@/assets/cta-background.png')" :alt="articles[0].title" class="featured-article-photo" />
+                  <div class="featured-article-overlay">
+                    <div class="featured-article-category">Artikel Terbaru</div>
+                  </div>
+                </div>
+                
+                <div class="featured-article-content">
+                  <div class="featured-article-header">
+                    <h3 class="featured-article-title">{{ articles[0].title }}</h3>
+                  </div>
+                  
+                  <div class="featured-article-footer">
+                    <a :href="articles[0].link" target="_blank" rel="noopener noreferrer" class="featured-read-more-button">
+                      <span>Baca Selengkapnya</span>
+                      <i class="mdi mdi-arrow-right"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- 2-3 Articles - Grid Layout -->
+            <div v-else-if="articles.length <= 3" class="articles-grid">
+              <div v-for="(article, index) in articles" :key="index" class="article-card">
+                <div class="article-image">
+                  <img :src="article.image || require('@/assets/cta-background.png')" :alt="article.title" class="article-photo" />
+                  <div class="article-overlay">
+                    <div class="article-category">Artikel</div>
+                  </div>
+                </div>
+                
+                <div class="article-content">
+                  <div class="article-header">
+                    <h4 class="article-title">{{ article.title }}</h4>
+                  </div>
+                  
+                  <div class="article-footer">
+                    <a :href="article.link" target="_blank" rel="noopener noreferrer" class="read-more-button">
+                      <span>Selengkapnya</span>
+                      <i class="mdi mdi-arrow-right"></i>
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- >3 Articles - Carousel Layout -->
+            <div v-else class="articles-carousel">
+              <div class="articles-wrapper">
+                
+                <button class="carousel-btn prev-floating" @click="prevArticles" :disabled="articleIndex === 0">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="15,18 9,12 15,6"></polyline>
+                  </svg>
+                </button>
+
+                <div class="articles-slider-container">
+                  <div 
+                    class="articles-slider" 
+                    :style="{ 
+                      transform: `translateX(${articleTranslateX}px)`,
+                      transition: `transform ${articleTransitionDuration}s ease` 
+                    }"
+                  >
+                    <div 
+                      v-for="(article, index) in articles" 
+                      :key="index"
+                      class="articles-item"
+                      :style="{ width: articleItemWidth + 'px' }"
+                    >
+                      <div class="article-card">
+                        <div class="article-image">
+                          <img :src="article.image || require('@/assets/cta-background.png')" :alt="article.title" class="article-photo" />
+                          <div class="article-overlay">
+                            <div class="article-category">Artikel</div>
+                          </div>
+                        </div>
+                        
+                        <div class="article-content">
+                          <div class="article-header">
+                            <h4 class="article-title">{{ article.title }}</h4>
+                          </div>
+                          
+                          <div class="article-footer">
+                            <a :href="article.link" target="_blank" rel="noopener noreferrer" class="read-more-button">
+                              <span>Selengkapnya</span>
+                              <i class="mdi mdi-arrow-right"></i>
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                <button class="carousel-btn next-floating" @click="nextArticles" :disabled="articleIndex >= maxArticleIndex">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="9,18 15,12 9,6"></polyline>
+                  </svg>
+                </button>
+
+              </div>
+            </div>
+          </div>
+
+          <!-- Empty State for Articles -->
+          <div v-else class="articles-empty-state">
+            <div class="empty-state-content">
+              <div class="empty-state-icon">
+                <i class="mdi mdi-newspaper-variant-outline"></i>
+              </div>
+              <h3 class="empty-state-title">Belum Ada Artikel</h3>
+              <p class="empty-state-description">
+                Saat ini belum ada artikel yang tersedia. Silakan cek kembali nanti untuk membaca artikel-artikel menarik.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section class="cta-section">
         <div class="cta-container">
@@ -285,8 +420,16 @@ export default {
     return {
       isLoading: false,
       isMobile: false,
+      articles: [], // Added for articles
       
-      // Portfolio Carousel State
+      // Article Carousel State
+      articleTranslateX: 0,
+      articleItemWidth: 0,
+      articleIndex: 0,
+      articleTransitionDuration: 0.3,
+      isArticleAnimating: false,
+      
+      // Portfolio Carousel State (commented for future use)
       portfolioTranslateX: 0,
       portfolioItemWidth: 0,
       portfolioIndex: 0,
@@ -322,10 +465,17 @@ export default {
       ]
     }
   },
+  computed: {
+    maxArticleIndex() {
+      const itemsVisible = this.isMobile ? 1 : 3;
+      return Math.max(0, this.articles.length - itemsVisible);
+    }
+  },
   methods: {
     checkScreenSize() {
       this.isMobile = window.innerWidth <= 768
       this.calculatePortfolioItemWidth()
+      this.calculateArticleItemWidth()
     },
     calculatePortfolioItemWidth() {
       this.$nextTick(() => {
@@ -401,10 +551,110 @@ export default {
     },
     // ----------------------------
 
+    // Article Carousel Methods
+    calculateArticleItemWidth() {
+      this.$nextTick(() => {
+        const container = this.$el?.querySelector('.articles-slider-container')
+        if (container) {
+          const containerWidth = container.offsetWidth
+          const itemsVisible = this.isMobile ? 1 : 3 
+          this.articleItemWidth = containerWidth / itemsVisible
+          this.articleTranslateX = -(this.articleIndex * this.articleItemWidth)
+        }
+      })
+    },
+
+    nextArticles() {
+      if (this.isArticleAnimating) return
+      this.isArticleAnimating = true
+
+      const itemsToMove = 1
+      this.articleIndex += itemsToMove
+      this.articleTranslateX -= this.articleItemWidth * itemsToMove
+
+      // Check if we reached the end
+      if (this.articleIndex > this.maxArticleIndex) {
+        this.articleIndex = this.maxArticleIndex
+        this.articleTranslateX = -(this.articleIndex * this.articleItemWidth)
+      }
+
+      setTimeout(() => {
+        this.isArticleAnimating = false
+      }, 300)
+    },
+
+    prevArticles() {
+      if (this.isArticleAnimating) return
+      this.isArticleAnimating = true
+
+      const itemsToMove = 1
+      this.articleIndex -= itemsToMove
+      this.articleTranslateX += this.articleItemWidth * itemsToMove
+
+      // Check if we reached the beginning
+      if (this.articleIndex < 0) {
+        this.articleIndex = 0
+        this.articleTranslateX = 0
+      }
+
+      setTimeout(() => {
+        this.isArticleAnimating = false
+      }, 300)
+    },
+
+    loadArticles() {
+      const baseURI = this.$settings.endPoint + "get-article";
+      this.isLoading = true;
+      return this.$http
+        .get(
+          baseURI +
+          `?limit=10&page=1&sort_field=&sort_type=&title=&link=&priority=`,
+          {
+            timeout: 10000,
+            'headers': {
+              'AppToken': this.$settings.jwtSecret,
+            }
+          }
+        )
+        .then((response) => {
+          this.isLoading = false;
+          this.articles = response.data.datas || [];
+          console.log('Articles loaded:', this.articles.length, this.articles)
+          // Recalculate carousel after articles are loaded
+          this.$nextTick(() => {
+            this.calculateArticleItemWidth();
+          });
+        }).catch(error => {
+          this.isLoading = false;
+          console.log('Error loading articles:', error);
+          this.handleError(error);
+        });
+    },
+
+    handleError(error) {
+      if (error.response) {
+        if (error.response.status === 422) {
+          console.error('Validation error:', error.response.data.errors);
+        } else if (error.response.status === 500) {
+          console.error('Server error');
+        } else if (error.response.status === 401) {
+          console.error('Unauthorized error');
+        } else {
+          console.error('Page not found');
+        }
+      }
+    },
+
     loading() {
       this.checkScreenSize()
       window.addEventListener('resize', this.checkScreenSize)
-      // Removed the this.loading() delay for the calculation to ensure it runs immediately
+      // Load articles when component loads
+      this.loadArticles()
+      // Article carousel calculation
+      setTimeout(() => {
+          this.calculateArticleItemWidth()
+      }, 100)
+      // Portfolio calculation (commented for future use)
       setTimeout(() => {
           this.calculatePortfolioItemWidth()
       }, 100)
@@ -753,6 +1003,324 @@ export default {
   right: -24px;
 }
 
+/* Articles Section */
+.articles-section {
+  padding: var(--space-16) 0;
+  background: white;
+}
+
+/* Featured Article Layout (1 article) */
+.articles-featured {
+  display: flex;
+  justify-content: center;
+}
+
+.featured-article-card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-8);
+  max-width: 800px;
+  width: 100%;
+  background: white;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.3s ease;
+}
+
+.featured-article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-xl);
+}
+
+.featured-article-image {
+  position: relative;
+  height: 300px;
+  overflow: hidden;
+}
+
+.featured-article-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.featured-article-card:hover .featured-article-photo {
+  transform: scale(1.05);
+}
+
+.featured-article-overlay {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+}
+
+.featured-article-category {
+  background: rgba(249, 166, 25, 0.9);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+.featured-article-content {
+  padding: var(--space-8);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.featured-article-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0 0 var(--space-6) 0;
+  line-height: 1.3;
+}
+
+.featured-article-footer {
+  margin-top: auto;
+}
+
+.featured-read-more-button {
+  background: var(--yellow-main);
+  color: white;
+  text-decoration: none;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 1rem;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.3s ease;
+}
+
+.featured-read-more-button:hover {
+  background: var(--yellow-soft);
+  color: white;
+  text-decoration: none;
+  transform: translateY(-2px);
+}
+
+/* Grid Layout (2-3 articles) */
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: var(--space-6);
+}
+
+.article-card {
+  background: white;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: all 0.3s ease;
+  border: 1px solid #f0f0f0;
+}
+
+.article-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.article-image {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+}
+
+.article-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.article-card:hover .article-photo {
+  transform: scale(1.05);
+}
+
+.article-overlay {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+}
+
+.article-category {
+  background: rgba(249, 166, 25, 0.9);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  backdrop-filter: blur(10px);
+}
+
+.article-content {
+  padding: 20px;
+}
+
+.article-header {
+  margin-bottom: 16px;
+}
+
+.article-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0;
+  line-height: 1.4;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.article-footer {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  padding-top: 16px;
+  border-top: 1px solid #F3F4F6;
+}
+
+.read-more-button {
+  background: var(--yellow-main);
+  color: white;
+  text-decoration: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.3s ease;
+}
+
+.read-more-button:hover {
+  background: var(--yellow-soft);
+  color: white;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.read-more-button i {
+  font-size: 1rem;
+}
+
+/* Carousel Layout (>3 articles) - Based on Portfolio Section */
+.articles-carousel {
+  background: white;
+}
+
+.articles-wrapper {
+  position: relative;
+  padding: 0 var(--space-4);
+}
+
+.articles-slider-container {
+  overflow: hidden;
+  width: 100%;
+  padding: var(--space-2) 0;
+}
+
+.articles-slider {
+  display: flex;
+  width: max-content; 
+  flex-wrap: nowrap; 
+}
+
+.articles-item {
+  flex-shrink: 0; 
+  padding: 0 var(--space-2);
+  box-sizing: border-box;
+}
+
+/* Floating Buttons */
+.carousel-btn {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--yellow-main);
+  border: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all var(--transition-base);
+  
+  /* Floating Logic */
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 10;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.carousel-btn:hover:not(:disabled) {
+  background: var(--yellow-soft);
+  transform: translateY(-50%) scale(1.1);
+  box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+.carousel-btn:disabled {
+  background: #E5E7EB;
+  color: #9CA3AF;
+  cursor: not-allowed;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.prev-floating {
+  left: -24px;
+}
+
+.next-floating {
+  right: -24px;
+}
+
+/* Articles Empty State */
+.articles-empty-state {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  padding: 40px 20px;
+}
+
+.empty-state-content {
+  text-align: center;
+  max-width: 400px;
+}
+
+.empty-state-icon {
+  margin-bottom: 24px;
+}
+
+.empty-state-icon i {
+  font-size: 4rem;
+  color: #D1D5DB;
+}
+
+.empty-state-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #374151;
+  margin: 0 0 12px 0;
+}
+
+.empty-state-description {
+  font-size: 1rem;
+  color: #6B7280;
+  line-height: 1.6;
+  margin: 0;
+}
+
 .empty-section {
   height: 120px;
   background-color: white;
@@ -905,6 +1473,101 @@ export default {
   
   .cta-title {
     font-size: var(--text-2xl);
+  }
+
+  /* Articles Mobile Styles */
+  .articles-section {
+    padding: var(--space-8) 0;
+  }
+
+  /* Featured Article Mobile */
+  .featured-article-card {
+    grid-template-columns: 1fr;
+    max-width: none;
+  }
+  
+  .featured-article-image {
+    height: 200px;
+  }
+  
+  .featured-article-content {
+    padding: var(--space-4);
+  }
+  
+  .featured-article-title {
+    font-size: 1.25rem;
+  }
+  
+  .featured-read-more-button {
+    padding: 12px 24px;
+    font-size: 0.9rem;
+  }
+  
+  /* Grid Mobile */
+  .articles-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  
+  .article-card {
+    border-radius: var(--radius-lg);
+  }
+  
+  .article-image {
+    height: 160px;
+  }
+  
+  .article-content {
+    padding: 16px;
+  }
+  
+  .article-title {
+    font-size: 1rem;
+  }
+  
+  .read-more-button {
+    padding: 8px 16px;
+    font-size: 0.85rem;
+  }
+
+  /* Carousel Mobile */
+  .articles-wrapper {
+    padding: 0 var(--space-2);
+  }
+  
+  .prev-floating {
+    left: 0;
+  }
+
+  .next-floating {
+    right: 0;
+  }
+  
+  .carousel-btn {
+    width: 40px;
+    height: 40px;
+    opacity: 0.9;
+  }
+  
+  .articles-empty-state {
+    min-height: 250px;
+    padding: 20px 10px;
+  }
+  
+  .empty-state-content {
+    max-width: 300px;
+  }
+  
+  .empty-state-icon i {
+    font-size: 3rem;
+  }
+  
+  .empty-state-title {
+    font-size: 1.25rem;
+  }
+  
+  .empty-state-description {
+    font-size: 0.9rem;
   }
 }
 </style>
