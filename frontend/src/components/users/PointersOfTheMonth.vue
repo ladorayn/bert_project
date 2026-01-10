@@ -57,40 +57,6 @@
         </div>
       </div>
     </div>
-
-    <!-- Top Performers Section -->
-    <div class="top-performers-section" v-if="topUsers.length > 0">
-      <div class="section-container">
-        <div class="section-header">
-          <h3 class="section-title">Top Performers</h3>
-          <p class="section-subtitle">Pengguna dengan poin tertinggi bulan ini</p>
-        </div>
-        
-        <div class="performers-list">
-          <div v-for="(pointer, index) in topUsers" :key="pointer.id" class="performer-item">
-            <div class="rank-badge" :class="getRankClass(index)">
-              <span v-if="index < 3">
-                <i :class="getRankIcon(index)"></i>
-              </span>
-              <span v-else>{{ index + 1 }}</span>
-            </div>
-            
-            <div class="performer-avatar">
-              <img :src="getUserImageFromSnapshot(pointer)" :alt="pointer.user_name" class="avatar-photo" />
-            </div>
-            
-            <div class="performer-details">
-              <h4 class="performer-name">{{ pointer.user_name }}</h4>
-            </div>
-            
-            <div class="performer-score">
-              <span class="points-value">{{ formatPoints(pointer.user_points || 0) }}</span>
-              <span class="points-label">BERT's Points</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
   </PageLayout>
 </template>
 
