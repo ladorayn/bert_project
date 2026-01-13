@@ -159,7 +159,7 @@
             
             <div class="service-item">
               <div class="service-image">
-                <img src="@/assets/service-2.svg" alt="Influencer Visit and Product Review" class="service-img" />
+                <img src="@/assets/influencer-visit.jpg" alt="Influencer Visit and Product Review" class="service-img" />
               </div>
               <h3 class="service-title">Influencer Visit and Product Review</h3>
             </div>
@@ -180,7 +180,7 @@
             
             <div class="service-item">
               <div class="service-image">
-                <img src="@/assets/service-5.svg" alt="Giveaway, Survey, and Product Sampling" class="service-img" />
+                <img src="@/assets/giveaway-survey.jpg" alt="Giveaway, Survey, and Product Sampling" class="service-img" />
               </div>
               <h3 class="service-title">Giveaway, Survey, and Product Sampling</h3>
             </div>
@@ -901,9 +901,20 @@ export default {
   text-align: center;
 }
 
+.service-image {
+  width: 100%;
+  height: 280px; /* Portrait height - taller than width */
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  margin-bottom: var(--space-4);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
 .service-img {
   width: 100%;
+  height: 100%;
   object-fit: cover;
+  object-position: center;
 }
 
 .service-title {
@@ -1120,6 +1131,9 @@ export default {
   box-shadow: var(--shadow-md);
   transition: all 0.3s ease;
   border: 1px solid #f0f0f0;
+  height: 320px; /* Fixed height for consistency */
+  display: flex;
+  flex-direction: column;
 }
 
 .article-card:hover {
@@ -1162,6 +1176,10 @@ export default {
 
 .article-content {
   padding: 20px;
+  flex: 1; /* Takes remaining space */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between; /* Distributes space evenly */
 }
 
 .article-header {
@@ -1175,9 +1193,10 @@ export default {
   margin: 0;
   line-height: 1.4;
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 3; /* Allow up to 3 lines */
   -webkit-box-orient: vertical;
   overflow: hidden;
+  min-height: 4.2rem; /* Fixed height for 3 lines (1.4 * 1.1rem * 3) */
 }
 
 .article-footer {
@@ -1439,9 +1458,14 @@ export default {
     text-align: center;
   }
   
+  .service-image {
+    height: 200px; /* Shorter height for mobile but still portrait */
+    margin-bottom: var(--space-3);
+  }
+  
   .service-img {
     width: 100%;
-    height: 120px;
+    height: 100%;
     object-fit: cover;
     border-radius: var(--radius-lg);
   }
@@ -1511,6 +1535,7 @@ export default {
   
   .article-card {
     border-radius: var(--radius-lg);
+    height: 280px; /* Fixed height for mobile consistency */
   }
   
   .article-image {
@@ -1523,6 +1548,8 @@ export default {
   
   .article-title {
     font-size: 1rem;
+    min-height: 3rem; /* Fixed height for mobile (1.4 * 1rem * 2 lines) */
+    -webkit-line-clamp: 2; /* 2 lines on mobile */
   }
   
   .read-more-button {

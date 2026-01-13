@@ -224,9 +224,9 @@
                           </div>
 
 
-                        <div v-if="errors.images">
+                        <div v-if="errors.image">
                           <div
-                            v-for="error in errors.images"
+                            v-for="error in errors.image"
                             :key="error"
                             class="alert alert-primary"
                             role="alert"
@@ -318,8 +318,21 @@ export default {
     },
 
     handleFileUpload(event) {
-      this.images = event.target.files[0];
-      this.images_temporary = URL.createObjectURL(this.images);
+      const file = event.target.files[0];
+      if (file) {
+        // Check file size (2MB = 2 * 1024 * 1024 bytes)
+        const maxSize = 2 * 1024 * 1024; // 2MB
+        if (file.size > maxSize) {
+          this.error('Ukuran file terlalu besar. Maksimal 2MB.');
+          this.$refs.images.value = "";
+          this.images = null;
+          this.images_temporary = null;
+          return;
+        }
+        
+        this.images = file;
+        this.images_temporary = URL.createObjectURL(this.images);
+      }
     },
 
     resetForm() {      

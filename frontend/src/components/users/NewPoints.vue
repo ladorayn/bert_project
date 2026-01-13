@@ -8,40 +8,18 @@
     <!-- Points Overview Section -->
     <div class="points-overview-section">
       <div class="points-cards-container">
-        <!-- Award Points Card with Overlay -->
-        <div class="points-card-mini award-points-card">
-          <div class="mini-icon blue">
-            <img src="@/assets/berts-point-award.svg" alt="Award Points" />
-          </div>
-          <div class="mini-content">
-            <div class="mini-number">0</div>
-            <div class="mini-label">Award Points</div>
-          </div>
-          
-          <!-- Coming Soon Overlay for Award Points -->
-          <div class="award-points-overlay">
-            <div class="overlay-content">
-              <div class="lock-icon">
-                <i class="mdi mdi-lock"></i>
-              </div>
-              <div class="overlay-text">
-                <span class="overlay-title">Coming Soon</span>
-                <span class="overlay-subtitle">Segera Hadir</span>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="vertical-divider"></div>
-
-        <!-- Reward Points Card (Normal) -->
-        <div class="points-card-mini">
-          <div class="mini-icon orange">
-            <img src="@/assets/berts-point-reward.svg" alt="Reward Points" />
+        <div class="points-card-mini single-card">
+          <div class="mini-icon" :class="detailUser.community && detailUser.community.community === 'Bert Influencer' ? 'blue' : 'orange'">
+            <img 
+              :src="detailUser.community && detailUser.community.community === 'Bert Influencer' ? require('@/assets/berts-point-award.svg') : require('@/assets/berts-point-reward.svg')" 
+              :alt="detailUser.community && detailUser.community.community === 'Bert Influencer' ? 'Award Points' : 'Reward Points'" 
+            />
           </div>
           <div class="mini-content">
             <div class="mini-number">{{ userPoints.reward_points || 0 }}</div>
-            <div class="mini-label">Reward Points</div>
+            <div class="mini-label">
+              {{ detailUser.community && detailUser.community.community === 'Bert Influencer' ? 'Award Points' : 'Reward Points' }}
+            </div>
           </div>
         </div>
       </div>
@@ -76,7 +54,7 @@
           @click="setActiveTab('redeem')"
           class="action-tab-btn"
         >
-          Redeem Reward Point
+          {{ detailUser.community && detailUser.community.community === 'Bert Influencer' ? 'Redeem Award Point' : 'Redeem Reward Point' }}
         </bert-button>
       </div>
     </div>
@@ -221,7 +199,7 @@ export default {
           // Map the points data based on Home.vue structure
           this.userPoints = {
             award_points: 0, // Always 0 - feature coming soon
-            reward_points: userData.point || 0,
+            reward_points: userData.point || 0, // Changed from reward_points to reward_points
             total_points: userData.point || 0
           };
         })
@@ -485,82 +463,29 @@ export default {
 .points-cards-container {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 0;
   margin-bottom: 24px;
 }
 
 .points-card-mini {
-  flex: 1;
   display: flex;
   align-items: center;
   padding: 20px 32px;
   border: 1px solid #E5E7EB;
   border-radius: 12px;
   background: white;
-  position: relative; /* Added for overlay positioning */
-}
-
-/* Award Points Card with Overlay */
-.award-points-card {
   position: relative;
-  overflow: hidden;
 }
 
-.award-points-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: rgba(0, 0, 0, 0.7);
-  display: flex;
-  align-items: center;
+.points-card-mini.single-card {
+  width: 100%;
   justify-content: center;
-  z-index: 10;
-  backdrop-filter: blur(2px);
-  border-radius: 12px;
-}
-
-.award-points-overlay .overlay-content {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  text-align: center;
-  color: white;
-}
-
-.award-points-overlay .lock-icon {
-  width: 40px;
-  height: 40px;
-  background: rgba(255, 255, 255, 0.2);
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  margin-bottom: 8px;
-  font-size: 20px;
-}
-
-.award-points-overlay .overlay-text {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-.award-points-overlay .overlay-title {
-  font-size: 14px;
-  font-weight: 700;
-  margin-bottom: 2px;
-}
-
-.award-points-overlay .overlay-subtitle {
-  font-size: 12px;
-  opacity: 0.8;
 }
 
 /* Specific Border Rounding to separate the two boxes visually if needed */
 .points-card-mini:first-child {
-  margin-right: 12px;
+  margin-right: 0; /* Removed margin since we only have one card */
 }
 
 .mini-icon {
@@ -935,8 +860,9 @@ export default {
     gap: 12px;
   }
   
-  .points-card-mini {
+  .points-card-mini.single-card {
     width: 100%;
+    max-width: none;
     margin-right: 0 !important;
   }
   

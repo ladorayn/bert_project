@@ -314,8 +314,21 @@ export default {
     },
 
     handleFileUpload(event) {
-      this.image = event.target.files[0];
-      this.images_temporary = URL.createObjectURL(this.image);
+      const file = event.target.files[0];
+      if (file) {
+        // Check file size (2MB = 2 * 1024 * 1024 bytes)
+        const maxSize = 2 * 1024 * 1024; // 2MB
+        if (file.size > maxSize) {
+          this.error('Ukuran file terlalu besar. Maksimal 2MB.');
+          this.$refs.images.value = "";
+          this.image = null;
+          this.images_temporary = null;
+          return;
+        }
+        
+        this.image = file;
+        this.images_temporary = URL.createObjectURL(this.image);
+      }
     },
 
     resetForm() {

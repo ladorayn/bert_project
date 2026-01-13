@@ -240,6 +240,28 @@ class ArticleController extends Controller
         $checkPermission = $this->additional->checkPermission($request, 'ArticleController', 'method_create');
 
         if ($checkPermission) {
+            // Check if POST data was truncated due to file size limits
+            if (empty($_POST) && empty($_FILES) && $_SERVER['CONTENT_LENGTH'] > 0) {
+                $displayMaxSize = ini_get('post_max_size');
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => ['image' => ["File terlalu besar. Maksimal ukuran file adalah {$displayMaxSize}."]]])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
+
+            // Check if required fields are missing due to truncated POST data
+            if (!$request->has('title') && !$request->has('link') && !$request->has('priority') && $_SERVER['CONTENT_LENGTH'] > 0) {
+                $displayMaxSize = ini_get('post_max_size');
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => ['image' => ["File terlalu besar. Maksimal ukuran file adalah {$displayMaxSize}."]]])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
+
             $validator = Validator::make($request->all(), [
                 'title' => 'required|max:255',
                 'link' => 'required|max:255',
@@ -309,6 +331,28 @@ class ArticleController extends Controller
         $checkPermission = $this->additional->checkPermission($request, 'ArticleController', 'method_update');
 
         if ($checkPermission) {
+
+            // Check if POST data was truncated due to file size limits
+            if (empty($_POST) && empty($_FILES) && $_SERVER['CONTENT_LENGTH'] > 0) {
+                $displayMaxSize = ini_get('post_max_size');
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => ['image' => ["File terlalu besar. Maksimal ukuran file adalah {$displayMaxSize}."]]])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
+
+            // Check if required fields are missing due to truncated POST data
+            if (!$request->has('title') && !$request->has('link') && !$request->has('priority') && $_SERVER['CONTENT_LENGTH'] > 0) {
+                $displayMaxSize = ini_get('post_max_size');
+                return response()
+                    ->json(['status' => 422, 'datas' => null, 'errors' => ['image' => ["File terlalu besar. Maksimal ukuran file adalah {$displayMaxSize}."]]])
+                    ->withHeaders([
+                        'Content-Type' => 'application/json',
+                    ])
+                    ->setStatusCode(422);
+            }
 
             $rules = [
                 'title' => 'required|max:255',

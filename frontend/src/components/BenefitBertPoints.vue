@@ -125,7 +125,7 @@
           <div class="benefits-grid">
             <div class="benefit-item">
               <div class="benefit-image">
-                <img src="@/assets/community-photo.png" alt="Kolaborasi dengan brands" class="benefit-photo" />
+                <img src="@/assets/bert-benefit-1.jpg" alt="Kolaborasi dengan brands" class="benefit-photo" />
               </div>
               <div class="benefit-content">
                 <div class="benefit-icon">
@@ -141,7 +141,7 @@
             
             <div class="benefit-item">
               <div class="benefit-image">
-                <img src="@/assets/community-photo.png" alt="Koneksi dan sharing" class="benefit-photo" />
+                <img src="@/assets/bert-benefit-2.jpg" alt="Koneksi dan sharing" class="benefit-photo" />
               </div>
               <div class="benefit-content">
                 <div class="benefit-icon">
@@ -157,7 +157,7 @@
             
             <div class="benefit-item">
               <div class="benefit-image">
-                <img src="@/assets/community-photo.png" alt="Hadiah eksklusif" class="benefit-photo" />
+                <img src="@/assets/bert-benefit-3.png" alt="Hadiah eksklusif" class="benefit-photo" />
               </div>
               <div class="benefit-content">
                 <div class="benefit-icon">
@@ -188,7 +188,7 @@
               </bert-button>
             </div>
             <div class="rewards-visual">
-              <img src="@/assets/claim-reward.svg" alt="Rewards Dashboard" class="rewards-image" />
+              <img src="@/assets/⁠kumpulkan-reward.jpg" alt="Rewards Dashboard" class="rewards-image" />
             </div>
           </div>
         </div>
@@ -199,7 +199,7 @@
         <div class="section-container">
           <div class="campaign-content">
             <div class="rewards-visual">
-              <img src="@/assets/register-now.svg" alt="Rewards Dashboard" class="rewards-image" />
+              <img src="@/assets/ikuti-beragam.jpg" alt="Rewards Dashboard" class="rewards-image" />
             </div>
             <div class="campaign-text">
               <h2 class="campaign-title">
@@ -682,7 +682,7 @@ export default {
 .benefit-item {
   text-align: center;
   background-color: white;
-  padding: 8px 0px 36px 0px;
+  padding: 8px 8px 36px 8px;
   border-radius: 12px;
   box-shadow: var(--shadow-md);
   overflow: hidden; /* Ensures image corners obey border radius */
@@ -693,13 +693,15 @@ export default {
   border-radius: var(--radius-xl);
   overflow: hidden;
   width: 100%;
+  height: 200px; /* Fixed height for consistency */
 }
 
 /* Specific styling for the Main Benefit Image */
 .benefit-image .benefit-photo {
   width: 100%;
-  height: auto;
+  height: 100%;
   object-fit: cover;
+  object-position: center;
   display: block;
 }
 
@@ -764,11 +766,18 @@ export default {
 .rewards-visual {
   display: flex;
   justify-content: center;
+  width: 610px;
+  height: 386px;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
 }
 
 .rewards-image {
-  max-width: 100%;
-  height: auto;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 /* Campaign Section */
@@ -1009,10 +1018,16 @@ export default {
   }
   
   /* Main Image Mobile Size */
+  .benefit-image {
+    height: 160px; /* Consistent height for mobile */
+    margin-bottom: var(--space-4);
+  }
+  
   .benefit-image .benefit-photo {
-    height: 180px; /* Force reasonable height */
     width: 100%;
+    height: 100%;
     object-fit: cover;
+    object-position: center;
   }
   
   /* Icon Mobile Size */
@@ -1037,6 +1052,9 @@ export default {
   .rewards-visual,
   .campaign-visual {
     order: -1;
+    width: 100%;
+    height: 250px;
+    max-width: 100%;
   }
 
   .rewards-title,
@@ -1046,8 +1064,9 @@ export default {
   }
 
   .rewards-image {
-    max-width: 100%;
-    height: auto;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
   
   .campaign-photo {
