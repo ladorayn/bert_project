@@ -54,21 +54,7 @@
                     />
                     <i class="password-toggle mdi mdi-eye" @click="togglePassword('new-password')"></i>
                   </div>
-                  <!-- Password Requirements -->
-                  <div class="password-requirements">
-                    <div class="requirement" :class="{ 'valid': hasMinLength }">
-                      <i class="mdi mdi-check-circle"></i>
-                      Minimal 8 Karakter
-                    </div>
-                    <div class="requirement" :class="{ 'valid': hasUpperLower }">
-                      <i class="mdi mdi-check-circle"></i>
-                      Gabungan Huruf, Angka, & Karakter Khusus
-                    </div>
-                    <div class="requirement" :class="{ 'valid': hasCapital }">
-                      <i class="mdi mdi-check-circle"></i>
-                      Huruf Kapital
-                    </div>
-                  </div>
+
                 </div>
 
                 <div class="form-group">
@@ -94,7 +80,7 @@
                     size="lg"
                     :full-width="true"
                     :loading="isLoading"
-                    :disabled="isLoading || !isPasswordValid"
+                    :disabled="isLoading"
                   >
                     Selanjutnya
                   </bert-button>
@@ -136,21 +122,7 @@
                 />
                 <i class="password-toggle mdi mdi-eye" @click="togglePassword('mobile-new-password')"></i>
               </div>
-              <!-- Password Requirements -->
-              <div class="password-requirements">
-                <div class="requirement" :class="{ 'valid': hasMinLength }">
-                  <i class="mdi mdi-check-circle"></i>
-                  Minimal 8 Karakter
-                </div>
-                <div class="requirement" :class="{ 'valid': hasUpperLower }">
-                  <i class="mdi mdi-check-circle"></i>
-                  Gabungan Huruf, Angka, & Karakter Khusus
-                </div>
-                <div class="requirement" :class="{ 'valid': hasCapital }">
-                  <i class="mdi mdi-check-circle"></i>
-                  Huruf Kapital
-                </div>
-              </div>
+
             </div>
 
             <div class="mobile-form-group">
@@ -176,7 +148,7 @@
                 size="lg"
                 :full-width="true"
                 :loading="isLoading"
-                :disabled="isLoading || !isPasswordValid"
+                :disabled="isLoading"
               >
                 Selanjutnya
               </bert-button>
@@ -184,7 +156,7 @@
 
             <!-- Register Link -->
             <div class="mobile-register-link">
-              Belum Punya Akun? <router-link to="/registration" class="link-primary">Daftar Disini</router-link>
+              Belum Punya Akun? <router-link to="/registrasi" class="link-primary">Daftar Disini</router-link>
             </div>
           </form>
         </div>
@@ -229,23 +201,7 @@ export default {
     };
   },
   computed: {
-    hasMinLength() {
-      return this.forms.password.length >= 8;
-    },
-    hasUpperLower() {
-      return /[a-z]/.test(this.forms.password) && 
-             /[0-9]/.test(this.forms.password) && 
-             /[^a-zA-Z0-9]/.test(this.forms.password);
-    },
-    hasCapital() {
-      return /[A-Z]/.test(this.forms.password);
-    },
-    isPasswordValid() {
-      return this.hasMinLength && 
-             this.hasUpperLower && 
-             this.hasCapital && 
-             this.forms.password === this.forms.password_confirmation;
-    }
+    // Removed password validation - users can set any password
   },
   methods: {
     goBack() {
@@ -255,11 +211,6 @@ export default {
     submitPasswordReset() {
       if (this.forms.password !== this.forms.password_confirmation) {
         this.error("Konfirmasi kata sandi tidak cocok");
-        return;
-      }
-
-      if (!this.isPasswordValid) {
-        this.error("Kata sandi tidak memenuhi persyaratan");
         return;
       }
 

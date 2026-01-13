@@ -108,21 +108,7 @@
                     />
                     <i class="password-toggle mdi mdi-eye" @click="togglePassword('password')"></i>
                   </div>
-                  <!-- Password Requirements -->
-                  <div class="password-requirements">
-                    <div class="requirement" :class="{ 'valid': hasMinLength }">
-                      <i class="mdi mdi-check-circle"></i>
-                      Minimal 8 Karakter
-                    </div>
-                    <div class="requirement" :class="{ 'valid': hasUpperLower }">
-                      <i class="mdi mdi-check-circle"></i>
-                      Gabungan Huruf, Angka, & Karakter Khusus
-                    </div>
-                    <div class="requirement" :class="{ 'valid': hasCapital }">
-                      <i class="mdi mdi-check-circle"></i>
-                      Huruf Kapital
-                    </div>
-                  </div>
+
                 </div>
 
                 <div class="form-group">
@@ -154,7 +140,7 @@
                   size="lg"
                   :full-width="true"
                   :loading="isLoading"
-                  :disabled="isLoading || !isPasswordValid"
+                  :disabled="isLoading"
                 >
                   Daftar
                 </bert-button>
@@ -255,21 +241,7 @@
                 />
                 <i class="password-toggle mdi mdi-eye" @click="togglePassword('mobile-password')"></i>
               </div>
-              <!-- Password Requirements -->
-              <div class="password-requirements">
-                <div class="requirement" :class="{ 'valid': hasMinLength }">
-                  <i class="mdi mdi-check-circle"></i>
-                  Minimal 8 Karakter
-                </div>
-                <div class="requirement" :class="{ 'valid': hasUpperLower }">
-                  <i class="mdi mdi-check-circle"></i>
-                  Gabungan Huruf, Angka, & Karakter Khusus
-                </div>
-                <div class="requirement" :class="{ 'valid': hasCapital }">
-                  <i class="mdi mdi-check-circle"></i>
-                  Huruf Kapital
-                </div>
-              </div>
+
             </div>
 
             <div class="mobile-form-group">
@@ -300,7 +272,7 @@
                 size="lg"
                 :full-width="true"
                 :loading="isLoading"
-                :disabled="isLoading || !isPasswordValid"
+                :disabled="isLoading"
               >
                 Daftar
               </bert-button>
@@ -354,23 +326,7 @@ export default {
     };
   },
   computed: {
-    hasMinLength() {
-      return this.forms.password.length >= 8;
-    },
-    hasUpperLower() {
-      return /[a-z]/.test(this.forms.password) && 
-             /[0-9]/.test(this.forms.password) && 
-             /[^a-zA-Z0-9]/.test(this.forms.password);
-    },
-    hasCapital() {
-      return /[A-Z]/.test(this.forms.password);
-    },
-    isPasswordValid() {
-      return this.hasMinLength && 
-             this.hasUpperLower && 
-             this.hasCapital && 
-             this.forms.password === this.forms.password_konf;
-    }
+    // Removed password validation - users can set any password
   },
   methods: {
     loadItems() {
@@ -412,14 +368,9 @@ export default {
 
     submitData() {
       if (this.forms.name.trim()) {
-        // Check password validation
+        // Check password confirmation match
         if (this.forms.password !== this.forms.password_konf) {
           this.error("Konfirmasi kata sandi tidak cocok");
-          return;
-        }
-
-        if (!this.isPasswordValid) {
-          this.error("Kata sandi tidak memenuhi persyaratan");
           return;
         }
 
@@ -441,7 +392,7 @@ export default {
             if (response.data.status === 200) {
               this.success("Registrasi berhasil! Silakan login.");
               setTimeout(() => {
-                this.$router.push("/new-login");
+                this.$router.push("/login");
               }, 2000);
             } else {
               this.errors = response.data.errors;

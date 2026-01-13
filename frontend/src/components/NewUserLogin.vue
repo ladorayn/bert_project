@@ -147,7 +147,7 @@
 
             <!-- Register Link -->
             <div class="mobile-register-link">
-              Belum Punya Akun? <router-link to="/registration" class="link-primary">Daftar Disini</router-link>
+              Belum Punya Akun? <router-link to="/registrasi" class="link-primary">Daftar Disini</router-link>
             </div>
 
             <!-- Form Actions -->

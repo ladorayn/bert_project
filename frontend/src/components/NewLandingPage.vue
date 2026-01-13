@@ -549,8 +549,8 @@ export default {
         },
         {
           id: 3,
-          name: 'Ria Prat',
-          role: 'Member BERT',
+          name: 'Ria Pratiwi',
+          role: 'Bert Influencer',
           avatar: require('@/assets/testi3.svg'),
           text: 'Bergabung Bert Points bisa kerja dari rumah sambil mengurus anak. Kegiatannya seru-seru dan banyak insight, dan pastinya mendapat reward!'
         }
