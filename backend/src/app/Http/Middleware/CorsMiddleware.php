@@ -22,7 +22,7 @@ class CorsMiddleware
 
     {
         $APP_ENV 	= env('APP_ENV');
-        if($APP_ENV == "development" || $APP_ENV == "local"){
+        if($APP_ENV == "development"){
             $allowedOrigins = ['*','https://bertscommunity.com','http://localhost:8080','http://localhost:8081','http://192.168.46.58:8080'];
         }else{
             $allowedOrigins = ['*','https://bertscommunity.com','http://localhost:8080'];
@@ -30,17 +30,9 @@ class CorsMiddleware
 
         $origin = isset($_SERVER['HTTP_ORIGIN'])?$_SERVER['HTTP_ORIGIN']:'*';
 
-        // Fix CORS origin logic
-        $allowOrigin = '*'; // Default to allow all
-        if ($origin !== '*' && in_array($origin, $allowedOrigins)) {
-            $allowOrigin = $origin;
-        } elseif (in_array('*', $allowedOrigins)) {
-            $allowOrigin = '*';
-        }
-
         $headers = [
-            'Access-Control-Allow-Origin'      => $allowOrigin,
-            'Access-Control-Allow-Methods'     => 'POST, GET, OPTIONS, PUT, DELETE, PATCH',
+            'Access-Control-Allow-Origin'      =>  in_array($origin, $allowedOrigins)? $origin:'false',
+            'Access-Control-Allow-Methods'     => 'POST, GET, OPTIONS, PUT, DELETE, PATCH, DELETE',
             'Access-Control-Allow-Credentials' => 'true',
             'Access-Control-Max-Age'           => '86400',
             'Access-Control-Allow-Headers'     => 'Content-Type, Authorization, X-Requested-With, AppToken'

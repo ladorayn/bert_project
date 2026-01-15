@@ -103,8 +103,12 @@
         </div>
       </section>
 
-      <div class="no-pointer-section" v-else-if="!isLoading">
+      <!-- No Active Pointer -->
+      <section class="no-pointer-section" v-else-if="!isLoading">
         <div class="section-container">
+          <div class="section-header">
+            <h2 class="section-title">Pointers of the Month</h2>
+          </div>
           <div class="no-pointer-content">
             <div class="no-pointer-icon">
               <i class="mdi mdi-trophy-outline"></i>
@@ -113,7 +117,7 @@
             <p>Pointer of the Month untuk bulan ini belum ditentukan. Tetap kumpulkan BERT's Point untuk kesempatan menjadi pemenang bulan depan!</p>
           </div>
         </div>
-      </div>
+      </section>
 
       <!-- Benefits Section -->
       <section class="benefits-section">
@@ -667,6 +671,58 @@ export default {
   z-index: 0;
 }
 
+/* No Pointer Section */
+.no-pointer-section {
+  padding: var(--space-20) 0;
+  background: white;
+}
+
+.no-pointer-section .section-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-12);
+  border-radius: var(--space-12);
+  background-color: white;
+}
+
+.no-pointer-section .section-header {
+  text-align: center;
+  margin-bottom: var(--space-8);
+}
+
+.no-pointer-content {
+  text-align: center;
+  padding: var(--space-16);
+  background: #F9FAFB;
+  border-radius: var(--radius-2xl);
+  border: 2px dashed #E5E7EB;
+}
+
+.no-pointer-icon {
+  font-size: 80px;
+  color: #D1D5DB;
+  margin-bottom: var(--space-6);
+}
+
+.no-pointer-icon i {
+  display: inline-block;
+}
+
+.no-pointer-content h3 {
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--text-dark);
+  margin: 0 0 var(--space-4) 0;
+}
+
+.no-pointer-content p {
+  font-size: var(--text-base);
+  color: var(--text-dark-grey);
+  line-height: 1.6;
+  max-width: 500px;
+  margin: 0 auto;
+}
+
 /* Benefits Section */
 .benefits-section {
   padding: var(--space-20) 0;
@@ -879,6 +935,30 @@ export default {
 
 /* Responsive Design */
 @media (max-width: 768px) {
+
+  .no-pointer-section {
+    padding: var(--space-8) 0;
+  }
+
+  .no-pointer-section .section-container {
+    padding: var(--space-4);
+  }
+
+  .no-pointer-content {
+    padding: var(--space-8);
+  }
+
+  .no-pointer-icon {
+    font-size: 60px;
+  }
+
+  .no-pointer-content h3 {
+    font-size: var(--text-xl);
+  }
+
+  .no-pointer-content p {
+    font-size: var(--text-sm);
+  }
 
   .campaign-section {
     padding: var(--space-8) 0;

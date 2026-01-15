@@ -11,12 +11,6 @@
       <div class="header-logo" :class="{ 'centered': hideSidebar }">
         <img src="@/assets/berts-logo-header.png" alt="Bert Points" class="logo" />
       </div>
-      <div class="header-actions">
-        <button class="notification-btn">
-          <i class="mdi mdi-bell"></i>
-          <span class="notification-badge" v-if="hasNotifications">3</span>
-        </button>
-      </div>
     </div>
 
     <!-- Mobile Sidebar Overlay -->

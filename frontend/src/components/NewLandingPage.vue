@@ -542,10 +542,10 @@ export default {
         },
         {
           id: 2,
-          name: 'Deira Razaq Harsono',
-          role: 'Member Geng Glowing',
-          avatar: require('@/assets/testi2.svg'),
-          text: 'Menjadi member Bert Points membuatku lebih produktif sebagai mahasiswi, karena selain menambah wawasan dan relasi, aku juga mendapatkan penghasilan dari rumah. Terima kasih!'
+          name: 'Bangun Ambar Ekowati',
+          role: 'Bert Influencer',
+          avatar: require('@/assets/testi-2.jpg'),
+          text: 'Enaknya gabung di Bertpoints tuh, kita bisa dapetin produk dari hasil ngumpulin poin dan poinnya bisa dituker jadi produk gratis. Yang paling aku suka, produk yang didapet beneran kepake banget buat aku. Terima kasih Bertpoints.'
         },
         {
           id: 3,
