@@ -244,7 +244,7 @@ export default {
 
 .sponsor-logo-container {
   width: 100%;
-  height: 80px;
+  height: 120px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -252,8 +252,7 @@ export default {
 
 .sponsor-logo {
   max-width: 120px;
-  max-height: 60px;
-  scale: 1.5;
+  max-height: 120px;
   object-fit: contain;
 }
 
@@ -272,7 +271,7 @@ export default {
   }
   
   .sponsor-logo-container {
-    height: 50px;
+    height: 120px;
   }
 }
 

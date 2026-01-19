@@ -623,7 +623,6 @@ export default {
       const url = `https://api.whatsapp.com/send?phone=${phoneNumber}&text=${encodeURIComponent(message)}`;
       window.location.href = url;
     },
-    
     loadSponsorBanners() {
       if (!this.$http || !this.$settings) {
         console.warn('HTTP client or settings not available, using static sponsors');
@@ -654,7 +653,6 @@ export default {
           this.sponsorBanners = this.getStaticSponsors();
         });
     },
-    
     getStaticSponsors() {
       return [
         { 

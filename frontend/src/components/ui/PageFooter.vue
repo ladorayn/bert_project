@@ -9,6 +9,7 @@
         
         <sponsor-carousel 
           :autoplayTimeout="3000"
+          :sponsors="sponsorBanners"
         />
       </div>
     </section>
@@ -29,6 +30,86 @@ export default {
   name: "AppPageFooter",
   components: {
     SponsorCarousel
+  },
+  data() {
+    return {
+      sponsorBanners: [],
+    }
+  },
+  methods: {
+    loadSponsorBanners() {
+      if (!this.$http || !this.$settings) {
+        console.warn('HTTP client or settings not available, using static sponsors');
+        this.sponsorBanners = this.getStaticSponsors();
+        return Promise.resolve();
+      }
+      
+      const baseURI = this.$settings.endPoint + "get-banner";
+      return this.$http
+        .get(
+          baseURI +
+          `?limit=10&page=1&sort_field=&sort_type=&title=&link=&priority=&location=sponsor`,
+          {
+            timeout: 10000,
+            'headers': {
+              'AppToken': this.$settings.jwtSecret,
+            }
+          }
+        )
+        .then((response) => {
+          this.sponsorBanners = response.data.datas || [];
+          
+          if (this.sponsorBanners.length === 0) {
+            this.sponsorBanners = this.getStaticSponsors();
+          }
+        }).catch(error => {
+          console.log('Error loading sponsor banners:', error);
+          this.sponsorBanners = this.getStaticSponsors();
+        });
+    },
+    getStaticSponsors() {
+      return [
+        { 
+          id: 1, 
+          title: 'Isntree', 
+          image: require('@/assets/isntree.svg'),
+          link: '#'
+        },
+        { 
+          id: 2, 
+          title: 'Laneige', 
+          image: require('@/assets/laneige.svg'),
+          link: '#'
+        },
+        { 
+          id: 3, 
+          title: 'Aestura', 
+          image: require('@/assets/aestura.svg'),
+          link: '#'
+        },
+        { 
+          id: 4, 
+          title: 'Isntree', 
+          image: require('@/assets/isntree.svg'),
+          link: '#'
+        },
+        { 
+          id: 5, 
+          title: 'Laneige', 
+          image: require('@/assets/laneige.svg'),
+          link: '#'
+        },
+        { 
+          id: 6, 
+          title: 'Aestura', 
+          image: require('@/assets/aestura.svg'),
+          link: '#'
+        }
+      ];
+    },
+  },
+  mounted() {
+    this.loadSponsorBanners()
   },
   props: {
     showSponsors: {
