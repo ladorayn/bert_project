@@ -318,7 +318,7 @@ export default {
                 cancelButtonColor: "#d33",
                 confirmButtonText: "Yes!",
               }).then(() => {
-                this.$router.push("/user/profile/edit");
+                this.$router.push("/user/profile/edit?section=basic");
               });
             }
           }).catch(error => {

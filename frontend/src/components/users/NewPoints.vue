@@ -56,6 +56,15 @@
         >
           {{ detailUser.community && detailUser.community.community === 'Bert Influencer' ? 'Redeem Award Point' : 'Redeem Reward Point' }}
         </bert-button>
+
+        <bert-button 
+          variant="outline"
+          size="md"
+          @click="riwayat"
+          class="action-tab-btn"
+        >
+           Riwayat Redeem
+        </bert-button>
       </div>
     </div>
 
@@ -221,8 +230,7 @@ export default {
           }
         })
         .then((response) => {
-          // Limit to first 8 products for the preview
-          this.redeemProducts = (response.data.datas || []).slice(0, 8);
+          this.redeemProducts = (response.data.datas || []);
         })
         .catch(error => {
           console.log('Error loading redeem products:', error);
@@ -255,6 +263,10 @@ export default {
     
     setActiveTab(tab) {
       this.activeTab = tab;
+    },
+
+    riwayat() {
+        this.$router.push("/user/redeem-history");
     },
     
     exchangeProduct(product) {

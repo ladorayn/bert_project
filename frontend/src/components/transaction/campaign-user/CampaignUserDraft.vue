@@ -75,10 +75,10 @@
                     </a>
                   </span>
                   <span v-else-if="props.column.field == 'profile_instagram'">
-                    <a :href="!props.row.profile_instagram.startsWith('https://')?'https://' + props.row.profile_instagram:props.row.profile_instagram" target="_blank">{{ props.row.profile_instagram }}</a>
+                    <a :href="!props.row.profile_instagram?.startsWith('https://')?'https://' + props.row.profile_instagram:props.row.profile_instagram" target="_blank">{{ props.row.profile_instagram }}</a>
                   </span>
                   <span v-else-if="props.column.field == 'profile_tiktok'">
-                    <a :href="!props.row.profile_tiktok.startsWith('https://')?'https://' + props.row.profile_tiktok:props.row.profile_tiktok" target="_blank">{{ props.row.profile_tiktok }}</a>
+                    <a :href="!props.row.profile_tiktok?.startsWith('https://')?'https://' + props.row.profile_tiktok:props.row.profile_tiktok" target="_blank">{{ props.row.profile_tiktok }}</a>
                   </span>
                   <span v-else-if="props.column.field == 'file_draft'">
                     <a v-if="props.row.file_draft !== null && props.row.file_draft !== undefined" href="#"

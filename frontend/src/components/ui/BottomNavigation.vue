@@ -23,7 +23,7 @@
         <span class="nav-label">Event</span>
       </router-link>
 
-      <!-- <router-link 
+      <router-link 
         to="/user/campaign" 
         class="nav-item"
         :class="{ 'active': isActive('/user/campaign') }"
@@ -32,7 +32,7 @@
           <i class="mdi mdi-bullhorn"></i>
         </div>
         <span class="nav-label">Campaign</span>
-      </router-link> -->
+      </router-link>
 
       <router-link 
         to="/user/points" 

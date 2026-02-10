@@ -58,7 +58,7 @@
           </router-link>
         </li>
 
-        <!-- <li class="nav-item">
+        <li class="nav-item">
           <router-link 
             to="/user/campaign" 
             class="nav-link"
@@ -69,7 +69,7 @@
             </div>
             <span class="nav-text">Campaign</span>
           </router-link>
-        </li> -->
+        </li>
 
         <li class="nav-item">
           <router-link 

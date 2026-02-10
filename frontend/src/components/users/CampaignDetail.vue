@@ -857,8 +857,10 @@ export default {
             this.detailShow = false;
         },
         loadData(id) {
-            console.log(this.detailUser)
+            console.log("HAII")
+            console.log(this.detailUser.jenis_kelamin)
             if (this.detailUser.jenis_kelamin === null || this.detailUser.jenis_kelamin === undefined) {
+                console.log("HERERE")
                 //  Route::get('/check-reg/{user_id}', 'UserController@checkReg');
                 const baseURI = this.$settings.endPoint + "pengguna/check-reg/" + this.detailUser.user_id;
                 // this.isLoading = true;
@@ -909,6 +911,7 @@ export default {
 
             }
 
+            console.log("HELLOO")
             this.isLoading = true
             const baseURI = this.$settings.endPoint + "campaign/detail-user/" + id;
             return this.$http.get(baseURI, { timeout: 100000 }).then((response) => {
@@ -1019,6 +1022,7 @@ export default {
         },
         fetchIt() {
             const userDatas = this.$getUserInfo();
+            console.log("USER DATA", userDatas.sub)
             this.detailUser = userDatas.sub;
         },
         resultError(data) {
