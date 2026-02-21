@@ -73,6 +73,8 @@
                 <div class="point-info">
                   <h4 class="point-title">{{ form.event?.name || 'Event Name' }}</h4>
                   <p class="point-date">{{ formatDate(form.date) }}</p>
+                  <span style="color:darkgrey">Expiry On </span><span>{{ getExpiryDate(form.date)
+                                            }}</span>
                 </div>
                 
                 <div class="point-status">
@@ -167,9 +169,12 @@ export default {
   },
   computed: {
     totalPoints() {
+      console.log("CHECK WITH", this.forms[0].user?.point, "-", this.detailUser.point)
       if (this.forms && this.forms.length > 0) {
+        console.log("HERER")
         return this.forms[0].user?.point || this.detailUser.point || 0;
       }
+      console.log("NO BRO HERER")
       return this.detailUser.point || 0;
     },
     

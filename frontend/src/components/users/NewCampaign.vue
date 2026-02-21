@@ -39,7 +39,18 @@
         <h3 class="section-title">Campaign Terfavorit</h3>        
       </div>
       
-      <div class="campaign-grid">
+      <!-- Empty State for Featured Campaigns -->
+      <div v-if="featuredCampaigns.length === 0" class="empty-state">
+        <div class="empty-state-icon">
+          <i class="mdi mdi-bullhorn-outline"></i>
+        </div>
+        <h4 class="empty-state-title">Belum Ada Campaign</h4>
+        <p class="empty-state-description">
+          Saat ini belum ada campaign yang tersedia. Silakan cek kembali nanti untuk campaign terbaru!
+        </p>
+      </div>
+      
+      <div v-else class="campaign-grid">
         <div v-for="(campaign, index) in featuredCampaigns" :key="index" class="campaign-card">
           <div class="campaign-image">
             <img :src="campaign.logo_brand || require('@/assets/cta-background.png')" :alt="campaign.name" class="campaign-photo" />
@@ -122,7 +133,18 @@
         <h3 class="section-title">Ikuti Sebelum Berakhir!</h3>
       </div>
       
-      <div class="campaign-list">
+      <!-- Empty State for Urgent Campaigns -->
+      <div v-if="urgentCampaigns.length === 0" class="empty-state">
+        <div class="empty-state-icon">
+          <i class="mdi mdi-clock-alert-outline"></i>
+        </div>
+        <h4 class="empty-state-title">Belum Ada Campaign</h4>
+        <p class="empty-state-description">
+          Saat ini sedang tidak ada campaign. Pantau terus untuk campaign baru!
+        </p>
+      </div>
+      
+      <div v-else class="campaign-list">
         <div v-for="(campaign, index) in urgentCampaigns" :key="index" class="campaign-list-item">
           <div class="campaign-list-image">
             <img :src="campaign.logo_brand || require('@/assets/cta-background.png')" :alt="campaign.name" class="list-photo" />
@@ -180,9 +202,6 @@ export default {
   computed: {
     featuredCampaigns() {
       return [...this.campaigns]
-        .filter(campaign => {
-          return campaign.status === 'Running' || !campaign.status;
-        })
         .sort((a, b) => {
           const participantsA = (a.user && a.user.length) ? a.user.length : 0;
           const participantsB = (b.user && b.user.length) ? b.user.length : 0;
@@ -535,6 +554,46 @@ export default {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 24px;
+}
+
+/* ========================================= */
+/* EMPTY STATE STYLES                        */
+/* ========================================= */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  background: #F9FAFB;
+  border-radius: 12px;
+  border: 2px dashed #E5E7EB;
+}
+
+.empty-state-icon {
+  width: 80px;
+  height: 80px;
+  margin: 0 auto 20px;
+  background: linear-gradient(135deg, #F2994A 0%, #F2C94C 100%);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 2.5rem;
+}
+
+.empty-state-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0 0 12px 0;
+}
+
+.empty-state-description {
+  font-size: 0.95rem;
+  color: #6B7280;
+  margin: 0;
+  max-width: 400px;
+  margin: 0 auto;
+  line-height: 1.6;
 }
 
 .campaign-card {
@@ -995,6 +1054,25 @@ export default {
   
   .list-join-button {
     width: 100%;
+  }
+  
+  .empty-state {
+    padding: 40px 20px;
+  }
+  
+  .empty-state-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
+    margin-bottom: 16px;
+  }
+  
+  .empty-state-title {
+    font-size: 1.1rem;
+  }
+  
+  .empty-state-description {
+    font-size: 0.85rem;
   }
 }
 </style>

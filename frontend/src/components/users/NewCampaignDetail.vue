@@ -143,12 +143,378 @@
         </div>
       </div>
       
-      <!-- WhatsApp Group Link (for APPROVED status) -->
-      <div v-if="userCampaign.status === 'APPROVED' && campaign.whatsapp_group" class="whatsapp-section">
+      <!-- WhatsApp Group Link (for APPROVED or STORYLINE SUBMITTED status) -->
+      <div v-if="(userCampaign.status === 'APPROVED' || userCampaign.status === 'STORYLINE SUBMITTED') && campaign.whatsapp_group" class="whatsapp-section">
         <a :href="campaign.whatsapp_group" target="_blank" class="whatsapp-button">
           <i class="mdi mdi-whatsapp"></i>
           Bergabung ke WhatsApp Grup Campaign
         </a>
+      </div>
+    </div>
+
+    <!-- Campaign Timeline (for approved campaigns) -->
+    <div v-if="userCampaign.status && userCampaign.status !== 'PENDING' && userCampaign.status !== 'REJECTED'" class="timeline-section">
+      <div class="timeline-card">
+        <h3 class="timeline-title">Timeline Campaign</h3>
+        <div class="timeline-list">
+          <div class="timeline-item">
+            <div class="timeline-label">Submit Draft:</div>
+            <div class="timeline-value">{{ campaign.submit_draft || '-' }}</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-label">Preview Draft:</div>
+            <div class="timeline-value">{{ campaign.preview_draft || '-' }}</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-label">Upload Konten:</div>
+            <div class="timeline-value">{{ campaign.upload_konten || '-' }}</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-label">Bukti Tayang:</div>
+            <div class="timeline-value">{{ campaign.bukti_tayang || '-' }}</div>
+          </div>
+          <div class="timeline-item">
+            <div class="timeline-label">Bukti Insight:</div>
+            <div class="timeline-value">{{ campaign.bukti_insight || '-' }}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Product Knowledge Download (for APPROVED or STORYLINE SUBMITTED) -->
+    <div v-if="(userCampaign.status === 'APPROVED' || userCampaign.status === 'STORYLINE SUBMITTED') && campaign.product_knowledge" class="product-knowledge-section">
+      <div class="knowledge-card">
+        <div class="knowledge-header">
+          <h3 class="knowledge-title">Brief & Product Knowledge</h3>
+          <button class="download-button" @click="downloadKnowledge(campaign.product_knowledge)">
+            <i class="mdi mdi-download"></i>
+            Download
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Storyline Submission Form (for APPROVED status) -->
+    <div v-if="userCampaign.status === 'APPROVED'" class="submission-section">
+      <div class="submission-card">
+        <h3 class="submission-title">Submit Storyline</h3>
+        <form @submit.prevent="submitStoryline">
+          <div class="form-group">
+            <label class="form-label">Silahkan tulis storyline yang akan digunakan:</label>
+            <textarea 
+              v-model="storyline" 
+              class="form-textarea" 
+              rows="6" 
+              placeholder="Tulis storyline Anda di sini..."
+              required
+            ></textarea>
+          </div>
+          <button 
+            type="submit" 
+            class="submit-button" 
+            :disabled="!campaign.product_knowledge || isLoading"
+          >
+            {{ isLoading ? 'Mengirim...' : 'Submit Storyline' }}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Caption & Draft Submission Form (for STORYLINE SUBMITTED status) -->
+    <div v-if="userCampaign.status === 'STORYLINE SUBMITTED'" class="submission-section">
+      <div class="submission-card">
+        <h3 class="submission-title">Submit Caption & Draft Konten</h3>
+        <form @submit.prevent="submitCaption">
+          <div class="form-group">
+            <label class="form-label">Silahkan tulis caption yang akan digunakan:</label>
+            <textarea 
+              v-model="caption" 
+              class="form-textarea" 
+              rows="6" 
+              placeholder="Tulis caption Anda di sini..."
+              required
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Upload draft konten:</label>
+            <input 
+              type="file" 
+              @change="handleFileChangeDraft($event)" 
+              class="file-input"
+              required
+            />
+          </div>
+          <button 
+            type="submit" 
+            class="submit-button" 
+            :disabled="!campaign.product_knowledge || isLoading"
+          >
+            {{ isLoading ? 'Mengirim...' : 'Submit Draft' }}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Revision Feedback & Form (for DRAFT PERLU REVISI status) -->
+    <div v-if="userCampaign.status === 'DRAFT PERLU REVISI'" class="submission-section">
+      <div class="feedback-card">
+        <h3 class="feedback-title">Feedback untuk Draft Sebelumnya</h3>
+        <div class="feedback-content">
+          {{ userCampaign.feedback_draft || 'Tidak ada feedback' }}
+        </div>
+      </div>
+      
+      <div class="submission-card">
+        <h3 class="submission-title">Submit Revisi</h3>
+        <form @submit.prevent="submitRevisi">
+          <div class="form-group">
+            <label class="form-label">Silahkan tulis revisi caption:</label>
+            <textarea 
+              v-model="caption" 
+              class="form-textarea" 
+              rows="6" 
+              placeholder="Tulis revisi caption Anda di sini..."
+              required
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Upload revisi konten:</label>
+            <input 
+              type="file" 
+              @change="handleFileChangeDraft($event)" 
+              class="file-input"
+              required
+            />
+          </div>
+          <button 
+            type="submit" 
+            class="submit-button" 
+            :disabled="isLoading"
+          >
+            {{ isLoading ? 'Mengirim...' : 'Submit Revisi' }}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Draft Under Review (for DRAFT SUBMITTED or REVISI SUBMITTED) -->
+    <div v-if="userCampaign.status === 'DRAFT SUBMITTED' || userCampaign.status === 'REVISI SUBMITTED'" class="info-section">
+      <div class="info-card">
+        <div class="info-icon">
+          <i class="mdi mdi-clock-outline"></i>
+        </div>
+        <div class="info-content">
+          <h3 class="info-title">File Sedang Direview</h3>
+          <p class="info-description">Draft Anda sedang dalam proses review. Mohon tunggu konfirmasi dari tim kami.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Content Approved - Bukti Tayang Form (for CONTENT APPROVED status) -->
+    <div v-if="userCampaign.status === 'CONTENT APPROVED'" class="submission-section">
+      <div class="success-card">
+        <div class="success-icon">
+          <i class="mdi mdi-check-circle"></i>
+        </div>
+        <div class="success-content">
+          <h3 class="success-title">Draft Approved!</h3>
+          <p class="success-description">Selamat draft kamu sudah Approved! Jangan lupa upload sesuai timeline yang sudah ditentukan!</p>
+        </div>
+      </div>
+      
+      <div class="submission-card">
+        <h3 class="submission-title">Submit Bukti Tayang</h3>
+        <form @submit.prevent="submitBuktiTayang">
+          <div class="form-group">
+            <label class="form-label">Submit link konten disini:</label>
+            <textarea 
+              v-model="caption" 
+              class="form-textarea" 
+              rows="3" 
+              placeholder="Paste link konten Anda di sini..."
+              required
+            ></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Upload bukti tayang:</label>
+            <input 
+              type="file" 
+              @change="handleFileChangeDraft($event)" 
+              class="file-input"
+              required
+            />
+          </div>
+          <button 
+            type="submit" 
+            class="submit-button" 
+            :disabled="isLoading"
+          >
+            {{ isLoading ? 'Mengirim...' : 'Submit Bukti Tayang' }}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Insight Submission Form (for BUKTI TAYANG SUBMITTED status) -->
+    <div v-if="userCampaign.status === 'BUKTI TAYANG SUBMITTED'" class="submission-section">
+      <div class="submission-card">
+        <h3 class="submission-title">Submit Insight</h3>
+        <form @submit.prevent="submitInsight">
+          <!-- Dynamic Questions -->
+          <div v-if="campaign.question && campaign.question.length > 0" class="questions-section">
+            <h4 class="questions-title">Pertanyaan Campaign:</h4>
+            <div v-for="question in campaign.question" :key="question.campaign_question_id" class="form-group">
+              <label class="form-label">{{ question.question }}</label>
+              
+              <div v-if="question.tipe === 'file'">
+                <input 
+                  type="file" 
+                  @change="handleFileChange(question.campaign_question_id, $event)"
+                  class="file-input"
+                />
+              </div>
+              <div v-else-if="question.tipe === 'select'">
+                <select 
+                  v-model="question.value"
+                  @change="updateFormData(question.campaign_question_id, question.value)"
+                  class="form-select"
+                >
+                  <option value="">Pilih opsi</option>
+                  <option 
+                    v-for="option in question.answer.split(',')" 
+                    :key="option" 
+                    :value="option.trim()"
+                  >
+                    {{ option.trim() }}
+                  </option>
+                </select>
+              </div>
+              <div v-else>
+                <input 
+                  :type="question.tipe"
+                  v-model="question.value"
+                  @change="updateFormData(question.campaign_question_id, question.value)"
+                  class="form-input"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Insight Metrics -->
+          <div class="metrics-section">
+            <h4 class="metrics-title">Metrics Insight:</h4>
+            
+            <div class="metrics-grid">
+              <div class="form-group">
+                <label class="form-label">Total Engagement:</label>
+                <input 
+                  type="number" 
+                  v-model="insightData.total_engagement" 
+                  class="form-input"
+                  required
+                />
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Total Impression:</label>
+                <input 
+                  type="number" 
+                  v-model="insightData.total_impression" 
+                  class="form-input"
+                  required
+                />
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Total Reach:</label>
+                <input 
+                  type="number" 
+                  v-model="insightData.reach" 
+                  class="form-input"
+                  required
+                />
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Likes:</label>
+                <input 
+                  type="number" 
+                  v-model="insightData.likes" 
+                  class="form-input"
+                  required
+                />
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Comment:</label>
+                <input 
+                  type="number" 
+                  v-model="insightData.comment" 
+                  class="form-input"
+                  required
+                />
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Share:</label>
+                <input 
+                  type="number" 
+                  v-model="insightData.share" 
+                  class="form-input"
+                  required
+                />
+              </div>
+              
+              <div class="form-group">
+                <label class="form-label">Save:</label>
+                <input 
+                  type="number" 
+                  v-model="insightData.save" 
+                  class="form-input"
+                  required
+                />
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Upload Insight (Multiple Files):</label>
+            <input 
+              type="file" 
+              @change="handleFileChangeMultiple($event)" 
+              class="file-input"
+              multiple
+              required
+            />
+          </div>
+          
+          <button 
+            type="submit" 
+            class="submit-button" 
+            :disabled="isLoading"
+          >
+            {{ isLoading ? 'Mengirim...' : 'Submit Insight' }}
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Campaign Completed (for BUKTI INSIGHT SUBMITTED status) -->
+    <div v-if="userCampaign.status === 'BUKTI INSIGHT SUBMITTED'" class="completion-section">
+      <div class="completion-card">
+        <div class="completion-icon">
+          <i class="mdi mdi-trophy"></i>
+        </div>
+        <div class="completion-content">
+          <h3 class="completion-title">Terima Kasih!</h3>
+          <h4 class="completion-subtitle">Campaign Selesai</h4>
+          <p class="completion-description">
+            Campaign ini telah selesai. Untuk mengikuti berbagai campaign lain, silakan klik tombol di bawah.
+          </p>
+          <button class="back-to-campaign-button" @click="$router.push('/user/campaign')">
+            Kembali ke Halaman Campaign
+          </button>
+        </div>
       </div>
     </div>
 
@@ -293,7 +659,20 @@ export default {
       campaignId: null,
       showDetail: true,
       showForm: false,
-      formData: []
+      formData: [],
+      storyline: '',
+      caption: '',
+      fileDraft: null,
+      fileMultiple: [],
+      insightData: {
+        total_engagement: '',
+        total_impression: '',
+        reach: '',
+        likes: '',
+        comment: '',
+        share: '',
+        save: ''
+      }
     };
   },
   methods: {
@@ -483,6 +862,256 @@ export default {
           this.error(objectData[y]);
         }
       }
+    },
+    
+    handleFileChangeDraft(event) {
+      const file = event.target.files[0];
+      this.fileDraft = file;
+    },
+    
+    handleFileChangeMultiple(event) {
+      this.fileMultiple = event.target.files;
+    },
+    
+    downloadKnowledge(url) {
+      if (!url) return;
+      
+      this.$http.get(url, { responseType: 'blob' })
+        .then(response => {
+          const contentType = response.headers['content-type'];
+          const fileExtension = this.getFileExtension(contentType);
+          const filename = `product_knowledge.${fileExtension || 'pdf'}`;
+          
+          const link = document.createElement('a');
+          link.href = window.URL.createObjectURL(new Blob([response.data], { type: contentType }));
+          link.setAttribute('download', filename);
+          document.body.appendChild(link);
+          link.click();
+          document.body.removeChild(link);
+          
+          this.success('File berhasil didownload');
+        })
+        .catch(error => {
+          console.error('Download error:', error);
+          this.error('Gagal mendownload file');
+        });
+    },
+    
+    getFileExtension(contentType) {
+      if (contentType.includes('pdf')) return 'pdf';
+      if (contentType.includes('image/jpeg')) return 'jpg';
+      if (contentType.includes('image/png')) return 'png';
+      if (contentType.includes('doc') || contentType.includes('word')) return 'doc';
+      return null;
+    },
+    
+    submitStoryline() {
+      if (!this.storyline) {
+        this.error('Storyline tidak boleh kosong');
+        return;
+      }
+      
+      this.isLoading = true;
+      let formData = new FormData();
+      formData.append("storyline", this.storyline);
+      
+      const baseURI = this.$settings.endPoint + "campaign-user/update-storyline/" + this.userCampaign.campaign_user_id;
+      
+      this.$http
+        .post(baseURI, formData, { 
+          timeout: 200000,
+          'headers': {
+            'AppToken': this.$settings.jwtSecret,
+          }
+        })
+        .then((response) => {
+          this.isLoading = false;
+          if (response.data.status === 200) {
+            this.success('Storyline berhasil disubmit!');
+            this.storyline = '';
+            this.loadCampaignDetail();
+          } else {
+            this.error('Gagal submit storyline');
+          }
+        })
+        .catch(error => {
+          this.isLoading = false;
+          this.handleError(error);
+        });
+    },
+    
+    submitCaption() {
+      if (!this.caption || !this.fileDraft) {
+        this.error('Caption dan file draft harus diisi');
+        return;
+      }
+      
+      this.isLoading = true;
+      let formData = new FormData();
+      formData.append("caption", this.caption);
+      formData.append("file_draft", this.fileDraft);
+      
+      const baseURI = this.$settings.endPoint + "campaign-user/update/" + this.userCampaign.campaign_user_id;
+      
+      this.$http
+        .post(baseURI, formData, { 
+          timeout: 200000,
+          'headers': {
+            'AppToken': this.$settings.jwtSecret,
+          }
+        })
+        .then((response) => {
+          this.isLoading = false;
+          if (response.data.status === 200) {
+            this.success('Caption dan draft berhasil disubmit!');
+            this.caption = '';
+            this.fileDraft = null;
+            this.loadCampaignDetail();
+          } else {
+            this.error('Gagal submit caption dan draft');
+          }
+        })
+        .catch(error => {
+          this.isLoading = false;
+          this.handleError(error);
+        });
+    },
+    
+    submitRevisi() {
+      if (!this.caption || !this.fileDraft) {
+        this.error('Revisi caption dan file harus diisi');
+        return;
+      }
+      
+      this.isLoading = true;
+      let formData = new FormData();
+      formData.append("revisi_caption", this.caption);
+      formData.append("revisi_draft", this.fileDraft);
+      
+      const baseURI = this.$settings.endPoint + "campaign-user/update-revisi/" + this.userCampaign.campaign_user_id;
+      
+      this.$http
+        .post(baseURI, formData, { 
+          timeout: 200000,
+          'headers': {
+            'AppToken': this.$settings.jwtSecret,
+          }
+        })
+        .then((response) => {
+          this.isLoading = false;
+          if (response.data.status === 200) {
+            this.success('Revisi berhasil disubmit!');
+            this.caption = '';
+            this.fileDraft = null;
+            this.loadCampaignDetail();
+          } else {
+            this.error('Gagal submit revisi');
+          }
+        })
+        .catch(error => {
+          this.isLoading = false;
+          this.handleError(error);
+        });
+    },
+    
+    submitBuktiTayang() {
+      if (!this.caption || !this.fileDraft) {
+        this.error('Link konten dan bukti tayang harus diisi');
+        return;
+      }
+      
+      this.isLoading = true;
+      let formData = new FormData();
+      formData.append("link_konten", this.caption);
+      formData.append("bukti_tayang", this.fileDraft);
+      
+      const baseURI = this.$settings.endPoint + "campaign-user/update-bukti-tayang/" + this.userCampaign.campaign_user_id;
+      
+      this.$http
+        .post(baseURI, formData, { 
+          timeout: 200000,
+          'headers': {
+            'AppToken': this.$settings.jwtSecret,
+          }
+        })
+        .then((response) => {
+          this.isLoading = false;
+          if (response.data.status === 200) {
+            this.success('Bukti tayang berhasil disubmit!');
+            this.caption = '';
+            this.fileDraft = null;
+            this.loadCampaignDetail();
+          } else {
+            this.error('Gagal submit bukti tayang');
+          }
+        })
+        .catch(error => {
+          this.isLoading = false;
+          this.handleError(error);
+        });
+    },
+    
+    submitInsight() {
+      // Validate insight data
+      if (!this.insightData.total_engagement || !this.insightData.total_impression || 
+          !this.insightData.reach || !this.insightData.likes || !this.insightData.comment || 
+          !this.insightData.share || !this.insightData.save) {
+        this.error('Semua field metrics harus diisi');
+        return;
+      }
+      
+      if (!this.fileMultiple || this.fileMultiple.length === 0) {
+        this.error('File insight harus diupload');
+        return;
+      }
+      
+      this.isLoading = true;
+      let formData = new FormData();
+      
+      formData.append("campaign_id", this.campaign.campaign_id);
+      formData.append("total_engagement", this.insightData.total_engagement);
+      formData.append("total_impression", this.insightData.total_impression);
+      formData.append("likes", this.insightData.likes);
+      formData.append("reach", this.insightData.reach);
+      formData.append("comment", this.insightData.comment);
+      formData.append("share", this.insightData.share);
+      formData.append("save", this.insightData.save);
+      
+      // Append form answers
+      this.formData.forEach((item, index) => {
+        formData.append(`answer[${index}][campaign_question_id]`, item.campaign_question_id);
+        formData.append(`answer[${index}][answer]`, item.answer);
+      });
+      
+      // Append multiple files
+      Array.from(this.fileMultiple).forEach((file, index) => {
+        formData.append(`files[${index}]`, file);
+      });
+      
+      const baseURI = this.$settings.endPoint + "campaign-user/update-insight/" + this.userCampaign.campaign_user_id;
+      
+      this.$http
+        .post(baseURI, formData, { 
+          timeout: 200000,
+          'headers': {
+            'AppToken': this.$settings.jwtSecret,
+          }
+        })
+        .then((response) => {
+          this.isLoading = false;
+          if (response.data.status === 200) {
+            this.success('Insight berhasil disubmit!');
+            // Redirect to campaign detail with success message
+            this.$router.push(`/user/campaign-detail/${this.campaignId}?status=200&msg=Successfully`);
+            this.loadCampaignDetail();
+          } else {
+            this.error('Gagal submit insight');
+          }
+        })
+        .catch(error => {
+          this.isLoading = false;
+          this.handleError(error);
+        });
     },
     
     getStatusClass(status) {
@@ -1210,6 +1839,343 @@ export default {
 }
 
 /* ========================================= */
+/* TIMELINE SECTION                           */
+/* ========================================= */
+.timeline-section {
+  padding: 0 32px;
+  margin: 0 auto 32px auto;
+  max-width: 1200px;
+  width: calc(100% - 64px);
+}
+
+.timeline-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+}
+
+.timeline-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0 0 20px 0;
+  text-align: center;
+}
+
+.timeline-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.timeline-item {
+  display: flex;
+  justify-content: space-between;
+  padding: 12px 16px;
+  background: #F8F9FA;
+  border-radius: 8px;
+}
+
+.timeline-label {
+  font-weight: 600;
+  color: #374151;
+}
+
+.timeline-value {
+  color: #6B7280;
+}
+
+/* ========================================= */
+/* PRODUCT KNOWLEDGE SECTION                  */
+/* ========================================= */
+.product-knowledge-section {
+  padding: 0 32px;
+  margin: 0 auto 32px auto;
+  max-width: 1200px;
+  width: calc(100% - 64px);
+}
+
+.knowledge-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  padding: 24px;
+}
+
+.knowledge-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.knowledge-title {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0;
+}
+
+.download-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #4A90E2;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.download-button:hover {
+  background: #357ABD;
+  transform: translateY(-1px);
+}
+
+/* ========================================= */
+/* SUBMISSION SECTION                         */
+/* ========================================= */
+.submission-section {
+  padding: 0 32px;
+  margin: 0 auto 32px auto;
+  max-width: 1200px;
+  width: calc(100% - 64px);
+}
+
+.submission-card {
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+  padding: 32px;
+  margin-bottom: 24px;
+}
+
+.submission-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0 0 24px 0;
+}
+
+.form-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #E5E7EB;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-family: inherit;
+  resize: vertical;
+  transition: all 0.3s ease;
+}
+
+.form-textarea:focus {
+  outline: none;
+  border-color: #F2994A;
+  box-shadow: 0 0 0 3px rgba(242, 153, 74, 0.1);
+}
+
+/* ========================================= */
+/* FEEDBACK SECTION                           */
+/* ========================================= */
+.feedback-card {
+  background: #FFF7ED;
+  border-left: 4px solid #F59E0B;
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.feedback-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #92400E;
+  margin: 0 0 12px 0;
+}
+
+.feedback-content {
+  color: #78350F;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* ========================================= */
+/* INFO SECTION                               */
+/* ========================================= */
+.info-section {
+  padding: 0 32px;
+  margin: 0 auto 32px auto;
+  max-width: 1200px;
+  width: calc(100% - 64px);
+}
+
+.info-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  background: linear-gradient(135deg, #F59E0B 0%, #F97316 100%);
+  border-radius: 16px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.3);
+}
+
+.info-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.info-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.info-description {
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* ========================================= */
+/* SUCCESS SECTION                            */
+/* ========================================= */
+.success-card {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 24px;
+  background: linear-gradient(135deg, #10B981 0%, #059669 100%);
+  border-radius: 16px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
+  margin-bottom: 24px;
+}
+
+.success-icon {
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  flex-shrink: 0;
+}
+
+.success-title {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.success-description {
+  margin: 0;
+  opacity: 0.9;
+}
+
+/* ========================================= */
+/* METRICS SECTION                            */
+/* ========================================= */
+.metrics-section,
+.questions-section {
+  margin-bottom: 32px;
+  padding: 24px;
+  background: #F8F9FA;
+  border-radius: 12px;
+}
+
+.metrics-title,
+.questions-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1F2937;
+  margin: 0 0 20px 0;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+/* ========================================= */
+/* COMPLETION SECTION                         */
+/* ========================================= */
+.completion-section {
+  padding: 0 32px;
+  margin: 0 auto 32px auto;
+  max-width: 1200px;
+  width: calc(100% - 64px);
+}
+
+.completion-card {
+  background: linear-gradient(135deg, #8B5CF6 0%, #7C3AED 100%);
+  border-radius: 16px;
+  padding: 48px 32px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.3);
+}
+
+.completion-icon {
+  width: 80px;
+  height: 80px;
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  margin: 0 auto 24px auto;
+}
+
+.completion-title {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 0 0 8px 0;
+}
+
+.completion-subtitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+}
+
+.completion-description {
+  font-size: 1rem;
+  opacity: 0.9;
+  margin: 0 0 32px 0;
+  line-height: 1.6;
+}
+
+.back-to-campaign-button {
+  background: white;
+  color: #8B5CF6;
+  border: none;
+  padding: 16px 32px;
+  border-radius: 12px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.back-to-campaign-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* ========================================= */
 /* MOBILE RESPONSIVE STYLES                  */
 /* ========================================= */
 @media (max-width: 768px) {
@@ -1217,10 +2183,72 @@ export default {
   .content-section,
   .status-section,
   .action-section,
-  .registration-section {
+  .registration-section,
+  .timeline-section,
+  .product-knowledge-section,
+  .submission-section,
+  .info-section,
+  .completion-section {
     width: calc(100% - 40px);
     margin: 0 20px 24px 20px;
     padding: 16px;
+  }
+  
+  .timeline-card,
+  .knowledge-card,
+  .submission-card {
+    padding: 20px;
+  }
+  
+  .timeline-item {
+    flex-direction: column;
+    gap: 4px;
+    align-items: flex-start;
+  }
+  
+  .knowledge-header {
+    flex-direction: column;
+    gap: 16px;
+    align-items: stretch;
+  }
+  
+  .download-button {
+    width: 100%;
+    justify-content: center;
+  }
+  
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .info-card,
+  .success-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  
+  .completion-card {
+    padding: 32px 20px;
+  }
+  
+  .completion-icon {
+    width: 60px;
+    height: 60px;
+    font-size: 2rem;
+  }
+  
+  .completion-title {
+    font-size: 1.5rem;
+  }
+  
+  .completion-subtitle {
+    font-size: 1.2rem;
+  }
+  
+  .back-to-campaign-button {
+    width: 100%;
+    padding: 14px 24px;
+    font-size: 1rem;
   }
   
   .registration-card {
@@ -1247,7 +2275,8 @@ export default {
   
   .form-input,
   .form-select,
-  .file-input {
+  .file-input,
+  .form-textarea {
     font-size: 0.9rem;
   }
   

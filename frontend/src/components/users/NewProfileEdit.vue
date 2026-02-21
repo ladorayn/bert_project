@@ -130,6 +130,15 @@
                 <input type="text" v-model="forms.kode_pos" placeholder="Pilih Kode Pos" />
               </div>
             </div>
+
+            <div class="form-group full-width">
+              <label>Personal KOL :</label>
+              <select v-model="modelPersonal" multiple @change="validateSelection" style="height: 200px;">
+                <option value="">Select multiple option. Max 5</option>
+                <option v-for="item in personal" :value="item.personal" :key="item">{{ item.personal }}</option>
+              </select>
+              <p class="file-info">Hold Ctrl (Windows) or Cmd (Mac) to select multiple options. Maximum 5 selections.</p>
+            </div>
           </div>
         </div>
 
@@ -340,10 +349,12 @@ export default {
       provinsi: [],
       kota: [],
       kecamatan: [],
+      personal: [],
       modelWagroup: "",
       modelProvinsi: {},
       modelKota: {},
       modelKecamatan: "",
+      modelPersonal: [],
       hasChildren: 'Tidak',
       errors: []
     };
@@ -394,6 +405,12 @@ export default {
       }
     },
 
+    validateSelection() {
+      if (this.modelPersonal.length > 5) {
+        this.modelPersonal = this.modelPersonal.slice(0, 5);
+      }
+    },
+
     submitData() {
       this.isLoading = true;
       let formData = new FormData();
@@ -422,6 +439,7 @@ export default {
           formData.append("kecamatan", this.modelKecamatan);
           formData.append("kode_pos", this.forms.kode_pos);
           formData.append("community_id", this.modelCommunity);
+          formData.append("personal", this.modelPersonal.join(','));
           break;
           
         case 'privacy':
@@ -590,6 +608,11 @@ export default {
       // Set children status
       this.hasChildren = (userData.tanggal_lahir_anak_pertama || userData.tanggal_lahir_anak_kedua || 
                          userData.tanggal_lahir_anak_ketiga || userData.tanggal_lahir_anak_keempat) ? 'Ya' : 'Tidak';
+      
+      // Set personal data
+      if (userData.personal) {
+        this.modelPersonal = userData.personal.split(',');
+      }
     },
 
     updateLocalStorage(userData) {
@@ -680,6 +703,23 @@ export default {
         });
     },
 
+    loadPersonal() {
+      const baseURI = this.$settings.endPoint + "master-personal";
+      return this.$http
+        .get(baseURI, {
+          timeout: 10000,
+          'headers': {
+            'AppToken': this.$settings.jwtSecret,
+          }
+        })
+        .then((response) => {
+          this.personal = response.data.datas;
+        })
+        .catch(error => {
+          console.log('Error loading personal:', error);
+        });
+    },
+
     success(message) {
       const Toast = this.$swal.mixin({
         toast: true,
@@ -754,6 +794,7 @@ export default {
     this.loadCommunity();
     this.loadWagroup();
     this.loadProvinsi();
+    this.loadPersonal();
   }
 };
 </script>

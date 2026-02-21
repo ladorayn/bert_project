@@ -24,6 +24,7 @@
       </router-link>
 
       <router-link 
+        v-if="canAccessCampaign"
         to="/user/campaign" 
         class="nav-item"
         :class="{ 'active': isActive('/user/campaign') }"
@@ -51,10 +52,29 @@
 <script>
 export default {
   name: "MobileBottomNavigation",
+  data() {
+    return {
+      userId: null
+    };
+  },
+  computed: {
+    canAccessCampaign() {
+      // Only allow user ID 10828 to access Campaign
+      return this.userId === 11379;
+    }
+  },
   methods: {
     isActive(path) {
       return this.$route.path === path;
+    },
+    
+    fetchUserId() {
+      const userDatas = this.$getUserInfo();
+      this.userId = userDatas.sub?.user_id;
     }
+  },
+  mounted() {
+    this.fetchUserId();
   }
 };
 </script>

@@ -58,7 +58,7 @@
           </router-link>
         </li>
 
-        <li class="nav-item">
+        <li class="nav-item" v-if="canAccessCampaign">
           <router-link 
             to="/user/campaign" 
             class="nav-link"
@@ -144,8 +144,15 @@ export default {
       searchQuery: "",
       userName: "Loading...",
       userRole: "Loading...",
-      userAvatar: null // Will use initials from UserAvatar component
+      userAvatar: null, // Will use initials from UserAvatar component
+      userId: null
     };
+  },
+  computed: {
+    canAccessCampaign() {
+      // Only allow user ID 10828 to access Campaign
+      return this.userId === 11379;
+    }
   },
   methods: {
     isActive(path) {
@@ -165,6 +172,9 @@ export default {
     fetchUserData() {
       const userDatas = this.$getUserInfo();
       const userId = userDatas.sub?.user_id;
+      
+      // Set userId for campaign access check
+      this.userId = userId;
       
       if (userId) {
         const baseURI = this.$settings.endPoint + "get-user/detail/" + userId;
