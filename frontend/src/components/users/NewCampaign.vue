@@ -81,7 +81,7 @@
                 </div>
                 <div class="campaign-participants">
                   <i class="mdi mdi-account-group"></i>
-                  {{ getParticipantCount(campaign) }} Peserta Terdaftar
+                  {{ campaign.participant }} Peserta Terdaftar
                 </div>
               </div>
             </div>

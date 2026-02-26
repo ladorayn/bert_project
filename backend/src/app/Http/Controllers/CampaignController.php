@@ -74,6 +74,15 @@ class CampaignController extends Controller
 
             $query = Campaign::orderBy($sort_field, $sort_type);
 
+            // Filter out campaigns where end_reg is before today
+            // Skip this filter if 'show_all' parameter is set (for admin views)
+            if (!$request->show_all) {
+                $query = $query->where(function($q) {
+                    $q->whereNull('end_reg')
+                      ->orWhere('end_reg', '>=', date('Y-m-d'));
+                });
+            }
+
             if($source){
                 if($source == "Running"){
                     $query = $query->whereNotIn('status',["PROJECT TUTUP","PROJECT SELESAI"]);

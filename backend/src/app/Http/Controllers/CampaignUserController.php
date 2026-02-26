@@ -41,12 +41,10 @@ class CampaignUserController extends Controller
         $checkPermission = $this->additional->checkPermission($request, 'CampaignController', 'method_read');
         if ($checkPermission) {
             $download = $request->download;
-
             $campaign_id = $request->campaign_id;
-
-            $page = $request->page;
             $status_source = $request->status_source;
 
+            // --- Standard Request Inputs ---
             $name = $request->name;
             $status = $request->status;
             $reg = $request->reg;
@@ -65,365 +63,158 @@ class CampaignUserController extends Controller
             $username_instagram = $request->username_instagram;
             $profile_instagram = $request->profile_instagram;
             $username_tiktok = $request->username_tiktok;
-            $profile_tiktok = $request->username_tiktok;
-
+            $profile_tiktok = $request->profile_tiktok;
             $followers_instagram = $request->followers_instagram;
             $engagement_rate_instagram = $request->engagement_rate_instagram;
             $followers_tiktok = $request->followers_tiktok;
             $engagement_rate_tiktok = $request->engagement_rate_tiktok;
-
             $live_shoping = $request->live_shoping;
             $device = $request->device;
             $histori_kerjasama = $request->histori_kerjasama;
             $gmv = $request->gmv;
-
             $created_by = $request->created_by;
             $updated_by = $request->updated_by;
+
             $sort_field = "campaign_user.campaign_id";
             $sort_type = "DESC";
-            $perPage = 100; // $request->limit;
-
-            if (!$perPage) {
-                $perPage = 10;
-            }
+            $perPage = $request->limit ?? 100;
 
             if ($request->sort_type && $request->sort_type != 'none') {
                 $sort_field = $request->sort_field;
                 $sort_type = $request->sort_type;
             }
 
-            // $query = CampaignUser::with(['user.community', 'campaign'])->orderBy($sort_field, $sort_type);
+            // --- 1. Base Query with Standard Joins ---
             $query = CampaignUser::leftJoin('users', 'users.user_id', '=', 'campaign_user.user_id')
                 ->leftJoin('campaign', 'campaign.campaign_id', '=', 'campaign_user.campaign_id')
                 ->leftJoin('community', 'community.id', '=', 'users.community_id')
-
-
                 ->orderBy($sort_field, $sort_type);
 
-            if ($live_shoping) {
-                $query = $query->where('users.live_shoping', '=', $live_shoping);
-            }
-            if ($device) {
-                $like = "%{$device}%";
-                $query = $query->where('users.device', 'LIKE', $like);
-            }
-
-            if ($histori_kerjasama) {
-                $like = "%{$histori_kerjasama}%";
-                $query = $query->where('users.histori_kerjasama', 'LIKE', $like);
-            }
-
-            if ($gmv) {
-                $like = "%{$gmv}%";
-                $query = $query->where('users.gmv', 'LIKE', $like);
-            }
-
-
-            if ($name) {
-                $like = "%{$name}%";
-                $query = $query->where('users.name', 'LIKE', $like);
-            }
-            if ($status) {
-                $like = "%{$status}%";
-                $query = $query->where('campaign_user.status', 'LIKE', $like);
-            }
-
-            if ($reg) {
-                $like = "%{$reg}%";
-                $query = $query->where('campaign_user.reg', 'LIKE', $like);
-            }
-
-            if ($community) {
-                $like = "%{$community}%";
-                $query = $query->where('community.community', 'LIKE', $like);
-            }
-
-            if ($phone) {
-                $like = "%{$phone}%";
-                $query = $query->where('users.phone', 'LIKE', $like);
-            }
-
-            if ($jenis_kelamin) {
-                $like = "%{$jenis_kelamin}%";
-                $query = $query->where('users.jenis_kelamin', 'LIKE', $like);
-            }
-
-            if ($hijab) {
-                // $like = "%{$hijab}%";
-                $query = $query->where('users.hijab', '=', $hijab);
-            }
-
-            if ($tanggal_lahir) {
-                $like = "%{$tanggal_lahir}%";
-                $query = $query->where('users.tanggal_lahir', 'LIKE', $like);
-            }
-
-            if ($tanggal_lahir_anak_pertama) {
-                $like = "%{$tanggal_lahir_anak_pertama}%";
-                $query = $query->where('users.tanggal_lahir_anak_pertama', 'LIKE', $like);
-            }
-
-            if ($area_domisili) {
-                // $like = "%{$area_domisili}%";
-                $query = $query->where('users.area_domisili', '=', $area_domisili);
-            }
-
-            if ($provinsi) {
-                $like = "%{$provinsi}%";
-                $query = $query->where('users.provinsi', 'LIKE', $like);
-            }
-
-            if ($kota) {
-                $like = "%{$kota}%";
-                $query = $query->where('users.kota', 'LIKE', $like);
-            }
-
-            if ($alamat) {
-                $like = "%{$alamat}%";
-                $query = $query->where('users.alamat', 'LIKE', $like);
-            }
-
-            if ($personal) {
-                $like = "%{$personal}%";
-                $query = $query->where('users.personal', 'LIKE', $like);
-            }
-
-            if ($skintype) {
-                $like = "%{$skintype}%";
-                $query = $query->where('users.skintype', 'LIKE', $like);
-            }
-
-            if ($username_instagram) {
-                $like = "%{$username_instagram}%";
-                $query = $query->where('users.username_instagram', 'LIKE', $like);
-            }
-
-            if ($profile_instagram) {
-                $like = "%{$profile_instagram}%";
-                $query = $query->where('users.profile_instagram', 'LIKE', $like);
-            }
-
-            if ($username_tiktok) {
-                $like = "%{$username_tiktok}%";
-                $query = $query->where('users.username_tiktok', 'LIKE', $like);
-            }
-
-            if ($profile_tiktok) {
-                $like = "%{$profile_tiktok}%";
-                $query = $query->where('users.profile_tiktok', 'LIKE', $like);
-            }
+            // --- 2. Existing Filters (Preserved) ---
+            if ($live_shoping) $query->where('users.live_shoping', '=', $live_shoping);
+            if ($device) $query->where('users.device', 'LIKE', "%{$device}%");
+            if ($histori_kerjasama) $query->where('users.histori_kerjasama', 'LIKE', "%{$histori_kerjasama}%");
+            if ($gmv) $query->where('users.gmv', 'LIKE', "%{$gmv}%");
+            if ($name) $query->where('users.name', 'LIKE', "%{$name}%");
+            if ($status) $query->where('campaign_user.status', 'LIKE', "%{$status}%");
+            if ($reg) $query->where('campaign_user.reg', 'LIKE', "%{$reg}%");
+            if ($community) $query->where('community.community', 'LIKE', "%{$community}%");
+            if ($phone) $query->where('users.phone', 'LIKE', "%{$phone}%");
+            if ($jenis_kelamin) $query->where('users.jenis_kelamin', 'LIKE', "%{$jenis_kelamin}%");
+            if ($hijab) $query->where('users.hijab', '=', $hijab);
+            if ($tanggal_lahir) $query->where('users.tanggal_lahir', 'LIKE', "%{$tanggal_lahir}%");
+            if ($tanggal_lahir_anak_pertama) $query->where('users.tanggal_lahir_anak_pertama', 'LIKE', "%{$tanggal_lahir_anak_pertama}%");
+            if ($area_domisili) $query->where('users.area_domisili', '=', $area_domisili);
+            if ($provinsi) $query->where('users.provinsi', 'LIKE', "%{$provinsi}%");
+            if ($kota) $query->where('users.kota', 'LIKE', "%{$kota}%");
+            if ($alamat) $query->where('users.alamat', 'LIKE', "%{$alamat}%");
+            if ($personal) $query->where('users.personal', 'LIKE', "%{$personal}%");
+            if ($skintype) $query->where('users.skintype', 'LIKE', "%{$skintype}%");
+            if ($username_instagram) $query->where('users.username_instagram', 'LIKE', "%{$username_instagram}%");
+            if ($profile_instagram) $query->where('users.profile_instagram', 'LIKE', "%{$profile_instagram}%");
+            if ($username_tiktok) $query->where('users.username_tiktok', 'LIKE', "%{$username_tiktok}%");
+            if ($profile_tiktok) $query->where('users.profile_tiktok', 'LIKE', "%{$profile_tiktok}%");
 
             if ($followers_instagram) {
-                $check = explode(" ",urldecode($followers_instagram));
-                if($check[0] == "No"){
-                    $query = $query->where('users.followers_instagram', '>=', 0)
-                                   ->where('users.followers_instagram', '<=', 999);
-                }else if($check[0] == "Nano"){
-                    $query = $query->where('users.followers_instagram', '>=', 1000)
-                                   ->where('users.followers_instagram', '<=', 10000);
-                }else if($check[0] == "Micro"){
-                    $query = $query->where('users.followers_instagram', '>=', 10001)
-                                   ->where('users.followers_instagram', '<=', 50000);
-                }else if($check[0] == "Mid-Tier"){
-                    $query = $query->where('users.followers_instagram', '>=', 50001)
-                                   ->where('users.followers_instagram', '<=', 500000);
-                }else if($check[0] == "Macro"){
-                    $query = $query->where('users.followers_instagram', '>=', 500001)
-                                   ->where('users.followers_instagram', '<=', 1000000);
-                }else if($check[0] == "Mega"){
-                    $query = $query->where('users.followers_instagram', '>=', 1000001)
-                                   ->where('users.followers_instagram', '<=', 10000000);
+                $check = explode(" ", urldecode($followers_instagram));
+                $ranges = [
+                    "No" => [0, 999], "Nano" => [1000, 10000], "Micro" => [10001, 50000],
+                    "Mid-Tier" => [50001, 500000], "Macro" => [500001, 1000000], "Mega" => [1000001, 10000000]
+                ];
+                if (isset($ranges[$check[0]])) {
+                    $query->whereBetween('users.followers_instagram', $ranges[$check[0]]);
                 }
             }
-
-            if ($engagement_rate_instagram) {
-                $query = $query->where('users.engagement_rate_instagram', '=', $engagement_rate_instagram);
-            }
-
+            if ($engagement_rate_instagram) $query->where('users.engagement_rate_instagram', '=', $engagement_rate_instagram);
+            
             if ($followers_tiktok) {
-                $check = explode(" ",urldecode($followers_tiktok));
-                if($check[0] == "No"){
-                    $query = $query->where('users.followers_tiktok', '>=', 0)
-                                   ->where('users.followers_tiktok', '<=', 999);
-                }else if($check[0] == "Nano"){
-                    $query = $query->where('users.followers_tiktok', '>=', 1000)
-                                   ->where('users.followers_tiktok', '<=', 10000);
-                }else if($check[0] == "Micro"){
-                    $query = $query->where('users.followers_tiktok', '>=', 10001)
-                                   ->where('users.followers_tiktok', '<=', 50000);
-                }else if($check[0] == "Mid-Tier"){
-                    $query = $query->where('users.followers_tiktok', '>=', 50001)
-                                   ->where('users.followers_tiktok', '<=', 500000);
-                }else if($check[0] == "Macro"){
-                    $query = $query->where('users.followers_tiktok', '>=', 500001)
-                                   ->where('users.followers_tiktok', '<=', 1000000);
-                }else if($check[0] == "Mega"){
-                    $query = $query->where('users.followers_tiktok', '>=', 1000001)
-                                   ->where('users.followers_tiktok', '<=', 10000000);
+                $check = explode(" ", urldecode($followers_tiktok));
+                $ranges = [
+                    "No" => [0, 999], "Nano" => [1000, 10000], "Micro" => [10001, 50000],
+                    "Mid-Tier" => [50001, 500000], "Macro" => [500001, 1000000], "Mega" => [1000001, 10000000]
+                ];
+                if (isset($ranges[$check[0]])) {
+                    $query->whereBetween('users.followers_tiktok', $ranges[$check[0]]);
                 }
             }
-
-            if ($engagement_rate_tiktok) {
-                $query = $query->where('users.engagement_rate_tiktok', '=', $engagement_rate_tiktok);
-            }
+            if ($engagement_rate_tiktok) $query->where('users.engagement_rate_tiktok', '=', $engagement_rate_tiktok);
 
             if ($status_source) {
-                // new, approved, draft, content, bukti, finish
-
-                if ($status_source == 'new') {
-                    $query = $query->whereIn('campaign_user.status', ['NEW', 'PENDING', 'REJECTED']);
-                } else if ($status_source == 'approved') {
-                    $query = $query->whereIn('campaign_user.status', ['APPROVED']);
-                } else if ($status_source == 'draft') {
-                    $query = $query->whereIn('campaign_user.status', ['DRAFT SUBMITTED', 'DRAFT PERLU REVISI', 'REVISI SUBMITTED']);
-                } else if ($status_source == 'content') {
-                    $query = $query->whereIn('campaign_user.status', ['CONTENT APPROVED']);
-                } else if ($status_source == 'bukti') {
-                    $query = $query->whereIn('campaign_user.status', ['BUKTI TAYANG SUBMITTED']);
-                } else if ($status_source == 'finish') {
-                    $query = $query->whereIn('campaign_user.status', ['BUKTI INSIGHT SUBMITTED']);
-                } else if ($status_source == 'storyline') {
-                    $query = $query->whereIn('campaign_user.status', ['STORYLINE SUBMITTED']);
+                $statusMap = [
+                    'new' => ['NEW', 'PENDING', 'REJECTED'],
+                    'approved' => ['APPROVED'],
+                    'draft' => ['DRAFT SUBMITTED', 'DRAFT PERLU REVISI', 'REVISI SUBMITTED'],
+                    'content' => ['CONTENT APPROVED'],
+                    'bukti' => ['BUKTI TAYANG SUBMITTED'],
+                    'finish' => ['BUKTI INSIGHT SUBMITTED'],
+                    'storyline' => ['STORYLINE SUBMITTED'],
+                ];
+                if (isset($statusMap[$status_source])) {
+                    $query->whereIn('campaign_user.status', $statusMap[$status_source]);
                 }
-
             }
 
+            if ($campaign_id) $query->where('campaign_user.campaign_id', $campaign_id);
+            if ($created_by) $query->where('created_by', 'LIKE', "%{$created_by}%");
+            if ($updated_by) $query->where('updated_by', 'LIKE', "%{$updated_by}%");
+
+            // --- 3. Selecting Base Columns ---
+            $query->select(
+                'campaign_user.*',
+                'users.name', 'users.email', 'users.address', 'users.wa_group', 'users.image', 'users.phone',
+                'users.jenis_kelamin', 'users.hijab', 'users.tanggal_lahir', 'users.tanggal_lahir_anak_pertama',
+                'users.tanggal_lahir_anak_kedua', 'users.tanggal_lahir_anak_ketiga', 'users.tanggal_lahir_anak_keempat',
+                'users.area_domisili', 'users.provinsi', 'users.kota', 'users.alamat', 'users.personal', 'users.skintype',
+                'users.username_instagram', 'users.profile_instagram', 'users.followers_instagram', 'users.engagement_rate_instagram',
+                'users.username_tiktok', 'users.profile_tiktok', 'users.followers_tiktok', 'users.engagement_rate_tiktok',
+                'users.live_shoping', 'users.portofolio', 'users.device', 'users.histori_kerjasama', 'users.gmv',
+                'community.community', 'campaign.name as campaign'
+            );
+
+            // --- 4. Get Data (Paginated or Full for Download) ---
+            if ($download == "download") {
+                $perPage = $query->count() ?: 1;
+                $response = $query->get();
+            } else {
+                $response = $query->paginate($perPage);
+            }
+
+            // --- 5. Dynamic Pivot Replacement (Fetch Answers Separately) ---
             if ($campaign_id) {
-                $query = $query->where('campaign_user.campaign_id', $campaign_id);
-                DB::statement("SET SESSION group_concat_max_len = 1000000");
-                DB::statement("SET @SQL = NULL");
-                DB::select("
-                    SELECT GROUP_CONCAT(DISTINCT CONCAT(
-                        'MAX(CASE WHEN `question` = ''',
-                        question,
-                        ''' THEN `answer` END) AS ',
-                        REPLACE(
-                            REPLACE(question, ' ', '_'),
-                            '.', ''
-                        )
-                    )) INTO @SQL
-                    FROM (
-                        SELECT cu.campaign_user_id, cu.user_id, cq.question, ca.answer
-                        FROM campaign_user cu
-                        LEFT JOIN campaign_answer ca ON cu.campaign_id = ca.campaign_id AND cu.user_id = ca.user_id
-                        LEFT JOIN campaign_question cq ON cq.campaign_question_id = ca.campaign_question_id
-                        WHERE cu.campaign_id = $campaign_id
-                    ) AS subquery
-                ");
-                $sqlVariable = DB::select("SELECT @SQL as sql_variable")[0]->sql_variable;
+                $items = ($download == "download") ? $response : $response->getCollection();
+                $userIds = $items->pluck('user_id')->unique()->toArray();
 
-                if ($sqlVariable) {
-                    $queryResults = "SELECT * FROM (SELECT campaign_user_id, `user_id`, $sqlVariable FROM (SELECT cu.campaign_user_id, cu.`user_id`, cq.`question`, ca.`answer` FROM campaign_user cu LEFT JOIN campaign_answer ca ON cu.campaign_id = ca.campaign_id AND cu.user_id = ca.user_id LEFT JOIN campaign_question cq ON cq.campaign_question_id = ca.campaign_question_id WHERE cu.campaign_id = $campaign_id) AS subquery GROUP BY `user_id`) AS final_query";
-                } else {
-                    $queryResults = "SELECT * FROM (SELECT campaign_user_id, `user_id` FROM (SELECT cu.campaign_user_id, cu.`user_id`, cq.`question`, ca.`answer` FROM campaign_user cu LEFT JOIN campaign_answer ca ON cu.campaign_id = ca.campaign_id AND cu.user_id = ca.user_id LEFT JOIN campaign_question cq ON cq.campaign_question_id = ca.campaign_question_id WHERE cu.campaign_id = $campaign_id) AS subquery GROUP BY `user_id`) AS final_query";
+                if (!empty($userIds)) {
+                    $answers = DB::table('campaign_answer')
+                        ->join('campaign_question', 'campaign_question.campaign_question_id', '=', 'campaign_answer.campaign_question_id')
+                        ->where('campaign_answer.campaign_id', $campaign_id)
+                        ->whereIn('campaign_answer.user_id', $userIds)
+                        ->get()
+                        ->groupBy('user_id');
+
+                    // Map answers back to each result row
+                    $items->transform(function ($row) use ($answers) {
+                        $userAnswers = $answers->get($row->user_id) ?? collect();
+                        foreach ($userAnswers as $ans) {
+                            // Reproduce your REPLACE logic for keys
+                            $cleanKey = str_replace([' ', '.'], ['_', ''], $ans->question);
+                            $row->{$cleanKey} = $ans->answer;
+                        }
+                        return $row;
+                    });
                 }
-
-                //return $results;
-
-
-                $query = $query->leftJoin(DB::raw("($queryResults) as result_data"), 'campaign_user.campaign_user_id', '=', 'result_data.campaign_user_id');
-                $query = $query->select(
-                    'users.name',
-                    'users.email',
-                    'campaign_user.status',
-                    'campaign_user.reg',
-                    'campaign_user.storyline',
-                    'campaign_user.caption',
-                    'campaign_user.file_draft',
-                    'campaign_user.feedback_draft',
-                    'campaign_user.bukti_tayang',
-                    'campaign_user.bukti_insight',
-                    'campaign_user.google_drive_id',
-                    'campaign_user.revisi_draft',
-                    'campaign_user.revisi_caption',
-                    'campaign_user.link_konten',
-                    'community.community',
-                    'campaign.name as campaign',
-                    'users.address',
-                    'users.wa_group',
-                    'users.image',
-                    'users.phone',
-                    'users.jenis_kelamin',
-                    'users.hijab',
-                    'users.tanggal_lahir',
-                    'users.tanggal_lahir_anak_pertama',
-                    'users.tanggal_lahir_anak_kedua',
-                    'users.tanggal_lahir_anak_ketiga',
-                    'users.tanggal_lahir_anak_keempat',
-                    'users.area_domisili',
-                    'users.provinsi',
-                    'users.kota',
-                    'users.alamat',
-                    'users.personal',
-                    'users.skintype',
-                    'users.username_instagram',
-                    'users.profile_instagram',
-                    'users.followers_instagram',
-                    'users.engagement_rate_instagram',
-                    'users.username_tiktok',
-                    'users.profile_tiktok',
-                    'users.followers_tiktok',
-                    'users.engagement_rate_tiktok',
-
-                    'users.live_shoping',
-                    'users.portofolio',
-                    'users.device',
-                    'users.histori_kerjasama',
-                    'users.gmv',
-                    'campaign_user.total_engagement',
-                    'campaign_user.total_impression',
-                    'campaign_user.likes',
-                    'campaign_user.comment',
-                    'campaign_user.share',
-                    'campaign_user.save',
-                    'result_data.*'
-                );
             }
-
-            if ($created_by) {
-                $like = "%{$created_by}%";
-                $query = $query->where('created_by', 'LIKE', $like);
-            }
-
-            if ($updated_by) {
-                $like = "%{$updated_by}%";
-                $query = $query->where('updated_by', 'LIKE', $like);
-            }
-
-            if ($perPage < 0) {
-                $perPage = $query->count();
-            }
-
-
 
             if ($download == "download") {
-
-                $response = $query->get();
-
                 return $this->downloadData($response);
             } else {
-
-                $response = $query->paginate($perPage);
-
-                return response()
-                    ->json(['status' => 200, 'datas' => $response, 'errors' => null])
-                    ->withHeaders([
-                        'Content-Type' => 'application/json',
-                    ])
-                    ->setStatusCode(200);
-
+                return response()->json(['status' => 200, 'datas' => $response, 'errors' => null], 200);
             }
 
         } else {
             $message = trans("translate.forbiddenAccess");
-            return response()
-                ->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]])
-                ->withHeaders([
-                    'Content-Type' => 'application/json',
-                ])
-                ->setStatusCode(403);
+            return response()->json(['status' => 403, 'datas' => null, 'errors' => ["messages" => $message]], 403);
         }
-
     }
 
     private function downloadDataOld($datas)

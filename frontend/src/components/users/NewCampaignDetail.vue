@@ -126,7 +126,7 @@
       <div v-if="activeSection === 'requirements'" class="content-card">
         <h3 class="content-title">Syarat dan Ketentuan</h3>
         <div class="content-body">
-          <div class="requirements-content" v-html="campaign.kriteria"></div>
+          <div class="requirements-content" v-html="formattedKriteria"></div>
         </div>
       </div>
     </div>
@@ -545,7 +545,7 @@
         <div v-if="showDetail" class="detail-view">
           <div class="detail-section">
             <label class="detail-label">Kriteria:</label>
-            <div class="detail-content" v-html="campaign.kriteria"></div>
+            <div class="detail-content" v-html="formattedKriteria"></div>
           </div>
 
           <div class="benefits-row">
@@ -674,6 +674,16 @@ export default {
         save: ''
       }
     };
+  },
+  computed: {
+    formattedKriteria() {
+      if (!this.campaign.kriteria) return '';
+      
+      // Replace line breaks with <br> tags and preserve formatting
+      return this.campaign.kriteria
+        .replace(/\n/g, '<br>')
+        .replace(/\r/g, '');
+    }
   },
   methods: {
     loadCampaignDetail() {
@@ -1365,6 +1375,20 @@ export default {
 
 .content-body {
   padding: 24px;
+}
+
+.requirements-content {
+  line-height: 1.8;
+  color: #374151;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.requirements-content::v-deep br {
+  display: block;
+  content: "";
+  margin: 0.5em 0;
 }
 
 .task-info {
@@ -2340,5 +2364,23 @@ export default {
   .status-title {
     font-size: 1.2rem;
   }
+}
+
+/* ========================================= */
+/* DETAIL CONTENT FORMATTING                 */
+/* ========================================= */
+.detail-content {
+  line-height: 1.8;
+  color: #374151;
+  font-size: 0.95rem;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin-top: 8px;
+}
+
+.detail-content::v-deep br {
+  display: block;
+  content: "";
+  margin: 0.5em 0;
 }
 </style>

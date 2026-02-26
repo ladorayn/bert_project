@@ -1475,6 +1475,7 @@ class UserController extends Controller
             'tanggal_lahir' => 'nullable|date',
             'jenis_kelamin' => 'nullable|in:Laki-laki,Wanita',
             'area_domisili' => 'nullable|in:Jabodetabek,Luar Jabodetabek',
+            'personal' => 'nullable|string',
         ]);
 
         if ($validator->fails()) {
@@ -1499,6 +1500,7 @@ class UserController extends Controller
                 "kecamatan" => $request->kecamatan,
                 "kode_pos" => $request->kode_pos,
                 "community_id" => $request->community_id,
+                "personal" => $request->personal,
                 "updated_by" => $auth->username,
                 "updated_at" => date('Y-m-d H:i:s'),
             ]);
