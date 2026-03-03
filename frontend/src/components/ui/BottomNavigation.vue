@@ -24,7 +24,6 @@
       </router-link>
 
       <router-link 
-        v-if="canAccessCampaign"
         to="/user/campaign" 
         class="nav-item"
         :class="{ 'active': isActive('/user/campaign') }"

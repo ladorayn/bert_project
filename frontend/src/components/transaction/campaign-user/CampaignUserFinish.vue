@@ -27,7 +27,7 @@
             </div>
             <div class="card-body vgt-container">
               <vue-good-table title="list-user" mode="remote" :select-options="{
-                enabled: true,
+                enabled: false,
                 selectOnCheckboxOnly: true,
                 selectionText: $t('data_selected'),
                 clearSelectionText: $t('clear'),

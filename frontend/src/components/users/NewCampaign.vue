@@ -276,7 +276,7 @@ export default {
       return this.$http
         .get(
           baseURI +
-          `?limit=20&page=1&sort_field=&sort_type=&source=Running`,
+          `?limit=20&page=1&sort_field=&sort_type=&source=Running&user_view=true`,
           { 
             timeout: 10000,
             'headers': {

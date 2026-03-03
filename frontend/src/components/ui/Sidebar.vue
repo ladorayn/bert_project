@@ -58,7 +58,7 @@
           </router-link>
         </li>
 
-        <li class="nav-item" v-if="canAccessCampaign">
+        <li class="nav-item">
           <router-link 
             to="/user/campaign" 
             class="nav-link"
