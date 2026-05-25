@@ -8,4 +8,13 @@
 /backend/src/.phpunit.result.cache
 /backend/cloudbuild-dev.yaml
 /backend/cloudbuild-prod.yaml
+/backend/.DS_Store
+/backend/src/.DS_Store
+/backend/vendor/phpseclib/phpseclib/phpseclib/Crypt/EC/Formats/.DS_Store
+/backend/src/.env.production
 .vscode
+
+/frontend/.DS_Store
+/frontend/node_modules
+/frontend/dist
+/frontend/.env.production
